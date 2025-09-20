@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AxleHub - LEGO Designer | Build, Collaborate, Create</title>
+    <meta name="description" content="Comprehensive web application for building, managing, and collaborating on LEGO projects with integrated project management and 3D design capabilities.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="logo.png" alt="AxleHub Logo" class="logo-img">
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#phases">Roadmap</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://axle-hub-frontend.vercel.app/dashboard" class="cta-button" target="_blank">Dashboard</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Build, Collaborate, Create
+                    <span class="highlight">LEGO Projects</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A comprehensive web application for building, managing, and collaborating on LEGO projects with integrated project management and task tracking capabilities.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://axle-hub-frontend.vercel.app/dashboard" class="btn btn-primary" target="_blank">
+                        Access Dashboard
+                        <span class="btn-icon">→</span>
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-logo-container">
+                    <img src="logo.png" alt="AxleHub Logo Full Size" class="hero-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Phase 1 - Core Features Available Now</h2>
+                <p>Production-ready project management and collaboration tools for LEGO enthusiasts</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>User Authentication & Management</h3>
+                    <p>Secure registration, login with JWT tokens, profile management, and role-based access control for teams.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Project Management</h3>
+                    <p>Create, manage, and track LEGO projects with status tracking, priority levels, and collaborative tools.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Task Management</h3>
+                    <p>Complete CRUD operations for tasks with assignment, progress tracking, file uploads, and comments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Modern UI/UX</h3>
+                    <p>Responsive Material-UI design with dashboard statistics, navigation sidebar, and dark/light theme support.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure API Backend</h3>
+                    <p>50+ RESTful endpoints with MongoDB, file upload handling, comprehensive validation, and error handling.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>File Management</h3>
+                    <p>Upload and manage project files up to 50MB with support for images, documents, and LEGO instruction files.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="section-header">
+                <h2>Built with Modern Technology</h2>
+                <p>Enterprise-grade stack for reliability, security, and scalability</p>
+            </div>
+            <div class="tech-categories">
+                <div class="tech-category">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li>Node.js + Express.js</li>
+                        <li>MongoDB + Mongoose</li>
+                        <li>JWT Authentication</li>
+                        <li>File Upload with Multer</li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>React 18 + Router</li>
+                        <li>Material-UI (MUI)</li>
+                        <li>Axios HTTP Client</li>
+                        <li>Context + useReducer</li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Role-based Access Control</li>
+                        <li>Real-time Collaboration</li>
+                        <li>Progress Tracking</li>
+                        <li>File Attachments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 2 Preview Section -->
+    <section id="phases" class="phase-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Phase 2 - 3D LEGO Designer Coming Soon</h2>
+                <p>The future of collaborative LEGO design is under development</p>
+            </div>
+            <div class="preview-content">
+                <div class="preview-features">
+                    <div class="preview-item">
+                        <div class="preview-icon">🎮</div>
+                        <h3>3D Model Builder</h3>
+                        <p>Interactive Three.js-powered LEGO building interface with real-time piece placement and 360° viewing.</p>
+                    </div>
+                    <div class="preview-item">
+                        <div class="preview-icon">🧩</div>
+                        <h3>30,000+ LEGO Pieces</h3>
+                        <p>Complete LEGO piece library with advanced filtering, metadata, and compatibility with LEGO Spike Prime sets.</p>
+                    </div>
+                    <div class="preview-item">
+                        <div class="preview-icon">🔄</div>
+                        <h3>LDraw Compatibility</h3>
+                        <p>Full support for LDraw file formats (.ldr, .mpd, .io) enabling seamless integration with Studio 2.0.</p>
+                    </div>
+                    <div class="preview-item">
+                        <div class="preview-icon">🤝</div>
+                        <h3>Real-time Collaboration</h3>
+                        <p>Collaborative 3D model building with version control, comments, and shared workspaces.</p>
+                    </div>
+                </div>
+                <div class="preview-placeholder">
+                    <div class="placeholder-content">
+                        <h3>🚧 3D LEGO Designer Website</h3>
+                        <p>Revolutionary web-based LEGO building experience</p>
+                        <div class="coming-soon">Coming Soon</div>
+                        <div class="preview-tech">
+                            <span>Three.js</span>
+                            <span>WebGL</span>
+                            <span>LDraw</span>
+                            <span>Real-time Sync</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">API Endpoints</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30,000+</div>
+                    <div class="stat-label">LEGO Pieces (Phase 2)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">11+</div>
+                    <div class="stat-label">Database Models</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50MB</div>
+                    <div class="stat-label">File Upload Limit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Started with AxleHub</h2>
+                <p>Ready to revolutionize your LEGO project management and building experience?</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Registration & Support</h3>
+                        <p>For account registration, technical support, or general inquiries, reach out to us:</p>
+                        <a href="mailto:axlehub56@gmail.com" class="contact-email">axlehub56@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-actions">
+                    <div class="action-card">
+                        <h3>Access Current Platform</h3>
+                        <p>Start managing your LEGO projects with our Phase 1 features</p>
+                        <a href="https://axle-hub-frontend.vercel.app/dashboard" class="btn btn-primary" target="_blank">
+                            Launch Dashboard
+                        </a>
+                    </div>
+                    <div class="action-card">
+                        <h3>Stay Updated</h3>
+                        <p>Get notified when Phase 2's 3D designer becomes available</p>
+                        <a href="mailto:axlehub56@gmail.com?subject=Phase 2 Updates&body=I'm interested in getting updates about the 3D LEGO Designer release." class="btn btn-secondary">
+                            Subscribe to Updates
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <img src="logo.png" alt="AxleHub Logo" class="logo-img footer-logo">
+                    </div>
+                    <p>Building the future of collaborative LEGO design, one brick at a time!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#phases">Roadmap</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="https://axle-hub-frontend.vercel.app/dashboard" target="_blank">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: <a href="mailto:axlehub56@gmail.com">axlehub56@gmail.com</a></p>
+                    <p>For registration and support</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AxleHub LEGO Designer. Building collaborative LEGO experiences.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close menu when clicking on a link
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
