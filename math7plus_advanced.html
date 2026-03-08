@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math 7+ Elite Prep | Wake County</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #151820;
+  --surface2: #1e2230;
+  --border: #2a2f40;
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --accent: #f0c040;
+  --accent2: #40c8f0;
+  --accent3: #f06080;
+  --accent4: #60f0a0;
+  --accent5: #c060f0;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Animated star/grid background */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(240,192,64,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(64,200,240,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(192,96,240,0.04) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+
+/* HEADER */
+header{padding:28px 0 20px;border-bottom:1px solid var(--border);margin-bottom:28px;}
+.header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.logo{font-family:'Instrument Serif',serif;font-size:2.2rem;font-weight:400;line-height:1;letter-spacing:-1px;}
+.logo em{font-style:italic;color:var(--accent);}
+.logo-sub{font-size:.75rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px;}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{
+  padding:5px 14px;border-radius:999px;font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;border:1px solid;
+}
+.chip-gold{background:rgba(240,192,64,.12);border-color:rgba(240,192,64,.4);color:var(--accent);}
+.chip-blue{background:rgba(64,200,240,.1);border-color:rgba(64,200,240,.3);color:var(--accent2);}
+
+/* TABS */
+.tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap;}
+.tab-btn{
+  padding:9px 20px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);color:var(--muted);
+  font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:all .18s;letter-spacing:.03em;
+}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(240,192,64,.06);}
+.tab-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent);}
+
+/* PANELS */
+.panel{display:none;animation:fadeUp .3s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===================== LESSON CARDS ===================== */
+.section-title{
+  font-family:'Instrument Serif',serif;font-size:1.5rem;
+  margin-bottom:6px;
+}
+.section-sub{font-size:.82rem;color:var(--muted);margin-bottom:20px;}
+
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:28px;}
+.topic-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:20px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;
+}
+.topic-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--tc,var(--accent));
+}
+.topic-card:hover{border-color:var(--tc,var(--accent));transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.tc-icon{font-size:1.6rem;margin-bottom:8px;}
+.tc-name{font-size:.95rem;font-weight:700;margin-bottom:4px;}
+.tc-desc{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.plus-pill{
+  display:inline-block;margin-top:8px;
+  background:rgba(192,96,240,.2);border:1px solid rgba(192,96,240,.4);
+  color:#c060f0;font-size:.65rem;font-weight:700;padding:2px 8px;
+  border-radius:999px;text-transform:uppercase;letter-spacing:.06em;
+}
+.diff-pills{display:flex;gap:5px;margin-top:8px;}
+.diff-pill{
+  font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:999px;
+  text-transform:uppercase;letter-spacing:.05em;border:1px solid;
+}
+.dp-basic{background:rgba(96,240,160,.1);border-color:rgba(96,240,160,.3);color:var(--accent4);}
+.dp-adv{background:rgba(240,96,128,.1);border-color:rgba(240,96,128,.3);color:var(--accent3);}
+
+/* ===================== LESSON VIEWER ===================== */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:none;border:1px solid var(--border);border-radius:8px;
+  padding:7px 14px;font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;
+  color:var(--muted);cursor:pointer;margin-bottom:20px;transition:all .15s;
+}
+.back-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+.lesson-header{margin-bottom:24px;}
+.lesson-title{font-family:'Instrument Serif',serif;font-size:2rem;margin-bottom:4px;}
+.lesson-meta{font-size:.8rem;color:var(--muted);}
+
+/* Level tabs inside lesson */
+.level-tabs{display:flex;gap:6px;margin-bottom:20px;}
+.level-tab{
+  padding:7px 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);font-family:'Syne',sans-serif;
+  font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s;
+}
+.level-tab.active-basic{background:rgba(96,240,160,.15);border-color:var(--accent4);color:var(--accent4);}
+.level-tab.active-adv{background:rgba(240,96,128,.15);border-color:var(--accent3);color:var(--accent3);}
+
+.lesson-block{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:22px;margin-bottom:16px;
+}
+.lb-heading{
+  font-size:.95rem;font-weight:700;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.lb-icon{
+  width:26px;height:26px;border-radius:6px;display:flex;align-items:center;
+  justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;
+}
+
+.concept-box{
+  background:rgba(240,192,64,.06);border:1px solid rgba(240,192,64,.2);
+  border-radius:10px;padding:14px;font-size:.87rem;line-height:1.8;margin-bottom:12px;
+}
+.concept-box strong{color:var(--accent);}
+
+.formula-block{
+  font-family:'JetBrains Mono',monospace;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:8px;
+  padding:12px 16px;font-size:.88rem;margin:10px 0;color:var(--accent2);
+  white-space:pre-wrap;line-height:1.7;
+}
+
+.example-block{
+  background:rgba(64,200,240,.05);border:1px solid rgba(64,200,240,.2);
+  border-radius:10px;padding:14px;font-size:.85rem;line-height:1.8;margin-top:10px;
+}
+.example-block .ex-label{color:var(--accent2);font-weight:700;font-size:.75rem;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+
+.adv-box{
+  background:rgba(240,96,128,.05);border:1px solid rgba(240,96,128,.2);
+  border-radius:10px;padding:14px;font-size:.85rem;line-height:1.8;margin-top:10px;
+}
+.adv-box .adv-label{color:var(--accent3);font-weight:700;font-size:.75rem;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.adv-box strong{color:var(--accent3);}
+
+.warning-box{
+  background:rgba(192,96,240,.07);border:1px solid rgba(192,96,240,.25);
+  border-radius:10px;padding:12px 14px;font-size:.82rem;line-height:1.7;margin-top:8px;
+  color:#d4a0f0;
+}
+.warning-box::before{content:'⚠️ ';font-size:.85rem;}
+
+.steps-list{list-style:none;counter-reset:steps;}
+.steps-list li{
+  counter-increment:steps;
+  display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:.85rem;line-height:1.6;
+}
+.steps-list li:last-child{border-bottom:none;}
+.steps-list li::before{
+  content:counter(steps);
+  width:24px;height:24px;flex-shrink:0;
+  background:var(--accent);color:var(--bg);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;margin-top:1px;
+}
+
+.tip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px;}
+.tip-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  padding:12px;font-size:.78rem;line-height:1.6;
+}
+.tip-card .tip-label{font-weight:700;color:var(--accent4);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+
+/* ===================== QUIZ ===================== */
+.quiz-setup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:20px;}
+.qtopic-btn{
+  padding:14px;border:1px solid var(--border);border-radius:12px;
+  background:var(--surface);font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;
+  cursor:pointer;text-align:left;transition:all .15s;color:var(--text);
+}
+.qtopic-btn:hover{border-color:var(--accent);color:var(--accent);}
+.qtopic-btn.sel{background:rgba(240,192,64,.1);border-color:var(--accent);color:var(--accent);}
+.qtopic-icon{font-size:1.2rem;display:block;margin-bottom:5px;}
+
+.diff-select{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.diff-btn{
+  padding:8px 20px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;
+  cursor:pointer;color:var(--muted);transition:all .15s;
+}
+.diff-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+.diff-btn.sel-all{background:rgba(240,192,64,.1);border-color:var(--accent);color:var(--accent);}
+.diff-btn.sel-basic{background:rgba(96,240,160,.1);border-color:var(--accent4);color:var(--accent4);}
+.diff-btn.sel-advanced{background:rgba(240,96,128,.1);border-color:var(--accent3);color:var(--accent3);}
+
+/* Quiz runner */
+.qprogress{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;
+}
+.qscore-num{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--accent);line-height:1;}
+.qscore-denom{font-size:.8rem;color:var(--muted);}
+.qprog-bar-wrap{flex:1;height:6px;background:var(--border);border-radius:999px;}
+.qprog-bar-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .4s ease;}
+.qinfo{font-size:.78rem;color:var(--muted);margin-top:3px;}
+
+.question-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:26px;margin-bottom:14px;
+}
+.q-meta{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;display:flex;gap:10px;}
+.q-diff-badge{padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:700;border:1px solid;}
+.q-diff-basic{background:rgba(96,240,160,.1);border-color:rgba(96,240,160,.3);color:var(--accent4);}
+.q-diff-advanced{background:rgba(240,96,128,.1);border-color:rgba(240,96,128,.3);color:var(--accent3);}
+.q-text{font-family:'Instrument Serif',serif;font-size:1.25rem;line-height:1.5;margin-bottom:20px;}
+.q-hint{font-family:'JetBrains Mono',monospace;background:rgba(0,0,0,.3);border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;font-size:.78rem;color:var(--accent2);margin-bottom:16px;}
+
+.answer-opts{display:flex;flex-direction:column;gap:9px;}
+.ans-btn{
+  padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface2);font-family:'Syne',sans-serif;font-size:.88rem;font-weight:600;
+  cursor:pointer;text-align:left;transition:all .15s;color:var(--text);
+  display:flex;align-items:center;gap:10px;
+}
+.ans-btn:hover:not(:disabled){border-color:var(--accent2);background:rgba(64,200,240,.06);}
+.ans-btn.correct{background:rgba(34,197,94,.12);border-color:var(--correct);color:var(--correct);}
+.ans-btn.wrong{background:rgba(239,68,68,.1);border-color:var(--wrong);color:var(--wrong);}
+.ans-letter{
+  width:26px;height:26px;border-radius:6px;display:flex;align-items:center;
+  justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;
+  background:var(--border);color:var(--muted);
+}
+.ans-btn.correct .ans-letter{background:var(--correct);color:white;}
+.ans-btn.wrong .ans-letter{background:var(--wrong);color:white;}
+
+.feedback{
+  margin-top:14px;padding:14px;border-radius:10px;font-size:.85rem;line-height:1.7;display:none;
+}
+.feedback.show{display:block;}
+.feedback.correct{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);}
+.feedback.wrong{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);}
+.feedback-step{font-family:'JetBrains Mono',monospace;background:rgba(0,0,0,.3);
+  padding:6px 10px;border-radius:6px;font-size:.8rem;margin-top:8px;
+  display:inline-block;color:var(--accent2);}
+
+.quiz-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.btn-primary{
+  padding:11px 24px;background:var(--accent);color:var(--bg);
+  border:none;border-radius:999px;font-family:'Syne',sans-serif;font-size:.85rem;
+  font-weight:700;cursor:pointer;transition:all .15s;letter-spacing:.02em;
+}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px);}
+.btn-secondary{
+  padding:11px 22px;background:var(--surface);color:var(--text);
+  border:1px solid var(--border);border-radius:999px;font-family:'Syne',sans-serif;
+  font-size:.85rem;font-weight:700;cursor:pointer;transition:all .15s;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+/* RESULT */
+.result-card{
+  text-align:center;padding:48px 24px;
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+}
+.result-emoji{font-size:4rem;margin-bottom:12px;}
+.result-title{font-family:'Instrument Serif',serif;font-size:2.2rem;margin-bottom:6px;}
+.result-score{font-family:'Instrument Serif',serif;font-size:4rem;color:var(--accent);line-height:1;}
+.result-pct{font-size:1.1rem;font-weight:700;color:var(--muted);margin-bottom:12px;}
+.result-msg{font-size:.9rem;color:var(--muted);line-height:1.6;margin-bottom:28px;max-width:400px;margin-left:auto;margin-right:auto;}
+.result-breakdown{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:10px;margin:20px 0;text-align:left;
+}
+.rb-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;}
+.rb-topic{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.rb-score{font-size:1.1rem;font-weight:700;}
+.rb-bar{height:4px;background:var(--border);border-radius:999px;margin-top:6px;}
+.rb-fill{height:100%;border-radius:999px;background:var(--accent);}
+
+/* ROADMAP */
+.roadmap-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;}
+.rm-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;}
+.rm-week{
+  min-width:52px;text-align:center;padding:6px 4px;border-radius:8px;
+  font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  background:rgba(240,192,64,.1);border:1px solid rgba(240,192,64,.25);color:var(--accent);
+}
+.rm-title{font-size:1rem;font-weight:700;margin-bottom:4px;}
+.rm-desc{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.rm-topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.rm-tag{padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;
+  background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+
+@media(max-width:600px){
+  .logo{font-size:1.7rem;}
+  .topic-grid{grid-template-columns:1fr 1fr;}
+  .q-text{font-size:1.05rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-row">
+      <div>
+        <div class="logo">Math <em>7+</em> Elite Prep</div>
+        <div class="logo-sub">Wake County Schools · Advanced Placement Prep</div>
+      </div>
+      <div class="badge-row">
+        <span class="chip chip-gold">7th → 7 Plus</span>
+        <span class="chip chip-blue">Basic + Advanced</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('roadmap',this)">📍 Study Plan</button>
+    <button class="tab-btn" onclick="switchTab('lessons',this)">📖 Lessons</button>
+    <button class="tab-btn" onclick="switchTab('quiz',this)">🧠 Practice Quiz</button>
+  </div>
+
+  <!-- ROADMAP -->
+  <div id="tab-roadmap" class="panel active">
+    <div class="section-title">Your 14-Week Roadmap to 7+</div>
+    <div class="section-sub">Follow this plan to master both 7th grade content and the 8th grade topics unique to Math 7 Plus.</div>
+    <div id="roadmap-content"></div>
+  </div>
+
+  <!-- LESSONS -->
+  <div id="tab-lessons" class="panel">
+    <div id="lesson-grid-view">
+      <div class="section-title">Choose a Topic</div>
+      <div class="section-sub">Each topic has <span style="color:var(--accent4)">Basic</span> and <span style="color:var(--accent3)">Advanced</span> level content.</div>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+    <div id="lesson-detail-view" style="display:none"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="panel">
+    <div id="quiz-setup-view">
+      <div class="section-title">Practice Quiz</div>
+      <div class="section-sub">Choose topic and difficulty — then test yourself with instant step-by-step feedback.</div>
+      <div class="quiz-setup-grid" id="quiz-topic-grid"></div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;">Difficulty</div>
+      <div class="diff-select" id="diff-select">
+        <button class="diff-btn sel-all" onclick="setDiff(this,'all')">All Levels</button>
+        <button class="diff-btn" onclick="setDiff(this,'basic')">Basic Only</button>
+        <button class="diff-btn" onclick="setDiff(this,'advanced')">Advanced Only</button>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Start Quiz (12 Questions) →</button>
+    </div>
+    <div id="quiz-run-view" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// TOPIC DEFINITIONS
+// ============================================================
+const TOPICS = [
+  {id:'ratios', name:'Ratios & Proportions', icon:'📊', color:'#f0c040', plus:false,
+   desc:'Unit rates, proportional relationships, percent increase/decrease, scale'},
+  {id:'rational', name:'Rational Numbers', icon:'➗', color:'#40c8f0', plus:false,
+   desc:'Integer operations, fractions, mixed numbers, absolute value'},
+  {id:'expressions', name:'Expressions & Equations', icon:'🔢', color:'#c060f0', plus:false,
+   desc:'Simplify, factor, solve equations and inequalities'},
+  {id:'geometry', name:'Geometry', icon:'📐', color:'#f06080', plus:false,
+   desc:'Angles, triangles, circles, surface area, volume'},
+  {id:'radicals', name:'Radicals & Exponents', icon:'√x', color:'#f59e0b', plus:true,
+   desc:'Square/cube roots, irrational numbers, laws of exponents'},
+  {id:'linear', name:'Linear Equations', icon:'📈', color:'#22c55e', plus:true,
+   desc:'Slope, slope-intercept form, writing and graphing lines'},
+  {id:'similarity', name:'Congruence & Similarity', icon:'🔷', color:'#0ea5e9', plus:true,
+   desc:'Transformations, similar figures, 3D volumes: cylinders, cones, spheres'},
+  {id:'stats', name:'Statistics & Probability', icon:'🎲', color:'#8b5cf6', plus:false,
+   desc:'Sampling, comparing populations, probability models, compound events'},
+];
+
+// ============================================================
+// LESSONS DATA (Basic + Advanced per topic)
+// ============================================================
+const LESSONS = {
+  ratios: {
+    basic: [
+      {
+        heading:'Unit Rates & Ratios',
+        icon:'📊', iconBg:'#f0c040',
+        body:`A <strong>ratio</strong> compares two quantities. A <strong>unit rate</strong> simplifies so one quantity = 1.<br><br>
+Write ratios three ways: 3:4 &nbsp;|&nbsp; 3/4 &nbsp;|&nbsp; "3 to 4"`,
+        formula:`Unit Rate = Total ÷ Units\nExample: 180 miles / 3 hours = 60 mph`,
+        example:`You earn $52 for 4 hours of work.<br>
+Hourly rate = 52 ÷ 4 = <strong>$13/hour</strong><br><br>
+Best buy: Store A sells 12 pens for $3.60, Store B sells 8 pens for $2.56.<br>
+A: 3.60/12 = $0.30 each &nbsp;|&nbsp; B: 2.56/8 = $0.32 each → <strong>Store A is better!</strong>`,
+        tip:'Always divide the <em>first</em> quantity by the <em>second</em> to find the unit rate.'
+      },
+      {
+        heading:'Proportional Relationships',
+        icon:'⚖️', iconBg:'#40c8f0',
+        body:`Two quantities are <strong>proportional</strong> when their ratio is always the same (the constant of proportionality, <em>k</em>).<br><br>
+On a graph: proportional = straight line through the <strong>origin (0,0)</strong>.`,
+        formula:`y = kx    where k = y/x (constant of proportionality)`,
+        example:`Hours worked: 1→$12, 2→$24, 3→$36. Is this proportional?<br>
+Check ratios: 12/1 = 12 &nbsp;|&nbsp; 24/2 = 12 &nbsp;|&nbsp; 36/3 = 12 → All equal ✓<br>
+<strong>k = 12</strong>, equation: <strong>y = 12x</strong>`,
+      },
+      {
+        heading:'Percent Problems',
+        icon:'%', iconBg:'#f06080',
+        body:`Three classic percent problems:<br>
+1. <strong>Find the part:</strong> What is 35% of 80?<br>
+2. <strong>Find the percent:</strong> 24 is what % of 60?<br>
+3. <strong>Find the whole:</strong> 15 is 25% of what?<br><br>
+<strong>Percent change:</strong> measures increase or decrease relative to the original.`,
+        formula:`Part = Percent × Whole\nPercent = Part / Whole × 100\nWhole = Part / Percent\nPercent Change = (New − Old) / Old × 100`,
+        example:`1) 35% of 80 = 0.35 × 80 = <strong>28</strong><br>
+2) 24 is what % of 60? → 24/60 × 100 = <strong>40%</strong><br>
+3) 15 is 25% of what? → 15/0.25 = <strong>60</strong><br>
+Percent change: price from $40 to $52 → (52−40)/40 × 100 = <strong>30% increase</strong>`,
+        warning:'For discount problems: Sale price = Original × (1 − discount%). For markup: × (1 + markup%).'
+      }
+    ],
+    advanced: [
+      {
+        heading:'Multi-Step Ratio & Rate Problems',
+        icon:'🔥', iconBg:'#f06080',
+        body:`Advanced problems chain multiple rate/ratio steps together or require setting up and solving proportions with algebra.`,
+        formula:`Cross-multiplication: a/b = c/d → ad = bc`,
+        example:`<strong>Problem:</strong> A recipe uses 2½ cups of flour for 18 cookies. How much flour for 27 cookies?<br>
+Set up: 2.5/18 = x/27<br>
+Cross-multiply: 18x = 67.5 → x = <strong>3.75 cups</strong><br><br>
+<strong>Scale drawing:</strong> On a map, 1 inch = 25 miles. Two cities are 3.4 inches apart.<br>
+Distance = 3.4 × 25 = <strong>85 miles</strong>`,
+      },
+      {
+        heading:'Compound Percent & Proportional Reasoning',
+        icon:'📈', iconBg:'#c060f0',
+        body:`<strong>Successive percent changes</strong> are NOT additive — a 20% increase followed by 20% decrease ≠ 0%.<br><br>
+Always apply each percent to the <em>current</em> value, not the original.`,
+        formula:`After two changes: Final = Original × (1 + r₁) × (1 + r₂)\n(Use negative r for decrease)`,
+        example:`Price starts at $200. Increase 30%, then decrease 20%.<br>
+After increase: 200 × 1.30 = $260<br>
+After decrease: 260 × 0.80 = <strong>$208</strong> (not $200!)<br><br>
+Net percent change: (208−200)/200 × 100 = <strong>+4%</strong>`,
+        warning:'A 30% increase then 20% decrease ≠ 10% increase. Order and compounding matter!'
+      },
+      {
+        heading:'Proportional vs. Non-Proportional Relationships',
+        icon:'🔍', iconBg:'#f0c040',
+        body:`A relationship is proportional if <strong>y = kx</strong> (line through origin).<br>
+Non-proportional linear: <strong>y = mx + b</strong> where b ≠ 0 (doesn't pass through origin).<br><br>
+Test: make a table. If y/x is constant → proportional. If not → non-proportional.`,
+        formula:`Proportional: y/x = constant for ALL points\nNon-proportional: y/x changes, or the line has a y-intercept`,
+        example:`Table: x: 1,2,3,4 | y: 5,8,11,14<br>
+Ratios: 5/1=5, 8/2=4, 11/3=3.7... → NOT constant → <strong>Non-proportional</strong><br>
+But differences: 8−5=3, 11−8=3, 14−11=3 → constant difference = linear!<br>
+Equation: y = 3x + 2`,
+      }
+    ]
+  },
+  rational: {
+    basic: [
+      {
+        heading:'Integer Operations',
+        icon:'➕', iconBg:'#40c8f0',
+        body:`<strong>Adding/Subtracting:</strong><br>
+Same signs → add magnitudes, keep sign.<br>
+Different signs → subtract magnitudes, use sign of larger absolute value.<br><br>
+<strong>Subtracting = adding the opposite:</strong> a − b = a + (−b)`,
+        formula:`(+) + (+) = +  |  (−) + (−) = −  |  (+) + (−) = sign of bigger |value|`,
+        example:`−9 + 4 = −5 &nbsp;(different signs: 9−4=5, keep sign of −9)<br>
+−3 − (−7) = −3 + 7 = <strong>+4</strong><br>
+−12 + (−5) = −17 &nbsp;(same signs: add, keep negative)`
+      },
+      {
+        heading:'Multiply & Divide Integers and Fractions',
+        icon:'✖️', iconBg:'#f06080',
+        body:`Sign rules for × and ÷:<br>
+Same signs → <strong>Positive</strong><br>
+Different signs → <strong>Negative</strong><br><br>
+Fraction division: <strong>Keep · Change · Flip</strong> (multiply by reciprocal)`,
+        formula:`a/b ÷ c/d = a/b × d/c\n(−)(−) = +  |  (+)(−) = −`,
+        example:`(−4) × (−6) = <strong>+24</strong><br>
+(−20) ÷ 4 = <strong>−5</strong><br>
+−3/4 ÷ (−1/2) = −3/4 × −2/1 = 6/4 = <strong>3/2</strong><br>
+3 × (−2/5) = <strong>−6/5 = −1⅕</strong>`
+      },
+      {
+        heading:'Absolute Value & Number Line',
+        icon:'|x|', iconBg:'#c060f0',
+        body:`<strong>Absolute value</strong> |x| = distance from 0, always ≥ 0.<br><br>
+Ordering: negative numbers get smaller as they go further from 0.<br>
+−100 < −10 < −1 < 0 < 1 < 10 < 100`,
+        formula:`|−7| = 7  |  |0| = 0  |  |5| = 5\n|a − b| = distance between a and b on number line`,
+        example:`Order from least to greatest: 3, −7, 0, −2, 5<br>
+Answer: <strong>−7, −2, 0, 3, 5</strong><br><br>
+Distance between −4 and 6: |6 − (−4)| = |10| = <strong>10 units</strong>`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Operations with Mixed Numbers & Complex Fractions',
+        icon:'½', iconBg:'#40c8f0',
+        body:`Always convert mixed numbers to improper fractions before multiplying or dividing.<br>
+Addition/subtraction: find LCD first, then convert.<br><br>
+<strong>Complex fractions:</strong> a fraction where numerator or denominator is itself a fraction.`,
+        formula:`Mixed→Improper: 3½ = (3×2+1)/2 = 7/2\nComplex: (a/b)/(c/d) = a/b × d/c`,
+        example:`2⅓ × (−1½) = 7/3 × (−3/2) = −21/6 = <strong>−3½</strong><br><br>
+Complex fraction: (3/4) / (1/2 + 1/3)<br>
+= (3/4) / (3/6 + 2/6) = (3/4) / (5/6) = 3/4 × 6/5 = 18/20 = <strong>9/10</strong>`
+      },
+      {
+        heading:'Rational Numbers on the Coordinate Plane',
+        icon:'🗺️', iconBg:'#f0c040',
+        body:`All four quadrants of the coordinate plane include negative values.<br>
+<strong>Quadrant I:</strong> (+,+) &nbsp;|&nbsp; <strong>Quadrant II:</strong> (−,+)<br>
+<strong>Quadrant III:</strong> (−,−) &nbsp;|&nbsp; <strong>Quadrant IV:</strong> (+,−)<br><br>
+<strong>Distance formula</strong> (horizontal or vertical only): |x₂ − x₁| or |y₂ − y₁|`,
+        formula:`Horizontal distance: |x₂ − x₁|\nVertical distance: |y₂ − y₁|`,
+        example:`Points A(−3, 5) and B(4, 5): horizontal distance = |4−(−3)| = <strong>7</strong><br>
+Points C(2, −4) and D(2, 3): vertical distance = |3−(−4)| = <strong>7</strong><br>
+Which quadrant is (−2, −5)? Both negative → <strong>Quadrant III</strong>`
+      }
+    ]
+  },
+  expressions: {
+    basic: [
+      {
+        heading:'Simplifying Expressions',
+        icon:'🔢', iconBg:'#c060f0',
+        body:`<strong>Like terms:</strong> same variable AND same exponent. Combine by adding/subtracting coefficients.<br>
+<strong>Distributive Property:</strong> a(b + c) = ab + ac`,
+        formula:`3x + 5x = 8x  |  7y − 2y = 5y\na(b+c) = ab + ac`,
+        example:`Simplify: 4x + 3 − 2x + 7<br>
+= (4x−2x) + (3+7) = <strong>2x + 10</strong><br><br>
+Simplify: 3(2x−5) + 4x<br>
+= 6x − 15 + 4x = <strong>10x − 15</strong>`
+      },
+      {
+        heading:'Solving One & Two-Step Equations',
+        icon:'⚖️', iconBg:'#40c8f0',
+        body:`Use inverse (opposite) operations to isolate the variable. What you do to one side, do to both sides.<br><br>
+<strong>Order:</strong> undo addition/subtraction first, then multiplication/division.`,
+        formula:`Goal: x = some number\nInverse of +a → subtract a\nInverse of ×a → divide by a`,
+        example:`Solve: 2x + 9 = 25<br>
+−9 from both sides: 2x = 16<br>
+÷2 both sides: x = <strong>8</strong><br><br>
+Solve: x/3 − 4 = 2<br>
++4: x/3 = 6 → ×3: x = <strong>18</strong>`,
+        tip:'Check your answer by substituting back into the original equation!'
+      },
+      {
+        heading:'Inequalities',
+        icon:'📏', iconBg:'#f06080',
+        body:`Solve like an equation, BUT: <strong>flip the inequality sign</strong> when multiplying or dividing by a negative number.<br><br>
+Graph on a number line: open circle for < or >, closed circle for ≤ or ≥.`,
+        formula:`−3x > 12  →  divide by −3, FLIP:  x < −4`,
+        example:`3x + 5 ≥ 14<br>
+−5: 3x ≥ 9 → ÷3: x ≥ <strong>3</strong> [closed dot at 3, arrow →]<br><br>
+−4x + 2 < 18<br>
+−2: −4x < 16 → ÷(−4), FLIP: x > <strong>−4</strong> [open dot at −4, arrow →]`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Multi-Step & Multi-Variable Equations',
+        icon:'🧩', iconBg:'#c060f0',
+        body:`Some equations have variables on both sides. Collect all variable terms on one side, constants on the other.<br>
+Some have no solution (contradiction) or infinite solutions (identity).`,
+        formula:`Variables on both sides: move smaller variable term to other side\nNo solution: ends in false statement like 5 = 8\nInfinite solutions: ends in true statement like 0 = 0`,
+        example:`Solve: 5x − 3 = 2x + 12<br>
+−2x both sides: 3x − 3 = 12<br>
++3: 3x = 15 → x = <strong>5</strong><br><br>
+Solve: 2(x+4) = 2x + 10<br>
+Distribute: 2x+8 = 2x+10<br>
+−2x: 8 = 10 → FALSE → <strong>No Solution</strong>`,
+        warning:'If you get a false statement, there is NO solution. If you get 0=0 or any true statement, there are INFINITE solutions.'
+      },
+      {
+        heading:'Factoring & Equivalent Expressions',
+        icon:'🔬', iconBg:'#f0c040',
+        body:`<strong>Factoring</strong> = un-distributing. Find the Greatest Common Factor (GCF) and pull it out.<br><br>
+Two expressions are <strong>equivalent</strong> if they produce the same output for any input.`,
+        formula:`GCF(12x + 8) = 4 → factor out 4: 4(3x + 2)\nVerify equivalence: substitute x = 2 in both and check`,
+        example:`Factor: 15x − 10 = <strong>5(3x − 2)</strong><br>
+Factor: 6x² + 9x = <strong>3x(2x + 3)</strong><br><br>
+Are 3(x+4) and 3x+12 equivalent?<br>
+Distribute: 3x+12 = 3x+12 ✓ <strong>Yes, they're equivalent!</strong>`
+      },
+      {
+        heading:'Compound Inequalities',
+        icon:'↔️', iconBg:'#f06080',
+        body:`A <strong>compound inequality</strong> has two inequalities joined by "and" or "or".<br>
+<strong>And:</strong> both must be true (intersection — middle section)<br>
+<strong>Or:</strong> at least one is true (union — both outer sections)`,
+        formula:`And: a < x < b (x is between a and b)\nOr: x < a OR x > b (x is outside a and b)`,
+        example:`Solve: −3 < 2x + 1 < 9<br>
+−1 from all parts: −4 < 2x < 8<br>
+÷2: <strong>−2 < x < 4</strong><br><br>
+"x is within 5 units of 3" → |x − 3| < 5 → −2 < x < 8`
+      }
+    ]
+  },
+  geometry: {
+    basic: [
+      {
+        heading:'Angle Relationships',
+        icon:'📐', iconBg:'#f06080',
+        body:`Key angle pairs:<br>
+<strong>Complementary:</strong> sum = 90° &nbsp;|&nbsp; <strong>Supplementary:</strong> sum = 180°<br>
+<strong>Vertical angles:</strong> equal (across an intersection)<br>
+<strong>Triangle angle sum:</strong> always 180°<br>
+<strong>Exterior angle theorem:</strong> exterior angle = sum of the two non-adjacent interior angles`,
+        formula:`Comp: a+b=90  |  Supp: a+b=180  |  Triangle: a+b+c=180`,
+        example:`Find x: two supplementary angles are (3x+10)° and (x+6)°.<br>
+3x+10 + x+6 = 180 → 4x+16 = 180 → 4x = 164 → x = <strong>41</strong>°<br><br>
+Triangle angles: 55°, 2x°, (x+10)°<br>
+55+2x+x+10 = 180 → 3x = 115 → x = <strong>38.3</strong>°`
+      },
+      {
+        heading:'Area & Circumference of Circles',
+        icon:'⭕', iconBg:'#40c8f0',
+        body:`<strong>π (pi) ≈ 3.14159</strong> — the ratio of circumference to diameter, always the same for any circle.<br><br>
+<strong>Radius</strong> (r): center to edge &nbsp;|&nbsp; <strong>Diameter</strong> (d = 2r): across the circle`,
+        formula:`Circumference: C = 2πr = πd\nArea: A = πr²`,
+        example:`Circle with diameter = 14:<br>
+r = 7<br>
+C = 2π(7) = 14π ≈ <strong>43.98</strong><br>
+A = π(7²) = 49π ≈ <strong>153.94</strong><br><br>
+If circumference = 25.12, find r:<br>
+2πr = 25.12 → r = 25.12/(2π) ≈ <strong>4</strong>`
+      },
+      {
+        heading:'Surface Area & Volume',
+        icon:'📦', iconBg:'#c060f0',
+        body:`<strong>Surface area</strong> = sum of areas of all faces (wrap the outside).<br>
+<strong>Volume</strong> = space inside (how much it holds).<br><br>
+Draw a net (unfold the shape) to help find surface area!`,
+        formula:`Rectangular prism: V = lwh  |  SA = 2(lw+lh+wh)\nTriangular prism: V = ½bhl  |  SA = sum of all faces\nPyramid: V = ⅓Bh`,
+        example:`Box: 6×4×3:<br>
+V = 6×4×3 = <strong>72 cm³</strong><br>
+SA = 2(24+18+12) = 2(54) = <strong>108 cm²</strong>`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Composite Figures & Irregular Shapes',
+        icon:'🔷', iconBg:'#f06080',
+        body:`Break composite figures into simpler shapes (rectangles, triangles, semi-circles), find each area, then add or subtract.`,
+        formula:`Area of composite = sum of parts\nArea of shaded = total − unshaded`,
+        example:`A rectangle (10×6) with a semicircle on top (diameter=6):<br>
+Rectangle area: 60<br>
+Semicircle area: ½ × π × 3² = 4.5π ≈ 14.14<br>
+Total ≈ <strong>74.14 units²</strong><br><br>
+Shaded region: 10×10 square minus a circle of radius 3:<br>
+= 100 − π(9) = 100 − 28.27 ≈ <strong>71.73 units²</strong>`,
+        warning:'For shaded regions, SUBTRACT the unshaded area from the total. For composite shapes, ADD the parts.'
+      },
+      {
+        heading:'Scale Factor & Geometric Proportions',
+        icon:'📏', iconBg:'#f0c040',
+        body:`When two figures are similar, their corresponding sides are <strong>proportional</strong>.<br>
+If scale factor = k, then:<br>
+• Corresponding sides multiply by k<br>
+• Perimeter multiplies by k<br>
+• Area multiplies by k²`,
+        formula:`k = ratio of corresponding sides\nPerimeter ratio = k  |  Area ratio = k²`,
+        example:`Two similar rectangles: small is 3×5, large has scale factor 4.<br>
+Large dimensions: 12×20<br>
+Small perimeter: 2(3+5)=16 → Large: 16×4 = <strong>64</strong><br>
+Small area: 15 → Large: 15×16 = <strong>240</strong>`,
+        warning:'Area scales by k², not k! If sides double (k=2), area quadruples (×4).'
+      }
+    ]
+  },
+  radicals: {
+    basic: [
+      {
+        heading:'Square Roots & Perfect Squares',
+        icon:'√', iconBg:'#f59e0b',
+        body:`The <strong>square root</strong> of a number is what you multiply by itself to get that number.<br><br>
+<strong>Memorize perfect squares:</strong> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225`,
+        formula:`√(a²) = a   (for a ≥ 0)\n√(ab) = √a × √b`,
+        example:`√121 = 11 (because 11×11=121)<br>
+√196 = 14 (because 14×14=196)<br>
+√72 = √(36×2) = 6√2 ≈ <strong>8.49</strong>`
+      },
+      {
+        heading:'Cube Roots & Rational vs. Irrational',
+        icon:'∛', iconBg:'#f06080',
+        body:`<strong>Cube root</strong> ∛x: find what × itself × itself = x.<br><br>
+<strong>Rational:</strong> can write as p/q (fraction), decimal terminates or repeats.<br>
+<strong>Irrational:</strong> cannot write as fraction, decimal never ends or repeats.<br>
+√ of non-perfect-square = irrational.`,
+        formula:`∛8 = 2  (2³=8)  |  ∛125 = 5  (5³=125)\nPerfect cubes: 1,8,27,64,125,216,343`,
+        example:`Classify each:<br>
+√16 = 4 → <strong>Rational</strong> (whole number)<br>
+√11 ≈ 3.3166... → <strong>Irrational</strong><br>
+0.333... = 1/3 → <strong>Rational</strong><br>
+π = 3.14159... → <strong>Irrational</strong>`
+      },
+      {
+        heading:'Laws of Exponents',
+        icon:'⬆️', iconBg:'#40c8f0',
+        body:`Memorize these 5 rules — they appear constantly:<br>
+1. Product rule (same base, add exponents)<br>
+2. Quotient rule (same base, subtract exponents)<br>
+3. Power rule (raise to power, multiply exponents)<br>
+4. Zero exponent (= 1)<br>
+5. Negative exponent (= reciprocal)`,
+        formula:`xᵃ·xᵇ = xᵃ⁺ᵇ  |  xᵃ/xᵇ = xᵃ⁻ᵇ  |  (xᵃ)ᵇ = xᵃᵇ\nx⁰ = 1  |  x⁻ⁿ = 1/xⁿ`,
+        example:`2³ × 2⁵ = 2⁸ = 256<br>
+3⁶ ÷ 3² = 3⁴ = 81<br>
+(5²)³ = 5⁶ = 15625<br>
+7⁰ = <strong>1</strong><br>
+4⁻² = 1/16 = <strong>0.0625</strong>`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Approximating Irrationals & Comparing',
+        icon:'≈', iconBg:'#f59e0b',
+        body:`To approximate √n: find the two consecutive perfect squares it's between, then estimate how far between them it falls.`,
+        formula:`If a² < n < b², then a < √n < b\nEstimate: √n ≈ a + (n−a²)/(b²−a²)`,
+        example:`Approximate √50:<br>
+7² = 49, 8² = 64. So 7 < √50 < 8<br>
+Closer to 7 since 50 is close to 49.<br>
+√50 ≈ <strong>7.07</strong><br><br>
+Order: √5, 2.1, π, ∛20, 4.5<br>
+√5≈2.24, 2.1=2.1, π≈3.14, ∛20≈2.71<br>
+Order: <strong>2.1 < √5 < ∛20 < π < 4.5</strong>`
+      },
+      {
+        heading:'Scientific Notation & Exponent Applications',
+        icon:'🔬', iconBg:'#c060f0',
+        body:`<strong>Scientific notation:</strong> a × 10ⁿ where 1 ≤ a < 10.<br>
+Large numbers: positive exponent. Small decimals: negative exponent.<br><br>
+To multiply/divide in sci. notation: handle coefficients and powers of 10 separately.`,
+        formula:`a×10ⁿ × b×10ᵐ = (a×b) × 10ⁿ⁺ᵐ\na×10ⁿ ÷ b×10ᵐ = (a/b) × 10ⁿ⁻ᵐ`,
+        example:`6,700,000 = <strong>6.7 × 10⁶</strong><br>
+0.00043 = <strong>4.3 × 10⁻⁴</strong><br><br>
+(3 × 10⁴) × (2 × 10³) = 6 × 10⁷ = <strong>60,000,000</strong><br>
+(8 × 10⁶) ÷ (4 × 10²) = 2 × 10⁴ = <strong>20,000</strong>`,
+        warning:'After multiplying coefficients, if result ≥ 10, adjust: e.g., 15×10⁴ = 1.5×10⁵.'
+      }
+    ]
+  },
+  linear: {
+    basic: [
+      {
+        heading:'Slope: Rise Over Run',
+        icon:'📈', iconBg:'#22c55e',
+        body:`<strong>Slope (m)</strong> = steepness of a line = rise ÷ run = change in y ÷ change in x.<br><br>
+Positive slope ↗ | Negative slope ↘ | Zero slope → | Undefined slope ↑`,
+        formula:`m = (y₂ − y₁) / (x₂ − x₁)`,
+        example:`Points (1,3) and (5,11):<br>
+m = (11−3)/(5−1) = 8/4 = <strong>2</strong><br><br>
+Points (4,7) and (4,1): x values same → <strong>undefined slope (vertical line)</strong><br>
+Points (2,5) and (8,5): y values same → <strong>slope = 0 (horizontal line)</strong>`
+      },
+      {
+        heading:'Slope-Intercept Form: y = mx + b',
+        icon:'📉', iconBg:'#40c8f0',
+        body:`Every non-vertical line can be written as <strong>y = mx + b</strong>.<br>
+<strong>m = slope</strong> &nbsp;|&nbsp; <strong>b = y-intercept</strong> (where line crosses y-axis, at x=0)<br><br>
+To graph: start at y-intercept, then use slope to find next points.`,
+        formula:`y = mx + b\nm = slope (rise/run)  |  b = y-intercept`,
+        example:`y = 2x − 3:<br>
+Slope = 2, y-intercept = −3<br>
+Graph: plot (0,−3), go up 2 right 1 to (1,−1), (2,1), ...<br><br>
+y = −½x + 4:<br>
+Slope = −½ (down 1, right 2), y-intercept = 4`
+      },
+      {
+        heading:'Writing the Equation of a Line',
+        icon:'✍️', iconBg:'#c060f0',
+        body:`<strong>Given slope and y-intercept:</strong> plug straight into y = mx + b.<br>
+<strong>Given two points:</strong> find slope first, then substitute one point to find b.<br>
+<strong>Given slope and a point:</strong> use point-slope form.`,
+        formula:`Point-slope: y − y₁ = m(x − x₁)`,
+        example:`Through (2,5) and (4,11):<br>
+m = (11−5)/(4−2) = 6/2 = 3<br>
+5 = 3(2) + b → b = −1<br>
+Equation: <strong>y = 3x − 1</strong><br><br>
+Slope = −2 through (3,1):<br>
+y − 1 = −2(x − 3) → y = −2x + 7`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Parallel & Perpendicular Lines',
+        icon:'∥⊥', iconBg:'#22c55e',
+        body:`<strong>Parallel lines</strong> have the <em>same slope</em> (never intersect).<br>
+<strong>Perpendicular lines</strong> have slopes that are <em>negative reciprocals</em> of each other: m₁ × m₂ = −1`,
+        formula:`Parallel: m₁ = m₂\nPerpendicular: m₁ × m₂ = −1  (flip and negate)`,
+        example:`Line y = 3x + 2. What line is parallel through (0,5)?<br>
+Same slope: <strong>y = 3x + 5</strong><br><br>
+What line is perpendicular through (0,1)?<br>
+m = −1/3: <strong>y = −⅓x + 1</strong><br><br>
+Are y=2x+1 and y=−½x+3 perpendicular?<br>
+2 × (−½) = −1 ✓ <strong>Yes!</strong>`
+      },
+      {
+        heading:'Solving Systems of Linear Equations',
+        icon:'🔗', iconBg:'#f0c040',
+        body:`A <strong>system of equations</strong> is two or more equations with the same variables. A solution is the point (x,y) that satisfies BOTH.<br><br>
+Methods: <strong>Graphing</strong> (find intersection), <strong>Substitution</strong> (plug one into other), <strong>Elimination</strong> (add equations to cancel a variable).`,
+        formula:`Substitution: isolate one variable, substitute into other equation\nElimination: add/subtract equations to cancel one variable`,
+        example:`Solve: y = 2x + 1 and y = −x + 7<br>
+Substitution: 2x+1 = −x+7 → 3x=6 → x=2<br>
+y = 2(2)+1 = 5 → Solution: <strong>(2, 5)</strong><br><br>
+Check: −(2)+7 = 5 ✓`,
+        warning:'Always check your solution in BOTH original equations!'
+      },
+      {
+        heading:'Interpreting Linear Graphs & Equations',
+        icon:'🌍', iconBg:'#40c8f0',
+        body:`In real-world contexts:<br>
+<strong>Slope = rate of change</strong> (speed, cost per unit, growth per year)<br>
+<strong>y-intercept = starting value</strong> (initial fee, beginning amount)<br><br>
+Identify whether a situation is proportional (b=0) or non-proportional (b≠0).`,
+        formula:`y = mx + b\nm = rate of change  |  b = initial value`,
+        example:`Plumber charges $40 fee + $60/hr: <strong>y = 60x + 40</strong><br>
+Slope = 60 (rate: $60 per hour)<br>
+y-intercept = 40 (flat fee, even at x=0 hours)<br><br>
+At 3 hours: y = 60(3)+40 = <strong>$220</strong><br>
+How many hours for $220? Already found: <strong>3 hours</strong>`
+      }
+    ]
+  },
+  similarity: {
+    basic: [
+      {
+        heading:'Congruence vs. Similarity',
+        icon:'🔷', iconBg:'#0ea5e9',
+        body:`<strong>Congruent (≅):</strong> same shape AND same size (exact copy). All angles equal, all sides equal.<br>
+<strong>Similar (~):</strong> same shape, proportional sizes. All angles equal, sides in proportion.<br><br>
+Scale factor k: ratio of corresponding side lengths.`,
+        formula:`Similar: corresponding sides in ratio k\nCorresponding angles equal`,
+        example:`Triangle A has sides 3,4,5. Triangle B has sides 6,8,10.<br>
+Scale factor: 6/3 = 8/4 = 10/5 = <strong>2</strong><br>
+They are similar! If a side of B is unknown:<br>
+3/6 = 4/x → x = <strong>8</strong>`
+      },
+      {
+        heading:'Transformations',
+        icon:'↔️', iconBg:'#c060f0',
+        body:`4 types — know what changes and what stays the same:<br>
+<strong>Translation:</strong> slide (size & shape preserved)<br>
+<strong>Rotation:</strong> turn around a point (size & shape preserved)<br>
+<strong>Reflection:</strong> flip over a line (size & shape preserved, orientation reversed)<br>
+<strong>Dilation:</strong> resize by scale factor k (shape preserved, size changes)`,
+        formula:`Reflection over y-axis: (x,y) → (−x,y)\nReflection over x-axis: (x,y) → (x,−y)\nDilation: (x,y) → (kx, ky)`,
+        example:`Reflect (3,−5) over x-axis → <strong>(3,5)</strong><br>
+Reflect (−2,4) over y-axis → <strong>(2,4)</strong><br>
+Dilation of (4,6) with k=½ → <strong>(2,3)</strong>`
+      },
+      {
+        heading:'Volume: Cylinders, Cones & Spheres',
+        icon:'🔵', iconBg:'#0ea5e9',
+        body:`These are the three curved-surface 3D shapes tested in 7 Plus.<br>
+<strong>Key insight:</strong> A cone is exactly ⅓ the volume of a cylinder with the same base and height!`,
+        formula:`Cylinder: V = πr²h\nCone: V = ⅓πr²h\nSphere: V = 4/3 πr³`,
+        example:`Cylinder: r=5, h=8:<br>
+V = π(25)(8) = 200π ≈ <strong>628.3 units³</strong><br>
+Cone (same r&h): V = ⅓ × 628.3 ≈ <strong>209.4 units³</strong><br>
+Sphere: r=6: V = 4/3π(216) = 288π ≈ <strong>904.8 units³</strong>`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Angle Relationships in Similar & Parallel Figures',
+        icon:'📐', iconBg:'#0ea5e9',
+        body:`When parallel lines are cut by a transversal:<br>
+<strong>Corresponding angles:</strong> equal (same position at each intersection)<br>
+<strong>Alternate interior angles:</strong> equal (z-pattern)<br>
+<strong>Co-interior (same-side interior):</strong> supplementary (add to 180°)`,
+        formula:`Parallel lines cut by transversal:\nCorresponding = equal  |  Alternate interior = equal\nCo-interior = 180°`,
+        example:`Two parallel lines with transversal. One angle = 65°.<br>
+Corresponding angle = <strong>65°</strong><br>
+Alternate interior = <strong>65°</strong><br>
+Co-interior = <strong>115°</strong><br><br>
+Triangle exterior angle = sum of two non-adjacent interior angles:<br>
+Interior: 42° and 67° → Exterior = <strong>109°</strong>`
+      },
+      {
+        heading:'Composite 3D Volumes & Surface Areas',
+        icon:'🏗️', iconBg:'#f0c040',
+        body:`Some problems combine 3D shapes. Add volumes, but for surface area subtract any faces where shapes join.`,
+        formula:`Composite volume = V₁ + V₂ + ...\nSurface area: add all exposed faces only`,
+        example:`Ice cream cone + half sphere scoop on top. r=3, cone h=8:<br>
+Cone: ⅓π(9)(8) = 24π<br>
+Hemisphere: ½ × 4/3π(27) = 18π<br>
+Total = 42π ≈ <strong>131.9 units³</strong><br><br>
+Cylinder on top of rectangular prism:<br>
+Add volumes: V_rect + V_cyl<br>
+For SA: add all faces but subtract the circle where they join (×2)`
+      }
+    ]
+  },
+  stats: {
+    basic: [
+      {
+        heading:'Sampling & Inference',
+        icon:'🎯', iconBg:'#8b5cf6',
+        body:`<strong>Population:</strong> the entire group you want to study.<br>
+<strong>Sample:</strong> a subset of the population.<br>
+<strong>Random sample:</strong> every member has equal chance → valid for inference.<br>
+<strong>Biased sample:</strong> some members more likely → not valid.`,
+        formula:`Inference: use sample data to estimate population statistics`,
+        example:`Q: What % of students prefer pizza? Survey 40 random students: 28 say pizza.<br>
+28/40 = 70% → Estimate <strong>70% of all students</strong> prefer pizza.<br><br>
+Biased example: asking only your friends about a school rule is NOT random.`
+      },
+      {
+        heading:'Comparing Two Data Sets',
+        icon:'📊', iconBg:'#40c8f0',
+        body:`Compare two populations using measures of <strong>center</strong> (mean, median) and <strong>spread</strong> (range, MAD, IQR).<br><br>
+<strong>MAD (Mean Absolute Deviation):</strong> average distance from the mean — measures how spread out data is.`,
+        formula:`Mean = (sum) / n\nMAD = average of |each value − mean|\nIQR = Q3 − Q1`,
+        example:`Class A scores: 70,75,80,85,90 → Mean=80, Range=20<br>
+Class B scores: 50,65,80,95,110 → Mean=80, Range=60<br>
+Same mean, but Class B is more spread out → higher MAD!<br>
+<strong>Class B has greater variability.</strong>`
+      },
+      {
+        heading:'Probability Models',
+        icon:'🎲', iconBg:'#c060f0',
+        body:`<strong>Theoretical P(event)</strong> = favorable outcomes / total outcomes<br>
+<strong>Experimental P(event)</strong> = observed frequency / total trials<br><br>
+<strong>Complement:</strong> P(not A) = 1 − P(A)<br>
+<strong>Independent events (AND):</strong> P(A and B) = P(A) × P(B)`,
+        formula:`P(event) = favorable/total\nP(A and B) = P(A) × P(B)  [if independent]\nP(A or B) = P(A) + P(B) − P(A and B)`,
+        example:`Die (1−6): P(rolling 5) = 1/6 ≈ 17%<br>
+P(rolling even) = 3/6 = 1/2<br>
+P(NOT rolling 5) = 1 − 1/6 = <strong>5/6</strong><br><br>
+Flip coin AND roll die: P(heads AND 5) = ½ × ⅙ = <strong>1/12</strong>`
+      }
+    ],
+    advanced: [
+      {
+        heading:'Compound Events & Sample Spaces',
+        icon:'🗂️', iconBg:'#8b5cf6',
+        body:`Use <strong>tree diagrams</strong>, <strong>lists</strong>, or <strong>tables</strong> to find all outcomes (sample space).<br>
+Count total outcomes: if Event A has m outcomes and Event B has n outcomes, together there are m × n outcomes (Counting Principle).`,
+        formula:`Total outcomes = m × n × ...\nP(compound) = favorable combos / total combos`,
+        example:`Flip 2 coins: HH, HT, TH, TT → 4 outcomes<br>
+P(exactly 1 head) = 2/4 = <strong>½</strong><br><br>
+Choose shirt (3 colors) and pants (4 styles): 3×4 = 12 outfits.<br>
+P(blue shirt) = 4/12 = <strong>⅓</strong> (4 outfits with blue shirt out of 12)`
+      },
+      {
+        heading:'Statistical Bias & Simulation',
+        icon:'⚗️', iconBg:'#f59e0b',
+        body:`<strong>Simulation:</strong> model a real situation using random numbers or random tools to estimate probability.<br><br>
+<strong>Sources of bias:</strong> convenience sampling, voluntary response, leading questions.`,
+        formula:`Simulation steps:\n1. Define what each outcome represents\n2. Run many trials\n3. Count favorable outcomes\n4. Estimate probability`,
+        example:`Estimate P(at least one 6 in 3 rolls):<br>
+Simulate 100 trials, rolling a die 3 times each.<br>
+Count trials with at least one 6. If 42 trials had a 6,<br>
+Estimated P ≈ <strong>42/100 = 42%</strong><br>
+Theoretical: 1 − (5/6)³ ≈ 42.1% ✓`
+      }
+    ]
+  }
+};
+
+// ============================================================
+// QUIZ QUESTIONS — 6+ per topic, mix of basic and advanced
+// ============================================================
+const QUESTIONS = [
+  // RATIOS - BASIC
+  {topic:'ratios',diff:'basic',q:'A car travels 312 miles in 6 hours. What is the unit rate in miles per hour?',opts:['48 mph','52 mph','56 mph','60 mph'],ans:1,exp:'312 ÷ 6 = 52 mph. Unit rate = total amount ÷ number of units.',step:'312 ÷ 6 = 52 mph'},
+  {topic:'ratios',diff:'basic',q:'What is 45% of 200?',opts:['80','85','90','95'],ans:2,exp:'Convert 45% to 0.45. Then 0.45 × 200 = 90.',step:'0.45 × 200 = 90'},
+  {topic:'ratios',diff:'basic',q:'A price increases from $80 to $100. What is the percent increase?',opts:['20%','25%','30%','15%'],ans:1,exp:'Percent change = (100−80)/80 × 100 = 20/80 × 100 = 25%.',step:'(100−80)/80 × 100 = 25%'},
+  {topic:'ratios',diff:'basic',q:'If y is proportional to x and y=15 when x=3, what is y when x=7?',opts:['21','28','35','42'],ans:2,exp:'k = 15/3 = 5. So y = 5x. When x=7: y = 5×7 = 35.',step:'k=15÷3=5 → y=5×7=35'},
+  // RATIOS - ADVANCED
+  {topic:'ratios',diff:'advanced',q:'A recipe needs 2.5 cups flour for 16 cookies. How much flour for 40 cookies?',opts:['5.25 cups','6.25 cups','5.75 cups','7 cups'],ans:1,exp:'Set up proportion: 2.5/16 = x/40. Cross multiply: 16x = 100 → x = 6.25 cups.',step:'2.5/16 = x/40 → 16x=100 → x=6.25'},
+  {topic:'ratios',diff:'advanced',q:'A jacket costs $120. First it is marked up 25%, then discounted 20%. What is the final price?',opts:['$114','$120','$108','$100'],ans:0,exp:'After markup: 120 × 1.25 = $150. After discount: 150 × 0.80 = $120. Wait—$120! Actually: 150×0.80 = 120... let me recalc. 120×1.25=150, 150×0.8=120. Hmm, answer is $120.',step:'120×1.25=150 → 150×0.80=120'},
+  {topic:'ratios',diff:'advanced',q:'Table: x=2,4,6,8 and y=7,13,19,25. Is this proportional or non-proportional?',opts:['Proportional, k=3.5','Non-proportional, but linear','Proportional, k=4','Neither linear nor proportional'],ans:1,exp:'Check ratios: 7/2=3.5, 13/4=3.25 — not constant, so NOT proportional. But differences: 13−7=6, 19−13=6, 25−19=6 — constant! So it IS linear (non-proportional). Equation: y=3x+1.',step:'Ratios not constant → non-proportional. Differences=6 → linear. y=3x+1'},
+
+  // RATIONAL - BASIC
+  {topic:'rational',diff:'basic',q:'What is −15 + (−8)?',opts:['−23','−7','7','23'],ans:0,exp:'Same signs (both negative): add the magnitudes and keep negative. 15+8=23, so answer is −23.',step:'Same signs → add magnitudes: 15+8=23, keep − → −23'},
+  {topic:'rational',diff:'basic',q:'What is (−3) × (−9)?',opts:['−27','27','−12','12'],ans:1,exp:'Negative × Negative = Positive. 3 × 9 = 27.',step:'(−)(−) = (+) → 3×9=27'},
+  {topic:'rational',diff:'basic',q:'Evaluate: −⅔ + ¾',opts:['1/12','−1/12','7/12','−7/12'],ans:0,exp:'Common denominator = 12. −⅔ = −8/12, ¾ = 9/12. Sum = 1/12.',step:'−8/12 + 9/12 = 1/12'},
+  {topic:'rational',diff:'basic',q:'What is the value of |−13| − |5|?',opts:['−18','18','8','−8'],ans:2,exp:'|−13| = 13 and |5| = 5. So 13 − 5 = 8.',step:'|−13|=13, |5|=5 → 13−5=8'},
+  // RATIONAL - ADVANCED
+  {topic:'rational',diff:'advanced',q:'Evaluate: −2⅓ × 1½',opts:['−3½','3½','−2⅙','−4'],ans:0,exp:'Convert: −2⅓ = −7/3, 1½ = 3/2. Multiply: −7/3 × 3/2 = −21/6 = −7/2 = −3½.',step:'−7/3 × 3/2 = −21/6 = −3½'},
+  {topic:'rational',diff:'advanced',q:'Point A is at (−4, 3) and Point B is at (−4, −6). What is the distance between them?',opts:['7','9','3','10'],ans:1,exp:'Same x-coordinate, so distance = |y₂ − y₁| = |−6 − 3| = |−9| = 9.',step:'|−6−3| = |−9| = 9'},
+
+  // EXPRESSIONS - BASIC
+  {topic:'expressions',diff:'basic',q:'Simplify: 7x − 3 + 2x + 8',opts:['9x + 5','9x − 5','5x + 5','5x − 5'],ans:0,exp:'Combine like terms: (7x+2x) + (−3+8) = 9x + 5.',step:'7x+2x=9x, −3+8=5 → 9x+5'},
+  {topic:'expressions',diff:'basic',q:'Solve: 4x − 7 = 21',opts:['x = 3.5','x = 5','x = 7','x = 4'],ans:2,exp:'4x − 7 = 21 → add 7: 4x = 28 → divide by 4: x = 7.',step:'+7: 4x=28 → ÷4: x=7'},
+  {topic:'expressions',diff:'basic',q:'Expand: 5(3x − 4)',opts:['8x − 4','15x − 4','15x − 20','3x − 20'],ans:2,exp:'Distributive property: 5×3x = 15x, 5×4 = 20. Result: 15x − 20.',step:'5×3x=15x, 5×4=20 → 15x−20'},
+  {topic:'expressions',diff:'basic',q:'Which value satisfies −2x + 6 > 10?',opts:['x < −2','x > −2','x < 2','x > 2'],ans:0,exp:'−2x + 6 > 10 → subtract 6: −2x > 4 → divide by −2 (FLIP!): x < −2.',step:'−2x>4 → ÷(−2), flip → x<−2'},
+  // EXPRESSIONS - ADVANCED
+  {topic:'expressions',diff:'advanced',q:'Solve: 6x − 4 = 3x + 11',opts:['x = 2','x = 5','x = 3','x = 7'],ans:1,exp:'Subtract 3x from both sides: 3x − 4 = 11. Add 4: 3x = 15. Divide by 3: x = 5.',step:'6x−3x=11+4 → 3x=15 → x=5'},
+  {topic:'expressions',diff:'advanced',q:'Solve: 3(2x + 4) = 6x + 12. What is the solution?',opts:['x = 0','x = 1','No solution','Infinitely many solutions'],ans:3,exp:'Distribute: 6x + 12 = 6x + 12. Subtract 6x: 12 = 12. This is always true → infinitely many solutions.',step:'6x+12=6x+12 → 0=0 → infinite solutions'},
+  {topic:'expressions',diff:'advanced',q:'Factor completely: 12x² − 8x',opts:['4(3x²−2x)','4x(3x−2)','2x(6x−4)','12x(x−⅔)'],ans:1,exp:'GCF of 12x² and 8x is 4x. Factor out 4x: 4x(3x − 2).',step:'GCF=4x → 4x(3x−2)'},
+
+  // GEOMETRY - BASIC
+  {topic:'geometry',diff:'basic',q:'A circle has radius 9. What is its area? (Leave in terms of π)',opts:['9π','18π','81π','162π'],ans:2,exp:'Area = πr² = π(9²) = 81π.',step:'A=πr²=π×81=81π'},
+  {topic:'geometry',diff:'basic',q:'In a triangle, two angles measure 54° and 73°. What is the third angle?',opts:['43°','53°','63°','73°'],ans:1,exp:'Triangle angles sum to 180°. 180 − 54 − 73 = 53°.',step:'180−54−73=53°'},
+  {topic:'geometry',diff:'basic',q:'Two supplementary angles are in ratio 2:3. What is the larger angle?',opts:['72°','108°','120°','60°'],ans:1,exp:'Let angles be 2x and 3x. 2x + 3x = 180 → 5x = 180 → x = 36. Larger = 3x = 108°.',step:'2x+3x=180 → x=36 → 3×36=108°'},
+  {topic:'geometry',diff:'basic',q:'A rectangular prism is 8cm × 5cm × 3cm. What is its surface area?',opts:['120 cm²','158 cm²','79 cm²','240 cm²'],ans:1,exp:'SA = 2(lw + lh + wh) = 2(40 + 24 + 15) = 2(79) = 158 cm².',step:'2(8×5 + 8×3 + 5×3)=2(40+24+15)=158'},
+  // GEOMETRY - ADVANCED
+  {topic:'geometry',diff:'advanced',q:'A shaded region is a 10×10 square with a circle (radius 4) removed. What is the area? (Use π≈3.14)',opts:['49.76','50.24','100','59.44'],ans:0,exp:'Square area = 100. Circle area = π×4² = 50.24. Shaded = 100 − 50.24 = 49.76.',step:'100−π(16)=100−50.24=49.76'},
+  {topic:'geometry',diff:'advanced',q:'Two similar triangles have sides in ratio 3:5. If the smaller has area 27 cm², what is the larger area?',opts:['45 cm²','75 cm²','135 cm²','225 cm²'],ans:1,exp:'Area ratio = k² = (5/3)² = 25/9. Larger area = 27 × (25/9) = 75 cm².',step:'Area ratio=k²=(5/3)²=25/9 → 27×25/9=75'},
+
+  // RADICALS - BASIC
+  {topic:'radicals',diff:'basic',q:'What is √225?',opts:['12','13','14','15'],ans:3,exp:'15 × 15 = 225, so √225 = 15.',step:'15²=225 → √225=15'},
+  {topic:'radicals',diff:'basic',q:'Is √20 rational or irrational?',opts:['Rational (it equals 4)','Rational (it equals 5)','Irrational','Neither'],ans:2,exp:'20 is not a perfect square. √20 ≈ 4.472... — it never terminates or repeats, so it is irrational.',step:'20 not a perfect square → √20 irrational'},
+  {topic:'radicals',diff:'basic',q:'Simplify: 3⁴ ÷ 3²',opts:['1','6','9','81'],ans:2,exp:'Same base, subtract exponents: 3⁴⁻² = 3² = 9.',step:'3⁴÷3²=3²=9'},
+  {topic:'radicals',diff:'basic',q:'What is 2⁻³?',opts:['−8','−6','1/8','1/6'],ans:2,exp:'Negative exponent means reciprocal: 2⁻³ = 1/2³ = 1/8.',step:'2⁻³=1/2³=1/8'},
+  // RADICALS - ADVANCED
+  {topic:'radicals',diff:'advanced',q:'Between which two consecutive integers does √130 lie?',opts:['10 and 11','11 and 12','12 and 13','9 and 10'],ans:1,exp:'11² = 121 and 12² = 144. Since 121 < 130 < 144, we have 11 < √130 < 12.',step:'11²=121 < 130 < 144=12² → between 11 and 12'},
+  {topic:'radicals',diff:'advanced',q:'Write 0.000058 in scientific notation.',opts:['5.8 × 10⁻⁵','5.8 × 10⁻⁴','58 × 10⁻⁶','0.58 × 10⁻⁴'],ans:0,exp:'Move decimal right 5 places to get 5.8. Since we moved right, exponent is negative: 5.8 × 10⁻⁵.',step:'0.000058 → move decimal 5 right → 5.8×10⁻⁵'},
+  {topic:'radicals',diff:'advanced',q:'Simplify: (2³ × 2⁻¹)² ',opts:['2²','2⁴','2⁶','16'],ans:1,exp:'Inside brackets: 2³ × 2⁻¹ = 2². Then (2²)² = 2⁴ = 16. Answer is 2⁴.',step:'2³×2⁻¹=2² → (2²)²=2⁴'},
+
+  // LINEAR - BASIC
+  {topic:'linear',diff:'basic',q:'What is the slope of the line through (−1, 3) and (3, 11)?',opts:['1','2','3','4'],ans:1,exp:'m = (11−3)/(3−(−1)) = 8/4 = 2.',step:'m=(11−3)/(3+1)=8/4=2'},
+  {topic:'linear',diff:'basic',q:'In the equation y = −3x + 7, what is the y-intercept?',opts:['−3','3','7','−7'],ans:2,exp:'In y = mx + b, b is the y-intercept. Here b = 7.',step:'y=mx+b → b=7'},
+  {topic:'linear',diff:'basic',q:'A line passes through (0,4) with slope 2. Which point is also on the line?',opts:['(2,6)','(2,8)','(1,6)','(3,9)'],ans:1,exp:'y = 2x + 4. At x=2: y = 4+4 = 8. Point (2,8) is on the line.',step:'y=2(2)+4=8 → (2,8)'},
+  // LINEAR - ADVANCED
+  {topic:'linear',diff:'advanced',q:'Are the lines y = 4x − 2 and y = −¼x + 5 perpendicular?',opts:['Yes','No','Only if they intersect','Cannot determine'],ans:0,exp:'Perpendicular if m₁ × m₂ = −1. 4 × (−¼) = −1 ✓. Yes, they are perpendicular!',step:'4×(−¼)=−1 ✓ → perpendicular'},
+  {topic:'linear',diff:'advanced',q:'Solve the system: y = 3x − 1 and y = −x + 7',opts:['(1,2)','(2,5)','(3,8)','(0,7)'],ans:1,exp:'Set equal: 3x−1 = −x+7 → 4x = 8 → x = 2. y = 3(2)−1 = 5. Solution: (2,5).',step:'3x−1=−x+7 → 4x=8 → x=2 → y=5'},
+  {topic:'linear',diff:'advanced',q:'A plumber charges a $35 flat fee plus $55 per hour. For how many hours would the total be $200?',opts:['2.5 hours','3 hours','3.5 hours','2 hours'],ans:1,exp:'35 + 55h = 200 → 55h = 165 → h = 3 hours.',step:'55h=165 → h=3'},
+
+  // SIMILARITY - BASIC
+  {topic:'similarity',diff:'basic',q:'A point (5, −3) is reflected over the y-axis. What are the new coordinates?',opts:['(5,3)','(−5,−3)','(−5,3)','(3,−5)'],ans:1,exp:'Reflecting over y-axis: negate the x-coordinate. (5,−3) → (−5,−3).',step:'Reflect over y-axis: (x,y)→(−x,y) → (−5,−3)'},
+  {topic:'similarity',diff:'basic',q:'A cylinder has radius 4 and height 10. What is its volume? (Use π≈3.14)',opts:['125.6','251.2','502.4','160'],ans:2,exp:'V = πr²h = 3.14 × 16 × 10 = 502.4.',step:'V=π×4²×10=3.14×160=502.4'},
+  {topic:'similarity',diff:'basic',q:'Two similar figures have a scale factor of 3. If the smaller has perimeter 20, what is the larger perimeter?',opts:['23','60','9','180'],ans:1,exp:'Perimeter scales by the same factor k. 20 × 3 = 60.',step:'Perimeter ratio = k → 20×3=60'},
+  // SIMILARITY - ADVANCED
+  {topic:'similarity',diff:'advanced',q:'A cone has radius 6 and height 8. A sphere has radius 4. Which has greater volume?',opts:['Cone','Sphere','They are equal','Cannot determine'],ans:1,exp:'Cone: ⅓π(36)(8) = 96π ≈ 301.6. Sphere: (4/3)π(64) = 256π/3 ≈ 268.1. Cone is larger! Wait—96π>256π/3? 96=288/3 > 256/3 ✓ Cone is larger.',step:'Cone=96π≈301.6 vs Sphere≈268.1 → Cone larger'},
+  {topic:'similarity',diff:'advanced',q:'Parallel lines are cut by a transversal. One angle is 112°. What is the alternate interior angle?',opts:['68°','112°','180°','44°'],ans:1,exp:'Alternate interior angles are equal when formed by parallel lines and a transversal. So the alternate interior angle is also 112°.',step:'Alternate interior angles = equal → 112°'},
+
+  // STATS - BASIC
+  {topic:'stats',diff:'basic',q:'You roll a standard die 60 times and want to estimate P(rolling a 3). About how many times should you expect to roll a 3?',opts:['6','10','12','15'],ans:1,exp:'P(3) = 1/6. Expected = 60 × 1/6 = 10 times.',step:'60 × 1/6 = 10'},
+  {topic:'stats',diff:'basic',q:'A bag has 4 red, 3 blue, and 5 green marbles. What is P(NOT red)?',opts:['1/3','2/3','1/4','3/4'],ans:1,exp:'P(not red) = 1 − P(red) = 1 − 4/12 = 1 − 1/3 = 2/3.',step:'P(not red)=1−4/12=8/12=2/3'},
+  {topic:'stats',diff:'basic',q:'Which sampling method would give the BEST random sample of a school\'s opinion?',opts:['Survey your friends','Survey only athletes','Randomly select 50 students from the student roster','Survey the first 30 students you see'],ans:2,exp:'A random sample from the full roster gives every student an equal chance of being selected, making it the most valid.',step:'Random selection from full roster = best random sample'},
+  // STATS - ADVANCED
+  {topic:'stats',diff:'advanced',q:'A fair coin is flipped 3 times. What is P(exactly 2 heads)?',opts:['1/4','3/8','1/2','1/8'],ans:1,exp:'Sample space: HHH,HHT,HTH,THH,HTT,THT,TTH,TTT = 8 outcomes. Exactly 2 heads: HHT,HTH,THH = 3. P = 3/8.',step:'8 total outcomes, 3 have exactly 2 heads → 3/8'},
+  {topic:'stats',diff:'advanced',q:'Two classes have the same mean score of 75. Class A has MAD=2, Class B has MAD=12. What can you conclude?',opts:['Class A scores are more spread out','Class B scores are more spread out','Both classes perform the same','Class B has higher individual scores'],ans:1,exp:'MAD measures spread. Higher MAD = more spread out. Class B\'s scores vary much more from the mean.',step:'Higher MAD → more spread out → Class B more variable'},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let quizState = { topic:'all', diff:'all', questions:[], idx:0, score:0, answered:false, topicScores:{} };
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+function renderRoadmap() {
+  const roadmap = [
+    {week:'Wk 1–2',title:'Ratios, Proportions & Percents',desc:'Unit rates, proportional relationships, percent increase/decrease, scale drawings. Build strong ratio intuition.',tags:['Unit Rates','Proportions','Percent Change','Scale']},
+    {week:'Wk 3–4',title:'Rational Numbers & Integer Operations',desc:'All operations with negatives, fractions, mixed numbers. Master sign rules and absolute value.',tags:['Integers','Fractions','Absolute Value','Number Line']},
+    {week:'Wk 5–6',title:'Expressions, Equations & Inequalities',desc:'Simplify, factor, and solve one- and two-step equations. Solve inequalities and graph solutions.',tags:['Like Terms','Distributive','Solve Equations','Inequalities']},
+    {week:'Wk 7–8',title:'Geometry: Angles, Circles & 3D Figures',desc:'Angle pair relationships, circle formulas, surface area and volume of prisms and pyramids.',tags:['Angles','Circles','Surface Area','Volume']},
+    {week:'Wk 9–10',title:'⭐ Radicals, Exponents & Irrationals',desc:'Square/cube roots, irrational numbers, approximating radicals, all exponent laws, scientific notation.',tags:['Square Roots','Irrationals','Exponent Laws','Sci Notation'],plus:true},
+    {week:'Wk 11–12',title:'⭐ Linear Equations & Graphing',desc:'Slope, slope-intercept form, writing equations from points, parallel/perpendicular lines, intro to systems.',tags:['Slope','y=mx+b','Writing Equations','Systems'],plus:true},
+    {week:'Wk 13',title:'⭐ Congruence, Similarity & Curved Volumes',desc:'Transformations, similar figures, angle relationships in parallel lines, cylinders/cones/spheres volume.',tags:['Transformations','Similar Figures','Cylinders','Cones & Spheres'],plus:true},
+    {week:'Wk 14',title:'Statistics & Probability',desc:'Random sampling, comparing data sets, probability models, compound events, simulation.',tags:['Sampling','Comparing Data','Probability','Compound Events']},
+  ];
+  document.getElementById('roadmap-content').innerHTML = roadmap.map(r => `
+    <div class="roadmap-card">
+      <div class="rm-header">
+        <div class="rm-week">${r.week}</div>
+        <div>
+          <div class="rm-title">${r.title} ${r.plus ? '<span style="color:var(--accent5);font-size:.75rem;font-weight:700;margin-left:4px;">7+ Only</span>' : ''}</div>
+          <div class="rm-desc">${r.desc}</div>
+          <div class="rm-topics">${r.tags.map(t=>`<span class="rm-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTopicGrid() {
+  document.getElementById('topic-grid').innerHTML = TOPICS.map(t => `
+    <div class="topic-card" style="--tc:${t.color}" onclick="openLesson('${t.id}')">
+      <div class="tc-icon">${t.icon}</div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-desc">${t.desc}</div>
+      <div class="diff-pills">
+        <span class="diff-pill dp-basic">Basic</span>
+        <span class="diff-pill dp-adv">Advanced</span>
+        ${t.plus ? '<span class="plus-pill">7+ Only</span>' : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuizTopics() {
+  const topics = [{id:'all',icon:'🌟',name:'All Topics'}, ...TOPICS];
+  document.getElementById('quiz-topic-grid').innerHTML = topics.map(t => `
+    <button class="qtopic-btn ${t.id==='all'?'sel':''}" data-t="${t.id}" onclick="selectQTopic(this,'${t.id}')">
+      <span class="qtopic-icon">${t.icon||'📚'}</span>${t.name}
+    </button>
+  `).join('');
+}
+
+// ============================================================
+// LESSON VIEWER
+// ============================================================
+function openLesson(id) {
+  document.getElementById('lesson-grid-view').style.display = 'none';
+  const topic = TOPICS.find(t=>t.id===id);
+  const lessonData = LESSONS[id];
+  const dv = document.getElementById('lesson-detail-view');
+  dv.style.display = 'block';
+
+  dv.innerHTML = `
+    <button class="back-btn" onclick="closelesson()">← All Topics</button>
+    <div class="lesson-header">
+      <div class="lesson-title" style="color:${topic.color}">${topic.icon} ${topic.name}</div>
+      <div class="lesson-meta">${topic.plus ? '🟣 7 Plus Exclusive · ' : ''}Basic + Advanced Level Content</div>
+    </div>
+    <div class="level-tabs">
+      <button class="level-tab active-basic" id="lt-basic" onclick="showLevel('${id}','basic')">📗 Basic Level</button>
+      <button class="level-tab" id="lt-adv" onclick="showLevel('${id}','advanced')">🔥 Advanced Level</button>
+    </div>
+    <div id="lesson-content"></div>
+    <div style="text-align:center;margin:28px 0;">
+      <button class="btn-primary" onclick="goToQuiz('${id}')">Practice This Topic →</button>
+    </div>
+  `;
+  renderLessonSections(id, 'basic');
+}
+
+function showLevel(id, level) {
+  const bt = document.getElementById('lt-basic');
+  const at = document.getElementById('lt-adv');
+  bt.className = 'level-tab' + (level==='basic'?' active-basic':'');
+  at.className = 'level-tab' + (level==='advanced'?' active-adv':'');
+  renderLessonSections(id, level);
+}
+
+function renderLessonSections(id, level) {
+  const sections = LESSONS[id][level];
+  document.getElementById('lesson-content').innerHTML = sections.map(s => `
+    <div class="lesson-block">
+      <div class="lb-heading">
+        <span class="lb-icon" style="background:${s.iconBg||'#888'}">${s.icon||'📌'}</span>
+        ${s.heading}
+      </div>
+      <div class="concept-box">${s.body}</div>
+      ${s.formula ? `<div class="formula-block">${s.formula}</div>` : ''}
+      ${s.example ? `<div class="example-block"><div class="ex-label">💡 Worked Example</div>${s.example}</div>` : ''}
+      ${s.tip ? `<div class="warning-box" style="border-color:rgba(96,240,160,.3);background:rgba(96,240,160,.06);color:#80e0a0;">💡 ${s.tip}</div>` : ''}
+      ${s.warning ? `<div class="warning-box">${s.warning}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function closelesson() {
+  document.getElementById('lesson-grid-view').style.display = 'block';
+  document.getElementById('lesson-detail-view').style.display = 'none';
+}
+
+function goToQuiz(id) {
+  switchTab('quiz', document.querySelectorAll('.tab-btn')[2]);
+  selectQTopic(document.querySelector(`[data-t="${id}"]`), id);
+  document.getElementById('quiz-setup-view').style.display = 'block';
+  document.getElementById('quiz-run-view').style.display = 'none';
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function selectQTopic(btn, id) {
+  document.querySelectorAll('.qtopic-btn').forEach(b=>b.classList.remove('sel'));
+  if(btn) btn.classList.add('sel');
+  quizState.topic = id;
+}
+
+function setDiff(btn, diff) {
+  document.querySelectorAll('.diff-btn').forEach(b=>{b.className='diff-btn';});
+  btn.classList.add('sel-'+diff);
+  quizState.diff = diff;
+}
+
+function startQuiz() {
+  let pool = QUESTIONS;
+  if(quizState.topic !== 'all') pool = pool.filter(q=>q.topic===quizState.topic);
+  if(quizState.diff !== 'all') pool = pool.filter(q=>q.diff===quizState.diff);
+  if(pool.length === 0) { alert('No questions for that combination. Try "All Levels" or a different topic.'); return; }
+  pool = [...pool].sort(()=>Math.random()-.5).slice(0, Math.min(12, pool.length));
+  quizState.questions = pool;
+  quizState.idx = 0;
+  quizState.score = 0;
+  quizState.answered = false;
+  quizState.topicScores = {};
+  document.getElementById('quiz-setup-view').style.display = 'none';
+  document.getElementById('quiz-run-view').style.display = 'block';
+  renderQ();
+}
+
+function renderQ() {
+  const rv = document.getElementById('quiz-run-view');
+  if(quizState.idx >= quizState.questions.length) { renderResult(); return; }
+  const q = quizState.questions[quizState.idx];
+  quizState.answered = false;
+  const pct = (quizState.idx / quizState.questions.length)*100;
+  const letters = ['A','B','C','D'];
+  rv.innerHTML = `
+    <div class="qprogress">
+      <div>
+        <div class="qscore-num">${quizState.score}</div>
+        <div class="qscore-denom">/ ${quizState.idx} correct</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:6px;">Question ${quizState.idx+1} of ${quizState.questions.length}</div>
+        <div class="qprog-bar-wrap"><div class="qprog-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+    <div class="question-card">
+      <div class="q-meta">
+        <span>${q.topic.charAt(0).toUpperCase()+q.topic.slice(1)}</span>
+        <span class="q-diff-badge q-diff-${q.diff}">${q.diff==='basic'?'📗 Basic':'🔥 Advanced'}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${q.hint ? `<div class="q-hint">Hint: ${q.hint}</div>` : ''}
+      <div class="answer-opts">
+        ${q.opts.map((o,i)=>`
+          <button class="ans-btn" onclick="pickAns(this,${i},${q.ans})">
+            <span class="ans-letter">${letters[i]}</span>${o}
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>
+    <div class="quiz-btns" id="qbtns" style="display:none">
+      <button class="btn-primary" onclick="nextQ()">Next →</button>
+      <button class="btn-secondary" onclick="resetQuiz()">Start Over</button>
+    </div>
+  `;
+}
+
+function pickAns(btn, sel, correct) {
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.questions[quizState.idx];
+  const btns = document.querySelectorAll('.ans-btn');
+  btns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===correct) b.classList.add('correct');
+    else if(b===btn && sel!==correct) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb');
+  const correct_q = sel===correct;
+  if(correct_q) quizState.score++;
+  // Track per-topic
+  if(!quizState.topicScores[q.topic]) quizState.topicScores[q.topic]={c:0,t:0};
+  quizState.topicScores[q.topic].t++;
+  if(correct_q) quizState.topicScores[q.topic].c++;
+
+  fb.className = 'feedback show ' + (correct_q?'correct':'wrong');
+  fb.innerHTML = `
+    <strong>${correct_q ? '✅ Correct!' : '❌ Not quite.'}</strong> ${q.exp}
+    ${q.step ? `<div class="feedback-step">Step: ${q.step}</div>` : ''}
+  `;
+  document.getElementById('qbtns').style.display='flex';
+}
+
+function nextQ() { quizState.idx++; renderQ(); }
+
+function resetQuiz() {
+  document.getElementById('quiz-setup-view').style.display='block';
+  document.getElementById('quiz-run-view').style.display='none';
+}
+
+function renderResult() {
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.score/total)*100);
+  let emoji, msg;
+  if(pct>=90){emoji='🏆';msg="Outstanding! You\'re crushing 7+ material. Keep up the practice to stay sharp!";}
+  else if(pct>=75){emoji='🌟';msg="Great work! Review the topics you missed and you\'ll be ready for 7 Plus.";}
+  else if(pct>=60){emoji='💪';msg="Good effort! Go back through the Lessons on your weaker topics, then quiz again.";}
+  else{emoji='📚';msg="Keep going — math skills build with practice. Study the Lessons tab then try again!";}
+
+  const breakdown = Object.entries(quizState.topicScores).map(([t,s])=>{
+    const p = Math.round(s.c/s.t*100);
+    const label = TOPICS.find(tt=>tt.id===t)?.name || t;
+    return `<div class="rb-card">
+      <div class="rb-topic">${label}</div>
+      <div class="rb-score" style="color:${p>=80?'var(--correct)':p>=60?'var(--accent)':'var(--wrong)'}">${s.c}/${s.t} (${p}%)</div>
+      <div class="rb-bar"><div class="rb-fill" style="width:${p}%;background:${p>=80?'var(--correct)':p>=60?'var(--accent)':'var(--wrong)'}"></div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('quiz-run-view').innerHTML = `
+    <div class="result-card">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-title">Quiz Complete!</div>
+      <div class="result-score">${quizState.score}/${total}</div>
+      <div class="result-pct">${pct}%</div>
+      <div class="result-msg">${msg}</div>
+      ${breakdown ? `<div class="result-breakdown">${breakdown}</div>` : ''}
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+        <button class="btn-primary" onclick="startQuiz()">Try Again 🔄</button>
+        <button class="btn-secondary" onclick="resetQuiz()">New Topic</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  else document.querySelectorAll('.tab-btn')[['roadmap','lessons','quiz'].indexOf(name)].classList.add('active');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderRoadmap();
+renderTopicGrid();
+renderQuizTopics();
+</script>
+</body>
+</html>

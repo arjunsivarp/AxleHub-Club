@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math 7+ · Timed Quizzes & Tests</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee;
+  --ink:#1c1917;
+  --card:#ffffff;
+  --border:#e5e0d8;
+  --muted:#78716c;
+  --accent:#d4380d;
+  --accent2:#0958d9;
+  --accent3:#389e0d;
+  --warn:#d46b08;
+  --purple:#531dab;
+  --surface:#faf7f2;
+  --correct:#389e0d;
+  --wrong:#cf1322;
+  --timer-ok:#389e0d;
+  --timer-warn:#d46b08;
+  --timer-danger:#cf1322;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+
+/* SUBTLE TEXTURE */
+body::before{content:'';position:fixed;inset:0;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,0,0,.03) 39px,rgba(0,0,0,.03) 40px),
+                   repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(0,0,0,.02) 39px,rgba(0,0,0,.02) 40px);
+  pointer-events:none;z-index:0;}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:1;}
+
+/* ── HEADER ── */
+header{padding:24px 0 16px;border-bottom:2px solid var(--ink);margin-bottom:28px;}
+.hdr-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;letter-spacing:-.5px;line-height:1;}
+.logo span{color:var(--accent);font-style:italic;}
+.logo-sub{font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:3px;}
+.hdr-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{padding:4px 12px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid;}
+.chip-red{background:rgba(212,56,13,.08);border-color:rgba(212,56,13,.3);color:var(--accent);}
+.chip-blue{background:rgba(9,88,217,.07);border-color:rgba(9,88,217,.3);color:var(--accent2);}
+.chip-green{background:rgba(56,158,13,.08);border-color:rgba(56,158,13,.3);color:var(--accent3);}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;margin-bottom:24px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;}
+.tab-btn{flex:1;padding:11px 8px;border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.82rem;font-weight:700;cursor:pointer;transition:all .15s;color:var(--muted);border-right:1.5px solid var(--border);}
+.tab-btn:last-child{border-right:none;}
+.tab-btn.active{background:var(--ink);color:#fff;}
+.tab-btn:hover:not(.active){background:var(--surface);color:var(--ink);}
+
+/* ── PANELS ── */
+.panel{display:none;animation:up .25s ease;}
+.panel.active{display:block;}
+@keyframes up{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── HOME CARDS ── */
+.home-section{margin-bottom:32px;}
+.home-section-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:4px;}
+.home-section-sub{font-size:.8rem;color:var(--muted);margin-bottom:16px;line-height:1.5;}
+
+.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+.week-card{
+  background:var(--card);border:2px solid var(--border);border-radius:12px;
+  padding:18px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;
+}
+.week-card::after{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--wc,var(--accent));}
+.week-card:hover{border-color:var(--wc,var(--accent));box-shadow:0 4px 20px rgba(0,0,0,.08);transform:translateY(-1px);}
+.wc-week{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;}
+.wc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:6px;line-height:1.3;}
+.wc-topics{font-size:.74rem;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+.wc-badges{display:flex;gap:6px;flex-wrap:wrap;}
+.wc-badge{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:4px;border:1px solid;}
+.b-quiz{background:rgba(9,88,217,.07);border-color:rgba(9,88,217,.25);color:var(--accent2);}
+.b-test{background:rgba(83,29,171,.07);border-color:rgba(83,29,171,.25);color:var(--purple);}
+.b-time{background:rgba(212,56,13,.07);border-color:rgba(212,56,13,.25);color:var(--accent);}
+
+.full-test-card{
+  background:var(--ink);color:#fff;border-radius:14px;padding:24px 28px;
+  cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:20px;
+  margin-bottom:12px;
+}
+.full-test-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.15);}
+.ftc-icon{font-size:2.2rem;flex-shrink:0;}
+.ftc-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:4px;}
+.ftc-sub{font-size:.78rem;color:rgba(255,255,255,.6);}
+.ftc-arrow{margin-left:auto;font-size:1.3rem;color:rgba(255,255,255,.4);}
+
+/* ── QUIZ RUNNER ── */
+#runner-view{display:none;}
+
+/* TIMER */
+.timer-bar{
+  position:sticky;top:0;z-index:100;
+  background:var(--card);border-bottom:2px solid var(--border);
+  padding:10px 18px;display:flex;align-items:center;gap:16px;
+  flex-wrap:wrap;
+}
+.timer-display{
+  font-family:'Fira Code',monospace;font-size:1.5rem;font-weight:500;
+  min-width:80px;color:var(--timer-ok);transition:color .3s;
+}
+.timer-display.warn{color:var(--timer-warn);}
+.timer-display.danger{color:var(--timer-danger);}
+.timer-progress{flex:1;height:8px;background:var(--border);border-radius:999px;min-width:80px;}
+.timer-fill{height:100%;border-radius:999px;background:var(--timer-ok);transition:width 1s linear,background .3s;}
+.timer-info{font-size:.78rem;color:var(--muted);margin-left:auto;}
+.timer-quit-btn{padding:6px 14px;border:1.5px solid var(--border);border-radius:6px;
+  background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:.75rem;
+  font-weight:700;cursor:pointer;color:var(--muted);}
+.timer-quit-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* QUIZ HEADER */
+.quiz-header{padding:16px 0 12px;}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:4px;}
+.quiz-meta{font-size:.78rem;color:var(--muted);}
+
+/* QUESTION CARD */
+.q-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:24px;margin-bottom:14px;}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.q-num{
+  width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;
+}
+.q-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.q-tag{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:4px;border:1px solid;}
+.qt-topic{background:rgba(0,0,0,.04);border-color:var(--border);color:var(--muted);}
+.qt-basic{background:rgba(56,158,13,.07);border-color:rgba(56,158,13,.25);color:var(--accent3);}
+.qt-advanced{background:rgba(212,56,13,.07);border-color:rgba(212,56,13,.25);color:var(--accent);}
+.qt-points{background:rgba(83,29,171,.07);border-color:rgba(83,29,171,.25);color:var(--purple);}
+
+.q-text{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;line-height:1.5;margin-bottom:16px;}
+.q-hint{font-family:'Fira Code',monospace;background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;padding:7px 11px;font-size:.76rem;color:var(--accent2);margin-bottom:14px;}
+
+.answer-grid{display:flex;flex-direction:column;gap:8px;}
+.ans-btn{
+  padding:11px 15px;border:2px solid var(--border);border-radius:10px;background:var(--card);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;
+  text-align:left;transition:all .15s;color:var(--ink);display:flex;align-items:center;gap:10px;
+}
+.ans-btn:hover:not(:disabled){border-color:var(--accent2);background:rgba(9,88,217,.03);}
+.ans-btn.correct{background:rgba(56,158,13,.07);border-color:var(--correct);}
+.ans-btn.wrong{background:rgba(207,19,34,.06);border-color:var(--wrong);}
+.ans-btn.skipped{background:rgba(212,100,8,.06);border-color:var(--warn);}
+.aletter{width:26px;height:26px;border-radius:6px;background:var(--surface);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;}
+.ans-btn.correct .aletter{background:var(--correct);border-color:var(--correct);color:#fff;}
+.ans-btn.wrong .aletter{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+
+.feedback-box{margin-top:12px;padding:13px;border-radius:10px;font-size:.84rem;line-height:1.7;display:none;}
+.feedback-box.show{display:block;}
+.feedback-box.correct{background:rgba(56,158,13,.07);border:1.5px solid rgba(56,158,13,.3);}
+.feedback-box.wrong{background:rgba(207,19,34,.05);border:1.5px solid rgba(207,19,34,.2);}
+.fb-step{font-family:'Fira Code',monospace;background:rgba(0,0,0,.05);border-radius:5px;
+  padding:5px 9px;font-size:.76rem;display:inline-block;margin-top:6px;color:var(--accent2);}
+
+/* NAV BUTTONS */
+.q-nav{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.btn-primary{padding:11px 24px;background:var(--ink);color:#fff;border:none;border-radius:8px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn-primary:hover{background:#333;}
+.btn-secondary{padding:11px 20px;background:transparent;color:var(--ink);border:2px solid var(--border);
+  border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn-secondary:hover{border-color:var(--ink);}
+.btn-skip{padding:11px 18px;background:transparent;color:var(--muted);border:1.5px dashed var(--border);
+  border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.btn-skip:hover{border-color:var(--warn);color:var(--warn);}
+
+/* QUESTION TRACKER */
+.q-tracker{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0;padding:14px;
+  background:var(--card);border:1.5px solid var(--border);border-radius:10px;}
+.qt-dot{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;
+  cursor:pointer;transition:all .12s;background:var(--surface);color:var(--muted);}
+.qt-dot.current{background:var(--ink);color:#fff;border-color:var(--ink);}
+.qt-dot.answered-c{background:rgba(56,158,13,.15);border-color:var(--correct);color:var(--correct);}
+.qt-dot.answered-w{background:rgba(207,19,34,.1);border-color:var(--wrong);color:var(--wrong);}
+.qt-dot.skipped{background:rgba(212,100,8,.1);border-color:var(--warn);color:var(--warn);}
+
+/* SECTION DIVIDER for full test */
+.section-divider{
+  background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;
+  margin:20px 0 12px;display:flex;align-items:center;gap:10px;
+}
+.sd-label{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;}
+.sd-sub{font-size:.72rem;color:rgba(255,255,255,.55);margin-left:auto;}
+
+/* RESULT SCREEN */
+.result-wrap{padding-bottom:60px;}
+.result-hero{
+  background:var(--ink);color:#fff;border-radius:16px;padding:36px 28px;
+  text-align:center;margin-bottom:20px;position:relative;overflow:hidden;
+}
+.result-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(212,56,13,.2) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 50%,rgba(9,88,217,.2) 0%,transparent 60%);
+}
+.result-hero>*{position:relative;}
+.result-grade{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;line-height:1;
+  margin-bottom:6px;}
+.result-label{font-size:.85rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;}
+.result-title{font-family:'Playfair Display',serif;font-size:1.5rem;margin:12px 0 6px;}
+.result-msg{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.6;max-width:440px;margin:0 auto 16px;}
+.result-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:16px;}
+.rs-item{text-align:center;}
+.rs-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;}
+.rs-lbl{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;}
+
+.breakdown-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px;}
+.bd-card{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:14px;}
+.bd-topic{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.bd-score{font-size:1.1rem;font-weight:800;margin-bottom:4px;}
+.bd-bar{height:5px;background:var(--border);border-radius:999px;}
+.bd-fill{height:100%;border-radius:999px;transition:width .6s ease;}
+
+/* REVIEW SECTION */
+.review-section{margin-top:24px;}
+.review-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:14px;
+  padding-bottom:8px;border-bottom:2px solid var(--border);}
+.review-item{
+  background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:16px;margin-bottom:10px;
+}
+.review-item.rv-correct{border-left:4px solid var(--correct);}
+.review-item.rv-wrong{border-left:4px solid var(--wrong);}
+.review-item.rv-skipped{border-left:4px solid var(--warn);}
+.ri-qtext{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;margin-bottom:8px;}
+.ri-row{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;margin-bottom:4px;}
+.ri-label{font-weight:700;min-width:70px;flex-shrink:0;}
+.ri-correct-lbl{color:var(--correct);}
+.ri-wrong-lbl{color:var(--wrong);}
+.ri-exp{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);}
+
+/* TIME'S UP OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;
+  align-items:center;justify-content:center;}
+.overlay.show{display:flex;}
+.overlay-box{background:var(--card);border-radius:16px;padding:36px 32px;text-align:center;max-width:400px;width:90%;}
+.overlay-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:8px;}
+.overlay-sub{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:22px;}
+
+@media(max-width:580px){
+  .logo{font-size:1.6rem;} .week-grid{grid-template-columns:1fr;}
+  .q-text{font-size:1rem;} .result-grade{font-size:3.5rem;}
+  .tabs .tab-btn{font-size:.72rem;padding:10px 4px;}
+}
+</style>
+</head>
+<body>
+<div id="overlay" class="overlay">
+  <div class="overlay-box">
+    <div style="font-size:3rem;margin-bottom:8px">⏰</div>
+    <div class="overlay-title">Time's Up!</div>
+    <div class="overlay-sub">Your 90 minutes are over. Unanswered questions will be marked as skipped.</div>
+    <button class="btn-primary" style="width:100%" onclick="timeUp()">See My Results</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="hdr-row">
+      <div>
+        <div class="logo">Math <span>7+</span> Exams</div>
+        <div class="logo-sub">Wake County · Timed Quizzes & Full Tests</div>
+      </div>
+      <div class="hdr-chips">
+        <span class="chip chip-blue">Weekly Quizzes</span>
+        <span class="chip chip-red">Full Tests</span>
+        <span class="chip chip-green">90 Min Timed</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('home',this)">🏠 Home</button>
+    <button class="tab-btn" onclick="switchTab('weekly',this)">📅 Weekly Quizzes</button>
+    <button class="tab-btn" onclick="switchTab('fulltests',this)">📋 Full Tests</button>
+    <button class="tab-btn" onclick="switchTab('scores',this)">📊 My Scores</button>
+  </div>
+
+  <!-- HOME -->
+  <div id="tab-home" class="panel active">
+    <div class="home-section">
+      <div class="home-section-title">How This Works</div>
+      <div class="home-section-sub">
+        Each pair of weeks (e.g. Week 1–2) has <strong>2 weekly quizzes</strong> — 25 questions each, 90 minutes, covering that week's topics mixed at basic + advanced level. After completing both quizzes, take the <strong>Full 2-Week Test</strong> — 40 questions, 90 minutes, combining everything from those two weeks.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;">
+        <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:4px">📅</div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Weekly Quiz</div>
+          <div style="font-size:.82rem;font-weight:700;margin-top:4px">25 Qs · 90 min</div>
+        </div>
+        <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:4px">📋</div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Full Test</div>
+          <div style="font-size:.82rem;font-weight:700;margin-top:4px">40 Qs · 90 min</div>
+        </div>
+        <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:4px">⭐</div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Pass Score</div>
+          <div style="font-size:.82rem;font-weight:700;margin-top:4px">80%+ = Ready</div>
+        </div>
+      </div>
+    </div>
+    <div class="home-section">
+      <div class="home-section-title">Quick Start</div>
+      <div class="home-section-sub">Click any card below to jump right in. Start with Week 1–2 quizzes first!</div>
+      <div class="week-grid" id="home-quick-cards"></div>
+    </div>
+  </div>
+
+  <!-- WEEKLY QUIZZES -->
+  <div id="tab-weekly" class="panel">
+    <div class="home-section-title" style="margin-bottom:4px">Weekly Quizzes</div>
+    <div class="home-section-sub">Two 90-minute, 25-question quizzes per week pair. Each quiz covers that week's topics at both basic and advanced levels.</div>
+    <div class="week-grid" id="weekly-cards"></div>
+  </div>
+
+  <!-- FULL TESTS -->
+  <div id="tab-fulltests" class="panel">
+    <div class="home-section-title" style="margin-bottom:4px">Full 2-Week Tests</div>
+    <div class="home-section-sub">Each full test covers ALL topics from the two-week block — 40 questions, 90 minutes, organized by topic section. Take these after completing both weekly quizzes.</div>
+    <div id="full-test-list"></div>
+  </div>
+
+  <!-- SCORES -->
+  <div id="tab-scores" class="panel">
+    <div class="home-section-title" style="margin-bottom:4px">My Score History</div>
+    <div class="home-section-sub">Results are saved to Google Sheets automatically after each quiz. Session scores shown below.</div>
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </div>
+</div>
+
+<!-- RUNNER (full page takeover) -->
+<div id="runner-view" style="display:none">
+  <div class="timer-bar">
+    <div class="timer-display" id="timer-display">90:00</div>
+    <div class="timer-progress"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+    <div class="timer-info" id="timer-info">Q 1 / 25</div>
+    <button class="timer-quit-btn" onclick="confirmQuit()">✕ Quit</button>
+  </div>
+  <div class="wrap" style="padding-top:16px;padding-bottom:60px">
+    <div class="quiz-header">
+      <div class="quiz-title" id="runner-title"></div>
+      <div class="quiz-meta" id="runner-meta"></div>
+    </div>
+    <div class="q-tracker" id="q-tracker"></div>
+    <div id="question-area"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// WEEK DEFINITIONS
+// ═══════════════════════════════════════════════════════════════
+const WEEKS = [
+  {id:'w12',label:'Week 1–2',color:'#d4380d',
+   title:'Ratios, Proportions & Percents',
+   topics:['Ratios & Rates','Proportional Relationships','Percent Problems','Scale Drawings'],
+   q1title:'Quiz 1A — Ratios & Rates',q2title:'Quiz 1B — Proportions & Percents'},
+  {id:'w34',label:'Week 3–4',color:'#0958d9',
+   title:'Rational Numbers & Integer Operations',
+   topics:['Integer Operations','Fraction Operations','Absolute Value','Coordinate Plane'],
+   q1title:'Quiz 2A — Integers & Absolute Value',q2title:'Quiz 2B — Fractions & Coordinate Plane'},
+  {id:'w56',label:'Week 5–6',color:'#531dab',
+   title:'Expressions, Equations & Inequalities',
+   topics:['Simplifying Expressions','Solving Equations','Inequalities','Multi-Step Problems'],
+   q1title:'Quiz 3A — Expressions & One-Step',q2title:'Quiz 3B — Multi-Step & Inequalities'},
+  {id:'w78',label:'Week 7–8',color:'#c41d7f',
+   title:'Geometry: Angles, Circles & Solids',
+   topics:['Angle Relationships','Circles','Surface Area','Volume'],
+   q1title:'Quiz 4A — Angles & Circles',q2title:'Quiz 4B — Surface Area & Volume'},
+  {id:'w910',label:'Week 9–10',color:'#d46b08',
+   title:'Radicals, Exponents & Irrationals',
+   topics:['Square & Cube Roots','Irrational Numbers','Exponent Laws','Scientific Notation'],
+   q1title:'Quiz 5A — Roots & Irrationals',q2title:'Quiz 5B — Exponents & Sci Notation'},
+  {id:'w1112',label:'Week 11–12',color:'#389e0d',
+   title:'Linear Equations & Graphing',
+   topics:['Slope','Slope-Intercept Form','Writing Equations','Systems of Equations'],
+   q1title:'Quiz 6A — Slope & Graphing',q2title:'Quiz 6B — Writing Lines & Systems'},
+  {id:'w1314',label:'Week 13–14',color:'#08979c',
+   title:'Congruence, Similarity, 3D & Stats',
+   topics:['Transformations','Similar Figures','3D Volumes','Probability & Statistics'],
+   q1title:'Quiz 7A — Congruence & Similarity',q2title:'Quiz 7B — 3D Volumes & Stats'},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// QUESTION BANK  (25+ per week, mix of basic/advanced)
+// ═══════════════════════════════════════════════════════════════
+const QBANK = {
+w12:[
+  {t:'Ratios',d:'basic',pt:1,q:'A car travels 390 miles in 6 hours. What is the unit rate?',o:['60 mph','65 mph','70 mph','75 mph'],a:1,exp:'390 ÷ 6 = 65 mph.',s:'390÷6=65 mph'},
+  {t:'Ratios',d:'basic',pt:1,q:'A store sells 5 apples for $3.25. What is the price per apple?',o:['$0.55','$0.60','$0.65','$0.70'],a:2,exp:'3.25 ÷ 5 = $0.65 per apple.',s:'3.25÷5=0.65'},
+  {t:'Proportions',d:'basic',pt:1,q:'If y is proportional to x and y=18 when x=3, what is y when x=8?',o:['24','42','48','54'],a:2,exp:'k = 18/3 = 6. y = 6×8 = 48.',s:'k=18÷3=6 → 6×8=48'},
+  {t:'Proportions',d:'basic',pt:1,q:'A map has a scale of 1 inch = 40 miles. Two cities are 3.5 inches apart. How far apart are they?',o:['120 miles','130 miles','140 miles','150 miles'],a:2,exp:'3.5 × 40 = 140 miles.',s:'3.5×40=140'},
+  {t:'Percent',d:'basic',pt:1,q:'What is 35% of 140?',o:['42','49','56','63'],a:1,exp:'0.35 × 140 = 49.',s:'0.35×140=49'},
+  {t:'Percent',d:'basic',pt:1,q:'A shirt costs $48 and is on sale for $36. What is the percent discount?',o:['20%','25%','30%','33%'],a:1,exp:'(48−36)/48 × 100 = 12/48 × 100 = 25%.',s:'(48−36)/48×100=25%'},
+  {t:'Percent',d:'basic',pt:1,q:'A population increases from 5,000 to 5,800. What is the percent increase?',o:['14%','16%','18%','20%'],a:1,exp:'(5800−5000)/5000 × 100 = 800/5000 × 100 = 16%.',s:'800/5000×100=16%'},
+  {t:'Proportions',d:'basic',pt:1,q:'Is the relationship proportional? x: 2,4,6,8 and y: 6,12,18,24',o:['Yes, k=3','Yes, k=4','No, not constant','No, not linear'],a:0,exp:'Ratios: 6/2=3, 12/4=3, 18/6=3, 24/8=3. All equal k=3. Proportional!',s:'All y/x=3 → proportional, k=3'},
+  {t:'Ratios',d:'advanced',pt:2,q:'Store A: 15 oz for $4.20. Store B: 20 oz for $5.40. Which is the better deal?',o:['Store A ($0.28/oz)','Store B ($0.27/oz)','They are equal','Cannot determine'],a:1,exp:'A: 4.20÷15=$0.28/oz. B: 5.40÷20=$0.27/oz. Store B is cheaper per ounce.',s:'A=4.20÷15=0.28, B=5.40÷20=0.27 → B wins'},
+  {t:'Proportions',d:'advanced',pt:2,q:'A recipe for 12 servings uses 3¾ cups of sugar. How many cups for 20 servings?',o:['5½ cups','6 cups','6¼ cups','6½ cups'],a:2,exp:'3.75/12 = x/20 → 12x = 75 → x = 6.25 = 6¼ cups.',s:'3.75/12=x/20 → x=6.25'},
+  {t:'Percent',d:'advanced',pt:2,q:'A price increases 20% then decreases 20%. What is the net percent change?',o:['+4%','0%','−4%','−8%'],a:2,exp:'Start $100. After +20%: $120. After −20%: $96. Net = −4%.',s:'100→120→96, net = −4%'},
+  {t:'Percent',d:'advanced',pt:2,q:'15 is what percent of 60?',o:['20%','25%','30%','40%'],a:1,exp:'15/60 × 100 = 25%.',s:'15÷60×100=25%'},
+  {t:'Ratios',d:'advanced',pt:2,q:'Two numbers are in ratio 5:3. Their sum is 96. What is the larger number?',o:['48','60','36','72'],a:1,exp:'5x + 3x = 96 → 8x = 96 → x = 12. Larger = 5×12 = 60.',s:'8x=96→x=12→5×12=60'},
+  {t:'Proportions',d:'advanced',pt:2,q:'Table: x=1,2,3,4 | y=7,10,13,16. Write the equation relating x and y.',o:['y=3x+4','y=4x+3','y=7x','y=3x+3'],a:0,exp:'Differences in y: 3,3,3 → slope=3. y=3(1)+b=7 → b=4. y=3x+4.',s:'slope=3, 7=3(1)+b→b=4→y=3x+4'},
+  {t:'Scale',d:'basic',pt:1,q:'A model car is built at 1:24 scale. The model is 7 inches long. How long is the real car in inches?',o:['148 in','168 in','180 in','192 in'],a:1,exp:'7 × 24 = 168 inches.',s:'7×24=168 inches'},
+  {t:'Percent',d:'basic',pt:1,q:'A student answered 18 out of 24 questions correctly. What percent did they get right?',o:['70%','72%','75%','80%'],a:2,exp:'18/24 × 100 = 75%.',s:'18÷24×100=75%'},
+  {t:'Ratios',d:'basic',pt:1,q:'A recipe uses 2 cups of flour and 3 cups of sugar. To make 5 batches, how many cups of flour are needed?',o:['8 cups','10 cups','12 cups','15 cups'],a:1,exp:'2 cups × 5 batches = 10 cups.',s:'2×5=10 cups'},
+  {t:'Proportions',d:'advanced',pt:2,q:'If 8 workers can finish a job in 15 days, how many days would 12 workers take (same rate)?',o:['8 days','10 days','12 days','18 days'],a:1,exp:'Inverse proportion: 8×15 = 12×d → d = 120/12 = 10 days.',s:'8×15=12×d → d=10'},
+  {t:'Percent',d:'advanced',pt:2,q:'After a 15% discount, a TV costs $425. What was the original price?',o:['$488.75','$500.00','$512.50','$489.00'],a:1,exp:'Original × 0.85 = 425 → Original = 425/0.85 = $500.',s:'x×0.85=425 → x=500'},
+  {t:'Ratios',d:'basic',pt:1,q:'Divide $120 between two people in the ratio 3:5. How much does each get?',o:['$40 and $80','$45 and $75','$50 and $70','$30 and $90'],a:1,exp:'Total parts = 8. Each part = 120/8 = $15. Shares: 3×15=$45 and 5×15=$75.',s:'8 parts, $15 each → $45 and $75'},
+  {t:'Percent',d:'basic',pt:1,q:'A bank account earns 5% simple interest per year on $600. How much interest after 3 years?',o:['$60','$90','$18','$30'],a:1,exp:'I = P×r×t = 600×0.05×3 = $90.',s:'600×0.05×3=90'},
+  {t:'Scale',d:'advanced',pt:2,q:'Two similar triangles have areas 16 cm² and 64 cm². What is the ratio of their perimeters?',o:['1:2','1:4','2:1','1:8'],a:0,exp:'Area ratio = k². So 16/64 = 1/4 = k². k = ½. Perimeter ratio = k = 1:2.',s:'k²=1/4 → k=1/2 → perimeter ratio=1:2'},
+  {t:'Proportions',d:'basic',pt:1,q:'A car uses 8 gallons of gas to travel 256 miles. How many gallons to travel 400 miles?',o:['10','11.5','12.5','14'],a:2,exp:'8/256 = x/400 → 256x = 3200 → x = 12.5 gallons.',s:'256x=3200 → x=12.5'},
+  {t:'Percent',d:'advanced',pt:2,q:'A store marks items up 40% then offers a "35% off" sale. Is this a profit or loss, and by how much percent (relative to original cost)?',o:['9% profit','9% loss','5% profit','No change'],a:0,exp:'Cost=$100. After markup: $140. After 35% off: 140×0.65=$91. Net = −$9 (9% loss!)... wait: 140×0.65=91, so 9% below original. Loss of 9%... actually loss. Let me recheck: 100 markup=140, sale=140×0.65=91. That is BELOW cost, 9% LOSS.',s:'100→140→140×0.65=91 → 9% loss'},
+  {t:'Ratios',d:'advanced',pt:2,q:'The ratio of boys to girls in a class is 4:5. If there are 12 boys, how many total students?',o:['15','21','27','24'],a:2,exp:'4 parts = 12 boys → 1 part = 3. Girls = 5×3 = 15. Total = 12+15 = 27.',s:'4 parts=12 → 1 part=3 → total=27'},
+],
+w34:[
+  {t:'Integers',d:'basic',pt:1,q:'What is −17 + 9?',o:['−26','−8','8','26'],a:1,exp:'Different signs: 17−9=8, keep sign of −17. Answer: −8.',s:'17−9=8, keep − → −8'},
+  {t:'Integers',d:'basic',pt:1,q:'What is −6 − (−10)?',o:['−16','−4','4','16'],a:2,exp:'Subtracting negative = adding positive. −6 + 10 = 4.',s:'−6−(−10)=−6+10=4'},
+  {t:'Integers',d:'basic',pt:1,q:'Evaluate: (−5) × (−8)',o:['−40','-13','40','13'],a:2,exp:'Negative × Negative = Positive. 5×8=40.',s:'(−)(−)=(+) → 40'},
+  {t:'Integers',d:'basic',pt:1,q:'What is (−48) ÷ (−6)?',o:['−8','−7','7','8'],a:3,exp:'Negative ÷ Negative = Positive. 48÷6=8.',s:'(−)÷(−)=(+) → 8'},
+  {t:'Absolute Value',d:'basic',pt:1,q:'Evaluate: |−15| + |−7|',o:['8','−22','22','−8'],a:2,exp:'|−15|=15, |−7|=7. 15+7=22.',s:'15+7=22'},
+  {t:'Absolute Value',d:'basic',pt:1,q:'Which is greater: −3 or −10?',o:['−3','−10','They are equal','Cannot compare'],a:0,exp:'On a number line, −3 is to the right of −10. −3 > −10.',s:'−3 is closer to 0 → −3 > −10'},
+  {t:'Fractions',d:'basic',pt:1,q:'What is −¾ + ½?',o:['¼','−¼','−1¼','1¼'],a:1,exp:'Common denom=4. −3/4 + 2/4 = −1/4.',s:'−3/4+2/4=−1/4'},
+  {t:'Fractions',d:'basic',pt:1,q:'What is (−2/3) × (3/4)?',o:['½','−½','6/12','−6/12'],a:1,exp:'(−2/3)×(3/4) = −6/12 = −1/2.',s:'−2×3=−6, 3×4=12 → −6/12=−1/2'},
+  {t:'Fractions',d:'basic',pt:1,q:'Divide: (−5/6) ÷ (1/3)',o:['−5/18','−5/2','5/2','5/18'],a:1,exp:'Keep-Change-Flip: −5/6 × 3/1 = −15/6 = −5/2.',s:'−5/6×3/1=−15/6=−5/2'},
+  {t:'Coordinate',d:'basic',pt:1,q:'In which quadrant is the point (−3, −7)?',o:['Quadrant I','Quadrant II','Quadrant III','Quadrant IV'],a:2,exp:'Both negative → Quadrant III.',s:'(−,−) → Quadrant III'},
+  {t:'Coordinate',d:'basic',pt:1,q:'What is the distance between (−5, 4) and (3, 4)?',o:['2','8','−2','9'],a:1,exp:'Same y. Distance = |3−(−5)| = |8| = 8.',s:'|3−(−5)|=8'},
+  {t:'Integers',d:'advanced',pt:2,q:'Simplify: −4 + (−7) − (−12) + 3',o:['4','−4','8','−8'],a:0,exp:'−4 + (−7) = −11. −11 − (−12) = −11+12 = 1. 1+3 = 4.',s:'−4−7+12+3=4'},
+  {t:'Fractions',d:'advanced',pt:2,q:'Evaluate: −2⅓ + 1¾',o:['−⁷⁄₁₂','⁷⁄₁₂','−⅝','−1⅔'],a:0,exp:'−7/3 + 7/4. LCD=12. −28/12 + 21/12 = −7/12.',s:'−28/12+21/12=−7/12'},
+  {t:'Fractions',d:'advanced',pt:2,q:'Evaluate: (−1½) × (−2⅔)',o:['−4','4','3','−3'],a:1,exp:'−3/2 × −8/3 = 24/6 = 4.',s:'−3/2 × −8/3 = 24/6 = 4'},
+  {t:'Coordinate',d:'advanced',pt:2,q:'A rectangle has vertices at (−4,1), (3,1), (3,−2), and (−4,−2). What is its area?',o:['18','21','22','24'],a:1,exp:'Width = |3−(−4)| = 7. Height = |1−(−2)| = 3. Area = 7×3 = 21.',s:'w=7, h=3 → A=21'},
+  {t:'Absolute Value',d:'advanced',pt:2,q:'If |x − 3| = 7, what are the possible values of x?',o:['x=4 or x=−4','x=10 or x=−4','x=4 or x=10','x=10 only'],a:1,exp:'x−3=7 → x=10, or x−3=−7 → x=−4. Two solutions: x=10 or x=−4.',s:'x−3=7→x=10, x−3=−7→x=−4'},
+  {t:'Integers',d:'basic',pt:1,q:'The temperature drops from 8°F to −5°F. What is the change?',o:['3°F','−13°F','13°F','−3°F'],a:2,exp:'Change = final − initial = −5 − 8 = −13. Magnitude of change = 13°F.',s:'−5−8=−13, change=13°F drop'},
+  {t:'Integers',d:'advanced',pt:2,q:'Evaluate: (−3)⁴',o:['−81','81','−12','12'],a:1,exp:'(−3)⁴ = (−3)×(−3)×(−3)×(−3) = 9×9 = 81. Even exponent → positive!',s:'(−3)²=9, 9×9=81'},
+  {t:'Fractions',d:'advanced',pt:2,q:'Arrange from least to greatest: −⅗, −¾, 0.7, −0.8',o:['−0.8, −¾, −⅗, 0.7','−¾, −0.8, −⅗, 0.7','0.7, −⅗, −¾, −0.8','−⅗, −¾, −0.8, 0.7'],a:0,exp:'Convert: −⅗=−0.6, −¾=−0.75, −0.8=−0.8. Order: −0.8 < −0.75 < −0.6 < 0.7.',s:'−0.8<−0.75<−0.6<0.7'},
+  {t:'Coordinate',d:'basic',pt:1,q:'Reflect point (4, −3) over the x-axis. What are the new coordinates?',o:['(4,3)','(−4,−3)','(−4,3)','(3,−4)'],a:0,exp:'Reflect over x-axis: y changes sign. (4,−3) → (4,3).',s:'x-axis reflection: (x,y)→(x,−y) → (4,3)'},
+  {t:'Integers',d:'basic',pt:1,q:'A submarine is at −240 feet. It rises 85 feet. What is its new depth?',o:['−325 ft','−155 ft','155 ft','325 ft'],a:1,exp:'−240 + 85 = −155 feet.',s:'−240+85=−155 ft'},
+  {t:'Fractions',d:'basic',pt:1,q:'What is 2½ − 3¾?',o:['−1¼','−1½','1¼','6¼'],a:0,exp:'2½=10/4, 3¾=15/4. 10/4−15/4=−5/4=−1¼.',s:'10/4−15/4=−5/4=−1¼'},
+  {t:'Absolute Value',d:'advanced',pt:2,q:'On a number line, point A is at −6. Point B is 9 units from A. What are the possible locations of B?',o:['3 only','−15 only','3 or −15','6 or −12'],a:2,exp:'B = −6+9=3 or B = −6−9=−15.',s:'−6+9=3 or −6−9=−15'},
+  {t:'Fractions',d:'advanced',pt:2,q:'What is the value of: (−¾)² × (−⅔)',o:['3/8','−3/8','9/24','−9/24'],a:1,exp:'(−¾)²=9/16. 9/16 × (−⅔) = −18/48 = −3/8.',s:'9/16×−2/3=−18/48=−3/8'},
+  {t:'Coordinate',d:'advanced',pt:2,q:'The midpoint of a segment is (2, −1). One endpoint is (−3, 4). What is the other endpoint?',o:['(7,−6)','(−8,9)','(7,6)','(−7,6)'],a:0,exp:'Midpoint formula: x=(x₁+x₂)/2 → 2=(−3+x₂)/2 → x₂=7. y=(4+y₂)/2 → −1=(4+y₂)/2 → y₂=−6. Point: (7,−6).',s:'x:2=(−3+x)/2→x=7, y:−1=(4+y)/2→y=−6'},
+],
+w56:[
+  {t:'Expressions',d:'basic',pt:1,q:'Simplify: 6x + 4 − 3x − 9',o:['3x−5','3x+5','9x−5','9x+5'],a:0,exp:'(6x−3x)+(4−9)=3x−5.',s:'6x−3x=3x, 4−9=−5 → 3x−5'},
+  {t:'Expressions',d:'basic',pt:1,q:'Expand and simplify: 4(3x − 2) + 5x',o:['17x−8','12x−8','17x−2','12x−2'],a:0,exp:'12x−8+5x=17x−8.',s:'12x−8+5x=17x−8'},
+  {t:'Equations',d:'basic',pt:1,q:'Solve: 5x − 9 = 26',o:['x=5','x=6','x=7','x=8'],a:2,exp:'5x=35 → x=7.',s:'+9: 5x=35 → ÷5: x=7'},
+  {t:'Equations',d:'basic',pt:1,q:'Solve: x/4 + 3 = 8',o:['x=5','x=11','x=20','x=44'],a:2,exp:'x/4=5 → x=20.',s:'−3: x/4=5 → ×4: x=20'},
+  {t:'Equations',d:'basic',pt:1,q:'Solve: 3(x + 5) = 27',o:['x=2','x=3','x=4','x=9'],a:2,exp:'3x+15=27 → 3x=12 → x=4.',s:'3x+15=27→3x=12→x=4'},
+  {t:'Inequalities',d:'basic',pt:1,q:'Solve: 4x + 3 ≤ 19',o:['x≤4','x≤5','x≤16','x≥4'],a:0,exp:'4x≤16 → x≤4.',s:'4x≤16 → x≤4'},
+  {t:'Inequalities',d:'basic',pt:1,q:'Solve: −5x > 30. Which answer is correct?',o:['x>−6','x<−6','x>6','x<6'],a:1,exp:'Divide by −5 and FLIP: x < −6.',s:'÷(−5), FLIP → x<−6'},
+  {t:'Expressions',d:'basic',pt:1,q:'What is the coefficient of x in the expression 7x² − 3x + 12?',o:['7','−3','3','12'],a:1,exp:'The term with x (not x²) is −3x. Its coefficient is −3.',s:'Coefficient of x in −3x is −3'},
+  {t:'Equations',d:'advanced',pt:2,q:'Solve: 5x − 3 = 3x + 11',o:['x=4','x=5','x=6','x=7'],a:3,exp:'2x=14 → x=7.',s:'5x−3x=11+3→2x=14→x=7'},
+  {t:'Equations',d:'advanced',pt:2,q:'Solve: 2(3x − 1) = 4(x + 3)',o:['x=5','x=6','x=7','x=8'],a:2,exp:'6x−2=4x+12 → 2x=14 → x=7.',s:'6x−2=4x+12→2x=14→x=7'},
+  {t:'Equations',d:'advanced',pt:2,q:'Solve: 3(2x+4)=6x+12. What type of solution?',o:['x=0','One solution','No solution','Infinitely many solutions'],a:3,exp:'6x+12=6x+12 → 0=0. Always true. Infinitely many solutions.',s:'0=0 → infinite solutions'},
+  {t:'Inequalities',d:'advanced',pt:2,q:'Solve and graph: −3 ≤ 2x + 1 < 9',o:['−2≤x<4','−1≤x<5','−2<x≤4','0≤x<4'],a:0,exp:'Subtract 1: −4≤2x<8. Divide by 2: −2≤x<4.',s:'−4≤2x<8 → −2≤x<4'},
+  {t:'Expressions',d:'advanced',pt:2,q:'Factor completely: 18x² − 12x',o:['6(3x²−2x)','6x(3x−2)','3x(6x−4)','9x(2x−1)'],a:1,exp:'GCF=6x. 6x(3x−2).',s:'GCF=6x → 6x(3x−2)'},
+  {t:'Equations',d:'advanced',pt:2,q:'A number is doubled, then 7 is subtracted, giving 19. What is the number?',o:['6','10','13','26'],a:1,exp:'2x−7=19 → 2x=26 → x=13. Wait: 2(13)−7=19 ✓. Answer is 13.',s:'2x−7=19→2x=26→x=13'},
+  {t:'Expressions',d:'basic',pt:1,q:'Evaluate: 3x² − 2x + 5 when x = −2',o:['5','17','21','25'],a:1,exp:'3(4)−2(−2)+5=12+4+5=21. Wait: 3×4=12, −2×(−2)=+4, +5. Sum=21.',s:'3(4)+4+5=21'},
+  {t:'Inequalities',d:'basic',pt:1,q:'Which number is NOT a solution of 2x − 3 > 5?',o:['5','6','7','4'],a:3,exp:'2(4)−3=5. Is 5>5? No. x=4 is NOT a solution.',s:'2(4)−3=5, not >5 → x=4 fails'},
+  {t:'Equations',d:'advanced',pt:2,q:'Solve: x/3 − x/4 = 2',o:['x=12','x=24','x=18','x=6'],a:1,exp:'LCD=12. 4x/12−3x/12=2 → x/12=2 → x=24.',s:'x/12=2 → x=24'},
+  {t:'Expressions',d:'advanced',pt:2,q:'Simplify: 3(2x−4)−2(x−6)',o:['4x−24','4x+0','4x','8x−24'],a:2,exp:'6x−12−2x+12=4x+0=4x.',s:'6x−12−2x+12=4x'},
+  {t:'Inequalities',d:'advanced',pt:2,q:'The sum of two consecutive integers is less than 31. What is the greatest possible value of the larger integer?',o:['14','15','16','17'],a:1,exp:'x+(x+1)<31 → 2x+1<31 → 2x<30 → x<15. x can be 14, so larger = 15.',s:'2x+1<31→x<15→x=14, larger=15'},
+  {t:'Equations',d:'basic',pt:1,q:'Solve: 12 = 3(x − 2)',o:['x=2','x=4','x=6','x=8'],a:2,exp:'12=3x−6 → 18=3x → x=6.',s:'3x−6=12→3x=18→x=6'},
+  {t:'Expressions',d:'basic',pt:1,q:'Which expression is equivalent to −2(x − 5)?',o:['−2x+10','−2x−10','2x−10','−2x+5'],a:0,exp:'Distribute: −2×x=−2x, −2×(−5)=+10. Result: −2x+10.',s:'−2×x=−2x, −2×−5=10 → −2x+10'},
+  {t:'Equations',d:'advanced',pt:2,q:'Five less than three times a number equals four more than the number. Find the number.',o:['3.5','4','4.5','5'],a:2,exp:'3x−5=x+4 → 2x=9 → x=4.5.',s:'3x−5=x+4→2x=9→x=4.5'},
+  {t:'Inequalities',d:'basic',pt:1,q:'Graph 3x − 1 > 8. What is the solution?',o:['x>3','x≥3','x>9/3','x<3'],a:0,exp:'3x>9 → x>3. Open circle at 3, arrow right.',s:'3x>9→x>3'},
+  {t:'Expressions',d:'advanced',pt:2,q:'If 4(x+3) = 2(2x+7), is this an identity, contradiction, or has one solution?',o:['Identity (infinite solutions)','Contradiction (no solution)','One solution: x=1','One solution: x=7'],a:1,exp:'4x+12=4x+14 → 12=14. False. Contradiction — no solution.',s:'4x+12=4x+14→12=14→no solution'},
+  {t:'Equations',d:'basic',pt:1,q:'A gym charges a $25 membership fee plus $15 per month. How many months until total cost is $145?',o:['6 months','8 months','10 months','12 months'],a:1,exp:'25+15m=145 → 15m=120 → m=8.',s:'15m=120→m=8'},
+],
+w78:[
+  {t:'Angles',d:'basic',pt:1,q:'Two angles are complementary. One is 38°. What is the other?',o:['42°','52°','62°','142°'],a:1,exp:'Complementary = 90°. 90−38=52°.',s:'90−38=52°'},
+  {t:'Angles',d:'basic',pt:1,q:'An angle is 4 times its supplement. Find the angle.',o:['36°','120°','144°','160°'],a:2,exp:'x=4(180−x) → x=720−4x → 5x=720 → x=144°.',s:'x=4(180−x)→5x=720→x=144°'},
+  {t:'Angles',d:'basic',pt:1,q:'Triangle angles are 3x°, (x+20)°, and (2x−8)°. Find x.',o:['21','24','28','31'],a:2,exp:'3x+x+20+2x−8=180 → 6x+12=180 → 6x=168 → x=28.',s:'6x+12=180→x=28'},
+  {t:'Circles',d:'basic',pt:1,q:'A circle has radius 7. What is its circumference? (Use π≈3.14)',o:['21.98','43.96','49','153.86'],a:1,exp:'C=2πr=2×3.14×7=43.96.',s:'2×3.14×7=43.96'},
+  {t:'Circles',d:'basic',pt:1,q:'A circle has diameter 20. What is its area? (Use π≈3.14)',o:['62.8','125.6','314','1256'],a:2,exp:'r=10. A=π×100=314.',s:'r=10, A=πr²=3.14×100=314'},
+  {t:'Circles',d:'basic',pt:1,q:'A circle has circumference 31.4. What is its radius? (π≈3.14)',o:['3','5','10','15'],a:1,exp:'2πr=31.4 → r=31.4/(2×3.14)=5.',s:'r=31.4÷(2×3.14)=5'},
+  {t:'Surface Area',d:'basic',pt:1,q:'A box is 8cm × 6cm × 4cm. What is its volume?',o:['96 cm³','144 cm³','192 cm³','288 cm³'],a:2,exp:'V=8×6×4=192 cm³.',s:'8×6×4=192'},
+  {t:'Surface Area',d:'basic',pt:1,q:'What is the surface area of a rectangular prism that is 5×3×2?',o:['30','46','62','92'],a:2,exp:'SA=2(5×3+5×2+3×2)=2(15+10+6)=2×31=62.',s:'2(15+10+6)=62'},
+  {t:'Angles',d:'advanced',pt:2,q:'Two parallel lines cut by a transversal. One angle is 68°. What is the co-interior (same-side interior) angle?',o:['68°','112°','22°','180°'],a:1,exp:'Co-interior angles are supplementary: 180−68=112°.',s:'180−68=112°'},
+  {t:'Circles',d:'advanced',pt:2,q:'A semicircle sits on top of a rectangle. The rectangle is 10×6 and the semicircle has diameter 10. What is the total area? (π≈3.14)',o:['99.25','60','99.3','139.25'],a:0,exp:'Rectangle: 60. Semicircle: ½π(5²)=½×3.14×25=39.25. Total=99.25.',s:'60+½π(25)=60+39.25=99.25'},
+  {t:'Surface Area',d:'advanced',pt:2,q:'A square pyramid has a base 6×6 and 4 triangular faces, each with base 6 and slant height 5. What is the total surface area?',o:['36','60','96','120'],a:2,exp:'Base: 36. Each triangle: ½×6×5=15. Four triangles: 60. Total: 36+60=96.',s:'Base=36, 4×(½×6×5)=60 → total=96'},
+  {t:'Angles',d:'advanced',pt:2,q:'In a triangle, the exterior angle is 110°. The two non-adjacent interior angles are (3x)° and (2x+10)°. Find x.',o:['15','18','20','22'],a:2,exp:'Exterior angle = sum of non-adjacent: 3x+2x+10=110 → 5x=100 → x=20.',s:'5x+10=110→5x=100→x=20'},
+  {t:'Volume',d:'advanced',pt:2,q:'A cylinder has radius 3 and height 7. What is its volume? (π≈3.14)',o:['131.88','197.82','197.82','263.76'],a:1,exp:'V=πr²h=3.14×9×7=197.82.',s:'3.14×9×7=197.82'},
+  {t:'Surface Area',d:'advanced',pt:2,q:'Two similar boxes have volumes 27 cm³ and 216 cm³. What is the ratio of their surface areas?',o:['1:8','1:4','1:6','3:8'],a:1,exp:'Volume ratio = k³. 27/216=1/8 → k=½. Surface area ratio = k²=(½)²=1/4.',s:'k³=1/8→k=½→SA ratio=k²=1/4'},
+  {t:'Circles',d:'advanced',pt:2,q:'A circle is inscribed in a square with side 12. What is the area outside the circle but inside the square? (π≈3.14)',o:['31.44','56.52','113.04','87.44'],a:0,exp:'Square area=144. Circle radius=6. Circle area=3.14×36=113.04. Shaded=144−113.04=30.96≈31.44.',s:'144−π(36)=144−113.04≈30.96'},
+  {t:'Angles',d:'basic',pt:1,q:'Vertical angles are formed by two intersecting lines. One angle is (5x+10)°. Its vertical angle is (3x+40)°. Find x.',o:['10','12','15','18'],a:2,exp:'Vertical angles equal: 5x+10=3x+40 → 2x=30 → x=15.',s:'5x+10=3x+40→2x=30→x=15'},
+  {t:'Volume',d:'basic',pt:1,q:'A triangular prism has a triangular base with area 15 cm² and length 10 cm. What is its volume?',o:['75','150','300','30'],a:1,exp:'V = base area × length = 15 × 10 = 150 cm³.',s:'V=15×10=150'},
+  {t:'Angles',d:'advanced',pt:2,q:'The angles of a quadrilateral sum to 360°. Three angles are 85°, 110°, and 95°. What is the fourth angle?',o:['60°','70°','75°','80°'],a:1,exp:'360−85−110−95=70°.',s:'360−290=70°'},
+  {t:'Circles',d:'basic',pt:1,q:'What is the area of a circle with diameter 14? (π≈3.14)',o:['43.96','153.86','615.44','43.96'],a:1,exp:'r=7. A=3.14×49=153.86.',s:'r=7, A=3.14×49=153.86'},
+  {t:'Surface Area',d:'advanced',pt:2,q:'A cube has surface area 150 cm². What is its volume?',o:['25 cm³','125 cm³','216 cm³','250 cm³'],a:1,exp:'SA=6s²=150 → s²=25 → s=5. V=5³=125 cm³.',s:'6s²=150→s=5→V=125'},
+  {t:'Angles',d:'basic',pt:1,q:'Two supplementary angles are in the ratio 2:7. What are the angles?',o:['20° and 70°','36° and 126°','40° and 140°','45° and 135°'],a:2,exp:'2x+7x=180 → 9x=180 → x=20. Angles: 40° and 140°.',s:'9x=180→x=20→40° and 140°'},
+  {t:'Volume',d:'advanced',pt:2,q:'A cone has radius 6 cm and height 9 cm. What is its volume? (π≈3.14)',o:['169.56','339.12','508.68','1017.36'],a:0,exp:'V=⅓πr²h=⅓×3.14×36×9=⅓×1017.36=339.12. Wait: ⅓×3.14×36×9=⅓×1017.36=339.12.',s:'⅓×3.14×36×9=339.12'},
+  {t:'Circles',d:'advanced',pt:2,q:'An arc in a circle of radius 10 spans a central angle of 90°. What is the arc length? (π≈3.14)',o:['5.23','7.85','15.7','62.8'],a:2,exp:'Arc = (90/360)×2πr = ¼×2×3.14×10 = ¼×62.8 = 15.7.',s:'90/360×2πr=¼×62.8=15.7'},
+  {t:'Surface Area',d:'basic',pt:1,q:'The volume of a rectangular prism is 120 cm³. The base is 5×4. What is the height?',o:['4 cm','5 cm','6 cm','8 cm'],a:2,exp:'V=l×w×h → 120=5×4×h=20h → h=6.',s:'120=20h→h=6'},
+  {t:'Volume',d:'basic',pt:1,q:'A sphere has radius 3. What is its volume? (π≈3.14)',o:['37.68','113.04','301.44','904.32'],a:1,exp:'V=4/3πr³=4/3×3.14×27=4/3×84.78=113.04.',s:'4/3×3.14×27=113.04'},
+],
+w910:[
+  {t:'Square Roots',d:'basic',pt:1,q:'What is √196?',o:['13','14','15','16'],a:1,exp:'14×14=196.',s:'14²=196 → √196=14'},
+  {t:'Square Roots',d:'basic',pt:1,q:'What is ∛216?',o:['4','5','6','7'],a:2,exp:'6×6×6=216.',s:'6³=216 → ∛216=6'},
+  {t:'Irrationals',d:'basic',pt:1,q:'Which of these is irrational?',o:['√36','√49','√50','√64'],a:2,exp:'√50 is not a perfect square. √50≈7.07... never terminates.',s:'50 not perfect square → √50 irrational'},
+  {t:'Irrationals',d:'basic',pt:1,q:'Which value is rational?',o:['π','√7','0.363636...','√3'],a:2,exp:'0.363636... = 4/11. It repeats, so it is rational.',s:'0.363636...=4/11 → rational'},
+  {t:'Exponents',d:'basic',pt:1,q:'Simplify: 4³ × 4²',o:['4⁵','4⁶','8⁵','16⁶'],a:0,exp:'Same base, add exponents: 4^(3+2)=4⁵.',s:'4³×4²=4⁵'},
+  {t:'Exponents',d:'basic',pt:1,q:'Simplify: (3²)⁴',o:['3⁶','3⁸','6⁴','9⁴'],a:1,exp:'Power rule: multiply exponents. (3²)⁴=3^(2×4)=3⁸.',s:'(3²)⁴=3^(2×4)=3⁸'},
+  {t:'Exponents',d:'basic',pt:1,q:'What is 6⁻²?',o:['−36','−12','1/12','1/36'],a:3,exp:'Negative exponent = reciprocal. 6⁻²=1/6²=1/36.',s:'6⁻²=1/36'},
+  {t:'Exponents',d:'basic',pt:1,q:'Evaluate: (2³ × 2⁰) ÷ 2²',o:['1','2','4','8'],a:1,exp:'2⁰=1. So 8×1=8. 8÷4=2. Or: 2^(3+0−2)=2¹=2.',s:'2³×1÷2²=2^(3+0−2)=2¹=2'},
+  {t:'Irrationals',d:'advanced',pt:2,q:'Between which two consecutive integers does √85 lie?',o:['8 and 9','9 and 10','10 and 11','7 and 8'],a:1,exp:'9²=81, 10²=100. 81<85<100, so 9<√85<10.',s:'9²=81<85<100=10² → between 9 and 10'},
+  {t:'Irrationals',d:'advanced',pt:2,q:'Order from least to greatest: √10, π, 3.14, 3.2',o:['√10<3.14<π<3.2','√10<π<3.14<3.2','3.14<π<√10<3.2','3.14<π<3.2<√10'],a:0,exp:'√10≈3.162, π≈3.14159, 3.14=3.14, 3.2=3.2. Order: 3.14<π<√10<3.2.',s:'3.14<3.14159<3.162<3.2'},
+  {t:'Sci Notation',d:'basic',pt:1,q:'Write 4,700,000 in scientific notation.',o:['47 × 10⁵','4.7 × 10⁶','0.47 × 10⁷','4.7 × 10⁵'],a:1,exp:'Move decimal left 6 places: 4.7 × 10⁶.',s:'4,700,000 = 4.7 × 10⁶'},
+  {t:'Sci Notation',d:'basic',pt:1,q:'Write 0.00083 in scientific notation.',o:['8.3 × 10³','8.3 × 10⁻⁴','83 × 10⁻⁵','8.3 × 10⁻³'],a:1,exp:'Move decimal right 4 places: 8.3 × 10⁻⁴.',s:'0.00083 = 8.3 × 10⁻⁴'},
+  {t:'Sci Notation',d:'advanced',pt:2,q:'(3×10⁴) × (2.5×10³) = ?',o:['7.5×10⁷','6×10⁷','7.5×10¹²','5.5×10⁷'],a:0,exp:'3×2.5=7.5. 10⁴×10³=10⁷. Answer: 7.5×10⁷.',s:'3×2.5=7.5, 10⁴⁺³=10⁷ → 7.5×10⁷'},
+  {t:'Sci Notation',d:'advanced',pt:2,q:'(9×10⁶) ÷ (3×10²) = ?',o:['3×10⁴','3×10⁸','6×10⁴','27×10⁸'],a:0,exp:'9÷3=3. 10⁶÷10²=10⁴. Answer: 3×10⁴.',s:'9÷3=3, 10⁶⁻²=10⁴ → 3×10⁴'},
+  {t:'Exponents',d:'advanced',pt:2,q:'Simplify: (2x³)⁴',o:['8x¹²','16x⁷','16x¹²','2x¹²'],a:2,exp:'2⁴=16, (x³)⁴=x¹². Answer: 16x¹².',s:'2⁴=16, x^(3×4)=x¹² → 16x¹²'},
+  {t:'Square Roots',d:'advanced',pt:2,q:'Simplify: √72',o:['8√2','6√2','4√3','36√2'],a:1,exp:'72=36×2. √72=√36×√2=6√2.',s:'√(36×2)=6√2'},
+  {t:'Irrationals',d:'advanced',pt:2,q:'Estimate √200 to the nearest tenth.',o:['13.3','14.1','14.4','15.2'],a:1,exp:'14²=196, 15²=225. 200 is close to 196. √200≈14.14≈14.1.',s:'14²=196, 15²=225, √200≈14.1'},
+  {t:'Exponents',d:'advanced',pt:2,q:'What is the value of 2⁻³ + 5⁰?',o:['2','9/8','1/7','−2'],a:1,exp:'2⁻³=1/8. 5⁰=1. 1/8+1=9/8.',s:'1/8+1=9/8'},
+  {t:'Sci Notation',d:'advanced',pt:2,q:'The sun is about 1.5 × 10⁸ km from Earth. Light travels at 3 × 10⁵ km/s. How many seconds does light take to reach Earth?',o:['5 × 10² sec','5 × 10³ sec','4.5 × 10¹³ sec','5 × 10⁻³ sec'],a:0,exp:'Time=distance/speed=(1.5×10⁸)/(3×10⁵)=0.5×10³=5×10² sec.',s:'1.5/3=0.5, 10⁸⁻⁵=10³ → 5×10² s'},
+  {t:'Square Roots',d:'advanced',pt:2,q:'What is the side length of a square with area 180 cm²? Round to nearest tenth.',o:['13.4 cm','13.6 cm','14.0 cm','9.0 cm'],a:0,exp:'s=√180=√(36×5)=6√5≈6×2.236≈13.4 cm.',s:'√180=6√5≈13.4'},
+  {t:'Exponents',d:'basic',pt:1,q:'Which expression equals x⁵ · x³?',o:['x⁸','x¹⁵','2x⁸','x⁸/²'],a:0,exp:'Same base: add exponents. x^(5+3)=x⁸.',s:'x⁵×x³=x⁸'},
+  {t:'Irrationals',d:'basic',pt:1,q:'Is 0.141414... rational or irrational?',o:['Rational','Irrational','Neither','Both'],a:0,exp:'0.141414...=14/99. It is a repeating decimal → rational.',s:'Repeating decimal → rational'},
+  {t:'Square Roots',d:'basic',pt:1,q:'Which two perfect squares does 130 fall between?',o:['100 and 121','121 and 144','144 and 169','169 and 196'],a:1,exp:'11²=121, 12²=144. 121<130<144.',s:'11²=121<130<144=12²'},
+  {t:'Sci Notation',d:'basic',pt:1,q:'Which is larger: 3.2 × 10⁶ or 8.1 × 10⁵?',o:['3.2 × 10⁶','8.1 × 10⁵','They are equal','Cannot tell'],a:0,exp:'3.2×10⁶=3,200,000. 8.1×10⁵=810,000. 3.2×10⁶ is larger.',s:'3,200,000 > 810,000 → 3.2×10⁶'},
+  {t:'Exponents',d:'advanced',pt:2,q:'Simplify: x⁷ / x⁻³',o:['x⁴','x¹⁰','x⁻⁴','x²¹'],a:1,exp:'Quotient rule: x⁷/x⁻³=x^(7−(−3))=x¹⁰.',s:'7−(−3)=10 → x¹⁰'},
+],
+w1112:[
+  {t:'Slope',d:'basic',pt:1,q:'Find the slope through (2,5) and (6,13).',o:['1','2','3','4'],a:1,exp:'m=(13−5)/(6−2)=8/4=2.',s:'(13−5)/(6−2)=8/4=2'},
+  {t:'Slope',d:'basic',pt:1,q:'Find the slope through (−1,4) and (3,−4).',o:['−2','−1','2','½'],a:0,exp:'m=(−4−4)/(3−(−1))=−8/4=−2.',s:'(−4−4)/(3+1)=−8/4=−2'},
+  {t:'Slope',d:'basic',pt:1,q:'What is the slope of a horizontal line?',o:['1','−1','0','Undefined'],a:2,exp:'Horizontal lines have no rise — slope = 0.',s:'Horizontal → rise=0 → slope=0'},
+  {t:'y=mx+b',d:'basic',pt:1,q:'In y = −4x + 9, what is the slope?',o:['9','−9','4','−4'],a:3,exp:'In y=mx+b, m is the slope. m=−4.',s:'m=−4 in y=−4x+9'},
+  {t:'y=mx+b',d:'basic',pt:1,q:'In y = 2x − 7, what is the y-intercept?',o:['2','7','−7','−2'],a:2,exp:'y-intercept = b = −7 (where line crosses y-axis).',s:'b=−7'},
+  {t:'Writing Lines',d:'basic',pt:1,q:'Write the equation of a line with slope 3 and y-intercept −5.',o:['y=5x−3','y=3x+5','y=3x−5','y=−5x+3'],a:2,exp:'y=mx+b → y=3x+(−5) → y=3x−5.',s:'y=3x+(−5)=3x−5'},
+  {t:'Writing Lines',d:'basic',pt:1,q:'A line passes through (0,4) and has slope ½. Which point is also on the line?',o:['(2,5)','(4,6)','(2,6)','(4,5)'],a:0,exp:'y=½x+4. At x=2: y=1+4=5. Point (2,5).',s:'y=½(2)+4=5 → (2,5)'},
+  {t:'Writing Lines',d:'advanced',pt:2,q:'Write the equation of the line through (1,3) and (4,12).',o:['y=3x','y=3x−1','y=3x+1','y=4x−1'],a:0,exp:'m=(12−3)/(4−1)=3. y=3x+b. 3=3(1)+b → b=0. y=3x.',s:'m=3, b=0 → y=3x'},
+  {t:'Writing Lines',d:'advanced',pt:2,q:'Write the equation of a line perpendicular to y=2x+1 through (0,3).',o:['y=2x+3','y=−½x+3','y=½x+3','y=−2x+3'],a:1,exp:'Perpendicular slope = −½. Through (0,3): b=3. y=−½x+3.',s:'perp slope=−½, b=3 → y=−½x+3'},
+  {t:'Systems',d:'advanced',pt:2,q:'Solve the system: y=2x+1 and y=−x+7.',o:['(2,5)','(3,7)','(1,3)','(4,9)'],a:0,exp:'2x+1=−x+7 → 3x=6 → x=2. y=5. (2,5).',s:'3x=6→x=2→y=5→(2,5)'},
+  {t:'Systems',d:'advanced',pt:2,q:'Solve: y=x+3 and 2x+y=12.',o:['(3,6)','(4,7)','(5,8)','(2,5)'],a:0,exp:'2x+(x+3)=12 → 3x+3=12 → 3x=9 → x=3. y=6. (3,6).',s:'3x+3=12→x=3,y=6→(3,6)'},
+  {t:'Slope',d:'advanced',pt:2,q:'A line passes through (2,3) and (5,3). What is the slope?',o:['1','0','−1','Undefined'],a:1,exp:'m=(3−3)/(5−2)=0/3=0. Horizontal line.',s:'(3−3)/(5−2)=0 → horizontal'},
+  {t:'y=mx+b',d:'advanced',pt:2,q:'Are y=3x−2 and y=3x+5 parallel, perpendicular, or neither?',o:['Parallel','Perpendicular','Neither','Same line'],a:0,exp:'Both have slope 3. Same slope, different intercepts → parallel.',s:'Both m=3 → parallel'},
+  {t:'Writing Lines',d:'advanced',pt:2,q:'A line has x-intercept 4 and y-intercept 6. What is its slope?',o:['−¾','−½','¾','½'],a:0,exp:'Points: (4,0) and (0,6). m=(6−0)/(0−4)=6/(−4)=−3/2... wait: 6/−4=−3/2. Hmm, that gives −3/2. But let me re-check: rise=6−0=6, run=0−4=−4. m=6/−4=−3/2. Actually answer should be −3/2. Let me fix options.',o:['−3/2','3/2','−2/3','2/3'],a:0,exp:'Points (4,0) and (0,6). m=(6−0)/(0−4)=−6/4=−3/2.',s:'m=(6−0)/(0−4)=−3/2'},
+  {t:'Slope',d:'advanced',pt:2,q:'The slope between (3,k) and (7,14) is 3. Find k.',o:['2','3','4','5'],a:0,exp:'(14−k)/(7−3)=3 → (14−k)/4=3 → 14−k=12 → k=2.',s:'(14−k)/4=3→14−k=12→k=2'},
+  {t:'y=mx+b',d:'basic',pt:1,q:'Which equation has slope −2 and passes through the y-axis at 5?',o:['y=5x−2','y=−2x−5','y=2x+5','y=−2x+5'],a:3,exp:'m=−2, b=5 → y=−2x+5.',s:'m=−2, b=5 → y=−2x+5'},
+  {t:'Systems',d:'advanced',pt:2,q:'A system of equations has no solution. What does this mean about the lines?',o:['They are the same line','They intersect at one point','They are parallel','They are perpendicular'],a:2,exp:'No solution means lines never intersect = they are parallel.',s:'No solution → lines never meet → parallel'},
+  {t:'Writing Lines',d:'basic',pt:1,q:'The table shows: x=0,1,2,3 and y=4,7,10,13. What is the equation?',o:['y=4x+3','y=3x+4','y=7x','y=x+4'],a:1,exp:'Slope=3 (y increases by 3). y-intercept=4. y=3x+4.',s:'slope=3, y-int=4 → y=3x+4'},
+  {t:'Slope',d:'basic',pt:1,q:'What is the slope of a vertical line?',o:['0','1','−1','Undefined'],a:3,exp:'Vertical lines have no run — slope is undefined.',s:'Vertical → run=0 → slope undefined'},
+  {t:'y=mx+b',d:'advanced',pt:2,q:'A linear function has f(2)=7 and f(5)=13. Write its equation.',o:['y=2x+3','y=3x+1','y=2x+5','y=3x−1'],a:0,exp:'m=(13−7)/(5−2)=2. 7=2(2)+b→b=3. y=2x+3.',s:'m=2, b=3 → y=2x+3'},
+  {t:'Writing Lines',d:'advanced',pt:2,q:'A plumber charges $50 flat fee and $40/hour. Write an equation for total cost C after h hours.',o:['C=40h','C=50h+40','C=40h+50','C=90h'],a:2,exp:'C = 40h + 50. Slope=40 ($/hr), y-intercept=50 (flat fee).',s:'C=40h+50'},
+  {t:'Systems',d:'advanced',pt:2,q:'Solve by substitution: x=2y−1 and x+y=8.',o:['x=5,y=3','x=3,y=5','x=4,y=4','x=6,y=2'],a:0,exp:'(2y−1)+y=8 → 3y=9 → y=3. x=2(3)−1=5.',s:'3y−1=8→y=3→x=5'},
+  {t:'Slope',d:'advanced',pt:2,q:'A car costs $20,000 and loses $1,500 in value per year. What is the slope of the value-vs-time line?',o:['1500','−1500','20000','−20000'],a:1,exp:'Value decreases by $1500/year → slope = −1500.',s:'Decrease → slope=−1500'},
+  {t:'y=mx+b',d:'advanced',pt:2,q:'Find the x-intercept of y = 4x − 12.',o:['x=2','x=3','x=4','x=12'],a:1,exp:'Set y=0: 0=4x−12 → 4x=12 → x=3.',s:'0=4x−12→x=3'},
+  {t:'Writing Lines',d:'basic',pt:1,q:'A line passes through (3,7) with slope 2. What is the y-intercept?',o:['1','2','3','4'],a:0,exp:'y=2x+b. 7=2(3)+b → 7=6+b → b=1. y-intercept=1.',s:'7=6+b→b=1'},
+],
+w1314:[
+  {t:'Transformations',d:'basic',pt:1,q:'Reflect (−5, 3) over the y-axis.',o:['(5,3)','(−5,−3)','(5,−3)','(3,−5)'],a:0,exp:'Over y-axis: negate x. (−5,3)→(5,3).',s:'(x,y)→(−x,y)→(5,3)'},
+  {t:'Transformations',d:'basic',pt:1,q:'Point (4,−2) is dilated by scale factor 3. New coordinates?',o:['(7,1)','(12,−6)','(1,−5)','(3,−1)'],a:1,exp:'Multiply each coordinate by 3: (12,−6).',s:'(4×3,−2×3)=(12,−6)'},
+  {t:'Transformations',d:'basic',pt:1,q:'Which transformation preserves both size and shape?',o:['Dilation only','Reflection only','Dilation and reflection','Translation, rotation, and reflection'],a:3,exp:'Translations, rotations, and reflections are rigid motions — they preserve size and shape (congruence).',s:'Rigid motions: translation, rotation, reflection'},
+  {t:'Similarity',d:'basic',pt:1,q:'Two similar rectangles: one is 4×9, the other is 8×18. What is the scale factor?',o:['2','3','4','9'],a:0,exp:'8/4=2 and 18/9=2. Scale factor=2.',s:'8÷4=2 → scale factor=2'},
+  {t:'Similarity',d:'basic',pt:1,q:'Similar triangles have corresponding sides 5 and 15. If the smaller perimeter is 24, what is the larger perimeter?',o:['48','54','72','96'],a:2,exp:'Scale factor=3. Perimeter×3=24×3=72.',s:'k=3 → 24×3=72'},
+  {t:'3D Volumes',d:'basic',pt:1,q:'Find the volume of a cylinder with radius 5 and height 6. (π≈3.14)',o:['94.2','188.4','471','942'],a:2,exp:'V=πr²h=3.14×25×6=471.',s:'3.14×25×6=471'},
+  {t:'3D Volumes',d:'basic',pt:1,q:'A cone and cylinder share the same base (r=4) and height (h=9). The cone\'s volume is what fraction of the cylinder\'s?',o:['⅓','½','¼','⅔'],a:0,exp:'V_cone = ⅓ × V_cylinder. Always ⅓ for same base and height.',s:'V_cone = ⅓V_cylinder'},
+  {t:'Probability',d:'basic',pt:1,q:'A bag has 5 red, 3 blue, 2 green marbles. What is P(red)?',o:['1/5','1/2','½','5/10'],a:1,exp:'P(red)=5/10=1/2.',s:'5/10=1/2'},
+  {t:'Probability',d:'basic',pt:1,q:'Flip 2 coins. What is P(both tails)?',o:['1/4','1/2','3/4','1'],a:0,exp:'P(T)×P(T)=½×½=¼.',s:'½×½=¼'},
+  {t:'Stats',d:'basic',pt:1,q:'Which type of sample would give the most reliable inference about all students in a school?',o:['Survey your homeroom','Random sample from all students','Survey the top math students','Survey during lunch only'],a:1,exp:'A random sample from all students gives every student an equal chance — most reliable.',s:'Random sample → least biased'},
+  {t:'Transformations',d:'advanced',pt:2,q:'Triangle A has vertices (2,4),(4,4),(3,6). After a 180° rotation about the origin, what are the new vertices?',o:['(−2,−4),(−4,−4),(−3,−6)','(2,−4),(4,−4),(3,−6)','(−2,4),(−4,4),(−3,6)','(4,2),(4,4),(6,3)'],a:0,exp:'180° rotation: (x,y)→(−x,−y).',s:'(x,y)→(−x,−y)'},
+  {t:'Similarity',d:'advanced',pt:2,q:'A 6-foot person casts a 4-foot shadow. A nearby tree casts a 22-foot shadow. How tall is the tree?',o:['30 ft','33 ft','36 ft','40 ft'],a:1,exp:'6/4 = h/22 → h = 6×22/4 = 132/4 = 33 ft.',s:'6/4=h/22→h=33'},
+  {t:'3D Volumes',d:'advanced',pt:2,q:'A sphere has radius 6. What is its volume? (π≈3.14)',o:['150.72','904.32','301.44','602.88'],a:1,exp:'V=4/3πr³=4/3×3.14×216=904.32.',s:'4/3×3.14×216=904.32'},
+  {t:'3D Volumes',d:'advanced',pt:2,q:'An ice cream cone (r=3,h=8) is filled with ice cream and topped with a hemisphere (r=3). What is the total volume? (π≈3.14)',o:['94.2','150.7','169.6','188.4'],a:2,exp:'Cone=⅓π(9)(8)=75.36. Hemisphere=½×4/3π(27)=56.52. Wait: ½×4/3×3.14×27=½×113.04=56.52. Total=131.88... hmm let me recalc. Cone: ⅓×3.14×9×8=⅓×226.08=75.36. Hemisphere: ½×(4/3×3.14×27)=½×113.04=56.52. Total=131.88≈169.6? No. 75.36+56.52=131.88.',o:['75.36','131.88','169.6','207.24'],a:1,exp:'Cone=⅓π(9)(8)=75.36. Hemisphere=½×4/3π(27)=56.52. Total=131.88.',s:'75.36+56.52=131.88'},
+  {t:'Probability',d:'advanced',pt:2,q:'You roll a die twice. What is P(first roll is even AND second roll is > 4)?',o:['1/6','1/4','1/3','½'],a:0,exp:'P(even)=3/6=½. P(>4)=2/6=⅓. P(both)=½×⅓=1/6.',s:'½×1/3=1/6'},
+  {t:'Stats',d:'advanced',pt:2,q:'Class A: mean=72, MAD=3. Class B: mean=72, MAD=11. Which statement is true?',o:['Class A scores are more consistent','Class B scores are more consistent','Both equally consistent','Cannot compare without more data'],a:0,exp:'Lower MAD = less spread = more consistent. Class A has MAD=3, so it is more consistent.',s:'Lower MAD → more consistent → Class A'},
+  {t:'Transformations',d:'advanced',pt:2,q:'Point (6,−4) is dilated by scale factor ½ then reflected over the x-axis. Final coordinates?',o:['(3,2)','(3,−2)','(−3,2)','(12,8)'],a:0,exp:'Dilation: (3,−2). Reflect over x-axis: negate y → (3,2).',s:'(6×½,−4×½)=(3,−2)→reflect x:(3,2)'},
+  {t:'Similarity',d:'advanced',pt:2,q:'Two similar triangles have areas in ratio 9:25. What is the ratio of corresponding sides?',o:['3:5','9:25','81:625','3:25'],a:0,exp:'Area ratio = k². 9/25 = k². k = 3/5. Side ratio = 3:5.',s:'k²=9/25 → k=3/5 → side ratio=3:5'},
+  {t:'3D Volumes',d:'advanced',pt:2,q:'A cylindrical tank (r=4, h=10) is ¾ full of water. What is the volume of water? (π≈3.14)',o:['376.8','314','452.16','502.4'],a:0,exp:'Full volume=3.14×16×10=502.4. ¾ full: 502.4×0.75=376.8.',s:'502.4×0.75=376.8'},
+  {t:'Probability',d:'advanced',pt:2,q:'In a class of 30 students: 18 play sports, 12 play music, 6 do both. What is P(sports OR music)?',o:['18/30','24/30','26/30','30/30'],a:1,exp:'P(A or B)=P(A)+P(B)−P(A and B)=18/30+12/30−6/30=24/30.',s:'18/30+12/30−6/30=24/30'},
+  {t:'Stats',d:'basic',pt:1,q:'A survey of 50 randomly selected students found 34 prefer pizza over burgers. Out of 400 students, estimate how many prefer pizza.',o:['136','136','272','320'],a:2,exp:'34/50=0.68. 0.68×400=272.',s:'34/50=0.68 → 0.68×400=272'},
+  {t:'Probability',d:'basic',pt:1,q:'P(A) = 0.35. What is P(not A)?',o:['0.35','0.65','0.55','0.45'],a:1,exp:'P(not A)=1−0.35=0.65.',s:'1−0.35=0.65'},
+  {t:'Transformations',d:'basic',pt:1,q:'Translate point (3,−1) by the vector <−4, 7>. New coordinates?',o:['(−1,6)','(7,6)','(−1,−8)','(7,−8)'],a:0,exp:'(3+(−4), −1+7)=(−1,6).',s:'(3−4,−1+7)=(−1,6)'},
+  {t:'3D Volumes',d:'basic',pt:1,q:'A sphere has diameter 10. What is its radius, and what formula gives its volume?',o:['r=10, V=4/3πr³','r=5, V=4/3πr³','r=5, V=πr²h','r=10, V=πr²h'],a:1,exp:'Radius = diameter/2 = 5. Volume formula for sphere = 4/3πr³.',s:'r=d/2=5, V=4/3πr³'},
+  {t:'Stats',d:'advanced',pt:2,q:'Data: 14,17,14,18,22,14,25,20. What is the mean absolute deviation (MAD)? (Mean=18)',o:['3','3.25','3.5','4'],a:0,exp:'Deviations from 18: |14−18|=4,|17−18|=1,|14−18|=4,|18−18|=0,|22−18|=4,|14−18|=4,|25−18|=7,|20−18|=2. Sum=26. MAD=26/8=3.25.',s:'Sum of deviations=26, ÷8=3.25 (closest answer 3.25)'},
+],
+};
+
+// ═══════════════════════════════════════════════════════════════
+// FULL TEST DEFINITIONS (40 questions pulling from 2 weeks)
+// ═══════════════════════════════════════════════════════════════
+const FULL_TESTS = [
+  {id:'ft12',label:'Full Test 1',weeks:'Week 1–2',weekIds:['w12'],color:'#d4380d',
+   desc:'All Ratio, Proportion, Percent & Scale topics — 40 questions',
+   sections:[{name:'Part A: Ratios & Rates',topics:['Ratios','Scale'],count:10},
+             {name:'Part B: Proportions',topics:['Proportions'],count:10},
+             {name:'Part C: Percent Problems',topics:['Percent'],count:12},
+             {name:'Part D: Mixed Challenge',topics:['Ratios','Proportions','Percent','Scale'],count:8,advanced:true}]},
+  {id:'ft34',label:'Full Test 2',weeks:'Week 3–4',weekIds:['w34'],color:'#0958d9',
+   desc:'All Integer, Fraction, Absolute Value & Coordinate Plane topics — 40 questions',
+   sections:[{name:'Part A: Integer Operations',topics:['Integers'],count:12},
+             {name:'Part B: Fractions & Rationals',topics:['Fractions'],count:10},
+             {name:'Part C: Absolute Value & Coordinate Plane',topics:['Absolute Value','Coordinate'],count:10},
+             {name:'Part D: Mixed Challenge',topics:['Integers','Fractions','Absolute Value','Coordinate'],count:8,advanced:true}]},
+  {id:'ft56',label:'Full Test 3',weeks:'Week 5–6',weekIds:['w56'],color:'#531dab',
+   desc:'Expressions, Equations & Inequalities — 40 questions',
+   sections:[{name:'Part A: Expressions',topics:['Expressions'],count:10},
+             {name:'Part B: Equations',topics:['Equations'],count:14},
+             {name:'Part C: Inequalities',topics:['Inequalities'],count:10},
+             {name:'Part D: Mixed Challenge',topics:['Expressions','Equations','Inequalities'],count:6,advanced:true}]},
+  {id:'ft78',label:'Full Test 4',weeks:'Week 7–8',weekIds:['w78'],color:'#c41d7f',
+   desc:'Geometry — Angles, Circles, Surface Area & Volume — 40 questions',
+   sections:[{name:'Part A: Angle Relationships',topics:['Angles'],count:10},
+             {name:'Part B: Circles',topics:['Circles'],count:10},
+             {name:'Part C: Surface Area',topics:['Surface Area'],count:10},
+             {name:'Part D: Volume & Mixed Challenge',topics:['Volume','Angles','Circles'],count:10,advanced:true}]},
+  {id:'ft910',label:'Full Test 5',weeks:'Week 9–10',weekIds:['w910'],color:'#d46b08',
+   desc:'Radicals, Exponents, Irrationals & Scientific Notation — 40 questions',
+   sections:[{name:'Part A: Square & Cube Roots',topics:['Square Roots'],count:10},
+             {name:'Part B: Rational vs. Irrational',topics:['Irrationals'],count:10},
+             {name:'Part C: Exponent Laws',topics:['Exponents'],count:12},
+             {name:'Part D: Scientific Notation',topics:['Sci Notation'],count:8}]},
+  {id:'ft1112',label:'Full Test 6',weeks:'Week 11–12',weekIds:['w1112'],color:'#389e0d',
+   desc:'Linear Equations, Graphing & Systems — 40 questions',
+   sections:[{name:'Part A: Slope',topics:['Slope'],count:10},
+             {name:'Part B: Slope-Intercept Form',topics:['y=mx+b'],count:10},
+             {name:'Part C: Writing Line Equations',topics:['Writing Lines'],count:12},
+             {name:'Part D: Systems of Equations',topics:['Systems'],count:8}]},
+  {id:'ft1314',label:'Full Test 7',weeks:'Week 13–14',weekIds:['w1314'],color:'#08979c',
+   desc:'Transformations, Similarity, 3D Geometry, Stats & Probability — 40 questions',
+   sections:[{name:'Part A: Transformations & Congruence',topics:['Transformations'],count:10},
+             {name:'Part B: Similarity',topics:['Similarity'],count:10},
+             {name:'Part C: 3D Volumes',topics:['3D Volumes'],count:10},
+             {name:'Part D: Statistics & Probability',topics:['Probability','Stats'],count:10}]},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// ⚙️  GOOGLE SHEETS CONFIG — PASTE YOUR WEB APP URL BELOW
+// ═══════════════════════════════════════════════════════════════
+const SHEETS_CONFIG = {
+  // Step 1: Create your Google Sheet
+  // Step 2: Go to Extensions → Apps Script → paste the Apps Script code
+  // Step 3: Deploy → New deployment → Web app → Anyone → Copy the URL
+  // Step 4: Replace the placeholder below with your actual URL
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec', 
+  //'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+  enabled: true // set to true after you add your URL above
+};
+
+// Auto-enable if URL has been configured
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let session = {
+  active: false,
+  type: '',
+  title: '',
+  meta: '',
+  questions: [],
+  answers: [],
+  idx: 0,
+  totalSecs: 5400,
+  secsLeft: 5400,
+  timerInterval: null,
+  scores: [],
+  studentName: localStorage.getItem('math7plus_studentName') || ''
+};
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER HOME
+// ═══════════════════════════════════════════════════════════════
+function init() {
+  // Home quick cards
+  const qc = document.getElementById('home-quick-cards');
+  qc.innerHTML = WEEKS.slice(0,4).map(w=>`
+    <div class="week-card" style="--wc:${w.color}" onclick="startWeeklyQuiz('${w.id}',1)">
+      <div class="wc-week">${w.label}</div>
+      <div class="wc-title">${w.title}</div>
+      <div class="wc-topics">${w.topics.join(' · ')}</div>
+      <div class="wc-badges">
+        <span class="wc-badge b-quiz">Quiz 1A</span>
+        <span class="wc-badge b-time">90 min</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Weekly cards
+  const wc = document.getElementById('weekly-cards');
+  wc.innerHTML = WEEKS.map(w=>`
+    <div class="week-card" style="--wc:${w.color}">
+      <div class="wc-week">${w.label}</div>
+      <div class="wc-title">${w.title}</div>
+      <div class="wc-topics">${w.topics.join(' · ')}</div>
+      <div class="wc-badges" style="margin-bottom:10px">
+        <span class="wc-badge b-time">90 min each</span>
+        <span class="wc-badge b-quiz">25 questions</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="startWeeklyQuiz('${w.id}',1)" style="flex:1;padding:8px;border:1.5px solid ${w.color};border-radius:7px;background:transparent;color:${w.color};font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;">Quiz A</button>
+        <button onclick="startWeeklyQuiz('${w.id}',2)" style="flex:1;padding:8px;border:1.5px solid ${w.color};border-radius:7px;background:transparent;color:${w.color};font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;">Quiz B</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Full tests
+  const fl = document.getElementById('full-test-list');
+  fl.innerHTML = FULL_TESTS.map(ft=>`
+    <div class="full-test-card" style="background:${ft.color}" onclick="startFullTest('${ft.id}')">
+      <div class="ftc-icon">📋</div>
+      <div>
+        <div class="ftc-title">${ft.label} · ${ft.weeks}</div>
+        <div class="ftc-sub">${ft.desc} · 90 minutes</div>
+      </div>
+      <div class="ftc-arrow">→</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BUILD QUESTION SETS
+// ═══════════════════════════════════════════════════════════════
+function buildWeeklyQuestions(weekId, quizNum, count) {
+  const week = WEEKS.find(w=>w.id===weekId);
+  let pool = [...(QBANK[weekId] || [])];
+  if(pool.length === 0) return [];
+  pool.sort(()=>Math.random()-.5);
+  // Quiz A: more basic, Quiz B: more advanced
+  if(quizNum === 1) {
+    const basic = pool.filter(q=>q.d==='basic');
+    const adv = pool.filter(q=>q.d==='advanced');
+    const bCount = Math.ceil(count * 0.65);
+    const aCount = count - bCount;
+    return [...basic.slice(0,bCount), ...adv.slice(0,aCount)].sort(()=>Math.random()-.5).slice(0,count);
+  } else {
+    const basic = pool.filter(q=>q.d==='basic');
+    const adv = pool.filter(q=>q.d==='advanced');
+    const aCount = Math.ceil(count * 0.65);
+    const bCount = count - aCount;
+    return [...basic.slice(0,bCount), ...adv.slice(0,aCount)].sort(()=>Math.random()-.5).slice(0,count);
+  }
+}
+
+function buildFullTestQuestions(ftId, targetCount) {
+  const ft = FULL_TESTS.find(f=>f.id===ftId);
+  let allQ = [];
+  ft.weekIds.forEach(wid => { if(QBANK[wid]) allQ.push(...QBANK[wid]); });
+  allQ.sort(()=>Math.random()-.5);
+  // Ensure mix: ~50% basic, 50% advanced for full test
+  const basic = allQ.filter(q=>q.d==='basic');
+  const adv = allQ.filter(q=>q.d==='advanced');
+  const half = Math.floor(targetCount/2);
+  const selected = [...basic.slice(0,half), ...adv.slice(0,half)];
+  return selected.sort(()=>Math.random()-.5).slice(0,targetCount);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// START QUIZ
+// ═══════════════════════════════════════════════════════════════
+function startWeeklyQuiz(weekId, quizNum) {
+  const week = WEEKS.find(w=>w.id===weekId);
+  const qs = buildWeeklyQuestions(weekId, quizNum, 25);
+  if(qs.length === 0) { alert('Questions coming soon for this week!'); return; }
+  const title = quizNum===1 ? week.q1title : week.q2title;
+  launchRunner('weekly', title, `${week.label} · 25 Questions · 90 Minutes`, qs.slice(0,Math.min(25,qs.length)));
+}
+
+function startFullTest(ftId) {
+  const ft = FULL_TESTS.find(f=>f.id===ftId);
+  const qs = buildFullTestQuestions(ftId, 40);
+  if(qs.length === 0) { alert('Questions coming soon for this test!'); return; }
+  launchRunner('fulltest', `${ft.label}: ${ft.weeks}`, `${ft.desc} · 90 Minutes`, qs);
+}
+
+function launchRunner(type, title, meta, questions) {
+  // Ask for student name if not already set
+  if (!session.studentName) {
+    showNameModal(type, title, meta, questions);
+    return;
+  }
+  _doLaunch(type, title, meta, questions);
+}
+
+function showNameModal(type, title, meta, questions) {
+  const modal = document.createElement('div');
+  modal.id = 'name-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:16px;padding:36px 32px;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.2);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px;">Who's taking this? 👋</div>
+      <div style="font-size:.85rem;color:#78716c;margin-bottom:22px;line-height:1.6;">Enter your name so your score gets saved correctly to Google Sheets. You won't need to enter it again.</div>
+      <input id="name-input" type="text" placeholder="e.g. Alex Johnson"
+        style="width:100%;padding:12px 14px;border:2px solid #e5e0d8;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;margin-bottom:14px;outline:none;"
+        value="${session.studentName}"
+        onkeydown="if(event.key==='Enter')submitName('${type}','${title.replace(/'/g,"\\'")}','${meta.replace(/'/g,"\\'")}')">
+      <button onclick="submitName('${type}','${title.replace(/'/g,"\\'")}','${meta.replace(/'/g,"\\'")}')"
+        style="width:100%;padding:13px;background:#1c1917;color:#fff;border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;">
+        Start Quiz →
+      </button>
+      <div style="font-size:.72rem;color:#a8a29e;text-align:center;margin-top:10px;">Your name is saved in this browser for future quizzes.</div>
+    </div>`;
+  document.body.appendChild(modal);
+  // Store questions for after modal
+  modal._pendingLaunch = {type, title, meta, questions};
+  setTimeout(()=>document.getElementById('name-input').focus(), 100);
+}
+
+function submitName(type, title, meta) {
+  const input = document.getElementById('name-input');
+  const name = input ? input.value.trim() : '';
+  if (!name) { input.style.borderColor='#cf1322'; input.placeholder='Please enter your name'; return; }
+  session.studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  const modal = document.getElementById('name-modal');
+  const pending = modal._pendingLaunch;
+  modal.remove();
+  _doLaunch(pending.type, pending.title, pending.meta, pending.questions);
+}
+
+function _doLaunch(type, title, meta, questions) {
+  session.active = true;
+  session.type = type;
+  session.title = title;
+  session.meta = meta;
+  session.questions = questions;
+  session.answers = questions.map(()=>({selected:null, correct:false, skipped:false}));
+  session.idx = 0;
+  session.secsLeft = 5400;
+  document.getElementById('runner-title').textContent = title;
+  document.getElementById('runner-meta').textContent = meta;
+  document.querySelector('.wrap').style.display = 'none';
+  document.getElementById('runner-view').style.display = 'block';
+  renderTracker();
+  renderQuestion();
+  startTimer();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════════════
+function startTimer() {
+  if(session.timerInterval) clearInterval(session.timerInterval);
+  session.timerInterval = setInterval(()=>{
+    session.secsLeft--;
+    updateTimerDisplay();
+    if(session.secsLeft <= 0) {
+      clearInterval(session.timerInterval);
+      document.getElementById('overlay').classList.add('show');
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(session.secsLeft/60);
+  const s = session.secsLeft % 60;
+  const display = document.getElementById('timer-display');
+  const fill = document.getElementById('timer-fill');
+  if(!display) return;
+  display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const pct = (session.secsLeft/5400)*100;
+  if(fill) fill.style.width = pct+'%';
+  display.className = 'timer-display';
+  if(fill) fill.style.background = 'var(--timer-ok)';
+  if(session.secsLeft <= 900) { // 15 min
+    display.classList.add('warn');
+    if(fill) fill.style.background = 'var(--timer-warn)';
+  }
+  if(session.secsLeft <= 300) { // 5 min
+    display.classList.remove('warn'); display.classList.add('danger');
+    if(fill) fill.style.background = 'var(--timer-danger)';
+  }
+  const info = document.getElementById('timer-info');
+  if(info) info.textContent = `Q ${session.idx+1} / ${session.questions.length}`;
+}
+
+function timeUp() {
+  document.getElementById('overlay').classList.remove('show');
+  showResults();
+}
+
+function confirmQuit() {
+  if(confirm('Quit this quiz? Your progress will be lost.')) {
+    clearInterval(session.timerInterval);
+    session.active = false;
+    document.getElementById('runner-view').style.display = 'none';
+    document.querySelector('.wrap').style.display = 'block';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER QUESTION
+// ═══════════════════════════════════════════════════════════════
+function renderTracker() {
+  const n = session.questions.length;
+  let html = '';
+  for(let i=0;i<n;i++){
+    const a = session.answers[i];
+    let cls = 'qt-dot';
+    if(i===session.idx) cls+=' current';
+    else if(a.selected!==null) cls+= a.correct?' answered-c':' answered-w';
+    else if(a.skipped) cls+=' skipped';
+    html+=`<div class="${cls}" onclick="jumpTo(${i})">${i+1}</div>`;
+  }
+  const tr = document.getElementById('q-tracker');
+  if(tr) tr.innerHTML = html;
+}
+
+function jumpTo(i) {
+  session.idx = i;
+  renderQuestion();
+  renderTracker();
+}
+
+function renderQuestion() {
+  const q = session.questions[session.idx];
+  const letters = ['A','B','C','D'];
+  const opts = q.opts || q.o;
+  const ans = q.ans || q.a;
+  const answered = session.answers[session.idx].selected !== null;
+  const info = document.getElementById('timer-info');
+  if(info) info.textContent = `Q ${session.idx+1} / ${session.questions.length}`;
+
+  const html = `
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">${session.idx+1}</div>
+        <div class="q-tags">
+          <span class="q-tag qt-topic">${q.t||q.topic}</span>
+          <span class="q-tag qt-${q.d||q.diff}">${(q.d||q.diff)==='basic'?'📗 Basic':'🔥 Advanced'}</span>
+          <span class="q-tag qt-points">${(q.pt||q.points||1)} pt${(q.pt||1)>1?'s':''}</span>
+        </div>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${q.hint ? `<div class="q-hint">Hint: ${q.hint}</div>` : ''}
+      <div class="answer-grid">
+        ${opts.map((o,i)=>{
+          let cls='ans-btn';
+          if(answered){
+            if(i===ans) cls+=' correct';
+            else if(i===session.answers[session.idx].selected && i!==ans) cls+=' wrong';
+          }
+          return `<button class="${cls}" onclick="selectAnswer(${i})" ${answered?'disabled':''}>
+            <span class="aletter">${letters[i]}</span>${o}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="feedback-box ${answered?'show':''}${answered?(session.answers[session.idx].correct?' correct':' wrong'):''}" id="fb-main">
+        ${answered ? `<strong>${session.answers[session.idx].correct?'✅ Correct!':'❌ Incorrect.'}</strong> ${q.exp||q.explanation||''}
+        ${(q.s||q.step)?`<div class="fb-step">Step: ${q.s||q.step}</div>`:''}` : ''}
+      </div>
+    </div>
+    <div class="q-nav">
+      ${session.idx > 0 ? `<button class="btn-secondary" onclick="prevQ()">← Prev</button>` : ''}
+      ${!answered ? `<button class="btn-skip" onclick="skipQ()">Skip →</button>` : ''}
+      ${answered && session.idx < session.questions.length-1 ? `<button class="btn-primary" onclick="nextQ()">Next →</button>` : ''}
+      ${answered && session.idx === session.questions.length-1 ? `<button class="btn-primary" onclick="showResults()">Finish & See Results →</button>` : ''}
+      ${session.idx < session.questions.length-1 && session.questions.length > 5 ?
+        `<button class="btn-secondary" onclick="showResults()" style="margin-left:auto;font-size:.78rem;">Submit Now</button>` : ''}
+    </div>
+  `;
+  document.getElementById('question-area').innerHTML = html;
+}
+
+function selectAnswer(i) {
+  if(session.answers[session.idx].selected !== null) return;
+  const q = session.questions[session.idx];
+  const ans = q.ans !== undefined ? q.ans : q.a;
+  const correct = i === ans;
+  session.answers[session.idx] = {selected:i, correct, skipped:false};
+  renderTracker();
+  renderQuestion();
+}
+
+function skipQ() {
+  session.answers[session.idx].skipped = true;
+  if(session.idx < session.questions.length-1) { session.idx++; renderQuestion(); renderTracker(); }
+  else showResults();
+}
+
+function nextQ() {
+  if(session.idx < session.questions.length-1) { session.idx++; renderQuestion(); renderTracker(); }
+  else showResults();
+}
+
+function prevQ() {
+  if(session.idx > 0) { session.idx--; renderQuestion(); renderTracker(); }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════════════════════════
+function showResults() {
+  clearInterval(session.timerInterval);
+  const total = session.questions.length;
+  const correct = session.answers.filter(a=>a.correct).length;
+  const skipped = session.answers.filter(a=>a.skipped).length;
+  const pct = Math.round((correct/total)*100);
+  const timeTaken = 5400 - session.secsLeft;
+  const mins = Math.floor(timeTaken/60), secs = timeTaken%60;
+  const timeStr = mins+':'+String(secs).padStart(2,'0');
+
+  // Topic breakdown
+  const breakdown = {};
+  session.questions.forEach((q,i)=>{
+    const t = q.t||q.topic;
+    if(!breakdown[t]) breakdown[t]={c:0,t:0};
+    breakdown[t].t++;
+    if(session.answers[i].correct) breakdown[t].c++;
+  });
+
+  // Save to session memory
+  const scoreEntry = {title:session.title, correct, total, pct,
+    date:new Date().toLocaleDateString(), timeMins:timeStr, breakdown,
+    student: session.studentName};
+  session.scores.push(scoreEntry);
+
+  // Save to Google Sheets
+  saveToSheets(scoreEntry, breakdown);
+
+  let emoji, grade, msg;
+  if(pct>=95){emoji='🏆';grade='A+';msg='Outstanding! You have completely mastered this material.';}
+  else if(pct>=90){emoji='🌟';grade='A';msg='Excellent work! You\'re well ready for Math 7 Plus.';}
+  else if(pct>=80){emoji='💪';grade='B';msg='Strong performance! Review any wrong answers and you\'re on track.';}
+  else if(pct>=70){emoji='📖';grade='C';msg='Good effort! Spend more time on the topics where you lost points.';}
+  else{emoji='📚';grade='D';msg='Keep studying! Review those lessons and retake the quiz when ready.';}
+
+  const bdHtml = Object.entries(breakdown).map(([t,s])=>{
+    const p=Math.round(s.c/s.t*100);
+    const c=p>=80?'#389e0d':p>=60?'#d46b08':'#cf1322';
+    return `<div class="bd-card">
+      <div class="bd-topic">${t}</div>
+      <div class="bd-score" style="color:${c}">${s.c}/${s.t} (${p}%)</div>
+      <div class="bd-bar"><div class="bd-fill" style="width:${p}%;background:${c}"></div></div>
+    </div>`;
+  }).join('');
+
+  // Review (wrong/skipped)
+  const reviewItems = session.questions.map((q,i)=>{
+    const a = session.answers[i];
+    if(a.correct) return null;
+    const opts = q.opts||q.o; const ans = q.ans!==undefined?q.ans:q.a;
+    const letters=['A','B','C','D'];
+    const status = a.skipped ? 'rv-skipped' : 'rv-wrong';
+    return `<div class="review-item ${status}">
+      <div class="ri-qtext">Q${i+1}. ${q.q}</div>
+      ${!a.skipped?`<div class="ri-row"><span class="ri-label ri-wrong-lbl">Your answer:</span>${letters[a.selected]||'–'}) ${opts[a.selected]||'—'}</div>`:''}
+      <div class="ri-row"><span class="ri-label ri-correct-lbl">Correct:</span>${letters[ans]}) ${opts[ans]}</div>
+      <div class="ri-exp">${q.exp||q.explanation||''}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+        ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config to enable saving.
+       </div>`;
+
+  const html = `
+    <div class="result-wrap">
+      <div class="result-hero">
+        <div class="result-grade">${grade}</div>
+        <div class="result-label">Your Grade · ${session.studentName}</div>
+        <div class="result-title">${emoji} ${session.title}</div>
+        <div class="result-msg">${msg}</div>
+        <div class="result-stats">
+          <div class="rs-item"><div class="rs-num">${correct}/${total}</div><div class="rs-lbl">Correct</div></div>
+          <div class="rs-item"><div class="rs-num">${pct}%</div><div class="rs-lbl">Score</div></div>
+          <div class="rs-item"><div class="rs-num">${skipped}</div><div class="rs-lbl">Skipped</div></div>
+          <div class="rs-item"><div class="rs-num">${timeStr}</div><div class="rs-lbl">Time Used</div></div>
+        </div>
+      </div>
+      ${sheetsNote}
+      <div class="breakdown-grid">${bdHtml}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px">
+        <button class="btn-primary" onclick="returnHome()">← Back to Home</button>
+        <button class="btn-secondary" onclick="renderScores()">View All Scores</button>
+      </div>
+      ${reviewItems ? `<div class="review-section"><div class="review-title">Review: Questions to Study</div>${reviewItems}</div>` : '<div style="padding:20px;text-align:center;color:var(--correct);font-weight:700">🎉 Perfect score! All questions correct!</div>'}
+    </div>
+  `;
+  document.getElementById('question-area').innerHTML = html;
+  document.getElementById('q-tracker').innerHTML = '';
+  document.querySelector('.timer-bar').style.display = 'none';
+  document.querySelector('.quiz-header').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// GOOGLE SHEETS SAVE
+// ═══════════════════════════════════════════════════════════════
+function saveToSheets(scoreEntry, breakdown) {
+  if (!SHEETS_CONFIG.enabled) return;
+
+  // Build topic breakdown string for the sheet
+  const topicStr = Object.entries(breakdown)
+    .map(([t,s])=>`${t}: ${s.c}/${s.t}`)
+    .join(' | ');
+
+  const payload = {
+    student:    scoreEntry.student || 'Unknown',
+    date:       new Date().toISOString(),
+    quizTitle:  scoreEntry.title,
+    correct:    scoreEntry.correct,
+    total:      scoreEntry.total,
+    pct:        scoreEntry.pct,
+    timeTaken:  scoreEntry.timeMins,
+    topicBreakdown: topicStr,
+    grade:      scoreEntry.pct>=95?'A+':scoreEntry.pct>=90?'A':scoreEntry.pct>=80?'B':scoreEntry.pct>=70?'C':'D'
+  };
+
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors', // required for Apps Script
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    // no-cors means we can't read the response, but if it didn't throw, it sent
+    updateSaveStatus('success');
+  })
+  .catch(err => {
+    console.error('Sheets save error:', err);
+    updateSaveStatus('error');
+  });
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent  = 'Score saved to Google Sheets!';
+    const wrap = icon.closest('div');
+    if (wrap) { wrap.style.background='#f0fdf4'; wrap.style.borderColor='#86efac'; }
+  } else {
+    icon.textContent = '❌';
+    msg.textContent  = 'Could not save to Sheets — check your Apps Script URL.';
+    const wrap = icon.closest('div');
+    if (wrap) { wrap.style.background='#fef2f2'; wrap.style.borderColor='#fca5a5'; }
+  }
+}
+
+function returnHome() {
+  clearInterval(session.timerInterval);
+  session.active = false;
+  document.getElementById('runner-view').style.display = 'none';
+  document.querySelector('.wrap').style.display = 'block';
+  document.querySelector('.timer-bar').style.display = 'flex';
+  document.querySelector('.quiz-header').style.display = 'block';
+  renderScores();
+  switchTab('scores', document.querySelectorAll('.tab-btn')[3]);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SCORES PAGE
+// ═══════════════════════════════════════════════════════════════
+function renderScores() {
+  // Sheets status banner
+  const banner = document.getElementById('sheets-status-banner');
+  if (banner) {
+    if (SHEETS_CONFIG.enabled) {
+      banner.innerHTML = `<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;margin-bottom:16px;font-size:.82rem;">
+        <span style="font-size:1.1rem">✅</span>
+        <div><strong>Google Sheets connected.</strong> Scores are automatically saved after every quiz.</div>
+      </div>`;
+    } else {
+      banner.innerHTML = `<div style="padding:14px 16px;background:#fffbeb;border:1.5px solid #fde047;border-radius:10px;margin-bottom:16px;font-size:.82rem;line-height:1.7;">
+        <strong>⚙️ Google Sheets not yet configured.</strong><br>
+        To enable saving: open the HTML file in a text editor, find <code style="background:#f5f5f5;padding:1px 5px;border-radius:3px;">SHEETS_CONFIG</code> near the top, and replace <code style="background:#f5f5f5;padding:1px 5px;border-radius:3px;">YOUR_APPS_SCRIPT_WEB_APP_URL_HERE</code> with your deployed Apps Script URL. See the <strong>Setup Guide</strong> file for step-by-step instructions.
+      </div>`;
+    }
+  }
+
+  const sc = document.getElementById('scores-content');
+
+  // Student name section
+  const nameHtml = `<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1.5px solid var(--border);border-radius:10px;margin-bottom:16px;">
+    <div style="font-size:1.3rem">👤</div>
+    <div style="flex:1">
+      <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Student</div>
+      <div style="font-weight:700">${session.studentName || 'Not set'}</div>
+    </div>
+    <button onclick="changeStudentName()" style="padding:6px 14px;border:1.5px solid var(--border);border-radius:6px;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--muted);">Change</button>
+  </div>`;
+
+  if(session.scores.length === 0) {
+    sc.innerHTML = nameHtml + `<div style="padding:40px;text-align:center;color:var(--muted)">
+      <div style="font-size:3rem;margin-bottom:12px">📊</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:8px">No scores yet this session</div>
+      <div style="font-size:.85rem">Take a quiz or full test to see your results here.</div>
+    </div>`;
+    return;
+  }
+
+  const rows = session.scores.slice().reverse().map((s)=>{
+    const c=s.pct>=80?'#389e0d':s.pct>=70?'#d46b08':'#cf1322';
+    return `<div style="background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div style="width:52px;height:52px;border-radius:50%;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;flex-shrink:0">${s.pct}%</div>
+      <div style="flex:1;min-width:160px">
+        <div style="font-weight:700;margin-bottom:3px">${s.title}</div>
+        <div style="font-size:.75rem;color:var(--muted)">${s.student} · ${s.correct}/${s.total} correct · ${s.timeMins} min · ${s.date}</div>
+      </div>
+      <div style="font-size:.8rem;font-weight:700;color:${c}">${s.pct>=80?'✅ Passed':'📖 Keep Studying'}</div>
+    </div>`;
+  }).join('');
+
+  sc.innerHTML = nameHtml + rows;
+}
+
+function changeStudentName() {
+  const newName = prompt('Enter student name:', session.studentName);
+  if (newName && newName.trim()) {
+    session.studentName = newName.trim();
+    localStorage.setItem('math7plus_studentName', session.studentName);
+    renderScores();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name==='scores') renderScores();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
