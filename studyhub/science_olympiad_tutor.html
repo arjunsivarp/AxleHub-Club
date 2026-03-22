@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Olympiad Div B — Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--border:#1e2d45;
+  --cb:#f59e0b;--cl:#22d3ee;--dd:#a78bfa;
+  --text:#e2e8f0;--muted:#64748b;--success:#34d399;--danger:#f87171;
+  --mono:'Space Mono',monospace;--sans:'Syne',sans-serif;--body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:13px;background:rgba(10,14,26,.95);backdrop-filter:blur(12px);}
+.logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ef4444,#a78bfa);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;color:#000;flex-shrink:0;}
+.header-text h1{font-family:var(--sans);font-size:16px;font-weight:800;color:#f8fafc;}
+.header-text p{font-size:9px;color:var(--muted);font-family:var(--mono);}
+.header-right{margin-left:auto;display:flex;gap:7px;align-items:center;}
+.hbtn{padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--mono);cursor:pointer;border:none;transition:all .2s;}
+.hbtn-cb{background:rgba(245,158,11,.15);color:var(--cb);border:1px solid rgba(245,158,11,.35);}
+.hbtn-cl{background:rgba(34,211,238,.15);color:var(--cl);border:1px solid rgba(34,211,238,.35);}
+.hbtn-dd{background:rgba(167,139,250,.15);color:var(--dd);border:1px solid rgba(167,139,250,.35);}
+.hbtn-scores{background:rgba(52,211,153,.15);color:var(--success);border:1px solid rgba(52,211,153,.35);}
+.hbtn:hover{filter:brightness(1.2);transform:translateY(-1px);}
+.layout{display:flex;height:calc(100vh - 62px);position:relative;z-index:1;}
+.sidebar{width:250px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:10px 0 20px;}
+.sb-section{padding:0 10px;margin-bottom:4px;}
+.sb-label{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.8px;color:var(--muted);padding:12px 4px 5px;text-transform:uppercase;}
+.sb-week{font-family:var(--sans);font-size:10px;font-weight:600;color:var(--muted);padding:7px 4px 3px;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;cursor:pointer;margin-bottom:2px;font-size:12px;color:#94a3b8;transition:all .15s;border:1px solid transparent;user-select:none;}
+.sb-item:hover{background:var(--surface2);color:var(--text);}
+.sb-item.active{background:var(--surface2);border-color:var(--border);color:var(--text);}
+.sb-item.active.cb{border-color:rgba(245,158,11,.4);color:var(--cb);}
+.sb-item.active.cl{border-color:rgba(34,211,238,.4);color:var(--cl);}
+.sb-item.active.dd{border-color:rgba(167,139,250,.4);color:var(--dd);}
+.sb-item.active.gs{border-color:rgba(52,211,153,.4);color:var(--success);}
+.sb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.d-cb{background:var(--cb);}.d-cl{background:var(--cl);}.d-dd{background:var(--dd);}.d-g{background:var(--muted);}.d-s{background:var(--success);}
+.sb-badge{margin-left:auto;font-size:8px;font-family:var(--mono);background:var(--border);color:var(--muted);padding:1px 6px;border-radius:7px;}
+.sb-divider{height:1px;background:var(--border);margin:8px 10px;}
+.main{flex:1;overflow-y:auto;padding:22px 26px 40px;}
+.panel{display:none;animation:fadeUp .2s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.bc{display:flex;align-items:center;gap:5px;font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:18px;}
+.bc span{color:var(--text);}
+.lh{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;}
+.lh-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.li-cb{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);}
+.li-cl{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);}
+.li-dd{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.3);}
+.li-gs{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);}
+.lh-info h2{font-family:var(--sans);font-size:20px;font-weight:800;color:#f8fafc;}
+.lh-info p{color:var(--muted);font-size:12px;margin-top:3px;}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:9px;font-family:var(--mono);margin-top:6px;}
+.t-cb{background:rgba(245,158,11,.12);color:var(--cb);}
+.t-cl{background:rgba(34,211,238,.12);color:var(--cl);}
+.t-dd{background:rgba(167,139,250,.12);color:var(--dd);}
+.t-g{background:rgba(100,116,139,.15);color:var(--muted);}
+.t-s{background:rgba(52,211,153,.12);color:var(--success);}
+.cgrid{display:grid;grid-template-columns:1fr 305px;gap:16px;}
+@media(max-width:1080px){.cgrid{grid-template-columns:1fr;}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:14px;}
+.card h3{font-family:var(--sans);font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:10px;}
+.card p,.card li{font-size:13px;line-height:1.72;color:#94a3b8;}
+.card ul,.card ol{padding-left:17px;}
+.card li{margin-bottom:2px;}
+.card li strong{color:var(--text);}
+.hbox{border-radius:8px;padding:11px 13px;margin:10px 0;font-size:12.5px;line-height:1.6;}
+.hb-cb{background:rgba(245,158,11,.07);border-left:3px solid var(--cb);color:#fcd34d;}
+.hb-cl{background:rgba(34,211,238,.07);border-left:3px solid var(--cl);color:#67e8f9;}
+.hb-dd{background:rgba(167,139,250,.07);border-left:3px solid var(--dd);color:#c4b5fd;}
+.hb-tip{background:rgba(52,211,153,.07);border-left:3px solid var(--success);color:#6ee7b7;}
+.cdemo{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:12px;font-family:var(--mono);font-size:11px;margin:10px 0;}
+.cdemo .cl{color:var(--muted);font-size:9px;letter-spacing:1px;margin-bottom:4px;}
+.cdemo .cv{color:var(--success);letter-spacing:2px;word-break:break-all;}
+.cdemo .ck{color:var(--cb);letter-spacing:2px;}
+.quiz-q{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:13px;}
+.q-text{font-size:13.5px;font-weight:600;color:#f8fafc;margin-bottom:11px;line-height:1.5;}
+.q-opts{display:flex;flex-direction:column;gap:6px;}
+.q-opt{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:7px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;transition:all .15s;font-size:12.5px;color:var(--text);}
+.q-opt:hover{border-color:rgba(255,255,255,.18);}
+.q-opt.correct{border-color:var(--success)!important;background:rgba(52,211,153,.07)!important;color:var(--success)!important;pointer-events:none;}
+.q-opt.wrong{border-color:var(--danger)!important;background:rgba(248,113,113,.07)!important;color:var(--danger)!important;pointer-events:none;}
+.q-opt.disabled{pointer-events:none;opacity:.6;}
+.q-ltr{width:21px;height:21px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;flex-shrink:0;}
+.q-fb{margin-top:9px;font-size:12px;padding:8px 12px;border-radius:7px;display:none;line-height:1.5;}
+.q-fb.show{display:block;}
+.qf-ok{background:rgba(52,211,153,.09);color:var(--success);border:1px solid rgba(52,211,153,.2);}
+.qf-no{background:rgba(248,113,113,.09);color:var(--danger);border:1px solid rgba(248,113,113,.2);}
+.tool{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;}
+.tool h3{font-family:var(--sans);font-size:12.5px;font-weight:700;color:#f8fafc;margin-bottom:12px;}
+.tin{width:100%;background:#0d1117;border:1px solid var(--border);border-radius:7px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:11.5px;outline:none;margin-bottom:8px;letter-spacing:.4px;}
+.tin:focus{border-color:rgba(255,255,255,.18);}
+.tsel{width:100%;background:#0d1117;border:1px solid var(--border);border-radius:7px;padding:7px 10px;color:var(--text);font-size:12px;outline:none;margin-bottom:8px;cursor:pointer;}
+.btn{padding:7px 15px;border-radius:7px;border:none;cursor:pointer;font-family:var(--sans);font-size:12px;font-weight:700;transition:all .15s;}
+.btn-cb{background:var(--cb);color:#000;}
+.btn-cl{background:var(--cl);color:#000;}
+.btn-dd{background:var(--dd);color:#000;}
+.btn-s{background:var(--success);color:#000;}
+.btn-g{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.tres{background:#0d1117;border:1px solid var(--border);border-radius:7px;padding:10px;font-family:var(--mono);font-size:10.5px;color:var(--success);min-height:42px;margin-top:8px;word-break:break-all;letter-spacing:.6px;line-height:1.7;white-space:pre-wrap;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.fcrd{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:11px;text-align:center;}
+.fcrd .fn{font-size:9px;color:var(--muted);font-family:var(--mono);margin-bottom:4px;}
+.fcrd .fe{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--cl);}
+.fc-wrap{perspective:1000px;cursor:pointer;margin-bottom:9px;}
+.fc{background:var(--surface);border:1px solid var(--border);border-radius:12px;min-height:140px;position:relative;transform-style:preserve-3d;transition:transform .45s;}
+.fc.flipped{transform:rotateY(180deg);}
+.fc-f,.fc-b{backface-visibility:hidden;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px;border-radius:12px;}
+.fc-b{transform:rotateY(180deg);background:var(--surface2);}
+.fc-lbl{font-size:9px;font-family:var(--mono);letter-spacing:1px;margin-bottom:8px;}
+.fc-txt{font-size:12.5px;font-weight:600;color:#f8fafc;line-height:1.5;text-align:center;}
+.fc-ans{font-size:11.5px;color:var(--success);line-height:1.6;text-align:center;}
+.fc-hint{font-size:9px;color:var(--muted);margin-top:6px;}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;}
+.fc-ctr{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:9px;}
+.mcell{background:#0d1117;border:1px solid var(--border);border-radius:7px;padding:8px;text-align:center;}
+.mcell .ml{font-family:var(--sans);font-size:15px;font-weight:800;color:var(--cb);}
+.mcell .mm{font-family:var(--mono);font-size:10px;color:var(--success);margin-top:2px;}
+.dash-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px;}
+@media(max-width:900px){.dash-cards{grid-template-columns:1fr;}}
+.dc{border-radius:13px;padding:18px;cursor:pointer;border:1px solid var(--border);background:var(--surface);transition:all .2s;position:relative;overflow:hidden;}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.dc-cb::before{background:var(--cb);}.dc-cl::before{background:var(--cl);}.dc-dd::before{background:var(--dd);}
+.dc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.12);}
+.dc-icon{font-size:24px;margin-bottom:9px;}
+.dc-title{font-family:var(--sans);font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:3px;}
+.dc-sub{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:12px;}
+.dc-pb{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:6px;}
+.dc-pf{height:100%;border-radius:2px;}
+.pf-cb{background:var(--cb);}.pf-cl{background:var(--cl);}.pf-dd{background:var(--dd);}
+.dc-meta{display:flex;justify-content:space-between;font-size:9px;font-family:var(--mono);}
+.wsched{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:18px;}
+.wsched h3{font-family:var(--sans);font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:12px;}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.wday{text-align:center;padding:8px 3px;border-radius:8px;border:1px solid var(--border);font-size:10px;}
+.wday .dn{color:var(--muted);font-family:var(--mono);font-size:7px;margin-bottom:2px;}
+.wday .dt{font-weight:600;font-size:9px;}
+.w-cb{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05);}.w-cb .dt{color:var(--cb);}
+.w-cl{border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.05);}.w-cl .dt{color:var(--cl);}
+.w-dd{border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.05);}.w-dd .dt{color:var(--dd);}
+.w-r{opacity:.45;}.w-r .dt{color:var(--muted);}
+.mnav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:11px;}
+.mnav-label{font-family:var(--mono);font-size:9px;color:var(--muted);width:100%;margin-bottom:3px;letter-spacing:1px;}
+.mnav-btn{padding:6px 13px;border-radius:7px;border:none;font-size:11px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:all .15s;}
+.mb-cb{background:rgba(245,158,11,.12);color:var(--cb);border:1px solid rgba(245,158,11,.3);}
+.mb-cl{background:rgba(34,211,238,.12);color:var(--cl);border:1px solid rgba(34,211,238,.3);}
+.mb-dd{background:rgba(167,139,250,.12);color:var(--dd);border:1px solid rgba(167,139,250,.3);}
+.mb-cb:hover,.mb-cl:hover,.mb-dd:hover{filter:brightness(1.2);transform:translateY(-1px);}
+/* ── SCORES PAGE ── */
+.scores-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:780px){.scores-grid{grid-template-columns:1fr;}}
+.score-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px;}
+.score-card h4{font-family:var(--sans);font-size:12px;font-weight:700;color:#f8fafc;margin-bottom:8px;}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:11.5px;}
+.score-row:last-child{border-bottom:none;}
+.score-pct{font-family:var(--mono);font-size:14px;font-weight:700;}
+.pct-a{color:var(--success);}.pct-b{color:var(--cl);}.pct-c{color:var(--cb);}.pct-d{color:var(--danger);}
+.time-pill{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:2px 8px;font-size:10px;font-family:var(--mono);color:var(--muted);}
+.page-time-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.page-time-row:last-child{border-bottom:none;}
+.page-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:0 10px;}
+.page-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cb),var(--dd));transition:width 1s ease;}
+/* ── AI PANEL ── */
+.ai-panel{position:fixed;right:18px;bottom:18px;width:330px;background:var(--surface);border:1px solid var(--border);border-radius:15px;z-index:100;display:none;flex-direction:column;max-height:440px;box-shadow:0 18px 50px rgba(0,0,0,.5);}
+.ai-panel.open{display:flex;}
+.ai-hdr{padding:11px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.ai-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--cb),var(--dd));display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.ai-hdr span{font-family:var(--sans);font-size:12px;font-weight:700;color:#f8fafc;}
+.ai-x{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;}
+.ai-msgs{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px;}
+.ai-m{max-width:90%;padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.5;}
+.ai-m.bot{background:var(--surface2);border:1px solid var(--border);color:var(--text);align-self:flex-start;}
+.ai-m.user{background:rgba(167,139,250,.13);border:1px solid rgba(167,139,250,.3);color:var(--dd);align-self:flex-end;}
+.ai-irow{padding:10px;border-top:1px solid var(--border);display:flex;gap:6px;}
+.ai-in{flex:1;background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--text);font-size:11.5px;outline:none;}
+.ai-in:focus{border-color:rgba(167,139,250,.4);}
+.ai-send{background:var(--dd);color:#000;border:none;border-radius:6px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);}
+.fab{position:fixed;right:20px;bottom:20px;z-index:99;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--cb),var(--dd));color:#000;font-size:18px;cursor:pointer;box-shadow:0 7px 22px rgba(167,139,250,.3);transition:transform .2s;display:flex;align-items:center;justify-content:center;}
+.fab:hover{transform:scale(1.1);}
+/* ── SHEETS STATUS ── */
+#sheets-setup-banner{margin-bottom:16px;}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SO</div>
+  <div class="header-text">
+    <h1>Science Olympiad Study Hub</h1>
+    <p>DIVISION B · MIDDLE SCHOOL · NC 2025-26</p>
+  </div>
+  <div class="header-right">
+    <button class="hbtn hbtn-cb" onclick="go('dash-cb')">🔐 Codebusters</button>
+    <button class="hbtn hbtn-cl" onclick="go('dash-cl')">⚡ Circuit Lab</button>
+    <button class="hbtn hbtn-dd" onclick="go('dash-dd')">🔬 Disease Det.</button>
+    <button class="hbtn hbtn-scores" onclick="go('scores')">📊 My Scores</button>
+  </div>
+</header>
+
+<div class="layout">
+<div class="sidebar">
+  <div class="sb-section">
+    <div class="sb-label">Main</div>
+    <div class="sb-item active" id="nav-home" onclick="go('home')"><div class="sb-dot d-g"></div>🏠 Dashboard</div>
+    <div class="sb-item" id="nav-scores" onclick="go('scores')"><div class="sb-dot d-s"></div>📊 My Scores & Progress</div>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-label">🔐 Codebusters</div>
+    <div class="sb-item" id="nav-dash-cb" onclick="go('dash-cb')"><div class="sb-dot d-cb"></div>📋 Overview</div>
+    <div class="sb-week">Week 1–2 · Foundations</div>
+    <div class="sb-item" id="nav-cb1" onclick="go('cb1')"><div class="sb-dot d-cb"></div>1. Cipher Types Intro</div>
+    <div class="sb-item" id="nav-cb2" onclick="go('cb2')"><div class="sb-dot d-cb"></div>2. Caesar & Atbash</div>
+    <div class="sb-item" id="nav-cb3" onclick="go('cb3')"><div class="sb-dot d-cb"></div>3. Morse Code</div>
+    <div class="sb-item" id="nav-cb4" onclick="go('cb4')"><div class="sb-dot d-cb"></div>4. Baconian Cipher</div>
+    <div class="sb-week">Week 3–4 · Intermediate</div>
+    <div class="sb-item" id="nav-cb5" onclick="go('cb5')"><div class="sb-dot d-cb"></div>5. Aristocrat + Freq Analysis<span class="sb-badge">W3</span></div>
+    <div class="sb-item" id="nav-cb6" onclick="go('cb6')"><div class="sb-dot d-cb"></div>6. Vigenère Cipher<span class="sb-badge">W4</span></div>
+    <div class="sb-week">Week 5–6 · Advanced</div>
+    <div class="sb-item" id="nav-cb7" onclick="go('cb7')"><div class="sb-dot d-cb"></div>7. Affine Cipher<span class="sb-badge">W5</span></div>
+    <div class="sb-item" id="nav-cb8" onclick="go('cb8')"><div class="sb-dot d-cb"></div>8. Hill Cipher<span class="sb-badge">W5</span></div>
+    <div class="sb-item" id="nav-cb9" onclick="go('cb9')"><div class="sb-dot d-cb"></div>9. Porta & K1/K2<span class="sb-badge">W6</span></div>
+    <div class="sb-item" id="nav-cbq" onclick="go('cbq')"><div class="sb-dot d-cb"></div>🎯 Practice Quiz</div>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-label">⚡ Circuit Lab</div>
+    <div class="sb-item" id="nav-dash-cl" onclick="go('dash-cl')"><div class="sb-dot d-cl"></div>📋 Overview</div>
+    <div class="sb-week">Week 1–2 · Basics</div>
+    <div class="sb-item" id="nav-cl1" onclick="go('cl1')"><div class="sb-dot d-cl"></div>1. Electricity Fundamentals</div>
+    <div class="sb-item" id="nav-cl2" onclick="go('cl2')"><div class="sb-dot d-cl"></div>2. Ohm's Law & Power</div>
+    <div class="sb-week">Week 3–4 · Circuits</div>
+    <div class="sb-item" id="nav-cl3" onclick="go('cl3')"><div class="sb-dot d-cl"></div>3. Series Circuits<span class="sb-badge">W3</span></div>
+    <div class="sb-item" id="nav-cl4" onclick="go('cl4')"><div class="sb-dot d-cl"></div>4. Parallel Circuits<span class="sb-badge">W3</span></div>
+    <div class="sb-item" id="nav-cl5" onclick="go('cl5')"><div class="sb-dot d-cl"></div>5. Capacitors & Components<span class="sb-badge">W4</span></div>
+    <div class="sb-week">Week 5–6 · Advanced</div>
+    <div class="sb-item" id="nav-cl6" onclick="go('cl6')"><div class="sb-dot d-cl"></div>6. Magnetism<span class="sb-badge">W5</span></div>
+    <div class="sb-item" id="nav-cl7" onclick="go('cl7')"><div class="sb-dot d-cl"></div>7. Multimeter Lab Skills<span class="sb-badge">W6</span></div>
+    <div class="sb-item" id="nav-clq" onclick="go('clq')"><div class="sb-dot d-cl"></div>🎯 Practice Quiz</div>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-label">🔬 Disease Detectives</div>
+    <div class="sb-item" id="nav-dash-dd" onclick="go('dash-dd')"><div class="sb-dot d-dd"></div>📋 Overview</div>
+    <div class="sb-week">Week 1–2 · Foundations</div>
+    <div class="sb-item" id="nav-dd1" onclick="go('dd1')"><div class="sb-dot d-dd"></div>1. Epidemiology 101</div>
+    <div class="sb-item" id="nav-dd2" onclick="go('dd2')"><div class="sb-dot d-dd"></div>2. Vocab & Key Terms</div>
+    <div class="sb-item" id="nav-dd3" onclick="go('dd3')"><div class="sb-dot d-dd"></div>3. The Epi Triad</div>
+    <div class="sb-week">Week 3–4 · Calculations</div>
+    <div class="sb-item" id="nav-dd4" onclick="go('dd4')"><div class="sb-dot d-dd"></div>4. Rates & Attack Rate<span class="sb-badge">W3</span></div>
+    <div class="sb-item" id="nav-dd5" onclick="go('dd5')"><div class="sb-dot d-dd"></div>5. Relative Risk & Odds Ratio<span class="sb-badge">W3</span></div>
+    <div class="sb-week">Week 5–6 · Investigation</div>
+    <div class="sb-item" id="nav-dd6" onclick="go('dd6')"><div class="sb-dot d-dd"></div>6. Outbreak Investigation<span class="sb-badge">W5</span></div>
+    <div class="sb-item" id="nav-dd7" onclick="go('dd7')"><div class="sb-dot d-dd"></div>7. Transmission & Epi Curves<span class="sb-badge">W6</span></div>
+    <div class="sb-item" id="nav-ddq" onclick="go('ddq')"><div class="sb-dot d-dd"></div>🎯 Practice Quiz</div>
+  </div>
+</div>
+
+<div class="main" id="main-area">
+
+<!-- ══ HOME ══ -->
+<div id="home" class="panel active">
+  <div class="lh">
+    <div class="lh-icon" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(167,139,250,.15));border-color:rgba(255,255,255,.1)">🚀</div>
+    <div class="lh-info"><h2>Welcome, Science Olympiad Champion!</h2><p>Your complete study hub for NC Div B — track scores, monitor your time, and master all 3 events.</p><span class="tag t-g">NC DIVISION B · 2025-26</span></div>
+  </div>
+  <div class="dash-cards">
+    <div class="dc dc-cb" onclick="go('dash-cb')"><div class="dc-icon">🔐</div><div class="dc-title">Codebusters</div><div class="dc-sub">Cryptanalysis — 9 cipher types, frequency analysis, practice quiz</div><div class="dc-pb"><div class="dc-pf pf-cb" style="width:8%"></div></div><div class="dc-meta"><span style="color:var(--cb)">9 modules</span><span style="color:var(--muted)">Click →</span></div></div>
+    <div class="dc dc-cl" onclick="go('dash-cl')"><div class="dc-icon">⚡</div><div class="dc-title">Circuit Lab</div><div class="dc-sub">Electricity, magnetism, Ohm's Law, series/parallel, multimeter</div><div class="dc-pb"><div class="dc-pf pf-cl" style="width:8%"></div></div><div class="dc-meta"><span style="color:var(--cl)">7 modules</span><span style="color:var(--muted)">Click →</span></div></div>
+    <div class="dc dc-dd" onclick="go('dash-dd')"><div class="dc-icon">🔬</div><div class="dc-title">Disease Detectives</div><div class="dc-sub">Epidemiology, outbreak investigation, attack rates, epi curves</div><div class="dc-pb"><div class="dc-pf pf-dd" style="width:8%"></div></div><div class="dc-meta"><span style="color:var(--dd)">7 modules</span><span style="color:var(--muted)">Click →</span></div></div>
+  </div>
+  <div class="wsched"><h3>📅 Weekly Study Schedule</h3><div class="wgrid"><div class="wday w-cb"><div class="dn">MON</div><div class="dt">Codebusters Theory</div></div><div class="wday w-cb"><div class="dn">TUE</div><div class="dt">Cipher Practice</div></div><div class="wday w-cl"><div class="dn">WED</div><div class="dt">Circuit Lab Theory</div></div><div class="wday w-cl"><div class="dn">THU</div><div class="dt">Circuit Problems</div></div><div class="wday w-dd"><div class="dn">FRI</div><div class="dt">Disease Det. Theory</div></div><div class="wday w-dd"><div class="dn">SAT</div><div class="dt">Epi Case Studies</div></div><div class="wday w-r"><div class="dn">SUN</div><div class="dt">Review + Rest</div></div></div></div>
+  <div class="card" style="border-color:rgba(52,211,153,.2)">
+    <h3>📊 Scores & Tracking</h3>
+    <p>Every practice quiz you complete is <strong style="color:var(--success)">automatically saved</strong> to Google Sheets when configured. Page time is tracked too — see <strong style="color:var(--success)">My Scores</strong> to view your progress across all topics.</p>
+    <button class="btn btn-s" onclick="go('scores')" style="margin-top:10px">View My Scores & Progress →</button>
+  </div>
+</div>
+
+<!-- ══ SCORES PAGE ══ -->
+<div id="scores" class="panel">
+  <div class="lh"><div class="lh-icon li-gs">📊</div><div class="lh-info"><h2>My Scores & Progress</h2><p>Quiz results, page time, and study activity — all in one place.</p><span class="tag t-s">LIVE TRACKING</span></div></div>
+  <div id="sheets-status-banner"></div>
+  <div id="scores-content"></div>
+</div>
+
+<!-- ══ CODEBUSTERS PANELS ══ -->
+<div id="dash-cb" class="panel">
+  <div class="bc">🏠 / <span>🔐 Codebusters</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🔐</div><div class="lh-info"><h2>Codebusters — All Modules</h2><p>Click any module to start learning. Follow Week 1→6 order for best results.</p><span class="tag t-cb">9 MODULES + QUIZ</span></div></div>
+  <div class="mnav">
+    <div class="mnav-label">WEEK 1–2 · FOUNDATIONS</div>
+    <button class="mnav-btn mb-cb" onclick="go('cb1')">1. Cipher Types Intro</button>
+    <button class="mnav-btn mb-cb" onclick="go('cb2')">2. Caesar & Atbash</button>
+    <button class="mnav-btn mb-cb" onclick="go('cb3')">3. Morse Code</button>
+    <button class="mnav-btn mb-cb" onclick="go('cb4')">4. Baconian Cipher</button>
+    <div class="mnav-label" style="margin-top:7px">WEEK 3–4 · INTERMEDIATE</div>
+    <button class="mnav-btn mb-cb" onclick="go('cb5')">5. Aristocrat + Frequency Analysis</button>
+    <button class="mnav-btn mb-cb" onclick="go('cb6')">6. Vigenère Cipher</button>
+    <div class="mnav-label" style="margin-top:7px">WEEK 5–6 · ADVANCED</div>
+    <button class="mnav-btn mb-cb" onclick="go('cb7')">7. Affine Cipher</button>
+    <button class="mnav-btn mb-cb" onclick="go('cb8')">8. Hill Cipher</button>
+    <button class="mnav-btn mb-cb" onclick="go('cb9')">9. Porta & K1/K2 Alphabets</button>
+    <div class="mnav-label" style="margin-top:7px">PRACTICE</div>
+    <button class="mnav-btn mb-cb" onclick="go('cbq')">🎯 Full Practice Quiz</button>
+  </div>
+  <div class="card"><h3>📌 Competition Format</h3><ul><li>Up to <strong>3 team members</strong> — divide and conquer</li><li><strong>Timed Aristocrat:</strong> bonus points if finished in first 10 minutes</li><li>Event provides: Morse table, letter frequencies, Porta table, Atbash table, Baconian mappings</li><li><strong>No outside resources</strong> — only up to 3 non-graphing calculators</li><li>Final Score = Exam Score + Timing Bonus + Special Bonus</li></ul></div>
+</div>
+
+<div id="cb1" class="panel">
+  <div class="bc">🔐 Codebusters / <span>1. Cipher Types Introduction</span></div>
+  <div class="lh"><div class="lh-icon li-cb">📚</div><div class="lh-info"><h2>Cipher Types Introduction</h2><p>Week 1 — Overview of all cipher families you must master</p><span class="tag t-cb">WEEK 1 · START HERE</span></div></div>
+  <div class="cgrid">
+    <div>
+      <div class="card"><h3>All Ciphers to Master</h3><ul>
+        <li><strong>Caesar</strong> — Shift every letter by a fixed amount</li><li><strong>Atbash</strong> — Mirror alphabet (A↔Z, B↔Y...)</li><li><strong>Morse Code</strong> — Dots and dashes</li><li><strong>Baconian</strong> — Each letter = 5 A/B characters</li><li><strong>Aristocrat</strong> — Monoalphabetic substitution, use frequency analysis</li><li><strong>Vigenère</strong> — Repeating keyword, polyalphabetic</li><li><strong>Affine</strong> — Math: E(x) = (ax+b) mod 26</li><li><strong>Hill</strong> — Matrix multiplication cipher</li><li><strong>Porta</strong> — Two-letter key, uses Porta table</li><li><strong>K1/K2 Alphabet</strong> — Keyword-scrambled substitution</li>
+      </ul></div>
+      <div class="card"><h3>🔑 English Letter Frequency</h3>
+        <div class="fbar-wrap" id="freq-chart" style="display:flex;gap:2px;align-items:flex-end;height:68px;margin-bottom:5px"></div>
+        <div id="freq-lbl" style="display:flex;gap:2px;"></div>
+        <div class="hbox hb-tip" style="margin-top:10px">💡 <strong>Top 8:</strong> E · T · A · O · I · N · S · H — "ETAOINSH"! Most-frequent ciphertext letter = almost always E.</div>
+      </div>
+      <div class="card"><h3>Quick Identification</h3><ul>
+        <li>Only dots/dashes → <strong>Morse</strong></li><li>Only A and B, groups of 5 → <strong>Baconian</strong></li><li>Word spacing preserved, wrong letters → <strong>Caesar / Atbash / Aristocrat</strong></li><li>No spaces, groups of 5 letters → <strong>Vigenère / Patristocrat</strong></li>
+      </ul></div>
+    </div>
+    <div>
+      <div class="tool"><h3>🔧 Caesar Cipher — Live Encoder</h3>
+        <input class="tin" id="c1-in" placeholder="Type text..." oninput="c1update()">
+        <input type="range" min="1" max="25" value="3" id="c1-shift" oninput="document.getElementById('c1sv').textContent=this.value;c1update()" style="width:100%;accent-color:var(--cb);margin-bottom:4px">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:8px">Shift: <span id="c1sv">3</span></div>
+        <div class="tres" id="c1-out">Encrypted text here...</div>
+      </div>
+      <div class="tool"><h3>📚 Flashcards — Cipher Recognition</h3>
+        <div class="fc-wrap" onclick="fcFlip('fc-main')">
+          <div class="fc" id="fc-main" style="min-height:130px">
+            <div class="fc-f"><div class="fc-lbl" style="color:var(--cb)">QUESTION</div><div class="fc-txt" id="fc-q">Loading...</div><div class="fc-hint">Click to reveal answer</div></div>
+            <div class="fc-b"><div class="fc-lbl" style="color:var(--success)">ANSWER</div><div class="fc-ans" id="fc-a">...</div></div>
+          </div>
+        </div>
+        <div class="fc-nav" style="margin-top:9px">
+          <button class="btn btn-g" style="font-size:10px;padding:5px 10px" onclick="fcPrev()">← Prev</button>
+          <div class="fc-ctr"><span id="fc-i">1</span>/<span id="fc-t">10</span></div>
+          <button class="btn btn-g" style="font-size:10px;padding:5px 10px" onclick="fcNext()">Next →</button>
+        </div>
+      </div>
+      <div class="tool"><h3>💡 All CB Modules</h3>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <button class="btn btn-cb" onclick="go('cb2')" style="width:100%;text-align:left;font-size:11px">→ Caesar & Atbash</button>
+          <button class="btn btn-cb" onclick="go('cb3')" style="width:100%;text-align:left;font-size:11px">→ Morse Code</button>
+          <button class="btn btn-cb" onclick="go('cb4')" style="width:100%;text-align:left;font-size:11px">→ Baconian Cipher</button>
+          <button class="btn btn-cb" onclick="go('cb5')" style="width:100%;text-align:left;font-size:11px">→ Aristocrat + Frequency Analysis</button>
+          <button class="btn btn-cb" onclick="go('cb6')" style="width:100%;text-align:left;font-size:11px">→ Vigenère Cipher</button>
+          <button class="btn btn-cb" onclick="go('cb7')" style="width:100%;text-align:left;font-size:11px">→ Affine Cipher</button>
+          <button class="btn btn-cb" onclick="go('cb8')" style="width:100%;text-align:left;font-size:11px">→ Hill Cipher</button>
+          <button class="btn btn-cb" onclick="go('cb9')" style="width:100%;text-align:left;font-size:11px">→ Porta & K1/K2</button>
+          <button class="btn btn-cb" onclick="go('cbq')" style="width:100%;text-align:left;font-size:11px">🎯 Practice Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cb2" class="panel">
+  <div class="bc">🔐 Codebusters / <span>2. Caesar & Atbash</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🔑</div><div class="lh-info"><h2>Caesar & Atbash Ciphers</h2><p>Week 1 — The two simplest substitution ciphers</p><span class="tag t-cb">WEEK 1</span></div></div>
+  <div class="cgrid">
+    <div>
+      <div class="card"><h3>Caesar Cipher</h3><p>Shifts every letter by a fixed number. With shift=3: A→D, B→E, X→A, Y→B, Z→C.</p>
+        <div class="cdemo"><div class="cl">PLAINTEXT (shift +3):</div><div class="cv">HELLO WORLD</div><div class="cl" style="margin-top:7px">ENCRYPTED:</div><div class="ck">KHOOR ZRUOG</div></div>
+        <div class="hbox hb-cb">⭐ Only 25 possible keys — brute force all shifts if stuck! ROT-13 (shift 13) is its own inverse.</div>
+      </div>
+      <div class="card"><h3>Atbash Cipher</h3><p>Reverses the alphabet: A↔Z, B↔Y, C↔X... It is its own inverse.</p>
+        <div class="cdemo"><div class="cl">PLAIN:  A B C D E F G H I J K L M</div><div class="ck">ATBASH: Z Y X W V U T S R Q P O N</div></div>
+        <div class="hbox hb-tip">💡 Formula: Atbash(x) = 25 - x (where A=0, Z=25)</div>
+      </div>
+      <div class="quiz-q"><div class="q-text">1. Caesar shift +7: What does "A" become?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','A(0)+7=7 → H')"><div class="q-ltr">A</div>H</div><div class="q-opt" onclick="chk(this,'wrong','A(0)+7=7 → H')"><div class="q-ltr">B</div>G</div><div class="q-opt" onclick="chk(this,'wrong','A(0)+7=7 → H')"><div class="q-ltr">C</div>I</div><div class="q-opt" onclick="chk(this,'wrong','A(0)+7=7 → H')"><div class="q-ltr">D</div>Z</div></div><div class="q-fb"></div></div>
+    </div>
+    <div>
+      <div class="tool"><h3>🔧 Caesar — All 25 Shifts</h3><input class="tin" id="cb2-in" placeholder="Enter ciphertext..." oninput="cb2bf()"><div class="tres" id="cb2-out" style="min-height:100px;font-size:10px;line-height:1.7">All 25 decryptions here...</div></div>
+      <div class="tool"><h3>🔧 Atbash Encoder/Decoder</h3><input class="tin" id="ab-in" placeholder="Enter text..." oninput="doAtbash()"><div class="tres" id="ab-out">Result here...</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="cb3" class="panel">
+  <div class="bc">🔐 Codebusters / <span>3. Morse Code</span></div>
+  <div class="lh"><div class="lh-icon li-cb">📡</div><div class="lh-info"><h2>Morse Code</h2><p>Week 1 — Dots, dashes, and the classic telegraphic code</p><span class="tag t-cb">WEEK 1</span></div></div>
+  <div class="cgrid">
+    <div><div class="card"><h3>Morse Code Reference Table</h3><div class="mgrid" id="morse-ref"></div><div class="hbox hb-cb" style="margin-top:12px">⭐ E = · and T = − (single characters — most common letters get shortest codes!)</div></div></div>
+    <div><div class="tool"><h3>🔧 Text ↔ Morse Translator</h3>
+      <input class="tin" id="m-in" placeholder="Type text → Morse..." oninput="doMorse()"><div class="tres" id="m-out">Morse output here...</div>
+      <div style="height:1px;background:var(--border);margin:10px 0"></div>
+      <input class="tin" id="m2-in" placeholder="Paste Morse (space=letters, /=words)..." oninput="decodeMorse()"><div class="tres" id="m2-out">Decoded text here...</div>
+    </div></div>
+  </div>
+</div>
+
+<div id="cb4" class="panel">
+  <div class="bc">🔐 Codebusters / <span>4. Baconian Cipher</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🔢</div><div class="lh-info"><h2>Baconian Cipher</h2><p>Week 1 — Binary encoding using A and B</p><span class="tag t-cb">WEEK 1</span></div></div>
+  <div class="card"><h3>How Baconian Works</h3>
+    <div class="cdemo"><div class="cl">A=AAAAA  B=AAAAB  C=AAABA  D=AAABB  E=AABAA</div><div class="cv" style="margin-top:4px">F=AABAB  G=AABBA  H=AABBB  I/J=ABAAA  K=ABAAB</div><div class="cv">L=ABABA  M=ABABB  N=ABBAA  O=ABBAB  P=ABBBA</div><div class="cv">Q=ABBBB  R=BAAAA  S=BAAAB  T=BAABA  U/V=BAABB</div><div class="cv">W=BABAA  X=BABAB  Y=BABBA  Z=BABBB</div></div>
+    <div class="hbox hb-cb">⭐ Groups of 5 always! I/J share a code, U/V share a code. Exam provides the table.</div>
+  </div>
+  <div class="tool"><h3>🔧 Baconian Encoder</h3>
+    <textarea class="tin" id="bac-in" placeholder="Type text (A-Z)..." oninput="doBaconian()" style="min-height:55px;resize:vertical;display:block;white-space:pre-wrap;font-family:var(--mono);font-size:11px"></textarea>
+    <div class="tres" id="bac-out" style="min-height:50px">Encoded output here...</div>
+  </div>
+</div>
+
+<div id="cb5" class="panel">
+  <div class="bc">🔐 Codebusters / <span>5. Aristocrat + Frequency Analysis</span></div>
+  <div class="lh"><div class="lh-icon li-cb">📊</div><div class="lh-info"><h2>Aristocrat — Frequency Analysis</h2><p>Week 3 — The timed bonus cipher! Master this for extra points.</p><span class="tag t-cb">WEEK 3 · HIGH PRIORITY</span></div></div>
+  <div class="card"><h3>Solving Strategy</h3>
+    <div class="hbox hb-cb">⭐ Step-by-step:<br>1. Count ciphertext letter frequencies<br>2. Most frequent → likely E (then T, A)<br>3. 1-letter words → A or I only<br>4. 2-letter words → OF, TO, IN, IS, IT, BE, HE, AT<br>5. 3-letter words → THE (#1), AND, FOR, ARE<br>6. Fill in guesses, look for new words<br>7. Common endings: -ING, -ION, -ED, -ER, -LY</div>
+  </div>
+  <div class="tool"><h3>🔧 Frequency Analyzer</h3>
+    <textarea class="tin" id="fa-in" rows="4" placeholder="Paste Aristocrat ciphertext here..." oninput="doFreqAnalysis()" style="resize:vertical;min-height:70px"></textarea>
+    <div class="tres" id="fa-out" style="min-height:100px">Analysis appears here...</div>
+  </div>
+  <div class="quiz-q" style="margin-top:4px"><div class="q-text">Ciphertext letter "X" appears most often. What plaintext letter is it most likely?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','Most frequent ciphertext letter almost always maps to E (~12.7% in English)')"><div class="q-ltr">A</div>E</div><div class="q-opt" onclick="chk(this,'wrong','Most frequent = E, not T')"><div class="q-ltr">B</div>T</div><div class="q-opt" onclick="chk(this,'wrong','Most frequent = E')"><div class="q-ltr">C</div>Z</div><div class="q-opt" onclick="chk(this,'wrong','Most frequent = E')"><div class="q-ltr">D</div>A</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="cb6" class="panel">
+  <div class="bc">🔐 Codebusters / <span>6. Vigenère Cipher</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🔀</div><div class="lh-info"><h2>Vigenère Cipher</h2><p>Week 4 — Polyalphabetic cipher using a repeating keyword</p><span class="tag t-cb">WEEK 4</span></div></div>
+  <div class="card"><h3>How Vigenère Works</h3>
+    <p>Uses a <strong>keyword</strong> where each letter = a different Caesar shift. Key "KEY" → K=10, E=4, Y=24, then repeat.</p>
+    <div class="hbox hb-cb">⭐ Encrypt: (plain_pos + key_pos) mod 26 = cipher<br>Decrypt: (cipher_pos − key_pos + 26) mod 26 = plain</div>
+  </div>
+  <div class="tool"><h3>🔧 Vigenère Encoder/Decoder</h3>
+    <input class="tin" id="vig-in" placeholder="Enter message...">
+    <input class="tin" id="vig-key" placeholder="Enter keyword (letters only)...">
+    <div style="display:flex;gap:7px;margin-bottom:8px"><button class="btn btn-cb" onclick="doVig('e')">Encode</button><button class="btn btn-g" onclick="doVig('d')">Decode</button></div>
+    <div class="tres" id="vig-out">Result here...</div>
+  </div>
+</div>
+
+<div id="cb7" class="panel">
+  <div class="bc">🔐 Codebusters / <span>7. Affine Cipher</span></div>
+  <div class="lh"><div class="lh-icon li-cb">➗</div><div class="lh-info"><h2>Affine Cipher</h2><p>Week 5 — Mathematical cipher using modular arithmetic</p><span class="tag t-cb">WEEK 5</span></div></div>
+  <div class="card"><h3>Formula</h3>
+    <p><strong>Encrypt:</strong> E(x) = (a·x + b) mod 26 &nbsp;|&nbsp; <strong>Decrypt:</strong> D(x) = a⁻¹·(x − b) mod 26</p>
+    <div class="hbox hb-cb">⭐ Valid 'a' values (coprime to 26): 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25</div>
+  </div>
+  <div class="tool"><h3>🔧 Affine Cipher Tool</h3>
+    <input class="tin" id="aff-in" placeholder="Enter text...">
+    <div style="display:flex;gap:7px"><input class="tin" id="aff-a" placeholder="a (e.g. 5)" style="width:50%"><input class="tin" id="aff-b" placeholder="b (e.g. 8)" style="width:50%"></div>
+    <div style="display:flex;gap:7px;margin-bottom:8px"><button class="btn btn-cb" onclick="doAffine('e')">Encode</button><button class="btn btn-g" onclick="doAffine('d')">Decode</button></div>
+    <div class="tres" id="aff-out">Result here...</div>
+  </div>
+</div>
+
+<div id="cb8" class="panel">
+  <div class="bc">🔐 Codebusters / <span>8. Hill Cipher</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🔢</div><div class="lh-info"><h2>Hill Cipher</h2><p>Week 5 — Matrix multiplication cipher (advanced)</p><span class="tag t-cb">WEEK 5 · ADVANCED</span></div></div>
+  <div class="card"><h3>How It Works</h3>
+    <p>Groups of letters (usually 2) multiplied by a key matrix mod 26.</p>
+    <div class="cdemo"><div class="cl">KEY MATRIX: [3 3] / [2 5]</div><div class="cv" style="margin-top:5px">Plaintext "HI" → H=7, I=8</div><div class="ck">[3·7+3·8]=[45]%26=[19]→T | [2·7+5·8]=[54]%26=[2]→C</div></div>
+    <div class="hbox hb-cb">⭐ For Div B: focus on understanding 2×2 matrix encryption. The exam may provide the matrix.</div>
+  </div>
+</div>
+
+<div id="cb9" class="panel">
+  <div class="bc">🔐 Codebusters / <span>9. Porta & K1/K2 Alphabets</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🗝️</div><div class="lh-info"><h2>Porta Cipher & K1/K2 Alphabets</h2><p>Week 6 — Table-based and keyword-scrambled ciphers</p><span class="tag t-cb">WEEK 6</span></div></div>
+  <div class="card"><h3>Porta Cipher</h3><p>Uses a 2-letter keyword and the <strong>Porta table</strong> (provided in the exam). You mainly need to know how to READ and USE the table.</p></div>
+  <div class="card"><h3>K1 Alphabet (Keyword Alphabet)</h3><p>Keyword letters (no repeats) placed first, then remaining alphabet in order.</p>
+    <div class="cdemo"><div class="cl">Keyword: "SCIENCE" → unique: S, C, I, E, N</div><div class="cv">Cipher: S C I E N A B D F G H J K L M O P Q R T U V W X Y Z</div></div>
+    <div class="hbox hb-tip">💡 Look for the keyword pattern near the beginning of the cipher alphabet when solving.</div>
+  </div>
+</div>
+
+<div id="cbq" class="panel">
+  <div class="bc">🔐 Codebusters / <span>Practice Quiz</span></div>
+  <div class="lh"><div class="lh-icon li-cb">🎯</div><div class="lh-info"><h2>Codebusters Practice Quiz</h2><p>Competition-style questions — results saved to Google Sheets</p><span class="tag t-cb">PRACTICE · TRACKED</span></div></div>
+  <div id="cbq-body"></div>
+</div>
+
+<!-- ══ CIRCUIT LAB PANELS ══ -->
+<div id="dash-cl" class="panel">
+  <div class="bc">🏠 / <span>⚡ Circuit Lab</span></div>
+  <div class="lh"><div class="lh-icon li-cl">⚡</div><div class="lh-info"><h2>Circuit Lab — All Modules</h2><p>Electricity and magnetism — from basics to multimeter lab skills</p><span class="tag t-cl">7 MODULES + QUIZ</span></div></div>
+  <div class="mnav">
+    <div class="mnav-label">WEEK 1–2 · BASICS</div>
+    <button class="mnav-btn mb-cl" onclick="go('cl1')">1. Electricity Fundamentals</button>
+    <button class="mnav-btn mb-cl" onclick="go('cl2')">2. Ohm's Law & Power</button>
+    <div class="mnav-label" style="margin-top:7px">WEEK 3–4 · CIRCUITS</div>
+    <button class="mnav-btn mb-cl" onclick="go('cl3')">3. Series Circuits</button>
+    <button class="mnav-btn mb-cl" onclick="go('cl4')">4. Parallel Circuits</button>
+    <button class="mnav-btn mb-cl" onclick="go('cl5')">5. Capacitors & Components</button>
+    <div class="mnav-label" style="margin-top:7px">WEEK 5–6 · ADVANCED</div>
+    <button class="mnav-btn mb-cl" onclick="go('cl6')">6. Magnetism</button>
+    <button class="mnav-btn mb-cl" onclick="go('cl7')">7. Multimeter Lab Skills</button>
+    <div class="mnav-label" style="margin-top:7px">PRACTICE</div>
+    <button class="mnav-btn mb-cl" onclick="go('clq')">🎯 Full Practice Quiz</button>
+  </div>
+  <div class="card"><h3>📌 Competition Format</h3><ul><li>Full binder of notes allowed + 2 calculators of any type</li><li>Hands-on tasks: measuring with multimeter (V, I, R)</li><li>You may bring your own basic multimeter</li></ul></div>
+</div>
+
+<div id="cl1" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>1. Electricity Fundamentals</span></div>
+  <div class="lh"><div class="lh-icon li-cl">⚡</div><div class="lh-info"><h2>Electricity Fundamentals</h2><p>Week 1 — Voltage, current, resistance, and what they mean</p><span class="tag t-cl">WEEK 1</span></div></div>
+  <div class="cgrid">
+    <div>
+      <div class="card"><h3>The Big Three: V, I, R</h3>
+        <div class="fgrid"><div class="fcrd"><div class="fn">VOLTAGE (V) — Volts</div><div class="fe" style="color:var(--cb)">V</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Electric "pressure" — like water pressure</div></div><div class="fcrd"><div class="fn">CURRENT (I) — Amperes</div><div class="fe" style="color:var(--cl)">I</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Flow of charge — like water flowing</div></div><div class="fcrd"><div class="fn">RESISTANCE (R) — Ohms Ω</div><div class="fe" style="color:var(--dd)">R</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Opposition to flow — narrow pipe</div></div><div class="fcrd"><div class="fn">POWER (P) — Watts</div><div class="fe" style="color:var(--success)">P</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Rate of energy transfer</div></div></div>
+      </div>
+      <div class="card"><h3>Circuit Components</h3><ul>
+        <li><strong>Resistor</strong> — Opposes current (Ω). Symbol: zig-zag</li><li><strong>Battery</strong> — Provides EMF (electromotive force)</li><li><strong>Capacitor</strong> — Stores electric charge temporarily</li><li><strong>Ammeter</strong> — Measures current, connected in <strong>series</strong></li><li><strong>Voltmeter</strong> — Measures voltage, connected in <strong>parallel</strong></li><li><strong>Multimeter</strong> — Measures V, I, and R — used in hands-on!</li>
+      </ul><div class="hbox hb-cl">💡 Ammeter in series (carries all current). Voltmeter in parallel (measures across).</div></div>
+      <div class="quiz-q"><div class="q-text">An ammeter should be connected in _____ with the component.</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','Ammeters go in series so all current passes through them.')"><div class="q-ltr">A</div>Series</div><div class="q-opt" onclick="chk(this,'wrong','Ammeters go in SERIES — putting one in parallel would short-circuit!')"><div class="q-ltr">B</div>Parallel</div></div><div class="q-fb"></div></div>
+    </div>
+    <div>
+      <div class="tool"><h3>🧮 Ohm's Law Calculator</h3>
+        <select class="tsel" id="ohm-solve"><option value="V">Solve for Voltage (V)</option><option value="I">Solve for Current (I)</option><option value="R">Solve for Resistance (R)</option><option value="P">Solve for Power (P=IV)</option></select>
+        <input class="tin" id="ohm-a" placeholder="First value (e.g. 12)"><input class="tin" id="ohm-b" placeholder="Second value (e.g. 4)">
+        <button class="btn btn-cl" onclick="calcOhm()">Calculate</button><div class="tres" id="ohm-out">Enter values above...</div>
+      </div>
+      <div class="tool"><h3>📋 Formula Reference</h3>
+        <div class="fgrid"><div class="fcrd"><div class="fn">Ohm's Law</div><div class="fe">V = IR</div></div><div class="fcrd"><div class="fn">Current</div><div class="fe">I = V/R</div></div><div class="fcrd"><div class="fn">Resistance</div><div class="fe">R = V/I</div></div><div class="fcrd"><div class="fn">Power</div><div class="fe">P = IV</div></div><div class="fcrd"><div class="fn">Power (alt)</div><div class="fe">P = I²R</div></div><div class="fcrd"><div class="fn">Power (alt)</div><div class="fe">P = V²/R</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cl2" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>2. Ohm's Law & Power</span></div>
+  <div class="lh"><div class="lh-icon li-cl">🧮</div><div class="lh-info"><h2>Ohm's Law & Power</h2><p>Week 1 — The most important equations in Circuit Lab</p><span class="tag t-cl">WEEK 1</span></div></div>
+  <div class="card"><h3>VIR Triangle</h3><div style="text-align:center;padding:16px"><div style="font-family:var(--mono);font-size:32px;font-weight:700;color:var(--cl)">V = I × R</div><div style="font-size:11px;color:var(--muted);margin-top:5px">Voltage = Current × Resistance</div></div>
+    <div class="fgrid"><div class="fcrd"><div class="fn">Find V</div><div class="fe">V = I·R</div></div><div class="fcrd"><div class="fn">Find I</div><div class="fe">I = V/R</div></div><div class="fcrd"><div class="fn">Find R</div><div class="fe">R = V/I</div></div><div class="fcrd"><div class="fn">Power</div><div class="fe">P = I·V</div></div><div class="fcrd"><div class="fn">Power alt</div><div class="fe">P = I²R</div></div><div class="fcrd"><div class="fn">Power alt</div><div class="fe">P = V²/R</div></div></div>
+  </div>
+  <div class="quiz-q"><div class="q-text">V=15V, R=5Ω. Current = ?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','I = V/R = 15/5 = 3 A')"><div class="q-ltr">A</div>3 A</div><div class="q-opt" onclick="chk(this,'wrong','I = V/R = 15/5 = 3 A')"><div class="q-ltr">B</div>75 A</div><div class="q-opt" onclick="chk(this,'wrong','I = V/R = 15/5 = 3 A')"><div class="q-ltr">C</div>0.33 A</div></div><div class="q-fb"></div></div>
+  <div class="quiz-q"><div class="q-text">10Ω resistor carries 3A. Power dissipated = ?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','P = I²R = 9×10 = 90 W')"><div class="q-ltr">A</div>90 W</div><div class="q-opt" onclick="chk(this,'wrong','P = I²R = 9×10 = 90 W')"><div class="q-ltr">B</div>30 W</div><div class="q-opt" onclick="chk(this,'wrong','P = I²R = 9×10 = 90 W')"><div class="q-ltr">C</div>300 W</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="cl3" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>3. Series Circuits</span></div>
+  <div class="lh"><div class="lh-icon li-cl">🔗</div><div class="lh-info"><h2>Series Circuits</h2><p>Week 3 — One path, resistances add</p><span class="tag t-cl">WEEK 3</span></div></div>
+  <div class="card"><h3>Series Rules</h3><ul><li><strong>Current</strong> same everywhere: I₁=I₂=I₃=It</li><li><strong>Voltage</strong> adds: Vt=V₁+V₂+V₃</li><li><strong>Resistance</strong> adds: Rt=R₁+R₂+R₃</li><li>One break → whole circuit stops</li></ul><div class="hbox hb-cl">💡 Single-lane road analogy: all cars (current) take the same path.</div></div>
+  <div class="quiz-q"><div class="q-text">Three resistors (4Ω, 6Ω, 10Ω) in series with 20V battery. Total current?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','Rt=4+6+10=20Ω. I=V/Rt=20/20=1 A')"><div class="q-ltr">A</div>1 A</div><div class="q-opt" onclick="chk(this,'wrong','Rt=20Ω → I=20/20=1A')"><div class="q-ltr">B</div>20 A</div><div class="q-opt" onclick="chk(this,'wrong','Rt=20Ω → I=20/20=1A')"><div class="q-ltr">C</div>5 A</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="cl4" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>4. Parallel Circuits</span></div>
+  <div class="lh"><div class="lh-icon li-cl">⚡</div><div class="lh-info"><h2>Parallel Circuits</h2><p>Week 3 — Multiple paths, voltage stays same</p><span class="tag t-cl">WEEK 3</span></div></div>
+  <div class="card"><h3>Parallel Rules</h3><ul><li><strong>Voltage</strong> same across all branches</li><li><strong>Current</strong> adds: It=I₁+I₂+I₃</li><li><strong>Resistance:</strong> 1/Rt=1/R₁+1/R₂+... (total &lt; smallest)</li><li>One branch breaks → others keep working</li></ul><div class="hbox hb-cl">💡 Two equal R in parallel = half. Three equal = one third.</div></div>
+  <div class="tool"><h3>🧮 Parallel Resistance Calculator</h3><input class="tin" id="par-in" placeholder="Resistances separated by commas (e.g. 4,6,12)"><button class="btn btn-cl" onclick="calcParallel()">Calculate</button><div class="tres" id="par-out">Result here...</div></div>
+  <div class="quiz-q" style="margin-top:4px"><div class="q-text">6Ω and 3Ω in parallel. Total resistance?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'wrong','1/Rt=1/6+1/3=3/6 → Rt=2Ω')"><div class="q-ltr">A</div>9 Ω</div><div class="q-opt" onclick="chk(this,'correct','1/Rt=1/6+1/3=1/6+2/6=3/6 → Rt=2 Ω')"><div class="q-ltr">B</div>2 Ω</div><div class="q-opt" onclick="chk(this,'wrong','1/Rt=3/6 → Rt=2Ω')"><div class="q-ltr">C</div>4.5 Ω</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="cl5" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>5. Capacitors</span></div>
+  <div class="lh"><div class="lh-icon li-cl">🔋</div><div class="lh-info"><h2>Capacitors & Components</h2><p>Week 4 — Energy storage, Farads, and combination rules</p><span class="tag t-cl">WEEK 4</span></div></div>
+  <div class="card"><h3>Capacitors</h3><ul><li>Stores electric charge — measured in <strong>Farads (F)</strong></li><li>Formula: <strong>Q = C·V</strong> (charge = capacitance × voltage)</li><li>Series: 1/Ct=1/C₁+1/C₂ (opposite of resistors!)</li><li>Parallel: Ct=C₁+C₂ (opposite of resistors!)</li><li>Energy stored: <strong>E = ½CV²</strong></li></ul>
+    <div class="hbox hb-cl">⭐ Key insight: Capacitors behave OPPOSITE to resistors in series/parallel combinations!</div>
+  </div>
+</div>
+
+<div id="cl6" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>6. Magnetism</span></div>
+  <div class="lh"><div class="lh-icon li-cl">🧲</div><div class="lh-info"><h2>Magnetism</h2><p>Week 5 — Fields, forces, and electromagnetic induction</p><span class="tag t-cl">WEEK 5</span></div></div>
+  <div class="card"><h3>Key Concepts</h3><ul>
+    <li><strong>Magnetic field (B)</strong> — Tesla (T)</li><li><strong>Right-hand rule</strong> — Thumb=current direction, fingers curl=B field around wire</li><li><strong>Electromagnet</strong> — Current through coil = magnet; more coils = stronger</li><li><strong>Faraday's Law</strong> — Changing flux → induces EMF</li><li><strong>Lenz's Law</strong> — Induced current opposes the change</li><li><strong>Motor</strong> — electricity→motion | <strong>Generator</strong> — motion→electricity</li>
+  </ul></div>
+</div>
+
+<div id="cl7" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>7. Multimeter Lab Skills</span></div>
+  <div class="lh"><div class="lh-icon li-cl">🔬</div><div class="lh-info"><h2>Multimeter Lab Skills</h2><p>Week 6 — Hands-on measurement for the lab portion</p><span class="tag t-cl">WEEK 6 · HANDS-ON</span></div></div>
+  <div class="card"><h3>How to Use a Multimeter</h3><ul>
+    <li><strong>Voltage:</strong> Set to V (DCV). Connect IN PARALLEL. Red to +, black to −.</li><li><strong>Current:</strong> Set to A. BREAK the circuit, insert IN SERIES.</li><li><strong>Resistance:</strong> Set to Ω. <strong>DISCONNECT POWER FIRST!</strong> Touch probes to both ends.</li><li><strong>Continuity:</strong> Beeps = circuit is complete.</li>
+  </ul><div class="hbox hb-cl">⭐ Safety: ALWAYS disconnect power before measuring resistance. Red=+, Black=COM.</div></div>
+  <div class="quiz-q"><div class="q-text">To measure resistance, what must you do FIRST?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'wrong','Must disconnect power first!')"><div class="q-ltr">A</div>Set to AC voltage range</div><div class="q-opt" onclick="chk(this,'wrong','Must disconnect power first!')"><div class="q-ltr">B</div>Connect in series</div><div class="q-opt" onclick="chk(this,'correct','Always disconnect/turn off power before measuring resistance. Live circuits give wrong readings and may damage the meter.')"><div class="q-ltr">C</div>Disconnect power to the circuit</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="clq" class="panel">
+  <div class="bc">⚡ Circuit Lab / <span>Practice Quiz</span></div>
+  <div class="lh"><div class="lh-icon li-cl">🎯</div><div class="lh-info"><h2>Circuit Lab Practice Quiz</h2><p>Competition-style problems — results saved to Google Sheets</p><span class="tag t-cl">PRACTICE · TRACKED</span></div></div>
+  <div id="clq-body"></div>
+</div>
+
+<!-- ══ DISEASE DETECTIVES PANELS ══ -->
+<div id="dash-dd" class="panel">
+  <div class="bc">🏠 / <span>🔬 Disease Detectives</span></div>
+  <div class="lh"><div class="lh-icon li-dd">🔬</div><div class="lh-info"><h2>Disease Detectives — All Modules</h2><p>Epidemiology from first principles to outbreak investigation</p><span class="tag t-dd">7 MODULES + QUIZ</span></div></div>
+  <div class="mnav">
+    <div class="mnav-label">WEEK 1–2 · FOUNDATIONS</div>
+    <button class="mnav-btn mb-dd" onclick="go('dd1')">1. Epidemiology 101</button>
+    <button class="mnav-btn mb-dd" onclick="go('dd2')">2. Vocab & Key Terms</button>
+    <button class="mnav-btn mb-dd" onclick="go('dd3')">3. The Epi Triad</button>
+    <div class="mnav-label" style="margin-top:7px">WEEK 3–4 · CALCULATIONS</div>
+    <button class="mnav-btn mb-dd" onclick="go('dd4')">4. Rates & Attack Rate</button>
+    <button class="mnav-btn mb-dd" onclick="go('dd5')">5. Relative Risk & Odds Ratio</button>
+    <div class="mnav-label" style="margin-top:7px">WEEK 5–6 · INVESTIGATION</div>
+    <button class="mnav-btn mb-dd" onclick="go('dd6')">6. Outbreak Investigation</button>
+    <button class="mnav-btn mb-dd" onclick="go('dd7')">7. Transmission & Epi Curves</button>
+    <div class="mnav-label" style="margin-top:7px">PRACTICE</div>
+    <button class="mnav-btn mb-dd" onclick="go('ddq')">🎯 Full Practice Quiz</button>
+  </div>
+  <div class="card"><h3>📌 Competition Format</h3><ul><li>One 8.5×11" sheet (both sides) — lamination OK</li><li>2 non-programmable calculators</li><li>Points for accuracy, reasoning quality, and scientific method use</li></ul></div>
+</div>
+
+<div id="dd1" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>1. Epidemiology 101</span></div>
+  <div class="lh"><div class="lh-icon li-dd">🔬</div><div class="lh-info"><h2>Epidemiology 101</h2><p>Week 1 — What is epidemiology and the three core questions</p><span class="tag t-dd">WEEK 1</span></div></div>
+  <div class="card"><h3>What Is Epidemiology?</h3><p>The study of <strong>how diseases spread in populations</strong> — who, when, where, and why.</p>
+    <div class="hbox hb-dd">🔬 <strong>Person, Place, Time:</strong><br>• Person — Who is sick? (age, sex, occupation, exposures)<br>• Place — Where are cases? (geographic clustering)<br>• Time — When? (epidemic curve, trends)</div>
+  </div>
+  <div class="card"><h3>Types of Studies</h3><ul>
+    <li><strong>Descriptive</strong> — Who, where, when. No comparison group. Always first step.</li><li><strong>Cohort study</strong> — Follow exposed vs. unexposed forward in time → Relative Risk</li><li><strong>Case-control</strong> — Compare sick (cases) vs. not-sick (controls) → Odds Ratio</li><li><strong>Cross-sectional</strong> — Snapshot in time. Good for prevalence.</li>
+  </ul></div>
+</div>
+
+<div id="dd2" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>2. Vocab & Key Terms</span></div>
+  <div class="lh"><div class="lh-icon li-dd">📖</div><div class="lh-info"><h2>Vocabulary & Key Terms</h2><p>Week 1 — Definitions that appear in every exam</p><span class="tag t-dd">WEEK 1</span></div></div>
+  <div class="card"><h3>Must-Know Vocabulary</h3><ul>
+    <li><strong>Epidemic</strong> — More cases than expected in a population/time/area</li><li><strong>Endemic</strong> — Constantly present at expected baseline levels</li><li><strong>Pandemic</strong> — Epidemic spanning multiple countries/worldwide</li><li><strong>Incidence</strong> — NEW cases in a time period ÷ population at risk</li><li><strong>Prevalence</strong> — ALL existing cases at one point ÷ population</li><li><strong>Attack rate</strong> — % of exposed who develop disease</li><li><strong>Incubation period</strong> — Time from exposure to first symptoms</li><li><strong>Vector</strong> — Living organism that transmits (mosquito, tick)</li><li><strong>Fomite</strong> — Inanimate object that transmits (doorknob, towel)</li><li><strong>Herd immunity</strong> — Enough immune people → disease can't spread easily</li><li><strong>Case definition</strong> — Standard criteria for classifying a case</li>
+  </ul></div>
+  <div class="quiz-q"><div class="q-text">Disease constantly present at expected baseline levels in a region:</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'wrong','Epidemic = ABOVE expected. Endemic = expected level.')"><div class="q-ltr">A</div>Epidemic</div><div class="q-opt" onclick="chk(this,'correct','Endemic = always present at expected/baseline level — not elevated.')"><div class="q-ltr">B</div>Endemic</div><div class="q-opt" onclick="chk(this,'wrong','Pandemic = global epidemic spanning many countries.')"><div class="q-ltr">C</div>Pandemic</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="dd3" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>3. The Epi Triad</span></div>
+  <div class="lh"><div class="lh-icon li-dd">🔺</div><div class="lh-info"><h2>The Epidemiological Triad</h2><p>Week 1 — Three elements required for disease to occur</p><span class="tag t-dd">WEEK 1</span></div></div>
+  <div class="card"><h3>Agent — Host — Environment</h3>
+    <div class="fgrid" style="margin-top:8px">
+      <div class="fcrd" style="border-color:rgba(167,139,250,.3)"><div class="fn">AGENT 🦠</div><div class="fe" style="color:var(--dd);font-size:11px">The Cause</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Bacteria, virus, toxin, physical force</div></div>
+      <div class="fcrd" style="border-color:rgba(167,139,250,.3)"><div class="fn">HOST 🧑</div><div class="fe" style="color:var(--dd);font-size:11px">Susceptible Person</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Immunity, age, genetics, behavior</div></div>
+      <div class="fcrd" style="border-color:rgba(167,139,250,.3);grid-column:span 2"><div class="fn">ENVIRONMENT 🌍</div><div class="fe" style="color:var(--dd);font-size:11px">Conditions enabling contact</div><div style="font-size:9px;color:var(--muted);margin-top:4px">Temperature, geography, social conditions, water quality</div></div>
+    </div>
+    <div class="hbox hb-tip" style="margin-top:10px">💡 Remove ANY element and disease cannot occur! Prevention works by targeting one or more elements.</div>
+  </div>
+</div>
+
+<div id="dd4" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>4. Rates & Attack Rate</span></div>
+  <div class="lh"><div class="lh-icon li-dd">📐</div><div class="lh-info"><h2>Rates & Attack Rate</h2><p>Week 3 — The math of measuring disease</p><span class="tag t-dd">WEEK 3</span></div></div>
+  <div class="card"><h3>Core Formulas</h3>
+    <div class="fgrid"><div class="fcrd"><div class="fn">Attack Rate</div><div class="fe" style="font-size:10px;color:var(--dd)">(Ill÷Exposed)×100%</div></div><div class="fcrd"><div class="fn">Incidence Rate</div><div class="fe" style="font-size:10px;color:var(--dd)">New÷(Pop×time)</div></div><div class="fcrd"><div class="fn">Prevalence</div><div class="fe" style="font-size:10px;color:var(--dd)">All cases÷Pop</div></div><div class="fcrd"><div class="fn">Case Fatality</div><div class="fe" style="font-size:10px;color:var(--dd)">Deaths÷Cases×100</div></div></div>
+    <div class="hbox hb-dd" style="margin-top:10px">⭐ 2×2 Table:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sick | Not Sick<br>Exposed: a | b<br>Not Exp: c | d<br><br>AR(exp)=a/(a+b) · AR(unexp)=c/(c+d)</div>
+  </div>
+  <div class="cgrid">
+    <div class="quiz-q"><div class="q-text">200 students ate pizza. 80 got sick. Attack rate?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','AR=(80/200)×100=40%')"><div class="q-ltr">A</div>40%</div><div class="q-opt" onclick="chk(this,'wrong','AR=80/200×100=40%')"><div class="q-ltr">B</div>80%</div><div class="q-opt" onclick="chk(this,'wrong','AR=80/200×100=40%')"><div class="q-ltr">C</div>4%</div></div><div class="q-fb"></div></div>
+    <div class="tool"><h3>🧮 Attack Rate Calculator</h3><input class="tin" id="ar-ill" placeholder="Number who got ill"><input class="tin" id="ar-exp" placeholder="Total number exposed"><button class="btn btn-dd" onclick="calcAR()">Calculate</button><div class="tres" id="ar-out">Enter values...</div></div>
+  </div>
+</div>
+
+<div id="dd5" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>5. Relative Risk & Odds Ratio</span></div>
+  <div class="lh"><div class="lh-icon li-dd">📊</div><div class="lh-info"><h2>Relative Risk & Odds Ratio</h2><p>Week 3 — Measuring the strength of an association</p><span class="tag t-dd">WEEK 3</span></div></div>
+  <div class="card"><h3>Relative Risk (RR) — for Cohort Studies</h3><p>RR = AR(exposed) / AR(unexposed)</p><div class="hbox hb-dd">RR=1: no association · RR&gt;1: exposure increases risk · RR&lt;1: protective</div></div>
+  <div class="card"><h3>Odds Ratio (OR) — for Case-Control Studies</h3><p>OR = (a×d) / (b×c) using the 2×2 table</p></div>
+  <div class="quiz-q"><div class="q-text">AR(exposed)=50%, AR(unexposed)=10%. Relative Risk?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','RR=50/10=5.0. Exposed people are 5× more likely to get sick!')"><div class="q-ltr">A</div>5.0</div><div class="q-opt" onclick="chk(this,'wrong','RR=50/10=5, not 0.2')"><div class="q-ltr">B</div>0.2</div><div class="q-opt" onclick="chk(this,'wrong','RR=50/10=5')"><div class="q-ltr">C</div>40</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="dd6" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>6. Outbreak Investigation</span></div>
+  <div class="lh"><div class="lh-icon li-dd">🚨</div><div class="lh-info"><h2>Outbreak Investigation</h2><p>Week 5 — The 10 CDC steps every disease detective knows</p><span class="tag t-dd">WEEK 5</span></div></div>
+  <div class="card"><h3>The 10 Steps (CDC)</h3>
+    <ol style="padding-left:16px;line-height:1.95;font-size:13px;color:#94a3b8">
+      <li><strong style="color:#f8fafc">Prepare for field work</strong> — Team, supplies, literature review</li><li><strong style="color:#f8fafc">Establish outbreak exists</strong> — Compare to baseline/expected</li><li><strong style="color:#f8fafc">Verify the diagnosis</strong> — Confirm lab/clinical findings</li><li><strong style="color:#f8fafc">Define and find cases</strong> — Case definition, active surveillance</li><li><strong style="color:#f8fafc">Describe Person, Place, Time</strong> — Who, where, when</li><li><strong style="color:#f8fafc">Develop hypotheses</strong> — Likely source or cause</li><li><strong style="color:#f8fafc">Evaluate hypotheses</strong> — Compare with established facts</li><li><strong style="color:#f8fafc">Refine + additional studies</strong> — Cohort or case-control</li><li><strong style="color:#f8fafc">Implement control measures</strong> — STOP the outbreak</li><li><strong style="color:#f8fafc">Communicate findings</strong> — Report, inform officials</li>
+    </ol>
+    <div class="hbox hb-tip" style="margin-top:10px">💡 Step 9 can happen EARLY — don't wait if lives are at risk!</div>
+  </div>
+</div>
+
+<div id="dd7" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>7. Transmission & Epi Curves</span></div>
+  <div class="lh"><div class="lh-icon li-dd">📈</div><div class="lh-info"><h2>Transmission & Epi Curves</h2><p>Week 6 — How diseases spread and reading outbreak shapes</p><span class="tag t-dd">WEEK 6</span></div></div>
+  <div class="card"><h3>Modes of Transmission</h3><ul>
+    <li><strong>Direct contact</strong> — Touch; droplets (&lt;6 feet)</li><li><strong>Indirect</strong> — Via fomites</li><li><strong>Airborne</strong> — Tiny particles, travel far (TB, measles)</li><li><strong>Vector-borne</strong> — Via organism (mosquito→malaria, tick→Lyme)</li><li><strong>Vehicle-borne</strong> — Contaminated food, water, blood</li><li><strong>Vertical</strong> — Mother to child</li>
+  </ul></div>
+  <div class="card"><h3>Epidemic Curve Shapes</h3><ul>
+    <li><strong>Point source</strong> — Sharp single spike, all exposed at once (e.g. one party)</li><li><strong>Propagated</strong> — Multiple waves, gradual rise (person-to-person)</li><li><strong>Intermittent</strong> — Recurring spikes with gaps (intermittent contamination)</li>
+  </ul><div class="hbox hb-dd">⭐ From epi curve peak, count BACK by incubation period → find exposure time!</div></div>
+  <div class="quiz-q"><div class="q-text">Sharp spike, rapid rise and fall, no secondary cases. Type of outbreak?</div><div class="q-opts"><div class="q-opt" onclick="chk(this,'correct','Sharp single spike = point source. All exposed at one time/event.')"><div class="q-ltr">A</div>Point source</div><div class="q-opt" onclick="chk(this,'wrong','Propagated = multiple waves (person-to-person).')"><div class="q-ltr">B</div>Propagated</div><div class="q-opt" onclick="chk(this,'wrong','Intermittent = recurring spikes with gaps.')"><div class="q-ltr">C</div>Intermittent</div></div><div class="q-fb"></div></div>
+</div>
+
+<div id="ddq" class="panel">
+  <div class="bc">🔬 Disease Detectives / <span>Practice Quiz</span></div>
+  <div class="lh"><div class="lh-icon li-dd">🎯</div><div class="lh-info"><h2>Disease Detectives Practice Quiz</h2><p>Outbreak scenarios and epi calculations — results saved to Google Sheets</p><span class="tag t-dd">PRACTICE · TRACKED</span></div></div>
+  <div id="ddq-body"></div>
+</div>
+
+</div><!-- end .main -->
+</div><!-- end .layout -->
+
+<!-- AI FAB -->
+<button class="fab" id="ai-fab" onclick="toggleAI()">🤖</button>
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-hdr"><div class="ai-av">🤖</div><span>AI Tutor — Ask anything!</span><button class="ai-x" onclick="toggleAI()">✕</button></div>
+  <div class="ai-msgs" id="ai-msgs"><div class="ai-m bot">👋 Hi! Ask me anything about <strong>Codebusters</strong>, <strong>Circuit Lab</strong>, or <strong>Disease Detectives</strong>!<br><br>Try: "How do I decode an Aristocrat?" or "Explain parallel circuits"</div></div>
+  <div class="ai-irow"><input class="ai-in" id="ai-in" placeholder="Ask your tutor..." onkeydown="if(event.key==='Enter')sendAI()"><button class="ai-send" onclick="sendAI()">→</button></div>
+</div>
+
+<!-- NAME MODAL TEMPLATE (injected dynamically) -->
+
+<script>
+// ═══════════════════════════════════════════════════
+// ⚙️  GOOGLE SHEETS CONFIG — PASTE YOUR WEB APP URL
+// ═══════════════════════════════════════════════════
+const SHEETS_CONFIG = {
+webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+ // webAppUrl: 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+// ── STUDENT NAME ──────────────────────────────────
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+
+// ── SESSION DATA ──────────────────────────────────
+let sessionScores = [];
+let _pendingQuizTopic = null;
+
+// ── PAGE TIME TRACKING ─────────────────────────────
+const pageTimings = JSON.parse(localStorage.getItem('so_pageTimings') || '{}');
+let _currentPage = 'home';
+let _pageStart = Date.now();
+
+const PAGE_LABELS = {
+  home:'Dashboard', 'dash-cb':'CB Overview', cb1:'CB: Cipher Intro', cb2:'CB: Caesar/Atbash', cb3:'CB: Morse Code', cb4:'CB: Baconian', cb5:'CB: Aristocrat', cb6:'CB: Vigenère', cb7:'CB: Affine', cb8:'CB: Hill', cb9:'CB: Porta/K1K2', cbq:'CB: Practice Quiz',
+  'dash-cl':'CL Overview', cl1:'CL: Electricity Basics', cl2:'CL: Ohm\'s Law', cl3:'CL: Series Circuits', cl4:'CL: Parallel Circuits', cl5:'CL: Capacitors', cl6:'CL: Magnetism', cl7:'CL: Multimeter', clq:'CL: Practice Quiz',
+  'dash-dd':'DD Overview', dd1:'DD: Epi 101', dd2:'DD: Vocab', dd3:'DD: Epi Triad', dd4:'DD: Rates', dd5:'DD: RR & OR', dd6:'DD: Outbreak Investigation', dd7:'DD: Transmission', ddq:'DD: Practice Quiz',
+  scores:'My Scores'
+};
+
+function savePageTime(pageId) {
+  if (!pageId) { return; }
+  const elapsed = Math.round((Date.now() - _pageStart) / 1000);
+  if (elapsed < 3) { return; }
+  if (!pageTimings[pageId]) { pageTimings[pageId] = 0; }
+  pageTimings[pageId] += elapsed;
+  localStorage.setItem('so_pageTimings', JSON.stringify(pageTimings));
+}
+
+function sendPageTimeToSheets(pageId, seconds) {
+  if (!SHEETS_CONFIG.enabled || !_studentName) { return; }
+  const payload = {
+    student: _studentName,
+    quizTitle: 'PAGE_TIME: ' + (PAGE_LABELS[pageId] || pageId),
+    correct: 0, total: 0,
+    pct: '0%', grade: 'N/A',
+    date: new Date().toLocaleDateString(),
+    timeTaken: formatSeconds(seconds),
+    topicBreakdown: 'Page: ' + (PAGE_LABELS[pageId] || pageId) + ' | Time: ' + formatSeconds(seconds)
+  };
+  fetch(SHEETS_CONFIG.webAppUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(payload) }).catch(function() {});
+}
+
+function formatSeconds(s) {
+  var m = Math.floor(s / 60);
+  var sec = s % 60;
+  return m + 'm ' + sec + 's';
+}
+
+// ── NAVIGATION ───────────────────────────────────
+function go(id) {
+  // Save time on current page before leaving
+  savePageTime(_currentPage);
+  if (_currentPage !== id) {
+    var oldTime = pageTimings[_currentPage] || 0;
+    if (oldTime > 5) { sendPageTimeToSheets(_currentPage, oldTime); }
+  }
+
+  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+  var p = document.getElementById(id);
+  if (p) { p.classList.add('active'); }
+
+  document.querySelectorAll('.sb-item').forEach(function(i) {
+    i.classList.remove('active','cb','cl','dd','gs');
+    if (i.getAttribute('onclick') && i.getAttribute('onclick').indexOf("'" + id + "'") !== -1) {
+      i.classList.add('active');
+      if (id.startsWith('cb') || id === 'dash-cb') { i.classList.add('cb'); }
+      else if (id.startsWith('cl') || id === 'dash-cl') { i.classList.add('cl'); }
+      else if (id.startsWith('dd') || id === 'dash-dd') { i.classList.add('dd'); }
+      else if (id === 'scores') { i.classList.add('gs'); }
+    }
+  });
+
+  document.getElementById('main-area').scrollTop = 0;
+  _currentPage = id;
+  _pageStart = Date.now();
+
+  if (id === 'cbq') { launchQuiz('cb'); }
+  if (id === 'clq') { launchQuiz('cl'); }
+  if (id === 'ddq') { launchQuiz('dd'); }
+  if (id === 'cb1' || id === 'cb3') { buildFreqChart(); buildMorseRef(); }
+  if (id === 'cb3') { buildMorseRef(); }
+  if (id === 'scores') { renderScores(); }
+}
+
+// ── NAME MODAL ─────────────────────────────────────
+function showNameModal(pendingTopic) {
+  var existing = document.getElementById('name-modal');
+  if (existing) { existing.remove(); }
+  var modal = document.createElement('div');
+  modal.id = 'name-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  modal.innerHTML = '<div style="background:#111827;border:1px solid #1e2d45;border-radius:16px;padding:32px 28px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.5);">' +
+    '<div style="font-family:\'Syne\',sans-serif;font-size:1.5rem;font-weight:800;color:#f8fafc;margin-bottom:5px;">Who\'s studying? 👋</div>' +
+    '<div style="font-size:.82rem;color:#64748b;margin-bottom:20px;line-height:1.6;">Enter your name so quiz scores are saved correctly to Google Sheets. You won\'t need to enter it again.</div>' +
+    '<input id="name-input" type="text" placeholder="e.g. Alex Johnson" style="width:100%;padding:11px 13px;border:1.5px solid #1e2d45;border-radius:8px;font-size:.95rem;margin-bottom:12px;outline:none;background:#0d1117;color:#e2e8f0;box-sizing:border-box;" value="' + (_studentName || '') + '" onkeydown="if(event.key===\'Enter\')submitName()">' +
+    '<button onclick="submitName()" style="width:100%;padding:12px;background:linear-gradient(135deg,#f59e0b,#a78bfa);color:#000;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:\'Syne\',sans-serif;">Start Quiz →</button>' +
+    '<div style="font-size:.7rem;color:#475569;text-align:center;margin-top:9px;">Your name is saved in this browser for all future quizzes.</div>' +
+    '</div>';
+  modal._pendingLaunch = { topic: pendingTopic };
+  document.body.appendChild(modal);
+  setTimeout(function() { var inp = document.getElementById('name-input'); if (inp) { inp.focus(); } }, 100);
+}
+
+function submitName() {
+  var input = document.getElementById('name-input');
+  var name = input ? input.value.trim() : '';
+  if (!name) {
+    if (input) { input.style.borderColor = '#f87171'; input.placeholder = 'Please enter your name'; }
+    return;
+  }
+  _studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  var modal = document.getElementById('name-modal');
+  var pending = modal ? modal._pendingLaunch : null;
+  if (modal) { modal.remove(); }
+  if (pending && pending.topic) { _doLaunch(pending.topic); }
+}
+
+function changeStudentName() {
+  var newName = prompt('Enter name:', _studentName);
+  if (newName && newName.trim()) {
+    _studentName = newName.trim();
+    localStorage.setItem('math7plus_studentName', _studentName);
+    renderScores();
+  }
+}
+
+// ── QUIZ LAUNCH ────────────────────────────────────
+function launchQuiz(topic) {
+  if (!_studentName) {
+    showNameModal(topic);
+    return;
+  }
+  _doLaunch(topic);
+}
+
+function _doLaunch(topic) {
+  buildPQ(topic);
+}
+
+// ── SAVE TO SHEETS ────────────────────────────────
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) { return; }
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(function() { updateSaveStatus('success'); })
+  .catch(function() { updateSaveStatus('error'); });
+}
+
+function updateSaveStatus(status) {
+  var icon = document.getElementById('sheets-save-icon');
+  var msg = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) { return; }
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    var wrap = icon.closest('div'); if (wrap) { wrap.style.background = '#0d2818'; wrap.style.borderColor = '#34d399'; }
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    var wrap2 = icon.closest('div'); if (wrap2) { wrap2.style.background = '#1a0f0f'; wrap2.style.borderColor = '#f87171'; }
+  }
+}
+
+// ── SCORES PAGE ───────────────────────────────────
+function renderScores() {
+  var banner = document.getElementById('sheets-status-banner');
+  if (banner) {
+    banner.innerHTML = SHEETS_CONFIG.enabled
+      ? '<div style="display:flex;align-items:center;gap:9px;padding:11px 14px;background:#0d2818;border:1.5px solid #34d399;border-radius:10px;margin-bottom:14px;font-size:.8rem;"><span style="font-size:1rem">✅</span><div><strong style="color:#34d399">Google Sheets connected.</strong><span style="color:#94a3b8"> Scores and page-time are automatically saved after every quiz and page visit.</span></div></div>'
+      : '<div style="padding:13px 15px;background:#1a1505;border:1.5px solid #f59e0b;border-radius:10px;margin-bottom:14px;font-size:.78rem;line-height:1.7;color:#fcd34d;"><strong>⚙️ Google Sheets not yet configured.</strong><br>Open the HTML file, find <code style="background:#0d1117;padding:1px 5px;border-radius:3px">SHEETS_CONFIG</code> at the top of the script, and replace <code style="background:#0d1117;padding:1px 5px;border-radius:3px">YOUR_APPS_SCRIPT_WEB_APP_URL_HERE</code> with your deployed Apps Script URL. See the setup guide included with this file.</div>';
+  }
+
+  var sc = document.getElementById('scores-content');
+  if (!sc) { return; }
+
+  // Student name card
+  var nameHtml = '<div style="background:#111827;border:1px solid #1e2d45;border-radius:11px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
+    '<div><div style="font-size:10px;font-family:\'Space Mono\',monospace;color:#64748b;margin-bottom:3px;">STUDENT</div>' +
+    '<div style="font-family:\'Syne\',sans-serif;font-size:16px;font-weight:700;color:#f8fafc;">' + (_studentName || '<em style="color:#64748b">Not set yet</em>') + '</div></div>' +
+    '<button onclick="changeStudentName()" class="btn btn-g" style="font-size:11px">✏️ Change</button></div>';
+
+  // Session scores
+  var scoresHtml = '';
+  if (sessionScores.length === 0) {
+    scoresHtml = '<div style="background:#111827;border:1px solid #1e2d45;border-radius:11px;padding:20px;text-align:center;color:#64748b;font-size:13px;margin-bottom:14px;">No quiz scores yet this session.<br><span style="font-size:11px">Complete a Practice Quiz to see your results here.</span></div>';
+  } else {
+    scoresHtml = '<div class="card" style="margin-bottom:14px"><h3>📝 Quiz Scores — This Session</h3>';
+    sessionScores.forEach(function(e) {
+      var pctNum = e.pct;
+      var cls = pctNum >= 85 ? 'pct-a' : pctNum >= 70 ? 'pct-b' : pctNum >= 50 ? 'pct-c' : 'pct-d';
+      var grade = pctNum >= 90 ? 'A+' : pctNum >= 85 ? 'A' : pctNum >= 70 ? 'B' : pctNum >= 60 ? 'C' : 'D';
+      scoresHtml += '<div class="score-row"><div><div style="font-size:12.5px;font-weight:600;color:#f8fafc">' + e.title + '</div><div style="font-size:10px;color:#64748b;font-family:\'Space Mono\',monospace">' + e.date + ' &nbsp;·&nbsp; ' + e.correct + '/' + e.total + ' correct</div></div>' +
+        '<div style="text-align:right"><div class="score-pct ' + cls + '">' + pctNum + '%</div><div style="font-size:10px;color:#64748b">' + grade + '</div></div></div>';
+    });
+    scoresHtml += '</div>';
+  }
+
+  // Page time tracking
+  var pageTimeHtml = '<div class="card"><h3>⏱️ Study Time by Page</h3>';
+  var allTimings = Object.entries(pageTimings).filter(function(x) { return x[1] > 0; });
+  if (allTimings.length === 0) {
+    pageTimeHtml += '<p style="color:#64748b;font-size:12px">No page time recorded yet. Navigate between modules to start tracking.</p>';
+  } else {
+    allTimings.sort(function(a, b) { return b[1] - a[1]; });
+    var maxTime = allTimings[0][1];
+    var totalTime = allTimings.reduce(function(s, x) { return s + x[1]; }, 0);
+    pageTimeHtml += '<div style="font-size:11px;color:#64748b;font-family:\'Space Mono\',monospace;margin-bottom:10px;">TOTAL STUDY TIME: ' + formatSeconds(totalTime) + '</div>';
+    allTimings.forEach(function(entry) {
+      var pageId = entry[0];
+      var secs = entry[1];
+      var label = PAGE_LABELS[pageId] || pageId;
+      var pct = Math.round(secs / maxTime * 100);
+      var color = pageId.startsWith('cb') ? 'var(--cb)' : pageId.startsWith('cl') ? 'var(--cl)' : pageId.startsWith('dd') ? 'var(--dd)' : '#64748b';
+      pageTimeHtml += '<div class="page-time-row"><div style="min-width:140px;font-size:11.5px;color:#e2e8f0">' + label + '</div>' +
+        '<div class="page-bar"><div class="page-bar-fill" style="width:' + pct + '%;background:' + color + '"></div></div>' +
+        '<div style="min-width:55px;text-align:right"><span class="time-pill">' + formatSeconds(secs) + '</span></div></div>';
+    });
+  }
+  pageTimeHtml += '<div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-g" style="font-size:11px" onclick="clearPageTimes()">🗑️ Clear Times</button></div></div>';
+
+  // Apps Script code block
+  var setupHtml = '<div class="card" style="border-color:rgba(52,211,153,.2)"><h3>🔧 Setup Guide — Google Sheets Integration</h3>' +
+    '<p style="margin-bottom:10px"><strong>Step 1:</strong> Go to <a href="https://sheets.google.com" target="_blank" style="color:var(--cl)">sheets.google.com</a> → create a new spreadsheet.</p>' +
+    '<p style="margin-bottom:10px"><strong>Step 2:</strong> Extensions → Apps Script → delete all code → paste the Apps Script below → Save.</p>' +
+    '<p style="margin-bottom:10px"><strong>Step 3:</strong> Run <code style="background:#0d1117;padding:1px 5px;border-radius:3px">testSetup</code> once to authorize.</p>' +
+    '<p style="margin-bottom:10px"><strong>Step 4:</strong> Deploy → New deployment → Web app → Execute as: Me → Anyone → Deploy → copy URL.</p>' +
+    '<p style="margin-bottom:12px"><strong>Step 5:</strong> Open this HTML file, find <code style="background:#0d1117;padding:1px 5px;border-radius:3px">SHEETS_CONFIG</code> at top of script, paste URL.</p>' +
+    '<div style="background:#0d1117;border:1px solid #1e2d45;border-radius:8px;padding:14px;font-family:\'Space Mono\',monospace;font-size:10px;color:#94a3b8;overflow-x:auto;white-space:pre;line-height:1.6">' + getAppsScriptCode().replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div></div>';
+
+  sc.innerHTML = nameHtml + scoresHtml + pageTimeHtml + setupHtml;
+}
+
+function clearPageTimes() {
+  if (confirm('Clear all page time data?')) {
+    Object.keys(pageTimings).forEach(function(k) { delete pageTimings[k]; });
+    localStorage.removeItem('so_pageTimings');
+    renderScores();
+  }
+}
+
+function getAppsScriptCode() {
+  return 'const SHEET_TAB_NAME = \'Scores\';\n\nfunction doPost(e) {\n  try {\n    const data = JSON.parse(e.postData.contents);\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let sheet = ss.getSheetByName(SHEET_TAB_NAME);\n    if (!sheet) {\n      sheet = ss.insertSheet(SHEET_TAB_NAME);\n      sheet.appendRow([\'Timestamp\',\'Student\',\'Quiz/Activity\',\'Correct\',\'Total\',\'Score %\',\'Grade\',\'Time/Duration\',\'Topic Breakdown\',\'Date\']);\n      sheet.getRange(1,1,1,10).setBackground(\'#1e293b\').setFontColor(\'#ffffff\').setFontWeight(\'bold\');\n      sheet.setFrozenRows(1);\n    }\n    const now = new Date();\n    sheet.appendRow([\n      now.toLocaleString(\'en-US\',{timeZone:\'America/New_York\'}),\n      data.student || \'Unknown\',\n      data.quizTitle || data.title || \'\',\n      Number(data.correct)||0,\n      Number(data.total)||0,\n      data.pct || \'0%\',\n      data.grade || \'\',\n      data.timeTaken || \'N/A\',\n      data.topicBreakdown || \'\',\n      data.date || now.toISOString()\n    ]);\n    const lastRow = sheet.getLastRow();\n    const pct = parseInt(data.pct);\n    if (!isNaN(pct)) {\n      const c = sheet.getRange(lastRow,6);\n      if(pct>=85) c.setFontColor(\'#16a34a\').setFontWeight(\'bold\');\n      else if(pct>=70) c.setFontColor(\'#d97706\').setFontWeight(\'bold\');\n      else c.setFontColor(\'#dc2626\').setFontWeight(\'bold\');\n    }\n    return ContentService.createTextOutput(JSON.stringify({status:\'success\'})).setMimeType(ContentService.MimeType.JSON);\n  } catch(err) {\n    return ContentService.createTextOutput(JSON.stringify({status:\'error\',message:err.toString()})).setMimeType(ContentService.MimeType.JSON);\n  }\n}\n\nfunction doGet() {\n  return ContentService.createTextOutput(JSON.stringify({status:\'ok\'})).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction testSetup() {\n  doPost({postData:{contents:JSON.stringify({student:\'Test\',quizTitle:\'Test Quiz\',correct:8,total:10,pct:\'80%\',grade:\'B\',date:new Date().toLocaleDateString()})}});\n  SpreadsheetApp.getUi().alert(\'✅ Test row added!\');\n}';
+}
+
+// ── PRACTICE QUIZ DATA ─────────────────────────────
+var PQ = {
+  cb:[
+    {q:'Caesar shift +3: What does "Z" encrypt to?', o:['A','C','W','X'], a:1, e:'Z(25)+3=28 mod 26=2 → C'},
+    {q:'Atbash: What is the encoding of "A"?', o:['Z','A','B','Y'], a:0, e:'A(0): 25−0=25 → Z. A↔Z is the classic Atbash swap.'},
+    {q:'Which is NOT a valid "a" value for Affine cipher?', o:['3','7','4','9'], a:2, e:'4 shares factor 2 with 26. gcd(4,26)=2 ≠ 1. Invalid!'},
+    {q:'In Baconian, how many A/B characters encode each letter?', o:['3','4','5','6'], a:2, e:'Always 5: A=AAAAA, B=AAAAB, ..., Z=BABBB'},
+    {q:'Most frequent English letter — used in Aristocrat analysis:', o:['T','A','E','S'], a:2, e:'E is the most frequent (~12.7%). Always check it first!'},
+    {q:'Vigenère with key "AB": the 4th letter uses which shift?', o:['A(0)','B(1)','D(3)','Z(25)'], a:1, e:'AB repeats: 1st,3rd,5th→A(0); 2nd,4th,6th→B(1). 4th = B = shift 1.'},
+  ],
+  cl:[
+    {q:'V=9V, R=3Ω. Current = ?', o:['27A','3A','0.33A','6A'], a:1, e:'I = V/R = 9/3 = 3 A'},
+    {q:'Three 6Ω resistors in series. Total resistance?', o:['2Ω','6Ω','18Ω','3Ω'], a:2, e:'Series: Rt = 6+6+6 = 18Ω'},
+    {q:'Two 12Ω resistors in parallel. Total resistance?', o:['24Ω','12Ω','6Ω','3Ω'], a:2, e:'Two equal in parallel = half: 12/2 = 6Ω'},
+    {q:'P=?, V=10V, I=2A:', o:['5W','12W','20W','8W'], a:2, e:'P = I×V = 2×10 = 20 W'},
+    {q:'Faraday\'s Law: changing magnetic flux through a coil induces:', o:['Heat','Voltage/EMF','Resistance','Current loss'], a:1, e:'Faraday\'s Law: changing flux → induces EMF (voltage).'},
+    {q:'To measure resistance with multimeter, first:', o:['Set to AC','Connect in series','Disconnect power','Short probes'], a:2, e:'ALWAYS disconnect power before measuring resistance!'},
+  ],
+  dd:[
+    {q:'10 exposed, 7 sick. Attack rate?', o:['10%','70%','7%','30%'], a:1, e:'AR = (7/10)×100 = 70%'},
+    {q:'AR(exposed)=60%, AR(unexposed)=20%. Relative Risk?', o:['0.33','40','3.0','80'], a:2, e:'RR = 60/20 = 3.0'},
+    {q:'Sharp single spike on epi curve = ?', o:['Propagated','Point source','Endemic','Intermittent'], a:1, e:'Point source = all exposed at one event → sharp single spike.'},
+    {q:'Epidemiological triad consists of:', o:['Agent, Host, Environment','Person, Place, Time','Bacteria, Virus, Parasite','Incidence, Prevalence, Mortality'], a:0, e:'Epi Triad: Agent + Host + Environment.'},
+    {q:'Odds Ratio is used in which study type?', o:['Cohort','Cross-sectional','Case-control','RCT'], a:2, e:'Odds Ratio = case-control studies. Relative Risk = cohort studies.'},
+    {q:'Control measures (Step 9) should happen:', o:['After all 10 steps','Only after lab confirm','As early as needed','Never before Step 10'], a:2, e:'Implement controls as soon as you have a working hypothesis — don\'t wait if lives are at risk!'},
+  ]
+};
+
+var _quizState = {};
+
+function buildPQ(topic) {
+  var bodyId = topic + 'q-body';
+  var body = document.getElementById(bodyId);
+  if (!body) { return; }
+  body.innerHTML = '';
+
+  // Track quiz start time
+  _quizState[topic] = { startTime: Date.now(), answers: [], topic: topic };
+
+  var questions = PQ[topic];
+  var topicName = topic === 'cb' ? 'Codebusters' : topic === 'cl' ? 'Circuit Lab' : 'Disease Detectives';
+  var btnClass = topic === 'cb' ? 'btn-cb' : topic === 'cl' ? 'btn-cl' : 'btn-dd';
+  var tagClass = topic === 'cb' ? 't-cb' : topic === 'cl' ? 't-cl' : 't-dd';
+
+  var html = '<div style="margin-bottom:16px;font-family:\'Syne\',sans-serif;font-size:16px;font-weight:800;color:#f8fafc">' + topicName + ' Practice — ' + questions.length + ' Questions</div>';
+
+  // sheetsNote
+  var sheetsNote = SHEETS_CONFIG.enabled
+    ? '<div id="sheets-save-status" style="display:flex;align-items:center;gap:7px;padding:9px 13px;background:#0d2818;border:1.5px solid #34d399;border-radius:8px;margin-bottom:14px;font-size:.78rem;"><span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Score will be saved to Google Sheets on completion...</span></div>'
+    : '<div style="padding:9px 13px;background:#1a1505;border:1.5px solid #f59e0b;border-radius:8px;margin-bottom:14px;font-size:.76rem;color:#fcd34d;">⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL to enable saving.</div>';
+
+  html += sheetsNote;
+
+  questions.forEach(function(q, qi) {
+    html += '<div class="quiz-q" id="pq-' + topic + '-' + qi + '">' +
+      '<div class="q-text">' + (qi+1) + '. ' + q.q + '</div>' +
+      '<div class="q-opts">';
+    q.o.forEach(function(opt, oi) {
+      var typ = oi === q.a ? 'correct' : 'wrong';
+      html += '<div class="q-opt" onclick="pqAnswer(this,\'' + topic + '\',' + qi + ',' + oi + ',\'' + typ + '\',\'' + q.e.replace(/'/g, "\\'").replace(/"/g, '&quot;') + '\')"><div class="q-ltr">' + 'ABCD'[oi] + '</div>' + opt + '</div>';
+    });
+    html += '</div><div class="q-fb"></div></div>';
+  });
+
+  html += '<div id="pq-results-' + topic + '" style="display:none"></div>';
+  body.innerHTML = html;
+}
+
+function pqAnswer(el, topic, qi, oi, typ, exp) {
+  // Mark answer
+  var opts = el.closest('.q-opts').querySelectorAll('.q-opt');
+  opts.forEach(function(o) { o.classList.add('disabled'); });
+  el.classList.add(typ);
+  opts.forEach(function(o) {
+    if (o.getAttribute('onclick') && o.getAttribute('onclick').indexOf("'correct'") !== -1) { o.classList.add('correct'); }
+  });
+  var fb = el.closest('.quiz-q').querySelector('.q-fb');
+  fb.className = 'q-fb show ' + (typ === 'correct' ? 'qf-ok' : 'qf-no');
+  fb.textContent = (typ === 'correct' ? '✅ Correct! ' : '❌ Not quite. ') + exp;
+
+  // Record answer
+  if (!_quizState[topic]) { _quizState[topic] = { startTime: Date.now(), answers: [], topic: topic }; }
+  _quizState[topic].answers[qi] = (typ === 'correct');
+
+  // Check if all questions answered
+  var total = PQ[topic].length;
+  var answered = _quizState[topic].answers.filter(function(x) { return x !== undefined; }).length;
+  if (answered === total) {
+    setTimeout(function() { finishQuiz(topic); }, 600);
+  }
+}
+
+function finishQuiz(topic) {
+  var state = _quizState[topic];
+  var correct = state.answers.filter(function(x) { return x === true; }).length;
+  var total = PQ[topic].length;
+  var pct = Math.round(correct / total * 100);
+  var grade = pct >= 90 ? 'A+' : pct >= 85 ? 'A' : pct >= 70 ? 'B' : pct >= 60 ? 'C' : 'D';
+  var elapsed = Math.round((Date.now() - state.startTime) / 1000);
+  var timeStr = formatSeconds(elapsed);
+  var topicName = topic === 'cb' ? 'Codebusters' : topic === 'cl' ? 'Circuit Lab' : 'Disease Detectives';
+  var pctClass = pct >= 85 ? 'pct-a' : pct >= 70 ? 'pct-b' : pct >= 50 ? 'pct-c' : 'pct-d';
+
+  var entry = {
+    title: topicName + ' Practice Quiz',
+    correct: correct, total: total, pct: pct,
+    date: new Date().toLocaleDateString(),
+    student: _studentName
+  };
+  sessionScores.push(entry);
+
+  // Payload for Sheets
+  var payload = {
+    student: _studentName,
+    quizTitle: topicName + ' Practice Quiz',
+    correct: correct, total: total,
+    pct: pct + '%', grade: grade,
+    date: new Date().toLocaleDateString(),
+    timeTaken: timeStr,
+    topicBreakdown: topicName + ': ' + correct + '/' + total
+  };
+  saveToSheets(payload);
+
+  // Update save status icon immediately
+  if (SHEETS_CONFIG.enabled) {
+    var icon = document.getElementById('sheets-save-icon');
+    var msg = document.getElementById('sheets-save-msg');
+    if (icon) { icon.textContent = '⏳'; }
+    if (msg) { msg.textContent = 'Saving to Google Sheets...'; }
+  }
+
+  var resultsDiv = document.getElementById('pq-results-' + topic);
+  if (resultsDiv) {
+    resultsDiv.style.display = 'block';
+    resultsDiv.innerHTML = '<div class="card" style="border-color:rgba(52,211,153,.3);margin-top:8px">' +
+      '<h3>🎉 Quiz Complete!</h3>' +
+      '<div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">' +
+      '<div style="font-family:\'Space Mono\',monospace;font-size:36px;font-weight:700" class="' + pctClass + '">' + pct + '%</div>' +
+      '<div><div style="font-family:\'Syne\',sans-serif;font-size:18px;font-weight:700;color:#f8fafc">' + grade + ' &nbsp;·&nbsp; ' + correct + '/' + total + ' correct</div>' +
+      '<div style="font-size:12px;color:#64748b">Time: ' + timeStr + ' &nbsp;·&nbsp; ' + new Date().toLocaleDateString() + '</div>' +
+      '<div style="font-size:12px;color:#64748b;margin-top:3px">Student: <strong style="color:#e2e8f0">' + (_studentName || 'Not set') + '</strong></div></div></div>' +
+      (SHEETS_CONFIG.enabled
+        ? '<div id="sheets-save-status" style="display:flex;align-items:center;gap:7px;padding:9px 13px;background:#0d2818;border:1.5px solid #34d399;border-radius:8px;margin-bottom:10px;font-size:.78rem;"><span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets...</span></div>'
+        : '<div style="padding:9px 13px;background:#1a1505;border:1.5px solid #f59e0b;border-radius:8px;margin-bottom:10px;font-size:.76rem;color:#fcd34d;">⚠️ Google Sheets not configured — score not saved remotely.</div>') +
+      '<button onclick="go(\'scores\')" class="btn btn-s" style="margin-right:8px">View My Scores →</button>' +
+      '<button onclick="buildPQ(\'' + topic + '\')" class="btn btn-g">Retry Quiz</button></div>';
+    resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Re-trigger save status update
+    saveToSheets(payload);
+  }
+}
+
+// ── INLINE QUIZ HELPER ────────────────────────────
+function chk(el, type, exp) {
+  var opts = el.closest('.q-opts').querySelectorAll('.q-opt');
+  opts.forEach(function(o) { o.classList.add('disabled'); });
+  el.classList.add(type);
+  opts.forEach(function(o) {
+    if (o.getAttribute('onclick') && o.getAttribute('onclick').indexOf("'correct'") !== -1) { o.classList.add('correct'); }
+  });
+  var fb = el.closest('.quiz-q').querySelector('.q-fb');
+  fb.className = 'q-fb show ' + (type === 'correct' ? 'qf-ok' : 'qf-no');
+  fb.textContent = (type === 'correct' ? '✅ Correct! ' : '❌ Not quite. ') + exp;
+}
+
+// ── CIPHER TOOLS ──────────────────────────────────
+function c1update() {
+  var txt = (document.getElementById('c1-in').value || '').toUpperCase();
+  var sh = parseInt(document.getElementById('c1-shift').value);
+  var r = txt.split('').map(function(c) { return (c >= 'A' && c <= 'Z') ? String.fromCharCode((c.charCodeAt(0)-65+sh)%26+65) : c; }).join('');
+  document.getElementById('c1-out').textContent = r || 'Encrypted text here...';
+}
+
+function cb2bf() {
+  var txt = (document.getElementById('cb2-in').value || '').toUpperCase();
+  if (!txt) { document.getElementById('cb2-out').textContent = 'All 25 decryptions here...'; return; }
+  var lines = [];
+  for (var s = 1; s <= 25; s++) {
+    var d = txt.split('').map(function(c) { return (c >= 'A' && c <= 'Z') ? String.fromCharCode((c.charCodeAt(0)-65+(26-s))%26+65) : c; }).join('');
+    lines.push('Shift ' + String(s).padStart(2) + ': ' + d);
+  }
+  document.getElementById('cb2-out').textContent = lines.join('\n');
+}
+
+function doAtbash() {
+  var t = (document.getElementById('ab-in').value || '').toUpperCase();
+  var r = t.split('').map(function(c) { return (c >= 'A' && c <= 'Z') ? String.fromCharCode(90-(c.charCodeAt(0)-65)) : c; }).join('');
+  document.getElementById('ab-out').textContent = r || 'Result here...';
+}
+
+var MC = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+var MC_REV = {};
+Object.keys(MC).forEach(function(k) { MC_REV[MC[k]] = k; });
+
+function buildMorseRef() {
+  var g = document.getElementById('morse-ref');
+  if (!g || g.children.length > 0) { return; }
+  Object.entries(MC).filter(function(x) { return x[0] >= 'A' && x[0] <= 'Z'; }).forEach(function(x) {
+    var c = document.createElement('div'); c.className = 'mcell';
+    c.innerHTML = '<div class="ml">' + x[0] + '</div><div class="mm">' + x[1] + '</div>';
+    g.appendChild(c);
+  });
+}
+
+function doMorse() {
+  var t = (document.getElementById('m-in').value || '').toUpperCase();
+  var r = t.split('').map(function(c) { return MC[c] || (c === ' ' ? '/' : ''); }).filter(Boolean).join(' ');
+  document.getElementById('m-out').textContent = r || 'Morse output here...';
+}
+
+function decodeMorse() {
+  var t = (document.getElementById('m2-in').value || '').trim();
+  var r = t.split('/').map(function(word) { return word.trim().split(' ').map(function(code) { return MC_REV[code.trim()] || '?'; }).join(''); }).join(' ');
+  document.getElementById('m2-out').textContent = r || 'Decoded text here...';
+}
+
+var BAC = {A:'AAAAA',B:'AAAAB',C:'AAABA',D:'AAABB',E:'AABAA',F:'AABAB',G:'AABBA',H:'AABBB',I:'ABAAA',J:'ABAAA',K:'ABAAB',L:'ABABA',M:'ABABB',N:'ABBAA',O:'ABBAB',P:'ABBBA',Q:'ABBBB',R:'BAAAA',S:'BAAAB',T:'BAABA',U:'BAABB',V:'BAABB',W:'BABAA',X:'BABAB',Y:'BABBA',Z:'BABBB'};
+
+function doBaconian() {
+  var ta = document.getElementById('bac-in');
+  if (!ta) { return; }
+  var t = (ta.value || '').toUpperCase().replace(/[^A-Z]/g,'');
+  var r = t.split('').map(function(c) { return BAC[c] || '?????'; }).join(' ');
+  document.getElementById('bac-out').textContent = r || 'Encoded output here...';
+}
+
+var FREQ_DATA = [{l:'E',f:12.7},{l:'T',f:9.1},{l:'A',f:8.2},{l:'O',f:7.5},{l:'I',f:7.0},{l:'N',f:6.7},{l:'S',f:6.3},{l:'H',f:6.1},{l:'R',f:6.0},{l:'D',f:4.3},{l:'L',f:4.0},{l:'C',f:2.8},{l:'U',f:2.8},{l:'M',f:2.4},{l:'W',f:2.4},{l:'F',f:2.2},{l:'G',f:2.0},{l:'Y',f:2.0},{l:'P',f:1.9},{l:'B',f:1.5},{l:'V',f:1.0},{l:'K',f:0.8},{l:'J',f:0.2},{l:'X',f:0.2},{l:'Q',f:0.1},{l:'Z',f:0.1}];
+
+function buildFreqChart() {
+  var c = document.getElementById('freq-chart');
+  var l = document.getElementById('freq-lbl');
+  if (!c || c.children.length > 0) { return; }
+  var max = 12.7;
+  FREQ_DATA.forEach(function(d) {
+    var b = document.createElement('div');
+    var h = Math.max(3, Math.round(d.f/max*64));
+    b.style.cssText = 'width:16px;height:'+h+'px;background:rgba(245,158,11,'+(0.25+d.f/max*0.75)+');border-radius:2px 2px 0 0;flex-shrink:0';
+    b.title = d.l + ': ' + d.f + '%'; c.appendChild(b);
+    var lb = document.createElement('div');
+    lb.textContent = d.l;
+    lb.style.cssText = 'width:16px;text-align:center;color:#64748b;flex-shrink:0;font-size:8px;font-family:var(--mono)';
+    l.appendChild(lb);
+  });
+}
+
+function doFreqAnalysis() {
+  var txt = (document.getElementById('fa-in').value || '').toUpperCase().replace(/[^A-Z]/g,'');
+  if (!txt) { document.getElementById('fa-out').textContent = 'Analysis appears here...'; return; }
+  var cnt = {};
+  for (var i = 0; i < txt.length; i++) { var c = txt[i]; cnt[c] = (cnt[c]||0)+1; }
+  var sorted = Object.entries(cnt).sort(function(a,b) { return b[1]-a[1]; });
+  var total = txt.length;
+  var lines = sorted.map(function(x) { return x[0] + ': ' + '█'.repeat(Math.max(1,Math.round(x[1]/total*50))) + ' ' + x[1] + ' (' + (x[1]/total*100).toFixed(1) + '%)'; });
+  document.getElementById('fa-out').textContent = lines.join('\n') + '\n\nTotal: ' + total + '\nMost frequent: ' + (sorted[0]?.[0]) + ' → likely maps to E';
+}
+
+function doVig(mode) {
+  var txt = (document.getElementById('vig-in').value || '').toUpperCase();
+  var key = (document.getElementById('vig-key').value || '').toUpperCase().replace(/[^A-Z]/g,'');
+  if (!key) { document.getElementById('vig-out').textContent = 'Please enter a keyword.'; return; }
+  var res = '', ki = 0;
+  for (var i = 0; i < txt.length; i++) {
+    var c = txt[i];
+    if (c >= 'A' && c <= 'Z') {
+      var sh = key[ki % key.length].charCodeAt(0)-65;
+      var pos = c.charCodeAt(0)-65;
+      res += String.fromCharCode((mode==='e' ? (pos+sh)%26 : (pos-sh+26)%26)+65);
+      ki++;
+    } else { res += c; }
+  }
+  document.getElementById('vig-out').textContent = res || 'Result here...';
+}
+
+function modInv(a, m) { for (var x=1;x<m;x++) { if ((a*x)%m===1) { return x; } } return -1; }
+
+function doAffine(mode) {
+  var txt = (document.getElementById('aff-in').value || '').toUpperCase();
+  var a = parseInt(document.getElementById('aff-a').value);
+  var b = parseInt(document.getElementById('aff-b').value);
+  var out = document.getElementById('aff-out');
+  if (isNaN(a)||isNaN(b)) { out.textContent = 'Enter a and b values.'; return; }
+  if (mode==='d' && modInv(a,26)===-1) { out.textContent = 'Error: a='+a+' has no modular inverse. Valid: 1,3,5,7,9,11,15,17,19,21,23,25'; return; }
+  var res = '';
+  for (var i = 0; i < txt.length; i++) {
+    var c = txt[i];
+    if (c>='A'&&c<='Z') {
+      var x = c.charCodeAt(0)-65;
+      if (mode==='e') { res += String.fromCharCode(((a*x+b)%26+26)%26+65); }
+      else { var inv = modInv(a,26); res += String.fromCharCode(((inv*(x-b))%26+26)%26+65); }
+    } else { res += c; }
+  }
+  out.textContent = res || 'Result here...';
+}
+
+function calcOhm() {
+  var mode = document.getElementById('ohm-solve').value;
+  var a = parseFloat(document.getElementById('ohm-a').value);
+  var b = parseFloat(document.getElementById('ohm-b').value);
+  var out = document.getElementById('ohm-out');
+  if (isNaN(a)||isNaN(b)) { out.textContent = 'Please enter two values.'; return; }
+  if (mode==='V') { out.textContent = 'V = I×R = '+a+' × '+b+' = '+(a*b).toFixed(4)+' V'; }
+  else if (mode==='I') { out.textContent = 'I = V/R = '+a+' / '+b+' = '+(a/b).toFixed(4)+' A'; }
+  else if (mode==='R') { out.textContent = 'R = V/I = '+a+' / '+b+' = '+(a/b).toFixed(4)+' Ω'; }
+  else { out.textContent = 'P = I×V = '+a+' × '+b+' = '+(a*b).toFixed(4)+' W'; }
+}
+
+function calcParallel() {
+  var vals = (document.getElementById('par-in').value||'').split(',').map(Number).filter(function(n){return n>0;});
+  var out = document.getElementById('par-out');
+  if (vals.length<2) { out.textContent = 'Enter at least 2 resistances.'; return; }
+  var invSum = vals.reduce(function(s,v){return s+1/v;},0);
+  var rt = 1/invSum;
+  var formula = vals.map(function(v){return '1/'+v;}).join(' + ');
+  out.textContent = '1/Rt = '+formula+'\n1/Rt = '+invSum.toFixed(4)+'\nRt = '+rt.toFixed(4)+' Ω';
+}
+
+function calcAR() {
+  var ill = parseFloat(document.getElementById('ar-ill').value);
+  var exp = parseFloat(document.getElementById('ar-exp').value);
+  var out = document.getElementById('ar-out');
+  if (isNaN(ill)||isNaN(exp)||exp===0) { out.textContent = 'Enter valid numbers.'; return; }
+  var ar = (ill/exp*100).toFixed(1);
+  out.textContent = 'AR = ('+ill+'/'+exp+') × 100 = '+ar+'%\n\n'+ar+'% of exposed people got sick.';
+}
+
+// ── FLASHCARDS ─────────────────────────────────────
+var FC = [
+  {q:'What makes Aristocrat different from Caesar?',a:'Aristocrat is monoalphabetic substitution with word spacing preserved. Each letter maps consistently to a different letter — but the mapping is scrambled, not a uniform shift.'},
+  {q:'Top 3 most frequent English letters?',a:'E (~12.7%), T (~9.1%), A (~8.2%). Remember "ETA"! Most frequent ciphertext letter in Aristocrat = almost always E.'},
+  {q:'Vigenère vs Caesar — key difference?',a:'Caesar uses ONE fixed shift. Vigenère uses a repeating keyword so each position has a different shift — making simple frequency analysis fail.'},
+  {q:'Baconian cipher format?',a:'Each letter = 5 A/B characters (binary-like). A=AAAAA, B=AAAAB, ..., Z=BABBB. Messages are always multiples of 5.'},
+  {q:'Affine cipher: restriction on "a"?',a:'"a" must be coprime with 26. Valid: 1,3,5,7,9,11,15,17,19,21,23,25. Even numbers and multiples of 13 are invalid.'},
+  {q:'Atbash formula?',a:'Atbash(x) = 25 − x (A=0, Z=25). It is its own inverse — encrypting twice gives you back the original.'},
+  {q:'Hill cipher uses what operation?',a:'Matrix multiplication mod 26. For 2×2 Hill, two letters (digraphs) are encrypted at a time by multiplying them by the key matrix.'},
+  {q:'Timing bonus in Codebusters?',a:'Complete the timed Aristocrat in the first 10 minutes for bonus points. Teams can work on any question at any time.'},
+  {q:'Morse: which letter is just one dot?',a:'E = · (single dot). T = − (single dash). Most common letters get shortest Morse codes.'},
+  {q:'What does the competition provide for Porta cipher?',a:'The Porta table is in the exam resource sheet. Know how to READ and USE it — no need to memorize.'}
+];
+var fcI = 0;
+
+function fcUpd() {
+  document.getElementById('fc-q').textContent = FC[fcI].q;
+  document.getElementById('fc-a').textContent = FC[fcI].a;
+  document.getElementById('fc-i').textContent = fcI+1;
+  document.getElementById('fc-t').textContent = FC.length;
+  var fc = document.getElementById('fc-main');
+  if (fc) { fc.classList.remove('flipped'); }
+}
+
+function fcFlip(id) { var fc = document.getElementById(id); if (fc) { fc.classList.toggle('flipped'); } }
+function fcNext() { fcI = (fcI+1)%FC.length; fcUpd(); }
+function fcPrev() { fcI = (fcI-1+FC.length)%FC.length; fcUpd(); }
+
+// ── AI TUTOR ───────────────────────────────────────
+function toggleAI() {
+  var p = document.getElementById('ai-panel');
+  var f = document.getElementById('ai-fab');
+  var o = p.classList.toggle('open');
+  f.style.display = o ? 'none' : 'flex';
+}
+
+function sendAI() {
+  var inp = document.getElementById('ai-in');
+  var msg = inp.value.trim();
+  if (!msg) { return; }
+  inp.value = '';
+  addMsg('user', msg);
+  var loading = addMsg('bot', '⏳ Thinking...', true);
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514', max_tokens: 1000,
+      system: 'You are a friendly Science Olympiad tutor for middle school Div B students. You specialize in Codebusters (Caesar, Atbash, Aristocrat, Vigenère, Affine, Hill, Baconian, Morse, Porta, K1/K2), Circuit Lab (Ohm\'s law, V=IR, power, series/parallel, capacitors, magnetism, multimeter), and Disease Detectives (epidemiology, attack rate, relative risk, odds ratio, incidence, prevalence, epi curves, 10 outbreak steps, epi triad). Be concise (3-5 sentences), friendly, use examples, and work through math step by step.',
+      messages: [{role:'user', content:msg}]
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    var txt = (d.content && d.content[0] && d.content[0].text) ? d.content[0].text : 'Sorry, try again!';
+    loading.remove(); addMsg('bot', txt);
+  })
+  .catch(function() { loading.remove(); addMsg('bot', '⚠️ Connection issue. Please try again!'); });
+  document.getElementById('ai-msgs').scrollTop = 9999;
+}
+
+function addMsg(type, text, loading) {
+  var d = document.createElement('div');
+  d.className = 'ai-m ' + type + (loading ? ' loading' : '');
+  d.textContent = text;
+  document.getElementById('ai-msgs').appendChild(d);
+  document.getElementById('ai-msgs').scrollTop = 9999;
+  return d;
+}
+
+// ── SAVE PAGE TIME ON UNLOAD ───────────────────────
+window.addEventListener('beforeunload', function() {
+  savePageTime(_currentPage);
+  if (pageTimings[_currentPage] > 5) {
+    sendPageTimeToSheets(_currentPage, pageTimings[_currentPage]);
+  }
+});
+
+// ── INIT ───────────────────────────────────────────
+setTimeout(function() { buildFreqChart(); buildMorseRef(); fcUpd(); }, 300);
+</script>
+</body>
+</html>

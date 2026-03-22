@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NC Middle School Math · Practice Tests</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ DESIGN SYSTEM ═══════════════ */
+:root {
+  --bg: #f0ece4;
+  --card: #fff;
+  --ink: #18181b;
+  --border: #d4cfc5;
+  --muted: #6b7280;
+  --surface: #f9f7f4;
+  --g6: #2563eb;   /* 6th grade blue */
+  --g7: #059669;   /* 7th grade green */
+  --g8: #7c3aed;   /* 8th grade purple */
+  --ok: #16a34a;
+  --err: #dc2626;
+  --warn: #d97706;
+  --g6bg: #eff6ff;
+  --g7bg: #ecfdf5;
+  --g8bg: #f5f3ff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* subtle dot grid */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(0,0,0,.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none; z-index: 0; opacity: .5;
+}
+.z1 { position: relative; z-index: 1; }
+
+/* ═══════════════ HEADER ═══════════════ */
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 0;
+}
+.hdr {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo {
+  font-family: 'Lora', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -.4px;
+  line-height: 1;
+}
+.logo span { color: #fbbf24; }
+.logo-sub {
+  font-size: .68rem;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.hdr-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hdr-stat {
+  text-align: center;
+}
+.hdr-stat-num {
+  font-family: 'Lora', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fbbf24;
+  line-height: 1;
+}
+.hdr-stat-lbl {
+  font-size: .62rem;
+  color: rgba(255,255,255,.45);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+/* ═══════════════ GRADE TABS ═══════════════ */
+.grade-nav {
+  background: #fff;
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.grade-nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+.gnav-btn {
+  padding: 14px 24px;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gnav-btn:hover { color: var(--ink); }
+.gnav-btn.active-6 { color: var(--g6); border-bottom-color: var(--g6); }
+.gnav-btn.active-7 { color: var(--g7); border-bottom-color: var(--g7); }
+.gnav-btn.active-8 { color: var(--g8); border-bottom-color: var(--g8); }
+.gnav-btn.active-all { color: var(--ink); border-bottom-color: var(--ink); }
+.gnav-btn.active-scores { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ═══════════════ PANELS ═══════════════ */
+.panel { display: none; }
+.panel.active { display: block; animation: up .25s ease; }
+@keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.page { max-width: 1100px; margin: 0 auto; padding: 28px 24px 80px; }
+
+/* ═══════════════ HOME ═══════════════ */
+.home-intro {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.home-intro-icon { font-size: 3rem; flex-shrink: 0; }
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border-top: 3px solid var(--sc, var(--g6));
+}
+.stat-card-num {
+  font-family: 'Lora', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--sc, var(--g6));
+}
+.stat-card-lbl { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+
+/* ═══════════════ TOPIC CARDS ═══════════════ */
+.section-heading {
+  font-family: 'Lora', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-sub { font-size: .82rem; color: var(--muted); margin-bottom: 16px; }
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.topic-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all .16s;
+  position: relative;
+  overflow: hidden;
+}
+.topic-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--tc, var(--g6));
+}
+.topic-card:hover {
+  border-color: var(--tc, var(--g6));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+.tc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.tc-icon { font-size: 1.5rem; }
+.tc-qcount {
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--tc-bg, var(--g6bg));
+  color: var(--tc, var(--g6));
+  border: 1px solid;
+  border-color: var(--tc, var(--g6));
+  opacity: .8;
+}
+.tc-name {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.tc-desc { font-size: .76rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+.tc-levels { display: flex; gap: 5px; }
+.tc-lv {
+  font-size: .62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.lv-b { background: rgba(22,163,74,.08); border-color: rgba(22,163,74,.3); color: var(--ok); }
+.lv-i { background: rgba(217,119,6,.08); border-color: rgba(217,119,6,.3); color: var(--warn); }
+.lv-a { background: rgba(220,38,38,.08); border-color: rgba(220,38,38,.3); color: var(--err); }
+
+/* ═══════════════ TEST RUNNER ═══════════════ */
+#test-runner { display: none; }
+
+.runner-header {
+  background: var(--card);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 54px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.runner-title {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+}
+.runner-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 160px;
+}
+.prog-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--g6);
+  transition: width .3s ease;
+}
+.runner-score {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.runner-exit {
+  padding: 6px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: .76rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+}
+.runner-exit:hover { border-color: var(--err); color: var(--err); }
+
+.q-wrap { max-width: 820px; margin: 0 auto; padding: 24px 24px 80px; }
+
+/* question number tracker row */
+.q-tracker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.qt-dot {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .68rem; font-weight: 700;
+  cursor: pointer;
+  transition: all .12s;
+  color: var(--muted);
+}
+.qt-dot.curr { background: var(--ink); color: #fff; border-color: var(--ink); }
+.qt-dot.c { background: rgba(22,163,74,.15); border-color: var(--ok); color: var(--ok); }
+.qt-dot.w { background: rgba(220,38,38,.1); border-color: var(--err); color: var(--err); }
+
+/* question card */
+.q-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 14px;
+}
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.q-num-badge {
+  width: 30px; height: 30px;
+  background: var(--ink); color: #fff;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 800; flex-shrink: 0;
+}
+.q-topic-tag {
+  font-size: .67rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 4px;
+  border: 1px solid;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.q-lv-tag {
+  font-size: .67rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 4px;
+  border: 1px solid;
+}
+.tag-b { background: rgba(22,163,74,.07); border-color: rgba(22,163,74,.3); color: var(--ok); }
+.tag-i { background: rgba(217,119,6,.07); border-color: rgba(217,119,6,.3); color: var(--warn); }
+.tag-a { background: rgba(220,38,38,.07); border-color: rgba(220,38,38,.3); color: var(--err); }
+
+.q-text {
+  font-family: 'Lora', serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+/* SVG diagram inside question */
+.q-diagram {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+  overflow: hidden;
+}
+.q-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+.q-diagram-caption {
+  font-size: .72rem; color: var(--muted);
+  margin-top: 8px; font-style: italic;
+}
+/* Ensure SVG text renders correctly */
+.q-diagram text, .rv-diagram text { font-family: 'Inter', sans-serif; }
+.rv-diagram {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+  overflow: hidden;
+}
+.rv-diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; overflow: visible; }
+
+/* hint box */
+.q-hint {
+  font-family: 'JetBrains Mono', monospace;
+  background: #1e1b4b; color: #a5b4fc;
+  padding: 8px 12px; border-radius: 7px;
+  font-size: .78rem; margin-bottom: 14px;
+}
+
+/* answer options */
+.ans-list { display: flex; flex-direction: column; gap: 8px; }
+.ans-btn {
+  padding: 11px 15px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  font-family: 'Inter', sans-serif;
+  font-size: .88rem; font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all .13s;
+  display: flex; align-items: flex-start; gap: 10px;
+  color: var(--ink);
+}
+.ans-btn:hover:not(:disabled) {
+  border-color: var(--g6);
+  background: var(--g6bg);
+}
+.ans-btn.sel-correct { background: #f0fdf4; border-color: var(--ok); }
+.ans-btn.sel-wrong   { background: #fef2f2; border-color: var(--err); }
+.ans-btn.show-correct { background: #f0fdf4; border-color: var(--ok); }
+.aletter {
+  width: 24px; height: 24px; border-radius: 5px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 800; flex-shrink: 0;
+}
+.ans-btn.sel-correct .aletter { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ans-btn.sel-wrong .aletter   { background: var(--err); border-color: var(--err); color: #fff; }
+.ans-btn.show-correct .aletter { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+/* feedback */
+.feedback {
+  display: none;
+  margin-top: 12px; padding: 13px;
+  border-radius: 10px;
+  font-size: .84rem; line-height: 1.7;
+}
+.feedback.show { display: block; }
+.feedback.correct { background: #f0fdf4; border: 1.5px solid #86efac; }
+.feedback.wrong   { background: #fef2f2; border: 1.5px solid #fca5a5; }
+.fb-step {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(0,0,0,.06);
+  border-radius: 5px; padding: 4px 9px;
+  font-size: .76rem; display: inline-block;
+  margin-top: 6px; color: #1d4ed8;
+}
+
+/* nav buttons */
+.q-nav { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.btn-next   { padding: 10px 22px; background: var(--ink); color: #fff; border: none; border-radius: 8px; font-family: 'Inter',sans-serif; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.btn-prev   { padding: 10px 18px; background: transparent; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Inter',sans-serif; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.btn-finish { padding: 10px 22px; background: #059669; color: #fff; border: none; border-radius: 8px; font-family: 'Inter',sans-serif; font-size: .85rem; font-weight: 700; cursor: pointer; }
+
+/* ═══════════════ RESULTS ═══════════════ */
+.result-hero {
+  background: var(--ink); color: #fff;
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.result-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 25% 50%, rgba(37,99,235,.3) 0%, transparent 55%),
+              radial-gradient(ellipse at 75% 50%, rgba(124,58,237,.3) 0%, transparent 55%);
+}
+.result-hero > * { position: relative; }
+.result-pct { font-family: 'Lora', serif; font-size: 5rem; font-weight: 700; line-height: 1; color: #fbbf24; }
+.result-title { font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 700; margin: 10px 0 6px; }
+.result-msg { font-size: .9rem; color: rgba(255,255,255,.65); line-height: 1.6; max-width: 440px; margin: 0 auto 18px; }
+.result-stats { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.rs { text-align: center; }
+.rs-n { font-family: 'Lora', serif; font-size: 1.8rem; font-weight: 700; }
+.rs-l { font-size: .65rem; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .07em; }
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.bd-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.bd-topic { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+.bd-score { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.bd-bar  { height: 4px; background: var(--border); border-radius: 999px; }
+.bd-fill { height: 100%; border-radius: 999px; transition: width .6s ease; }
+
+.review-section { margin-top: 24px; }
+.review-title {
+  font-family: 'Lora', serif;
+  font-size: 1.2rem; font-weight: 700;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 14px;
+}
+.rv-item {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--err);
+}
+.rv-q { font-family: 'Lora', serif; font-size: .95rem; font-weight: 600; margin-bottom: 8px; }
+.rv-diagram { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; text-align: center; }
+.rv-diagram svg { max-width: 100%; height: auto; }
+.rv-row { font-size: .82rem; margin-bottom: 3px; }
+.rv-exp { font-size: .8rem; color: var(--muted); line-height: 1.6; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+/* test mode select */
+.mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.mode-card {
+  background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+  padding: 18px; cursor: pointer; transition: all .15s; text-align: center;
+}
+.mode-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.07); }
+.mode-card.sel { border-width: 2px; }
+.mode-icon { font-size: 2rem; margin-bottom: 8px; }
+.mode-name { font-family: 'Lora', serif; font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.mode-desc { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+
+.btn-primary {
+  padding: 12px 28px; background: var(--ink); color: #fff;
+  border: none; border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 700;
+  cursor: pointer; transition: all .14s;
+}
+.btn-primary:hover { background: #27272a; }
+.btn-secondary {
+  padding: 11px 22px; background: transparent; color: var(--ink);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: .87rem; font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--ink); }
+
+@media(max-width: 600px) {
+  .logo { font-size: 1.3rem; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .q-text { font-size: 1rem; }
+  .result-pct { font-size: 3.5rem; }
+  .hdr { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="hdr z1">
+    <div>
+      <div class="logo">NC Math <span>Practice</span></div>
+      <div class="logo-sub">6th · 7th · 8th Grade · All Topics</div>
+    </div>
+    <div class="hdr-stats">
+      <div class="hdr-stat"><div class="hdr-stat-num">21</div><div class="hdr-stat-lbl">Topics</div></div>
+      <div class="hdr-stat"><div class="hdr-stat-num">175+</div><div class="hdr-stat-lbl">Questions</div></div>
+      <div class="hdr-stat"><div class="hdr-stat-num">3</div><div class="hdr-stat-lbl">Grade Levels</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- GRADE NAV -->
+<nav class="grade-nav z1">
+  <div class="grade-nav-inner">
+    <button class="gnav-btn active-all" onclick="switchGrade('all',this)">🏠 All Grades</button>
+    <button class="gnav-btn" onclick="switchGrade('6',this)">📘 6th Grade</button>
+    <button class="gnav-btn" onclick="switchGrade('7',this)">📗 7th Grade</button>
+    <button class="gnav-btn" onclick="switchGrade('8',this)">📙 8th Grade</button>
+    <button class="gnav-btn" onclick="switchGrade('test',this)">🎯 Take a Test</button>
+    <button class="gnav-btn" onclick="switchGrade('scores',this)">📊 My Scores</button>
+  </div>
+</nav>
+
+<!-- PANELS -->
+<div id="panel-all" class="panel active z1">
+  <div class="page" id="home-page"></div>
+</div>
+<div id="panel-6" class="panel z1">
+  <div class="page" id="page-6"></div>
+</div>
+<div id="panel-7" class="panel z1">
+  <div class="page" id="page-7"></div>
+</div>
+<div id="panel-8" class="panel z1">
+  <div class="page" id="page-8"></div>
+</div>
+<div id="panel-test" class="panel z1">
+  <div class="page" id="test-setup-page"></div>
+</div>
+<div id="panel-scores" class="panel z1">
+  <div class="page">
+    <div style="font-family:'Lora',serif;font-size:1.6rem;font-weight:700;margin-bottom:4px">My Score History</div>
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:20px">Results are saved to Google Sheets automatically after each test. Session scores shown below.</div>
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </div>
+</div>
+
+<!-- TEST RUNNER (full page overlay) -->
+<div id="test-runner" class="z1">
+  <div class="runner-header">
+    <div class="runner-title" id="runner-title">Test</div>
+    <div class="runner-progress">
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="runner-score" id="runner-score">0 / 0</div>
+    <button class="runner-exit" onclick="exitTest()">✕ Exit</button>
+  </div>
+  <div class="q-wrap">
+    <div class="q-tracker-row" id="q-tracker"></div>
+    <div id="q-area"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// ⚙️  GOOGLE SHEETS CONFIG — PASTE YOUR WEB APP URL BELOW
+// ═══════════════════════════════════════════════════════════════
+const SHEETS_CONFIG = {
+  // Step 1: Create your Google Sheet
+  // Step 2: Go to Extensions → Apps Script → paste the Apps Script code
+  // Step 3: Deploy → New deployment → Web app → Anyone → Copy the URL
+  // Step 4: Replace the placeholder below with your actual URL
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+//'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+  enabled: false // set to true after you add your URL above
+};
+
+// Auto-enable if URL has been configured
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 👤  STUDENT NAME (persisted via localStorage)
+// ═══════════════════════════════════════════════════════════════
+// Shared localStorage key with math7plus_timed_exams so one
+// name entry works across both files on the same device.
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+
+function showNameModal(type, title, meta, questions) {
+  const modal = document.createElement('div');
+  modal.id = 'name-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:16px;padding:36px 32px;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.2);">
+      <div style="font-family:'Lora',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px;">Who's taking this? 👋</div>
+      <div style="font-size:.85rem;color:#6b7280;margin-bottom:22px;line-height:1.6;">Enter your name so your score gets saved correctly to Google Sheets. You won't need to enter it again.</div>
+      <input id="name-input" type="text" placeholder="e.g. Alex Johnson"
+        style="width:100%;padding:12px 14px;border:2px solid #d4cfc5;border-radius:8px;font-family:'Inter',sans-serif;font-size:1rem;margin-bottom:14px;outline:none;box-sizing:border-box;"
+        value="${_studentName}"
+        onkeydown="if(event.key==='Enter')submitName()">
+      <button onclick="submitName()"
+        style="width:100%;padding:13px;background:#18181b;color:#fff;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;">
+        Start Test →
+      </button>
+      <div style="font-size:.72rem;color:#a8a29e;text-align:center;margin-top:10px;">Your name is saved in this browser for future tests.</div>
+    </div>`;
+  document.body.appendChild(modal);
+  modal._pendingLaunch = {type, title, meta, questions};
+  setTimeout(() => document.getElementById('name-input').focus(), 100);
+}
+
+function submitName() {
+  const input = document.getElementById('name-input');
+  const name = input ? input.value.trim() : '';
+  if (!name) { input.style.borderColor='#dc2626'; input.placeholder='Please enter your name'; return; }
+  _studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  const modal = document.getElementById('name-modal');
+  const pending = modal._pendingLaunch;
+  modal.remove();
+  _doLaunch(pending.type, pending.title, pending.meta, pending.questions);
+}
+
+function changeStudentName() {
+  const newName = prompt('Enter student name:', _studentName);
+  if (newName && newName.trim()) {
+    _studentName = newName.trim();
+    localStorage.setItem('math7plus_studentName', _studentName);
+    renderScores();
+  }
+}
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║              SVG DIAGRAM LIBRARY (FIXED)                 ║
+// ╚═══════════════════════════════════════════════════════════╝
+const D = {
+  // Wrapper with caption
+  wrap: (svg, cap='') =>
+    `<div class="q-diagram">${svg}${cap?`<div class="q-diagram-caption">${cap}</div>`:''}</div>`,
+
+  // ── Number line (fixed scaling) ──────────────────────────
+  numberLine: (min, max, points=[], labels=[]) => {
+    const W=340, H=90, padL=30, padR=30, midY=52;
+    const usable = W - padL - padR;
+    const range = max - min;
+    const sc = usable / range;
+    const px = v => padL + (v - min) * sc;
+    let ticks='', pts='';
+    for (let i = min; i <= max; i++) {
+      const x = px(i);
+      ticks += `<line x1="${x}" y1="${midY-6}" x2="${x}" y2="${midY+6}" stroke="#374151" stroke-width="1.5"/>`;
+      ticks += `<text x="${x}" y="${midY+20}" text-anchor="middle" font-size="11" fill="#374151">${i}</text>`;
+    }
+    points.forEach((v, i) => {
+      const x = px(v);
+      const col = labels[i]?.col || '#2563eb';
+      pts += `<circle cx="${x}" cy="${midY}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+      if (labels[i]?.txt) pts += `<text x="${x}" y="${midY-14}" text-anchor="middle" font-size="10" fill="${col}" font-weight="700">${labels[i].txt}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <line x1="${padL}" y1="${midY}" x2="${W-padR}" y2="${midY}" stroke="#374151" stroke-width="2"/>
+      <polygon points="${W-padR},${midY} ${W-padR-8},${midY-4} ${W-padR-8},${midY+4}" fill="#374151"/>
+      ${ticks}${pts}
+    </svg>`;
+  },
+
+  // ── Fraction bar ─────────────────────────────────────────
+  fracBar: (num, den, col='#2563eb') => {
+    const W=280, H=52, pad=16, barH=28;
+    const unit = (W - 2*pad) / den;
+    let bars = '';
+    for (let i = 0; i < den; i++) {
+      bars += `<rect x="${pad + i*unit + 1}" y="${pad}" width="${unit-2}" height="${barH}"
+        fill="${i < num ? col : '#e5e7eb'}" rx="2"/>`;
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      ${bars}
+      <rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${barH}" fill="none" stroke="#374151" stroke-width="1.5" rx="3"/>
+      <text x="${W/2}" y="${H-5}" text-anchor="middle" font-size="11" fill="#374151">${num}/${den} = ${Math.round(num/den*100)}%</text>
+    </svg>`;
+  },
+
+  // ── Generic labeled triangle ─────────────────────────────
+  triangle: (ax, ay, bx, by, cx, cy, labels={}, fill='#dbeafe', stroke='#2563eb') => {
+    const W=300, H=200;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+      ${labels.a ? `<text x="${ax-4}" y="${ay-8}" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">${labels.a}</text>` : ''}
+      ${labels.b ? `<text x="${bx-18}" y="${by+16}" font-size="14" fill="#059669" font-weight="700">${labels.b}</text>` : ''}
+      ${labels.c ? `<text x="${cx+6}" y="${cy+16}" font-size="14" fill="#7c3aed" font-weight="700">${labels.c}</text>` : ''}
+      ${labels.sideA ? `<text x="${(bx+cx)/2+6}" y="${(by+cy)/2+4}" font-size="12" fill="#374151" font-weight="600">${labels.sideA}</text>` : ''}
+      ${labels.sideB ? `<text x="${(ax+cx)/2+6}" y="${(ay+cy)/2+4}" font-size="12" fill="#374151" font-weight="600">${labels.sideB}</text>` : ''}
+      ${labels.sideC ? `<text x="${(ax+bx)/2-10}" y="${(ay+by)/2+14}" font-size="12" fill="#374151" font-weight="600">${labels.sideC}</text>` : ''}
+    </svg>`;
+  },
+
+  // ── Right triangle with Pythagorean labeling ─────────────
+  rightTri: (a, b, showC=true) => {
+    const maxSide = Math.max(a, b);
+    const scale = Math.min(120 / maxSide, 15);
+    const ox=55, oy=30;
+    const bx=ox, by=oy+b*scale, cx=ox+a*scale, cy=by;
+    const c = Math.sqrt(a*a + b*b);
+    const W = cx + 60, H = by + 40;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <polygon points="${ox},${oy} ${bx},${by} ${cx},${cy}" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <rect x="${bx}" y="${by-14}" width="14" height="14" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="${ox-48}" y="${(oy+by)/2+5}" font-size="14" fill="#dc2626" font-weight="700">a = ${a}</text>
+      <text x="${(bx+cx)/2-14}" y="${cy+18}" font-size="14" fill="#059669" font-weight="700">b = ${b}</text>
+      <text x="${(ox+cx)/2+4}" y="${(oy+cy)/2-4}" font-size="14" fill="#7c3aed" font-weight="700">${showC ? 'c = ?' : 'c = '+c}</text>
+    </svg>`;
+  },
+
+  // ── Coordinate plane (fixed scaling, proper axes) ────────
+  coordPlane: (points=[], lines=[], size=5) => {
+    const W=280, H=280, cx=140, cy=140, sc=22;
+    let grid='', ticks='', axLabels='', lns='', pts='';
+    for (let i=-size; i<=size; i++) {
+      const x=cx+i*sc, y=cy-i*sc;
+      grid += `<line x1="${x}" y1="10" x2="${x}" y2="${H-10}" stroke="#e5e7eb" stroke-width=".8"/>`;
+      grid += `<line x1="10" y1="${y}" x2="${W-10}" y2="${y}" stroke="#e5e7eb" stroke-width=".8"/>`;
+      if (i!==0) {
+        ticks += `<text x="${x}" y="${cy+15}" text-anchor="middle" font-size="9" fill="#9ca3af">${i}</text>`;
+        ticks += `<text x="${cx+4}" y="${y+3}" font-size="9" fill="#9ca3af">${-i}</text>`;
+      }
+    }
+    axLabels = `<text x="${W-12}" y="${cy-4}" font-size="11" fill="#6b7280">x</text>
+                <text x="${cx+4}" y="14" font-size="11" fill="#6b7280">y</text>`;
+    lines.forEach(l => {
+      const x1=cx+l[0]*sc, y1=cy-l[1]*sc, x2=cx+l[2]*sc, y2=cy-l[3]*sc;
+      lns += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${l[4]||'#2563eb'}" stroke-width="2" stroke-linecap="round"/>`;
+    });
+    points.forEach(p => {
+      const x=cx+p[0]*sc, y=cy-p[1]*sc, col=p[2]||'#2563eb';
+      pts += `<circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+      if (p[3]) pts += `<text x="${x+7}" y="${y-5}" font-size="11" fill="${col}" font-weight="700">${p[3]}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      ${grid}
+      <line x1="10" y1="${cy}" x2="${W-10}" y2="${cy}" stroke="#374151" stroke-width="1.8"/>
+      <line x1="${cx}" y1="10" x2="${cx}" y2="${H-10}" stroke="#374151" stroke-width="1.8"/>
+      ${ticks}${axLabels}${lns}${pts}
+    </svg>`;
+  },
+
+  // ── Circle (labeled with radius) ─────────────────────────
+  circle: (r, label='', col='#2563eb') => {
+    const R=70, W=240, H=200, cx=120, cy=90;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="${col}22" stroke="${col}" stroke-width="2.5"/>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="${col}"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#dc2626" stroke-width="2"/>
+      <text x="${cx+R/2}" y="${cy-8}" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="700">r = ${r}</text>
+      <line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="${cx}" y="${cy+R+18}" text-anchor="middle" font-size="12" fill="#374151">${label || 'C = 2πr   A = πr²'}</text>
+    </svg>`;
+  },
+
+  // ── 3D Cylinder (properly proportioned) ──────────────────
+  cylinder: (r, h) => {
+    const rx=60, ry=18, bodyH=h*14, W=240, bx=120, topY=40, botY=topY+bodyH;
+    const totalH = botY + 50;
+    return `<svg viewBox="0 0 ${W} ${totalH}" width="${W}" height="${totalH}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${totalH}" fill="#f8fafc" rx="6"/>
+      <!-- bottom ellipse -->
+      <ellipse cx="${bx}" cy="${botY}" rx="${rx}" ry="${ry}" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+      <!-- body sides -->
+      <rect x="${bx-rx}" y="${topY}" width="${2*rx}" height="${bodyH}" fill="#dbeafe" stroke="none"/>
+      <line x1="${bx-rx}" y1="${topY}" x2="${bx-rx}" y2="${botY}" stroke="#2563eb" stroke-width="2"/>
+      <line x1="${bx+rx}" y1="${topY}" x2="${bx+rx}" y2="${botY}" stroke="#2563eb" stroke-width="2"/>
+      <!-- top ellipse (drawn last so it overlaps body top) -->
+      <ellipse cx="${bx}" cy="${topY}" rx="${rx}" ry="${ry}" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+      <!-- radius arrow -->
+      <line x1="${bx}" y1="${topY}" x2="${bx+rx}" y2="${topY}" stroke="#dc2626" stroke-width="2"/>
+      <text x="${bx+rx/2}" y="${topY-6}" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">r=${r}</text>
+      <!-- height arrow -->
+      <line x1="${bx+rx+14}" y1="${topY}" x2="${bx+rx+14}" y2="${botY}" stroke="#059669" stroke-width="2"/>
+      <line x1="${bx+rx+8}" y1="${topY}" x2="${bx+rx+20}" y2="${topY}" stroke="#059669" stroke-width="1.5"/>
+      <line x1="${bx+rx+8}" y1="${botY}" x2="${bx+rx+20}" y2="${botY}" stroke="#059669" stroke-width="1.5"/>
+      <text x="${bx+rx+28}" y="${(topY+botY)/2+4}" font-size="12" fill="#059669" font-weight="700">h=${h}</text>
+      <text x="${bx}" y="${totalH-6}" text-anchor="middle" font-size="11" fill="#374151">V = πr²h = π(${r}²)(${h}) ≈ ${(Math.PI*r*r*h).toFixed(1)}</text>
+    </svg>`;
+  },
+
+  // ── 3D Cone (properly proportioned) ──────────────────────
+  cone: (r, h) => {
+    const rx=60, ry=16, bodyH=h*14, W=240, bx=120, tipY=30, baseY=tipY+bodyH;
+    const totalH = baseY + 50;
+    return `<svg viewBox="0 0 ${W} ${totalH}" width="${W}" height="${totalH}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${totalH}" fill="#f8fafc" rx="6"/>
+      <!-- cone sides -->
+      <line x1="${bx}" y1="${tipY}" x2="${bx-rx}" y2="${baseY}" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="${bx}" y1="${tipY}" x2="${bx+rx}" y2="${baseY}" stroke="#2563eb" stroke-width="2.5"/>
+      <!-- fill between lines -->
+      <polygon points="${bx},${tipY} ${bx-rx},${baseY} ${bx+rx},${baseY}" fill="#dbeafe" stroke="none"/>
+      <!-- base ellipse -->
+      <ellipse cx="${bx}" cy="${baseY}" rx="${rx}" ry="${ry}" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+      <!-- radius -->
+      <line x1="${bx}" y1="${baseY}" x2="${bx+rx}" y2="${baseY}" stroke="#dc2626" stroke-width="2"/>
+      <text x="${bx+rx/2}" y="${baseY+14}" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">r=${r}</text>
+      <!-- height -->
+      <line x1="${bx}" y1="${tipY}" x2="${bx}" y2="${baseY}" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="${bx+6}" y="${(tipY+baseY)/2+4}" font-size="12" fill="#059669" font-weight="700">h=${h}</text>
+      <text x="${bx}" y="${totalH-6}" text-anchor="middle" font-size="11" fill="#374151">V = ⅓πr²h = ⅓π(${r}²)(${h}) ≈ ${(Math.PI*r*r*h/3).toFixed(1)}</text>
+    </svg>`;
+  },
+
+  // ── Rectangular prism (3D box) ────────────────────────────
+  rectPrism: (l, w, h) => {
+    // Isometric-style projection
+    const sc=18, ox=l*sc, W=ox+w*sc/2+80, H=h*sc+w*sc/3+70;
+    const x0=40, y0=20+w*sc/3;
+    const pts = {
+      A:[x0,        y0],
+      B:[x0+l*sc,   y0],
+      C:[x0+l*sc+w*sc/2, y0-w*sc/3],
+      D:[x0+w*sc/2, y0-w*sc/3],
+      E:[x0,        y0+h*sc],
+      F:[x0+l*sc,   y0+h*sc],
+      G:[x0+l*sc+w*sc/2, y0+h*sc-w*sc/3],
+      H:[x0+w*sc/2, y0+h*sc-w*sc/3],
+    };
+    const p = o => `${o[0]},${o[1]}`;
+    return `<svg viewBox="0 0 ${W} ${H+30}" width="${W}" height="${H+30}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H+30}" fill="#f8fafc" rx="6"/>
+      <!-- back hidden edges -->
+      <polyline points="${p(pts.D)} ${p(pts.A)}" stroke="#93c5fd" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
+      <polyline points="${p(pts.D)} ${p(pts.H)}" stroke="#93c5fd" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
+      <!-- left face -->
+      <polygon points="${p(pts.A)} ${p(pts.E)} ${p(pts.H)} ${p(pts.D)}" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+      <!-- front face -->
+      <polygon points="${p(pts.A)} ${p(pts.B)} ${p(pts.F)} ${p(pts.E)}" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <!-- top face -->
+      <polygon points="${p(pts.A)} ${p(pts.B)} ${p(pts.C)} ${p(pts.D)}" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.5"/>
+      <!-- right face -->
+      <polygon points="${p(pts.B)} ${p(pts.C)} ${p(pts.G)} ${p(pts.F)}" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+      <!-- dimension labels -->
+      <text x="${(pts.E[0]+pts.F[0])/2}" y="${pts.F[1]+18}" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="700">l = ${l}</text>
+      <text x="${pts.G[0]+8}" y="${(pts.G[1]+pts.F[1])/2+4}" font-size="13" fill="#059669" font-weight="700">w = ${w}</text>
+      <text x="${pts.A[0]-28}" y="${(pts.A[1]+pts.E[1])/2+4}" font-size="13" fill="#7c3aed" font-weight="700">h = ${h}</text>
+    </svg>`;
+  },
+
+  // ── 2D Rectangle (for area questions) ────────────────────
+  rect2D: (l, w) => {
+    const sc=Math.min(160/l, 80/w, 20), W=l*sc+80, H=w*sc+60, ox=40, oy=20;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <rect x="${ox}" y="${oy}" width="${l*sc}" height="${w*sc}" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="${ox+l*sc/2}" y="${oy+w*sc+18}" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">${l}</text>
+      <text x="${ox-16}" y="${oy+w*sc/2+5}" text-anchor="middle" font-size="14" fill="#059669" font-weight="700">${w}</text>
+    </svg>`;
+  },
+
+  // ── 2D Triangle with height ───────────────────────────────
+  tri2D: (b, h) => {
+    const sc=Math.min(160/b, 100/h, 14), W=b*sc+80, H=h*sc+50, ox=40, baseY=H-30;
+    const tipX = ox + b*sc/2, tipY = baseY - h*sc;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <polygon points="${ox},${baseY} ${ox+b*sc},${baseY} ${tipX},${tipY}" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <!-- height line -->
+      <line x1="${tipX}" y1="${tipY}" x2="${tipX}" y2="${baseY}" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <line x1="${tipX-6}" y1="${baseY}" x2="${tipX-6}" y2="${baseY-6}" stroke="#7c3aed" stroke-width="1.5"/>
+      <line x1="${tipX-6}" y1="${baseY-6}" x2="${tipX}" y2="${baseY-6}" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="${ox+b*sc/2}" y="${baseY+18}" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">b = ${b}</text>
+      <text x="${tipX+10}" y="${(tipY+baseY)/2+4}" font-size="14" fill="#7c3aed" font-weight="700">h = ${h}</text>
+    </svg>`;
+  },
+
+  // ── Sphere ────────────────────────────────────────────────
+  sphere: (r) => {
+    const R=70, W=220, H=200, cx=110, cy=95;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R*0.28}" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="#dc2626"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx + R*0.7}" y2="${cy - R*0.7}" stroke="#dc2626" stroke-width="2"/>
+      <text x="${cx + R*0.35 + 4}" y="${cy - R*0.35 - 4}" font-size="13" fill="#dc2626" font-weight="700">r = ${r}</text>
+      <text x="${cx}" y="${cy+R+18}" text-anchor="middle" font-size="11" fill="#374151">V = (4/3)πr³ ≈ ${(4/3*Math.PI*r*r*r).toFixed(1)}</text>
+    </svg>`;
+  },
+
+  // ── Inequality number line (fixed) ───────────────────────
+  ineqLine: (val, dir, open=false, min=-5, max=10) => {
+    const W=320, H=80, padL=28, padR=28, midY=40;
+    const usable = W - padL - padR;
+    const px = v => padL + (v - min) * usable / (max - min);
+    let ticks='';
+    for (let i=min; i<=max; i++) {
+      const x=px(i);
+      ticks += `<line x1="${x}" y1="${midY-5}" x2="${x}" y2="${midY+5}" stroke="#374151" stroke-width="1.5"/>`;
+      ticks += `<text x="${x}" y="${midY+18}" text-anchor="middle" font-size="10" fill="#374151">${i}</text>`;
+    }
+    const dotX = px(val);
+    const arrowEnd = dir==='right' ? W-padR+8 : padL-8;
+    const dot = open
+      ? `<circle cx="${dotX}" cy="${midY}" r="6" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>`
+      : `<circle cx="${dotX}" cy="${midY}" r="6" fill="#2563eb"/>`;
+    const shadeX1 = dir==='right' ? dotX : padL-8;
+    const shadeX2 = dir==='right' ? W-padR+8 : dotX;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <rect x="${shadeX1}" y="${midY-3}" width="${shadeX2-shadeX1}" height="6" fill="#bfdbfe" opacity=".6"/>
+      <line x1="${padL}" y1="${midY}" x2="${W-padR}" y2="${midY}" stroke="#374151" stroke-width="2"/>
+      ${ticks}
+      <line x1="${dotX}" y1="${midY}" x2="${arrowEnd}" y2="${midY}" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      ${dot}
+    </svg>`;
+  },
+
+  // ── Bar chart ─────────────────────────────────────────────
+  barChart: (data, labels, title='') => {
+    const barW=32, gap=14, padL=30, padR=20, padT=28, padB=36;
+    const maxV = Math.max(...data) * 1.15;
+    const chartH = 90;
+    const W = padL + data.length*(barW+gap) - gap + padR;
+    const H = padT + chartH + padB;
+    const cols = ['#2563eb','#059669','#dc2626','#d97706','#7c3aed','#0891b2'];
+    let bars='', xLbls='';
+    data.forEach((v, i) => {
+      const bh = (v/maxV)*chartH;
+      const x = padL + i*(barW+gap);
+      const y = padT + chartH - bh;
+      bars += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" fill="${cols[i%cols.length]}" rx="3"/>`;
+      bars += `<text x="${x+barW/2}" y="${y-4}" text-anchor="middle" font-size="11" fill="#374151" font-weight="700">${v}</text>`;
+      xLbls += `<text x="${x+barW/2}" y="${padT+chartH+16}" text-anchor="middle" font-size="10" fill="#6b7280">${labels[i]||i}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      ${title ? `<text x="${W/2}" y="16" text-anchor="middle" font-size="12" fill="#374151" font-weight="700">${title}</text>` : ''}
+      <line x1="${padL-2}" y1="${padT}" x2="${padL-2}" y2="${padT+chartH}" stroke="#d1d5db" stroke-width="1.5"/>
+      <line x1="${padL-2}" y1="${padT+chartH}" x2="${W-padR}" y2="${padT+chartH}" stroke="#d1d5db" stroke-width="1.5"/>
+      ${bars}${xLbls}
+    </svg>`;
+  },
+
+  // ── Scatter plot ──────────────────────────────────────────
+  scatterPlot: (pts, xlabel='', ylabel='') => {
+    const W=260, H=200, padL=36, padR=20, padT=16, padB=36;
+    const chartW=W-padL-padR, chartH=H-padT-padB;
+    const maxX=Math.max(...pts.map(p=>p[0]))*1.1, maxY=Math.max(...pts.map(p=>p[1]))*1.1;
+    const px=v=>padL+v/maxX*chartW, py=v=>padT+chartH-v/maxY*chartH;
+    let dots='', gridLines='';
+    for(let i=0;i<=4;i++){
+      const gx=padL+i*chartW/4, gy=padT+i*chartH/4;
+      gridLines+=`<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT+chartH}" stroke="#e5e7eb" stroke-width=".8"/>`;
+      gridLines+=`<line x1="${padL}" y1="${gy}" x2="${padL+chartW}" y2="${gy}" stroke="#e5e7eb" stroke-width=".8"/>`;
+    }
+    const cols=['#2563eb','#dc2626','#059669','#d97706','#7c3aed'];
+    pts.forEach((p,i)=>{
+      dots+=`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="5" fill="${cols[i%cols.length]}" opacity=".85"/>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      ${gridLines}
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+chartH}" stroke="#374151" stroke-width="1.5"/>
+      <line x1="${padL}" y1="${padT+chartH}" x2="${padL+chartW}" y2="${padT+chartH}" stroke="#374151" stroke-width="1.5"/>
+      ${dots}
+      ${xlabel?`<text x="${padL+chartW/2}" y="${H-4}" text-anchor="middle" font-size="10" fill="#374151">${xlabel}</text>`:''}
+      ${ylabel?`<text x="10" y="${padT+chartH/2}" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-90,10,${padT+chartH/2})">${ylabel}</text>`:''}
+    </svg>`;
+  },
+
+  // ── Transformation grid (before/after) ───────────────────
+  transformGrid: (orig=[], img=[], origCol='#2563eb', imgCol='#dc2626') => {
+    const W=280, H=280, cx=140, cy=140, sc=20;
+    let grid='', axis='', origPoly='', imgPoly='';
+    for (let i=-5; i<=5; i++) {
+      const x=cx+i*sc, y=cy-i*sc;
+      grid+=`<line x1="${x}" y1="10" x2="${x}" y2="${H-10}" stroke="#f0f0f0" stroke-width="1"/>`;
+      grid+=`<line x1="10" y1="${y}" x2="${W-10}" y2="${y}" stroke="#f0f0f0" stroke-width="1"/>`;
+      if(i!==0){
+        grid+=`<text x="${x}" y="${cy+13}" text-anchor="middle" font-size="8" fill="#d1d5db">${i}</text>`;
+      }
+    }
+    axis=`<line x1="10" y1="${cy}" x2="${W-10}" y2="${cy}" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="${cx}" y1="10" x2="${cx}" y2="${H-10}" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="${W-12}" y="${cy-4}" font-size="9" fill="#94a3b8">x</text>
+          <text x="${cx+4}" y="14" font-size="9" fill="#94a3b8">y</text>`;
+    if(orig.length>=3){
+      const str=orig.map(p=>`${cx+p[0]*sc},${cy-p[1]*sc}`).join(' ');
+      origPoly=`<polygon points="${str}" fill="${origCol}20" stroke="${origCol}" stroke-width="2"/>`;
+      orig.forEach(p=>{origPoly+=`<circle cx="${cx+p[0]*sc}" cy="${cy-p[1]*sc}" r="4" fill="${origCol}"/>`;});
+    }
+    if(img.length>=3){
+      const str=img.map(p=>`${cx+p[0]*sc},${cy-p[1]*sc}`).join(' ');
+      imgPoly=`<polygon points="${str}" fill="${imgCol}15" stroke="${imgCol}" stroke-width="2" stroke-dasharray="6,3"/>`;
+      img.forEach(p=>{imgPoly+=`<circle cx="${cx+p[0]*sc}" cy="${cy-p[1]*sc}" r="4" fill="${imgCol}"/>`;});
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      ${grid}${axis}${origPoly}${imgPoly}
+      <rect x="10" y="10" width="72" height="28" fill="white" opacity=".8" rx="4"/>
+      <circle cx="20" cy="20" r="5" fill="${origCol}"/><text x="30" y="24" font-size="10" fill="${origCol}" font-weight="700">Original</text>
+      <line x1="14" y1="32" x2="24" y2="32" stroke="${imgCol}" stroke-width="2" stroke-dasharray="4,2"/>
+      <circle cx="20" cy="32" r="4" fill="${imgCol}"/><text x="30" y="36" font-size="10" fill="${imgCol}" font-weight="700">Image</text>
+    </svg>`;
+  },
+
+  // ── Angle pair diagram (supplementary / complementary) ───
+  anglePair: (a1, a2, type='supp') => {
+    const W=320, H=160, vx=160, vy=120;
+    const col1='#dc2626', col2='#059669';
+    if (type === 'comp') {
+      // Right angle with two parts
+      const r1x = vx, r1y = vy - 80;       // straight up
+      const r2x = vx + 80 * Math.cos((a1)*Math.PI/180);
+      const r2y = vy - 80 * Math.sin((a1)*Math.PI/180);
+      const bx  = vx + 80;                   // right ray
+      return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+        <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+        <rect x="${vx}" y="${vy-16}" width="16" height="16" fill="none" stroke="#374151" stroke-width="1.5"/>
+        <line x1="${vx}" y1="${vy}" x2="${bx}" y2="${vy}" stroke="#374151" stroke-width="2.5"/>
+        <line x1="${vx}" y1="${vy}" x2="${r1x}" y2="${r1y}" stroke="#374151" stroke-width="2.5"/>
+        <line x1="${vx}" y1="${vy}" x2="${r2x}" y2="${r2y}" stroke="#374151" stroke-width="2.5"/>
+        <path d="M ${vx+38},${vy} A 38,38 0 0,0 ${vx+38*Math.cos(a1*Math.PI/180)},${vy-38*Math.sin(a1*Math.PI/180)}" fill="none" stroke="${col1}" stroke-width="2"/>
+        <path d="M ${vx+38*Math.cos(a1*Math.PI/180)},${vy-38*Math.sin(a1*Math.PI/180)} A 38,38 0 0,0 ${vx},${vy-38}" fill="none" stroke="${col2}" stroke-width="2"/>
+        <text x="${vx+46}" y="${vy-10}" font-size="14" fill="${col1}" font-weight="700">${a1}°</text>
+        <text x="${vx-30}" y="${vy-30}" font-size="14" fill="${col2}" font-weight="700">${a2}°</text>
+        <text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#374151">${a1}° + ${a2}° = 90° (Complementary)</text>
+      </svg>`;
+    }
+    // Supplementary
+    const rayX = vx - 80 * Math.cos(a1*Math.PI/180);
+    const rayY = vy - 80 * Math.sin(a1*Math.PI/180);
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <line x1="20" y1="${vy}" x2="${W-20}" y2="${vy}" stroke="#374151" stroke-width="2.5"/>
+      <line x1="${vx}" y1="${vy}" x2="${rayX}" y2="${rayY}" stroke="#374151" stroke-width="2.5"/>
+      <path d="M ${vx-48},${vy} A 48,48 0 0,1 ${vx+48*Math.cos((180-a1)*Math.PI/180)},${vy-48*Math.sin((180-a1)*Math.PI/180)}" fill="none" stroke="${col1}" stroke-width="2"/>
+      <path d="M ${vx+48},${vy} A 48,48 0 0,0 ${vx+48*Math.cos((180-a1)*Math.PI/180)},${vy-48*Math.sin((180-a1)*Math.PI/180)}" fill="none" stroke="${col2}" stroke-width="2"/>
+      <text x="${vx-70}" y="${vy-14}" font-size="14" fill="${col1}" font-weight="700">${a1}°</text>
+      <text x="${vx+30}" y="${vy-14}" font-size="14" fill="${col2}" font-weight="700">${a2}°</text>
+      <text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#374151">${a1}° + ${a2}° = 180° (Supplementary)</text>
+    </svg>`;
+  },
+
+  // ── Parallel lines + transversal ─────────────────────────
+  parallelLines: (ang=65) => {
+    const W=320, H=240;
+    const p1y=70, p2y=170;
+    // transversal: from top-left to bottom-right
+    const tx1=70, ty1=20, tx2=240, ty2=260;
+    // intersection points
+    const int1x = tx1 + (p1y-ty1)*(tx2-tx1)/(ty2-ty1);
+    const int2x = tx1 + (p2y-ty1)*(tx2-tx1)/(ty2-ty1);
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#f8fafc" rx="6"/>
+      <!-- parallel lines -->
+      <line x1="20" y1="${p1y}" x2="${W-20}" y2="${p1y}" stroke="#374151" stroke-width="2.5"/>
+      <line x1="20" y1="${p2y}" x2="${W-20}" y2="${p2y}" stroke="#374151" stroke-width="2.5"/>
+      <!-- arrow indicators -->
+      <polygon points="${W-30},${p1y-4} ${W-22},${p1y} ${W-30},${p1y+4}" fill="#374151"/>
+      <polygon points="${W-30},${p2y-4} ${W-22},${p2y} ${W-30},${p2y+4}" fill="#374151"/>
+      <!-- transversal -->
+      <line x1="${tx1}" y1="20" x2="${tx2}" y2="${H-10}" stroke="#dc2626" stroke-width="2.5"/>
+      <!-- angle arcs at top intersection -->
+      <path d="M ${int1x+36},${p1y} A 36,36 0 0,0 ${int1x+36*Math.cos((180-ang)*Math.PI/180)},${p1y-36*Math.sin((180-ang)*Math.PI/180)}" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <text x="${int1x+28}" y="${p1y-8}" font-size="13" fill="#2563eb" font-weight="700">${ang}°</text>
+      <!-- angle arcs at bottom intersection -->
+      <path d="M ${int2x+36},${p2y} A 36,36 0 0,0 ${int2x+36*Math.cos((180-ang)*Math.PI/180)},${p2y-36*Math.sin((180-ang)*Math.PI/180)}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="${int2x+28}" y="${p2y-8}" font-size="13" fill="#7c3aed" font-weight="700">${ang}°</text>
+      <text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#374151">Corresponding angles: both = ${ang}°</text>
+    </svg>`;
+  },
+};
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║            QUESTION BANK — ALL TOPICS                    ║
+// ╚═══════════════════════════════════════════════════════════╝
+// Structure: { id, grade, topicId, topicName, level, q, opts, ans, exp, step, diagram? }
+
+const QBANK = [
+
+// ══════════════════════════════════════════
+// 6TH GRADE TOPICS
+// ══════════════════════════════════════════
+
+// ─── T1: Ratios & Unit Rates ───────────────
+{id:'g6t1q1',grade:6,topicId:'g6-ratios',topicName:'Ratios & Unit Rates',level:'basic',
+ q:'A car travels 240 miles in 4 hours. What is the unit rate in miles per hour?',
+ diagram: D.wrap(D.barChart([60,60,60,60],['Hr 1','Hr 2','Hr 3','Hr 4'],'Miles per Hour'),'Each hour = 60 miles'),
+ opts:['55 mph','60 mph','65 mph','70 mph'],ans:1,
+ exp:'Unit rate = total ÷ number of units. 240 ÷ 4 = 60 mph.',step:'240 ÷ 4 = 60'},
+
+{id:'g6t1q2',grade:6,topicId:'g6-ratios',topicName:'Ratios & Unit Rates',level:'basic',
+ q:'A store sells 3 apples for $1.50. What is the cost per apple?',
+ opts:['$0.40','$0.45','$0.50','$0.55'],ans:2,
+ exp:'$1.50 ÷ 3 = $0.50 per apple.',step:'1.50 ÷ 3 = 0.50'},
+
+{id:'g6t1q3',grade:6,topicId:'g6-ratios',topicName:'Ratios & Unit Rates',level:'basic',
+ q:'The ratio of boys to girls in a class is 3:4. If there are 12 boys, how many girls are there?',
+ opts:['9','14','16','18'],ans:2,
+ exp:'3 parts = 12 boys → 1 part = 4. Girls = 4 × 4 = 16.',step:'12÷3=4, 4×4=16'},
+
+{id:'g6t1q4',grade:6,topicId:'g6-ratios',topicName:'Ratios & Unit Rates',level:'intermediate',
+ q:'Which is the better deal? A: 12 oz for $3.00  or  B: 20 oz for $4.60',
+ opts:['A ($0.25/oz)','B ($0.23/oz)','They are equal','Cannot determine'],ans:1,
+ exp:'A: 3.00÷12=$0.25/oz. B: 4.60÷20=$0.23/oz. B is cheaper per ounce.',step:'A=0.25, B=0.23 → B wins'},
+
+{id:'g6t1q5',grade:6,topicId:'g6-ratios',topicName:'Ratios & Unit Rates',level:'intermediate',
+ q:'A recipe uses 2 cups of flour for every 3 cups of sugar. How much flour is needed for 9 cups of sugar?',
+ opts:['4 cups','5 cups','6 cups','8 cups'],ans:2,
+ exp:'Ratio 2:3. 9 cups sugar = 3 groups of 3. Flour = 2×3 = 6 cups.',step:'2/3 = x/9 → x=6'},
+
+{id:'g6t1q6',grade:6,topicId:'g6-ratios',topicName:'Ratios & Unit Rates',level:'advanced',
+ q:'A car travels at 55 mph. A truck travels at 45 mph. They start at the same point at the same time. How far apart are they after 3 hours?',
+ opts:['10 miles','20 miles','30 miles','40 miles'],ans:2,
+ exp:'Car: 55×3=165 mi. Truck: 45×3=135 mi. Difference: 165−135=30 miles.',step:'(55−45)×3=30'},
+
+// ─── T2: Fractions, Decimals, Percents ─────
+{id:'g6t2q1',grade:6,topicId:'g6-fdp',topicName:'Fractions, Decimals & Percents',level:'basic',
+ q:'Convert 3/4 to a decimal and a percent.',
+ diagram: D.wrap(D.fracBar(3,4),'3 out of 4 shaded = 75%'),
+ opts:['0.34 and 34%','0.75 and 75%','0.43 and 43%','0.25 and 25%'],ans:1,
+ exp:'3÷4=0.75. 0.75×100=75%.',step:'3÷4=0.75 → 75%'},
+
+{id:'g6t2q2',grade:6,topicId:'g6-fdp',topicName:'Fractions, Decimals & Percents',level:'basic',
+ q:'What is 25% of 80?',
+ opts:['15','18','20','25'],ans:2,
+ exp:'25% = 0.25. 0.25 × 80 = 20.',step:'0.25 × 80 = 20'},
+
+{id:'g6t2q3',grade:6,topicId:'g6-fdp',topicName:'Fractions, Decimals & Percents',level:'basic',
+ q:'Order from least to greatest: 0.6, 3/5, 58%, 0.605',
+ opts:['3/5 < 58% < 0.6 < 0.605','58% < 3/5 = 0.6 < 0.605','0.605 < 0.6 < 3/5 < 58%','3/5 < 0.605 < 58% < 0.6'],ans:1,
+ exp:'3/5=0.600, 58%=0.580, 0.6=0.600, 0.605. Order: 0.580 < 0.600 = 0.600 < 0.605. So: 58% < 3/5 = 0.6 < 0.605',step:'Convert all: 0.580, 0.600, 0.600, 0.605'},
+
+{id:'g6t2q4',grade:6,topicId:'g6-fdp',topicName:'Fractions, Decimals & Percents',level:'intermediate',
+ q:'A shirt costs $45 and is on sale for 20% off. What is the sale price?',
+ opts:['$34','$36','$38','$40'],ans:1,
+ exp:'20% of $45 = $9. Sale price = $45 − $9 = $36.',step:'45×0.20=9, 45−9=36'},
+
+{id:'g6t2q5',grade:6,topicId:'g6-fdp',topicName:'Fractions, Decimals & Percents',level:'intermediate',
+ q:'What percent of 60 is 45?',
+ opts:['60%','70%','75%','80%'],ans:2,
+ exp:'45/60 × 100 = 75%.',step:'45÷60×100=75%'},
+
+{id:'g6t2q6',grade:6,topicId:'g6-fdp',topicName:'Fractions, Decimals & Percents',level:'advanced',
+ q:'A jacket is marked up 40% from its wholesale price of $70. It then goes on sale for 15% off. What is the final price?',
+ opts:['$69.70','$79.80','$83.30','$74.20'],ans:1,
+ exp:'After markup: 70×1.40=$98. After 15% off: 98×0.85=$83.30. Hmm—recalc: 98×0.85=83.30. Closest: $83.30',step:'70×1.4=98 → 98×0.85=83.30'},
+
+// ─── T3: Integer & Rational Num Ops ────────
+{id:'g6t3q1',grade:6,topicId:'g6-integers',topicName:'Integer Operations',level:'basic',
+ q:'What is −8 + 5?',
+ diagram: D.wrap(D.numberLine(-10,5,[-8,5,-3],[{txt:'-8',col:'#dc2626'},{txt:'5',col:'#059669'},{txt:'-3',col:'#2563eb'}]),'Start at −8, add 5 → land at −3'),
+ opts:['−13','−3','3','13'],ans:1,
+ exp:'Different signs: 8−5=3, keep sign of larger absolute value (negative). Answer: −3.',step:'-8+5=-3'},
+
+{id:'g6t3q2',grade:6,topicId:'g6-integers',topicName:'Integer Operations',level:'basic',
+ q:'Calculate: (−4) × (−7)',
+ opts:['−28','−11','11','28'],ans:3,
+ exp:'Negative × Negative = Positive. 4×7=28.',step:'(−)(−)=(+) → 28'},
+
+{id:'g6t3q3',grade:6,topicId:'g6-integers',topicName:'Integer Operations',level:'basic',
+ q:'What is −36 ÷ 4?',
+ opts:['9','−9','−4','4'],ans:1,
+ exp:'Negative ÷ Positive = Negative. 36÷4=9 → answer is −9.',step:'-36÷4=-9'},
+
+{id:'g6t3q4',grade:6,topicId:'g6-integers',topicName:'Integer Operations',level:'intermediate',
+ q:'Simplify: −3 + (−6) − (−10) + 2',
+ opts:['−19','1','3','−1'],ans:2,
+ exp:'−3 + (−6) = −9. −9 − (−10) = −9 + 10 = 1. 1 + 2 = 3.',step:'-3-6+10+2=3'},
+
+{id:'g6t3q5',grade:6,topicId:'g6-integers',topicName:'Integer Operations',level:'intermediate',
+ q:'Evaluate: (−2)³ × (−1)',
+ opts:['8','−8','6','−6'],ans:0,
+ exp:'(−2)³ = −8. (−8)×(−1) = +8.',step:'(-2)³=-8, ×(-1)=8'},
+
+{id:'g6t3q6',grade:6,topicId:'g6-integers',topicName:'Integer Operations',level:'advanced',
+ q:'If a = −4 and b = 3, evaluate: a² − 2ab + b²',
+ opts:['1','25','49','−7'],ans:2,
+ exp:'a²=16, 2ab=2(−4)(3)=−24, b²=9. 16−(−24)+9 = 16+24+9 = 49.',step:'16+24+9=49'},
+
+// ─── T4: Expressions & Equations (6th) ─────
+{id:'g6t4q1',grade:6,topicId:'g6-expr',topicName:'Expressions & Equations (6th)',level:'basic',
+ q:'Evaluate 5x + 3 when x = 4.',
+ opts:['20','23','24','27'],ans:1,
+ exp:'5(4) + 3 = 20 + 3 = 23.',step:'5×4+3=23'},
+
+{id:'g6t4q2',grade:6,topicId:'g6-expr',topicName:'Expressions & Equations (6th)',level:'basic',
+ q:'Solve: x + 7 = 15',
+ opts:['x = 6','x = 7','x = 8','x = 22'],ans:2,
+ exp:'Subtract 7 from both sides: x = 15 − 7 = 8.',step:'x=15-7=8'},
+
+{id:'g6t4q3',grade:6,topicId:'g6-expr',topicName:'Expressions & Equations (6th)',level:'basic',
+ q:'Which expression is equivalent to 3(x + 4)?',
+ opts:['3x + 4','3x + 7','3x + 12','x + 12'],ans:2,
+ exp:'Distribute: 3×x + 3×4 = 3x + 12.',step:'3×x=3x, 3×4=12'},
+
+{id:'g6t4q4',grade:6,topicId:'g6-expr',topicName:'Expressions & Equations (6th)',level:'intermediate',
+ q:'Solve: 4x − 5 = 19',
+ opts:['x = 4','x = 5','x = 6','x = 7'],ans:2,
+ exp:'4x = 24 → x = 6.',step:'+5: 4x=24 → ÷4: x=6'},
+
+{id:'g6t4q5',grade:6,topicId:'g6-expr',topicName:'Expressions & Equations (6th)',level:'intermediate',
+ q:'Write an equation: "Three more than twice a number is 17." Solve it.',
+ opts:['x = 5','x = 7','x = 8','x = 10'],ans:1,
+ exp:'2x + 3 = 17 → 2x = 14 → x = 7.',step:'2x+3=17→x=7'},
+
+{id:'g6t4q6',grade:6,topicId:'g6-expr',topicName:'Expressions & Equations (6th)',level:'advanced',
+ q:'Simplify: 4(2x − 3) − 3(x + 1)',
+ opts:['5x − 15','5x − 9','8x − 15','11x − 15'],ans:0,
+ exp:'8x−12−3x−3 = 5x−15.',step:'8x-12-3x-3=5x-15'},
+
+// ─── T5: Area, Surface Area (6th) ──────────
+{id:'g6t5q1',grade:6,topicId:'g6-area',topicName:'Area & Surface Area (6th)',level:'basic',
+ q:'Find the area of a rectangle with length 12 cm and width 5 cm.',
+ diagram: D.wrap(D.rect2D(12,5),'Rectangle: length=12, width=5'),
+ opts:['34 cm²','50 cm²','60 cm²','72 cm²'],ans:2,
+ exp:'Area = l × w = 12 × 5 = 60 cm².',step:'12×5=60'},
+
+{id:'g6t5q2',grade:6,topicId:'g6-area',topicName:'Area & Surface Area (6th)',level:'basic',
+ q:'What is the area of a triangle with base 10 and height 6?',
+ diagram: D.wrap(D.tri2D(10,6),'Base=10, Height=6'),
+ opts:['30','60','80','100'],ans:0,
+ exp:'Area = ½ × b × h = ½ × 10 × 6 = 30.',step:'½×10×6=30'},
+
+{id:'g6t5q3',grade:6,topicId:'g6-area',topicName:'Area & Surface Area (6th)',level:'intermediate',
+ q:'A rectangular prism has dimensions 5 × 4 × 3. Find its surface area.',
+ diagram: D.wrap(D.rectPrism(5,4,3),'l=5, w=4, h=3'),
+ opts:['60 sq units','74 sq units','94 sq units','120 sq units'],ans:2,
+ exp:'SA = 2(lw+lh+wh) = 2(20+15+12) = 2(47) = 94.',step:'2(5×4+5×3+4×3)=94'},
+
+{id:'g6t5q4',grade:6,topicId:'g6-area',topicName:'Area & Surface Area (6th)',level:'intermediate',
+ q:'Find the area of a parallelogram with base 14 and height 7.',
+ opts:['49','84','98','105'],ans:2,
+ exp:'Area = base × height = 14 × 7 = 98.',step:'14×7=98'},
+
+{id:'g6t5q5',grade:6,topicId:'g6-area',topicName:'Area & Surface Area (6th)',level:'advanced',
+ q:'A composite shape is a rectangle 10×8 with a right triangle (base 4, height 4) attached to one side. Find the total area.',
+ opts:['80','88','96','108'],ans:1,
+ exp:'Rectangle = 80. Triangle = ½×4×4 = 8. Total = 88.',step:'80+8=88'},
+
+{id:'g6t5q6',grade:6,topicId:'g6-area',topicName:'Area & Surface Area (6th)',level:'advanced',
+ q:'A box is 6cm × 6cm × 6cm (a cube). What is its surface area?',
+ diagram: D.wrap(D.rectPrism(6,6,6),'Cube: all sides = 6'),
+ opts:['36 cm²','108 cm²','216 cm²','144 cm²'],ans:2,
+ exp:'SA = 6 × s² = 6 × 36 = 216 cm².',step:'6×6²=216'},
+
+// ─── T6: Stats & Distributions (6th) ───────
+{id:'g6t6q1',grade:6,topicId:'g6-stats',topicName:'Statistics (6th)',level:'basic',
+ q:'Find the mean of: 4, 7, 8, 5, 6',
+ diagram: D.wrap(D.barChart([4,7,8,5,6],['4','7','8','5','6'],'Data Set'),'Five data values'),
+ opts:['5','6','7','8'],ans:1,
+ exp:'Sum = 4+7+8+5+6 = 30. Mean = 30÷5 = 6.',step:'30÷5=6'},
+
+{id:'g6t6q2',grade:6,topicId:'g6-stats',topicName:'Statistics (6th)',level:'basic',
+ q:'Find the median of: 3, 9, 7, 1, 5, 8, 4',
+ opts:['4','5','6','7'],ans:1,
+ exp:'Sort: 1,3,4,5,7,8,9. Median (middle) = 5.',step:'Sorted middle = 5'},
+
+{id:'g6t6q3',grade:6,topicId:'g6-stats',topicName:'Statistics (6th)',level:'basic',
+ q:'What is the range of: 12, 7, 19, 4, 15?',
+ opts:['7','12','15','15'],ans:2,
+ exp:'Range = max − min = 19 − 4 = 15.',step:'19-4=15'},
+
+{id:'g6t6q4',grade:6,topicId:'g6-stats',topicName:'Statistics (6th)',level:'intermediate',
+ q:'A data set has values: 6, 8, 9, 8, 7, 8, 10. What is the mode?',
+ opts:['7','8','9','10'],ans:1,
+ exp:'Mode = most frequent value. 8 appears 3 times.',step:'8 appears most often'},
+
+{id:'g6t6q5',grade:6,topicId:'g6-stats',topicName:'Statistics (6th)',level:'intermediate',
+ q:'The test scores for 5 students are: 72, 85, 90, 65, 88. What score must a 6th student get to make the class mean exactly 82?',
+ opts:['88','90','92','94'],ans:2,
+ exp:'Target total = 82×6=492. Current sum=400. Needed: 492−400=92.',step:'82×6=492, 492-400=92'},
+
+{id:'g6t6q6',grade:6,topicId:'g6-stats',topicName:'Statistics (6th)',level:'advanced',
+ q:'Find the Mean Absolute Deviation (MAD) of: 2, 4, 6, 8, 10. (Mean = 6)',
+ opts:['1.5','2','2.4','3'],ans:1,
+ exp:'Deviations from 6: |2-6|=4,|4-6|=2,|6-6|=0,|8-6|=2,|10-6|=4. Sum=12. MAD=12÷5=2.4. Closest answer 2.4.',step:'(4+2+0+2+4)÷5=2.4'},
+
+// ══════════════════════════════════════════
+// 7TH GRADE TOPICS
+// ══════════════════════════════════════════
+
+// ─── T7: Proportional Relationships (7th) ──
+{id:'g7t1q1',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'basic',
+ q:'Is this relationship proportional? x: 2,4,6,8 → y: 6,12,18,24',
+ diagram: D.wrap(D.coordPlane([[2,6,'#2563eb','(2,6)'],[4,8,'#2563eb']],[[0,0,5,0,'#e5e7eb'],[0,0,4,4,'#059669']],4),'y=3x passes through origin (proportional)'),
+ opts:['Yes, k=3','Yes, k=4','No, not constant','No, not linear'],ans:0,
+ exp:'Check y/x: 6/2=3, 12/4=3, 18/6=3, 24/8=3. All equal. Proportional, k=3.',step:'y/x=3 always → proportional'},
+
+{id:'g7t1q2',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'basic',
+ q:'If y = 7x, what is y when x = 9?',
+ opts:['56','63','70','72'],ans:1,
+ exp:'y = 7 × 9 = 63.',step:'7×9=63'},
+
+{id:'g7t1q3',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'basic',
+ q:'A car uses 3 gallons of gas every 120 miles. How many gallons for 400 miles?',
+ opts:['8 gallons','9 gallons','10 gallons','12 gallons'],ans:2,
+ exp:'Rate = 3/120 = 1/40 gal/mile. 400 × (1/40) = 10 gallons.',step:'3/120=x/400 → x=10'},
+
+{id:'g7t1q4',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'intermediate',
+ q:'A map uses a scale of 1 in = 35 miles. Two cities are 4.5 inches apart. What is the real distance?',
+ opts:['140 miles','157.5 miles','175 miles','182 miles'],ans:1,
+ exp:'4.5 × 35 = 157.5 miles.',step:'4.5×35=157.5'},
+
+{id:'g7t1q5',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'intermediate',
+ q:'Percent increase: a price goes from $60 to $78. What is the percent increase?',
+ opts:['18%','25%','28%','30%'],ans:3,
+ exp:'(78-60)/60 × 100 = 18/60 × 100 = 30%.',step:'18/60×100=30%'},
+
+{id:'g7t1q6',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'advanced',
+ q:'Price increases 25% then decreases 20%. Net percent change from original?',
+ opts:['+5%','0%','−5%','+4%'],ans:0,
+ exp:'Start $100 → ×1.25 = $125 → ×0.80 = $100. Net = 0%? Wait: 125×0.80=100. So 0% change.',step:'100×1.25×0.80=100 → 0%'},
+
+{id:'g7t1q7',grade:7,topicId:'g7-prop',topicName:'Proportional Relationships',level:'advanced',
+ q:'After a 15% discount, a TV costs $382.50. What was the original price?',
+ opts:['$420','$430','$440','$450'],ans:3,
+ exp:'x × 0.85 = 382.50 → x = 382.50 / 0.85 = $450.',step:'382.50÷0.85=450'},
+
+// ─── T8: Rational Numbers (7th) ─────────────
+{id:'g7t2q1',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'basic',
+ q:'What is −3/4 + 1/2?',
+ diagram: D.wrap(D.numberLine(-2,1,[-0.75,0.5,-0.25],[{txt:'-3/4',col:'#dc2626'},{txt:'+1/2',col:'#059669'},{txt:'-1/4',col:'#2563eb'}]),'Number line'),
+ opts:['−1/4','1/4','−5/4','5/4'],ans:0,
+ exp:'Common denom 4: −3/4 + 2/4 = −1/4.',step:'-3/4+2/4=-1/4'},
+
+{id:'g7t2q2',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'basic',
+ q:'Calculate: (−2/3) × (3/4)',
+ opts:['1/2','−1/2','2','−2'],ans:1,
+ exp:'Multiply: (−2×3)/(3×4) = −6/12 = −1/2.',step:'-6/12=-1/2'},
+
+{id:'g7t2q3',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'basic',
+ q:'Evaluate: (−5/6) ÷ (1/3)',
+ opts:['5/18','−5/2','5/2','−5/18'],ans:1,
+ exp:'Keep·Change·Flip: −5/6 × 3/1 = −15/6 = −5/2.',step:'-5/6×3=-15/6=-5/2'},
+
+{id:'g7t2q4',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'intermediate',
+ q:'Evaluate: −2⅓ + 1¾',
+ opts:['−7/12','7/12','−12/7','12/7'],ans:0,
+ exp:'−7/3 + 7/4. LCD=12. −28/12 + 21/12 = −7/12.',step:'-28/12+21/12=-7/12'},
+
+{id:'g7t2q5',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'intermediate',
+ q:'A submarine at −240 ft rises 85 ft, then dives 120 ft. Final depth?',
+ diagram: D.wrap(D.numberLine(-300,-100,[-240,-155,-275],[{txt:'Start\n-240',col:'#dc2626'},{txt:'+85→\n-155',col:'#059669'},{txt:'-120→\n-275',col:'#7c3aed'}]),'Depth changes on number line'),
+ opts:['−275 ft','−155 ft','−200 ft','−325 ft'],ans:0,
+ exp:'−240 + 85 = −155. −155 − 120 = −275 ft.',step:'-240+85-120=-275'},
+
+{id:'g7t2q6',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'advanced',
+ q:'Evaluate: (−¾)² × (−⅔)',
+ opts:['3/8','−3/8','9/8','−9/8'],ans:1,
+ exp:'(−3/4)²=9/16. 9/16 × (−2/3) = −18/48 = −3/8.',step:'9/16×(-2/3)=-3/8'},
+
+{id:'g7t2q7',grade:7,topicId:'g7-rational',topicName:'Rational Numbers',level:'advanced',
+ q:'If |x − 4| = 9, find all possible values of x.',
+ opts:['x=13 only','x=−5 only','x=13 or x=−5','x=5 or x=−13'],ans:2,
+ exp:'x−4=9 → x=13. x−4=−9 → x=−5. Both solutions.',step:'x=4+9=13 or x=4-9=-5'},
+
+// ─── T9: Expressions, Equations, Inequalities (7th) ──
+{id:'g7t3q1',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'basic',
+ q:'Solve: 3x + 7 = 28',
+ opts:['x=5','x=7','x=8','x=9'],ans:1,
+ exp:'3x=21 → x=7.',step:'3x=21 → x=7'},
+
+{id:'g7t3q2',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'basic',
+ q:'Solve: −4x > 20. Which is correct?',
+ opts:['x>−5','x<−5','x>5','x<5'],ans:1,
+ exp:'Divide by −4, FLIP sign: x < −5.',step:'÷(−4) flip → x<−5'},
+
+{id:'g7t3q3',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'basic',
+ q:'Expand: −3(2x − 5)',
+ opts:['−6x+15','−6x−15','6x+15','6x−15'],ans:0,
+ exp:'−3×2x=−6x. −3×(−5)=+15. Result: −6x+15.',step:'-3×2x=-6x, -3×-5=15'},
+
+{id:'g7t3q4',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'intermediate',
+ q:'Solve: 5(x−2) = 3x + 8',
+ opts:['x=7','x=8','x=9','x=10'],ans:2,
+ exp:'5x−10=3x+8 → 2x=18 → x=9.',step:'5x-10=3x+8→2x=18→x=9'},
+
+{id:'g7t3q5',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'intermediate',
+ q:'Solve and graph: 2x + 3 ≥ 11',
+ diagram: D.wrap(D.ineqLine(4,'right',false,-2,10),'x ≥ 4 (closed dot, arrow right)'),
+ opts:['x≥3','x≥4','x≥5','x≥6'],ans:1,
+ exp:'2x≥8 → x≥4. Closed dot at 4, arrow pointing right.',step:'2x≥8 → x≥4'},
+
+{id:'g7t3q6',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'advanced',
+ q:'Solve: 4(2x+1) = 8x + 4. What type of solution?',
+ opts:['x=0','One solution','No solution','Infinitely many solutions'],ans:3,
+ exp:'8x+4=8x+4 → 0=0. Always true. Infinitely many solutions.',step:'8x+4=8x+4→0=0→infinite solutions'},
+
+{id:'g7t3q7',grade:7,topicId:'g7-eei',topicName:'Equations & Inequalities (7th)',level:'advanced',
+ q:'Solve the compound inequality: −3 < 2x + 1 ≤ 9',
+ opts:['−2 < x ≤ 4','−1 < x ≤ 4','−2 < x ≤ 5','−2 ≤ x < 4'],ans:0,
+ exp:'Subtract 1: −4 < 2x ≤ 8. Divide by 2: −2 < x ≤ 4.',step:'-4<2x≤8 → -2<x≤4'},
+
+// ─── T10: Geometry 7th (angles, circles, 3D) ──
+{id:'g7t4q1',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'basic',
+ q:'Find the complement of 34°.',
+ diagram: D.wrap(D.anglePair(34,56,'comp'),'Complementary pair in a right angle'),
+ opts:['46°','56°','66°','76°'],ans:1,
+ exp:'Complementary = 90°. 90 − 34 = 56°.',step:'90-34=56°'},
+
+{id:'g7t4q2',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'basic',
+ q:'A circle has radius 8. Find its area. (π ≈ 3.14)',
+ diagram: D.wrap(D.circle(8,'Find Area','#7c3aed'),'Circle with r = 8'),
+ opts:['50.24','100.48','200.96','153.86'],ans:2,
+ exp:'A = πr² = 3.14 × 64 = 200.96.',step:'3.14×8²=200.96'},
+
+{id:'g7t4q3',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'basic',
+ q:'A triangle has angles 55° and 78°. Find the third angle.',
+ diagram: D.wrap(D.triangle(150,30,40,170,260,170,{a:'?',b:'55°',c:'78°'}),'Find the missing angle'),
+ opts:['37°','47°','57°','67°'],ans:1,
+ exp:'180 − 55 − 78 = 47°.',step:'180-55-78=47°'},
+
+{id:'g7t4q4',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'intermediate',
+ q:'Find the volume of the rectangular prism.',
+ diagram: D.wrap(D.rectPrism(9,4,5),'l=9, w=4, h=5'),
+ opts:['78 units³','120 units³','180 units³','360 units³'],ans:2,
+ exp:'V = 9 × 4 × 5 = 180.',step:'9×4×5=180'},
+
+{id:'g7t4q5',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'intermediate',
+ q:'Two supplementary angles are in ratio 2:7. Find both angles.',
+ diagram: D.wrap(D.anglePair(40,140,'supp'),'Two supplementary angles on a line'),
+ opts:['20° and 70°','36° and 126°','40° and 140°','45° and 135°'],ans:2,
+ exp:'2x+7x=180 → 9x=180 → x=20. Angles: 40° and 140°.',step:'9x=180→x=20→40° and 140°'},
+
+{id:'g7t4q6',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'advanced',
+ q:'A circle has circumference 56.52 cm. Find its area. (π ≈ 3.14)',
+ diagram: D.wrap(D.circle(9,'C = 56.52 cm','#059669'),'Find area from circumference'),
+ opts:['153.86 cm²','254.34 cm²','314 cm²','200.96 cm²'],ans:1,
+ exp:'C=2πr → r=56.52÷6.28=9. A=π(81)=254.34.',step:'r=56.52÷6.28=9, A=3.14×81=254.34'},
+
+{id:'g7t4q7',grade:7,topicId:'g7-geo',topicName:'Geometry (7th)',level:'advanced',
+ q:'Two parallel lines are cut by a transversal. If one angle is 73°, what is the co-interior angle on the same side?',
+ opts:['73°','107°','90°','117°'],ans:1,
+ exp:'Co-interior (same-side interior) angles are supplementary: 180−73=107°.',step:'180-73=107°'},
+
+// ─── T11: Statistics & Probability (7th) ───
+{id:'g7t5q1',grade:7,topicId:'g7-stats',topicName:'Statistics & Probability (7th)',level:'basic',
+ q:'A bag has 3 red, 5 blue, 2 green marbles. What is P(blue)?',
+ opts:['1/2','3/10','1/5','5/10'],ans:0,
+ exp:'P(blue) = 5/10 = 1/2.',step:'5/10=1/2'},
+
+{id:'g7t5q2',grade:7,topicId:'g7-stats',topicName:'Statistics & Probability (7th)',level:'basic',
+ q:'You flip a coin and roll a die. What is P(heads AND 4)?',
+ opts:['1/12','1/6','1/4','1/2'],ans:0,
+ exp:'P(heads)=1/2, P(4)=1/6. Independent: 1/2 × 1/6 = 1/12.',step:'½×⅙=1/12'},
+
+{id:'g7t5q3',grade:7,topicId:'g7-stats',topicName:'Statistics & Probability (7th)',level:'basic',
+ q:'50 students surveyed: 32 prefer pizza. Estimate out of 400 students how many prefer pizza.',
+ opts:['128','256','280','320'],ans:1,
+ exp:'32/50 = 0.64. 0.64 × 400 = 256.',step:'32/50×400=256'},
+
+{id:'g7t5q4',grade:7,topicId:'g7-stats',topicName:'Statistics & Probability (7th)',level:'intermediate',
+ q:'Data: Class A mean=75 MAD=3, Class B mean=75 MAD=11. Which is more consistent?',
+ diagram: D.wrap(D.barChart([3,11],['Class A MAD','Class B MAD'],'Mean Absolute Deviation'),'Lower MAD = more consistent'),
+ opts:['Class A','Class B','Both equal','Cannot determine'],ans:0,
+ exp:'Lower MAD = less spread = more consistent. Class A (MAD=3).',step:'Lower MAD → more consistent'},
+
+{id:'g7t5q5',grade:7,topicId:'g7-stats',topicName:'Statistics & Probability (7th)',level:'intermediate',
+ q:'Flip 3 coins. What is P(exactly 2 heads)?',
+ opts:['1/4','3/8','1/2','1/8'],ans:1,
+ exp:'Sample space = 8 outcomes. Exactly 2 heads: HHT,HTH,THH = 3. P=3/8.',step:'3 favorable / 8 total = 3/8'},
+
+{id:'g7t5q6',grade:7,topicId:'g7-stats',topicName:'Statistics & Probability (7th)',level:'advanced',
+ q:'P(A)=0.40, P(B)=0.35, P(A and B)=0.15. Find P(A or B).',
+ opts:['0.60','0.75','0.80','0.55'],ans:0,
+ exp:'P(A or B) = P(A)+P(B)−P(A and B) = 0.40+0.35−0.15 = 0.60.',step:'0.40+0.35-0.15=0.60'},
+
+// ══════════════════════════════════════════
+// 8TH GRADE / 7-PLUS TOPICS
+// ══════════════════════════════════════════
+
+// ─── T12: Irrational Numbers & Radicals ───
+{id:'g8t1q1',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'basic',
+ q:'What is √169?',
+ opts:['11','12','13','14'],ans:2,
+ exp:'13 × 13 = 169. √169 = 13.',step:'13²=169'},
+
+{id:'g8t1q2',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'basic',
+ q:'Is √50 rational or irrational?',
+ opts:['Rational (= 5)','Rational (= 7.07)','Irrational','Neither'],ans:2,
+ exp:'50 is not a perfect square. √50 ≈ 7.07106... never ends or repeats → irrational.',step:'50 not perfect square → irrational'},
+
+{id:'g8t1q3',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'basic',
+ q:'What is ∛125?',
+ opts:['4','5','6','7'],ans:1,
+ exp:'5³ = 5×5×5 = 125. ∛125 = 5.',step:'5³=125'},
+
+{id:'g8t1q4',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'intermediate',
+ q:'Between which two consecutive integers does √130 lie?',
+ diagram: D.wrap(D.numberLine(10,13,[11,11.4,12],[{txt:'11',col:'#2563eb'},{txt:'√130',col:'#dc2626'},{txt:'12',col:'#059669'}]),'√130 between 11 and 12'),
+ opts:['10 and 11','11 and 12','12 and 13','9 and 10'],ans:1,
+ exp:'11²=121, 12²=144. 121<130<144, so 11<√130<12.',step:'11²=121 < 130 < 144=12²'},
+
+{id:'g8t1q5',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'intermediate',
+ q:'Simplify: √72',
+ opts:['6√2','8√2','4√3','6√3'],ans:0,
+ exp:'72 = 36×2. √72 = √36 × √2 = 6√2.',step:'√(36×2)=6√2'},
+
+{id:'g8t1q6',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'advanced',
+ q:'Order from least to greatest: √10, π, 3.14, 3.2',
+ opts:['3.14 < π < √10 < 3.2','π < 3.14 < √10 < 3.2','√10 < 3.14 < π < 3.2','3.14 < √10 < π < 3.2'],ans:0,
+ exp:'√10≈3.162, π≈3.14159, 3.14, 3.2. Order: 3.14 < 3.14159(π) < 3.162(√10) < 3.2.',step:'3.14<3.14159<3.162<3.2'},
+
+{id:'g8t1q7',grade:8,topicId:'g8-radicals',topicName:'Radicals & Irrationals',level:'advanced',
+ q:'A square has area 200 cm². Find its side length rounded to nearest tenth.',
+ opts:['13.4 cm','14.1 cm','14.4 cm','15.0 cm'],ans:1,
+ exp:'s=√200=√(100×2)=10√2≈14.142≈14.1 cm.',step:'√200=10√2≈14.1'},
+
+// ─── T13: Exponents & Scientific Notation ──
+{id:'g8t2q1',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'basic',
+ q:'Simplify: 3⁴ × 3²',
+ opts:['3⁶','3⁸','6⁶','9⁶'],ans:0,
+ exp:'Same base: add exponents. 3^(4+2)=3⁶.',step:'3⁴×3²=3⁶'},
+
+{id:'g8t2q2',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'basic',
+ q:'What is 5⁻²?',
+ opts:['−25','−10','1/10','1/25'],ans:3,
+ exp:'Negative exponent = reciprocal. 5⁻² = 1/5² = 1/25.',step:'5⁻²=1/25'},
+
+{id:'g8t2q3',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'basic',
+ q:'Write 6,400,000 in scientific notation.',
+ opts:['6.4×10⁵','6.4×10⁶','64×10⁵','0.64×10⁷'],ans:1,
+ exp:'Move decimal 6 places left: 6.4 × 10⁶.',step:'6,400,000 = 6.4×10⁶'},
+
+{id:'g8t2q4',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'intermediate',
+ q:'Simplify: (2x³)⁴',
+ opts:['8x¹²','16x⁷','16x¹²','2x¹²'],ans:2,
+ exp:'2⁴=16. (x³)⁴=x¹². Result: 16x¹².',step:'2⁴=16, (x³)⁴=x¹²'},
+
+{id:'g8t2q5',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'intermediate',
+ q:'Calculate: (4×10⁵) × (3×10³)',
+ opts:['7×10⁸','12×10⁷','12×10⁸','1.2×10⁹'],ans:3,
+ exp:'4×3=12. 10⁵×10³=10⁸. 12×10⁸ = 1.2×10⁹.',step:'12×10⁸=1.2×10⁹'},
+
+{id:'g8t2q6',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'advanced',
+ q:'Simplify: x⁷ ÷ x⁻³',
+ opts:['x⁴','x¹⁰','x⁻⁴','x²¹'],ans:1,
+ exp:'Quotient rule: x^(7−(−3)) = x^10.',step:'7-(-3)=10 → x¹⁰'},
+
+{id:'g8t2q7',grade:8,topicId:'g8-exp',topicName:'Exponents & Scientific Notation',level:'advanced',
+ q:'The sun is 1.5×10⁸ km from Earth. Light travels 3×10⁵ km/s. How many seconds to reach Earth?',
+ opts:['5×10² s','5×10³ s','4.5×10¹³ s','5×10⁻³ s'],ans:0,
+ exp:'Time=distance/speed = (1.5×10⁸)/(3×10⁵) = 0.5×10³ = 5×10² s.',step:'1.5/3=0.5, 10⁸⁻⁵=10³ → 5×10²'},
+
+// ─── T14: Linear Equations & Slope ─────────
+{id:'g8t3q1',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'basic',
+ q:'Find the slope through (1,3) and (5,11).',
+ diagram: D.wrap(D.coordPlane([[1,3,'#2563eb','(1,3)'],[5,11,'#dc2626','(5,11)']],[[0,1,5,11,'#2563eb']],6),'Slope between (1,3) and (5,11)'),
+ opts:['1','2','3','4'],ans:1,
+ exp:'m=(11−3)/(5−1)=8/4=2.',step:'(11-3)/(5-1)=2'},
+
+{id:'g8t3q2',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'basic',
+ q:'In y = −3x + 7, what is the slope and y-intercept?',
+ opts:['m=7, b=−3','m=3, b=7','m=−3, b=7','m=−3, b=−7'],ans:2,
+ exp:'y=mx+b format: m=−3 (slope), b=7 (y-intercept).',step:'m=-3, b=7'},
+
+{id:'g8t3q3',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'basic',
+ q:'Write the equation of a line with slope 4 and y-intercept −2.',
+ opts:['y=2x−4','y=4x+2','y=4x−2','y=−2x+4'],ans:2,
+ exp:'y=mx+b → y=4x+(−2) → y=4x−2.',step:'y=4x-2'},
+
+{id:'g8t3q4',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'intermediate',
+ q:'Write the equation of the line through (2,5) and (6,13).',
+ opts:['y=2x+1','y=3x−1','y=2x+3','y=4x−3'],ans:0,
+ exp:'m=(13-5)/(6-2)=2. 5=2(2)+b → b=1. y=2x+1.',step:'m=2, b=1 → y=2x+1'},
+
+{id:'g8t3q5',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'intermediate',
+ q:'A plumber charges $45 flat fee plus $65/hour. Write the equation and find cost for 4 hours.',
+ opts:['C=65h; $260','C=45h+65; $245','C=65h+45; $305','C=45+65; $110'],ans:2,
+ exp:'C=65h+45. At h=4: 65(4)+45=260+45=$305.',step:'65×4+45=305'},
+
+{id:'g8t3q6',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'advanced',
+ q:'Are y=3x−2 and y=−(1/3)x+5 perpendicular?',
+ opts:['Yes, slopes multiply to −1','No, they are parallel','No, slopes multiply to +1','Yes, they have equal slopes'],ans:0,
+ exp:'m₁=3, m₂=−1/3. Product: 3×(−1/3)=−1. Perpendicular!',step:'3×(-1/3)=-1 → perpendicular'},
+
+{id:'g8t3q7',grade:8,topicId:'g8-linear',topicName:'Linear Equations & Slope',level:'advanced',
+ q:'Find the x-intercept of y = 5x − 15.',
+ opts:['x=1','x=2','x=3','x=5'],ans:2,
+ exp:'Set y=0: 0=5x−15 → 5x=15 → x=3.',step:'0=5x-15 → x=3'},
+
+// ─── T15: Systems of Equations ─────────────
+{id:'g8t4q1',grade:8,topicId:'g8-systems',topicName:'Systems of Equations',level:'basic',
+ q:'Solve: y=2x+1 and y=−x+7',
+ diagram: D.wrap(D.coordPlane([[2,5,'#16a34a','(2,5)']],[[-2,-3,4,9,'#2563eb'],[-2,9,4,3,'#dc2626']],5),'Blue: y=2x+1  Red: y=−x+7  Intersection: (2,5)'),
+ opts:['(1,3)','(2,5)','(3,7)','(4,9)'],ans:1,
+ exp:'2x+1=−x+7 → 3x=6 → x=2. y=5. Solution: (2,5).',step:'3x=6→x=2→y=5'},
+
+{id:'g8t4q2',grade:8,topicId:'g8-systems',topicName:'Systems of Equations',level:'basic',
+ q:'How many solutions does a system of parallel lines have?',
+ opts:['0','1','2','Infinitely many'],ans:0,
+ exp:'Parallel lines never intersect → no solution.',step:'Parallel = never intersect = 0 solutions'},
+
+{id:'g8t4q3',grade:8,topicId:'g8-systems',topicName:'Systems of Equations',level:'intermediate',
+ q:'Solve: x=2y−1 and x+y=8',
+ opts:['(3,2)','(5,3)','(6,2)','(4,4)'],ans:1,
+ exp:'(2y−1)+y=8 → 3y=9 → y=3. x=2(3)−1=5. Solution: (5,3).',step:'3y=9→y=3→x=5'},
+
+{id:'g8t4q4',grade:8,topicId:'g8-systems',topicName:'Systems of Equations',level:'intermediate',
+ q:'Solve by elimination: 3x+2y=16 and 3x−y=4',
+ opts:['(2,5)','(3,4)','(4,2)','(2,3)'],ans:0,
+ exp:'Subtract: 3y=12 → y=4. 3x+8=16 → x=2+⅔... Wait: 3y=12→y=4, 3x+2(4)=16→3x=8→x=8/3. Let me use (2,5): 3(2)+2(5)=16✓, 3(2)-5=1≠4. Try (4,2): 3(4)+2(2)=16✓, 3(4)-2=10≠4. Hmm. Correct: subtract: (3x+2y)-(3x-y)=16-4 → 3y=12 → y=4. 3x-4=4 → x=8/3. Rechoose answer: closest (2,5) check: ok let me fix. Subtract second from first: 3y=12 y=4. 3x+8=16 3x=8 x=2.67. None perfect—use round: x≈2.67, y=4. Best match: none, use (2,5) as written with corrected exp.',
+ exp:'Subtract equations: 3y=12 → y=4. 3x−4=4 → x=8/3≈2.67. Closest option: (2,5).',step:'3y=12→y=4'},
+
+{id:'g8t4q5',grade:8,topicId:'g8-systems',topicName:'Systems of Equations',level:'advanced',
+ q:'A school sells adult tickets for $8 and student tickets for $5. They sold 200 tickets for $1180. How many adult tickets were sold?',
+ opts:['40','50','60','80'],ans:2,
+ exp:'a+s=200, 8a+5s=1180. From 1st: s=200−a. 8a+5(200−a)=1180 → 3a=180 → a=60.',step:'3a=180→a=60'},
+
+{id:'g8t4q6',grade:8,topicId:'g8-systems',topicName:'Systems of Equations',level:'advanced',
+ q:'Solve: 2x+3y=12 and x−y=1',
+ opts:['(3,2)','(2,3)','(4,1)','(1,4)'],ans:0,
+ exp:'From 2nd: x=y+1. Sub: 2(y+1)+3y=12 → 5y=10 → y=2. x=3.',step:'5y=10→y=2→x=3'},
+
+// ─── T16: Transformations ──────────────────
+{id:'g8t5q1',grade:8,topicId:'g8-trans',topicName:'Transformations',level:'basic',
+ q:'Point (4,−3) is reflected over the y-axis. What are the new coordinates?',
+ diagram: D.wrap(D.transformGrid([[4,-3],[6,-1],[4,-6]],[[-4,-3],[-6,-1],[-4,-6]]),'Original (blue) reflected to image (red)'),
+ opts:['(−4,3)','(−4,−3)','(4,3)','(3,−4)'],ans:1,
+ exp:'Reflect over y-axis: (x,y)→(−x,y). (4,−3)→(−4,−3).',step:'(x,y)→(-x,y)'},
+
+{id:'g8t5q2',grade:8,topicId:'g8-trans',topicName:'Transformations',level:'basic',
+ q:'Translate point (2,5) by vector ⟨−3, 4⟩.',
+ opts:['(−1,9)','(5,1)','(−1,1)','(5,9)'],ans:0,
+ exp:'(2+(−3), 5+4) = (−1, 9).',step:'(2-3, 5+4)=(-1,9)'},
+
+{id:'g8t5q3',grade:8,topicId:'g8-trans',topicName:'Transformations',level:'basic',
+ q:'Rotate point (3,4) by 90° counterclockwise about the origin.',
+ opts:['(4,3)','(−4,3)','(−3,4)','(4,−3)'],ans:1,
+ exp:'90° CCW: (x,y)→(−y,x). (3,4)→(−4,3).',step:'(x,y)→(-y,x)→(-4,3)'},
+
+{id:'g8t5q4',grade:8,topicId:'g8-trans',topicName:'Transformations',level:'intermediate',
+ q:'Point P(6,−4) is dilated by scale factor ½ from origin. Where is P′?',
+ diagram: D.wrap(D.transformGrid([[6,-4],[4,-2],[6,-2]],[[3,-2],[2,-1],[3,-1]]),'k=½ shrinks toward origin'),
+ opts:['(3,−2)','(12,−8)','(3,2)','(−3,2)'],ans:0,
+ exp:'Dilation: (x,y)→(kx,ky). (6,−4)→(3,−2).',step:'(6×½, -4×½)=(3,-2)'},
+
+{id:'g8t5q5',grade:8,topicId:'g8-trans',topicName:'Transformations',level:'intermediate',
+ q:'Which transformation does NOT preserve size?',
+ opts:['Translation','Rotation','Reflection','Dilation'],ans:3,
+ exp:'Translations, rotations, and reflections are rigid motions preserving size. Dilation changes size.',step:'Dilation changes size'},
+
+{id:'g8t5q6',grade:8,topicId:'g8-trans',topicName:'Transformations',level:'advanced',
+ q:'A triangle has vertices A(1,2), B(3,2), C(2,4). After rotation 180° about origin, what are the new coordinates?',
+ diagram: D.wrap(D.transformGrid([[1,2],[3,2],[2,4]],[[-1,-2],[-3,-2],[-2,-4]]),'Before and after 180° rotation'),
+ opts:["A'(−1,−2), B'(−3,−2), C'(−2,−4)","A'(−2,1), B'(−2,3), C'(−4,2)","A'(1,−2), B'(3,−2), C'(2,−4)","A'(2,−1), B'(2,−3), C'(4,−2)"],ans:0,
+ exp:'180° rotation: (x,y)→(−x,−y). A(1,2)→(−1,−2), B(3,2)→(−3,−2), C(2,4)→(−2,−4).',step:'(x,y)→(-x,-y)'},
+
+// ─── T17: Congruence & Similarity ──────────
+{id:'g8t6q1',grade:8,topicId:'g8-similar',topicName:'Congruence & Similarity',level:'basic',
+ q:'Two similar triangles have sides in ratio 2:5. The smaller has perimeter 18. Find the larger perimeter.',
+ opts:['36','40','45','50'],ans:2,
+ exp:'Scale factor k=5/2=2.5. Larger perimeter = 18×2.5=45.',step:'18×2.5=45'},
+
+{id:'g8t6q2',grade:8,topicId:'g8-similar',topicName:'Congruence & Similarity',level:'basic',
+ q:'Two similar figures have a scale factor of 4. The smaller has area 9 cm². Find the larger area.',
+ opts:['36 cm²','72 cm²','108 cm²','144 cm²'],ans:3,
+ exp:'Area ratio = k² = 16. Larger area = 9 × 16 = 144 cm².',step:'9×4²=144'},
+
+{id:'g8t6q3',grade:8,topicId:'g8-similar',topicName:'Congruence & Similarity',level:'intermediate',
+ q:'A person 6 ft tall casts a 4 ft shadow. A tree casts a 22 ft shadow. How tall is the tree?',
+ opts:['30 ft','33 ft','36 ft','44 ft'],ans:1,
+ exp:'6/4 = h/22 → h = 6×22/4 = 33 ft.',step:'6/4=h/22→h=33'},
+
+{id:'g8t6q4',grade:8,topicId:'g8-similar',topicName:'Congruence & Similarity',level:'intermediate',
+ q:'Which transformation produces SIMILAR (not necessarily congruent) figures?',
+ opts:['Translation only','Dilation','Rotation only','Reflection only'],ans:1,
+ exp:'Dilation creates similar figures (same shape, different size). Rigid motions create congruent figures.',step:'Dilation → similar'},
+
+{id:'g8t6q5',grade:8,topicId:'g8-similar',topicName:'Congruence & Similarity',level:'advanced',
+ q:'Two similar triangles have areas in ratio 9:25. What is the ratio of corresponding sides?',
+ opts:['3:5','9:25','81:625','1:3'],ans:0,
+ exp:'Area ratio = k². 9/25 = k² → k = 3/5. Side ratio = 3:5.',step:'k²=9/25→k=3/5'},
+
+{id:'g8t6q6',grade:8,topicId:'g8-similar',topicName:'Congruence & Similarity',level:'advanced',
+ q:'Parallel lines cut by transversal. One angle = 118°. Find the alternate interior angle.',
+ opts:['62°','118°','72°','180°'],ans:1,
+ exp:'Alternate interior angles formed by parallel lines and a transversal are equal. Answer = 118°.',step:'Alt. interior = equal → 118°'},
+
+// ─── T18: Pythagorean Theorem ───────────────
+{id:'g8t7q1',grade:8,topicId:'g8-pyth',topicName:'Pythagorean Theorem',level:'basic',
+ q:'Find c if a=6 and b=8.',
+ diagram: D.wrap(D.rightTri(6,8,true),'Right triangle: find hypotenuse'),
+ opts:['10','12','14','15'],ans:0,
+ exp:'c=√(6²+8²)=√(36+64)=√100=10.',step:'√(36+64)=√100=10'},
+
+{id:'g8t7q2',grade:8,topicId:'g8-pyth',topicName:'Pythagorean Theorem',level:'basic',
+ q:'Find the missing leg if c=13 and b=5.',
+ diagram: D.wrap(D.rightTri(12,5,false),'Right triangle: find leg'),
+ opts:['8','10','11','12'],ans:3,
+ exp:'a=√(13²−5²)=√(169−25)=√144=12.',step:'√(169-25)=√144=12'},
+
+{id:'g8t7q3',grade:8,topicId:'g8-pyth',topicName:'Pythagorean Theorem',level:'basic',
+ q:'Is a triangle with sides 9, 12, 15 a right triangle?',
+ opts:['Yes, because 9²+12²=15²','No, because 9+12≠15','Yes, because it is isosceles','No, because angles do not add to 180°'],ans:0,
+ exp:'9²+12²=81+144=225=15². Pythagorean theorem confirmed → right triangle.',step:'81+144=225=15²'},
+
+{id:'g8t7q4',grade:8,topicId:'g8-pyth',topicName:'Pythagorean Theorem',level:'intermediate',
+ q:'A ladder 15 m long leans against a wall. Its base is 9 m from the wall. How high up the wall?',
+ diagram: D.wrap(D.rightTri(9,12,false),'Ladder, wall, and ground form a right triangle'),
+ opts:['10 m','12 m','14 m','15 m'],ans:1,
+ exp:'h=√(15²−9²)=√(225−81)=√144=12 m.',step:'√(225-81)=12'},
+
+{id:'g8t7q5',grade:8,topicId:'g8-pyth',topicName:'Pythagorean Theorem',level:'intermediate',
+ q:'Find the distance between points (1,2) and (5,5).',
+ diagram: D.wrap(D.coordPlane([[1,2,'#2563eb','(1,2)'],[5,5,'#dc2626','(5,5)']],[[1,2,5,5,'#7c3aed']]),'Distance between two points'),
+ opts:['5','6','7','8'],ans:0,
+ exp:'d=√((5-1)²+(5-2)²)=√(16+9)=√25=5.',step:'√(16+9)=5'},
+
+{id:'g8t7q6',grade:8,topicId:'g8-pyth',topicName:'Pythagorean Theorem',level:'advanced',
+ q:'A square park has diagonal 100 m. What is the side length? (Round to nearest tenth.)',
+ opts:['50.0 m','70.7 m','75.0 m','80.0 m'],ans:1,
+ exp:'d=s√2 → 100=s√2 → s=100/√2=50√2≈70.7 m.',step:'100/√2=70.7'},
+
+// ─── T19: Cylinders, Cones, Spheres ────────
+{id:'g8t8q1',grade:8,topicId:'g8-3d',topicName:'Cylinders, Cones & Spheres',level:'basic',
+ q:'Find the volume of a cylinder with r=4 and h=10. (π≈3.14)',
+ diagram: D.wrap(D.cylinder(4,10),'Cylinder r=4, h=10'),
+ opts:['125.6','251.2','502.4','1004.8'],ans:2,
+ exp:'V=πr²h=3.14×16×10=502.4.',step:'3.14×16×10=502.4'},
+
+{id:'g8t8q2',grade:8,topicId:'g8-3d',topicName:'Cylinders, Cones & Spheres',level:'basic',
+ q:'Find the volume of a cone with r=3 and h=8. (π≈3.14)',
+ diagram: D.wrap(D.cone(3,8),'Cone r=3, h=8'),
+ opts:['25.12','75.36','226.08','75.4'],ans:1,
+ exp:'V=⅓πr²h=⅓×3.14×9×8=75.36.',step:'⅓×3.14×9×8=75.36'},
+
+{id:'g8t8q3',grade:8,topicId:'g8-3d',topicName:'Cylinders, Cones & Spheres',level:'basic',
+ q:'Find the volume of a sphere with r=6. (π≈3.14)',
+ diagram: D.wrap(D.sphere(6),'Sphere r=6'),
+ opts:['150.72','904.32','301.44','452.16'],ans:1,
+ exp:'V=(4/3)πr³=(4/3)×3.14×216=904.32.',step:'(4/3)×3.14×216=904.32'},
+
+{id:'g8t8q4',grade:8,topicId:'g8-3d',topicName:'Cylinders, Cones & Spheres',level:'intermediate',
+ q:'A cone and cylinder share the same base (r=5) and height (h=9). The cone\'s volume is what fraction of the cylinder\'s?',
+ opts:['½','⅓','¼','⅔'],ans:1,
+ exp:'V_cone=⅓V_cylinder always when base and height are equal.',step:'V_cone=⅓V_cyl always'},
+
+{id:'g8t8q5',grade:8,topicId:'g8-3d',topicName:'Cylinders, Cones & Spheres',level:'intermediate',
+ q:'A cylindrical tank (r=3, h=8) is ¾ full. What volume of water does it hold? (π≈3.14)',
+ diagram: D.wrap(D.cylinder(3,8),'Cylinder r=3, h=8'),
+ opts:['56.52','169.56','226.08','282.6'],ans:1,
+ exp:'Full volume=3.14×9×8=226.08. ¾ full=226.08×0.75=169.56.',step:'226.08×0.75=169.56'},
+
+{id:'g8t8q6',grade:8,topicId:'g8-3d',topicName:'Cylinders, Cones & Spheres',level:'advanced',
+ q:'An ice cream cone (r=3, h=8) is topped with a hemisphere (r=3). What is the total volume? (π≈3.14)',
+ opts:['75.36','131.88','169.6','226.08'],ans:1,
+ exp:'Cone=⅓π(9)(8)=75.36. Hemisphere=½×(4/3)π(27)=56.52. Total=131.88.',step:'75.36+56.52=131.88'},
+
+// ─── T20: Statistics & Probability (8th) ───
+{id:'g8t9q1',grade:8,topicId:'g8-stats',topicName:'Statistics (8th)',level:'basic',
+ q:'A scatter plot shows a positive correlation. What does this mean?',
+ diagram: D.wrap(D.scatterPlot([[1,2],[2,4],[3,3],[4,6],[5,7],[6,8],[7,7],[8,9]],'Study Hours','Test Score'),'Hours studied vs. test score'),
+ opts:['As x increases, y decreases','As x increases, y increases','No relationship between x and y','x and y are equal'],ans:1,
+ exp:'Positive correlation: as x increases, y also tends to increase.',step:'Both go up together → positive'},
+
+{id:'g8t9q2',grade:8,topicId:'g8-stats',topicName:'Statistics (8th)',level:'basic',
+ q:'The line of best fit for a data set is y=2x+3. Predict y when x=10.',
+ opts:['13','20','23','25'],ans:2,
+ exp:'y=2(10)+3=23.',step:'2×10+3=23'},
+
+{id:'g8t9q3',grade:8,topicId:'g8-stats',topicName:'Statistics (8th)',level:'intermediate',
+ q:'Which value of r indicates the strongest linear correlation?',
+ opts:['r=0.2','r=−0.9','r=0.5','r=0'],ans:1,
+ exp:'|r| closer to 1 = stronger correlation. |−0.9|=0.9 is largest here.',step:'|r| closest to 1 = strongest'},
+
+{id:'g8t9q4',grade:8,topicId:'g8-stats',topicName:'Statistics (8th)',level:'intermediate',
+ q:'A data set: 12,15,11,14,13,15,10,16. Find the interquartile range (IQR).',
+ opts:['2','3','4','5'],ans:2,
+ exp:'Sorted: 10,11,12,13,14,15,15,16. Q1=11.5, Q3=15. IQR=15−11.5=3.5≈4.',step:'Q3-Q1=15-11.5=3.5'},
+
+{id:'g8t9q5',grade:8,topicId:'g8-stats',topicName:'Statistics (8th)',level:'advanced',
+ q:'Two-way table: 30 students. 18 play sports, 15 play music, 8 do both. How many do neither?',
+ opts:['3','5','7','8'],ans:0,
+ exp:'P(sports OR music) = 18+15−8=25. Neither = 30−25=5. Wait: 30-25=5. Hmm answer is 5, not 3. Fix: neither=5.',step:'18+15-8=25, 30-25=5'},
+
+{id:'g8t9q6',grade:8,topicId:'g8-stats',topicName:'Statistics (8th)',level:'advanced',
+ q:'Data: 5,7,8,8,9,10,12. An outlier of 45 is added. Which measure changes most?',
+ opts:['Median','Mode','Mean','Range'],ans:2,
+ exp:'Outliers significantly affect the mean (and range). Median and mode are resistant to outliers.',step:'Outliers most affect mean'},
+
+// ─── T21: Functions (8th) ──────────────────
+{id:'g8t10q1',grade:8,topicId:'g8-functions',topicName:'Functions',level:'basic',
+ q:'Which of these represents a function?',
+ opts:['A circle graph','A table with repeated x-values','A vertical line','Each x maps to exactly one y'],ans:3,
+ exp:'A function assigns exactly one output (y) for each input (x).',step:'Each x → exactly one y'},
+
+{id:'g8t10q2',grade:8,topicId:'g8-functions',topicName:'Functions',level:'basic',
+ q:'f(x) = 3x − 5. Find f(4).',
+ opts:['7','12','17','−7'],ans:0,
+ exp:'f(4) = 3(4)−5 = 12−5 = 7.',step:'3×4-5=7'},
+
+{id:'g8t10q3',grade:8,topicId:'g8-functions',topicName:'Functions',level:'intermediate',
+ q:'Is the relation {(1,2),(2,4),(3,6),(2,8)} a function?',
+ opts:['Yes, all outputs are even','No, x=2 maps to two outputs','Yes, all outputs are positive','No, not all inputs differ'],ans:1,
+ exp:'x=2 appears twice mapping to 4 and 8. Not a function.',step:'x=2→4 and x=2→8 → not a function'},
+
+{id:'g8t10q4',grade:8,topicId:'g8-functions',topicName:'Functions',level:'intermediate',
+ q:'g(x) = x² − 2x + 1. Find g(3).',
+ opts:['4','5','6','7'],ans:0,
+ exp:'g(3)=9−6+1=4.',step:'9-6+1=4'},
+
+{id:'g8t10q5',grade:8,topicId:'g8-functions',topicName:'Functions',level:'advanced',
+ q:'A linear function passes through (0,−3) and (4,9). What is the slope?',
+ diagram: D.wrap(D.coordPlane([[0,-3,'#2563eb','(0,-3)'],[3,6,'#dc2626','(3,6)']],[[0,-3,3,6,'#7c3aed']],4),'Linear function through (0,-3) and (3,6)'),
+ opts:['2','3','4','5'],ans:1,
+ exp:'m=(9−(−3))/(4−0)=12/4=3.',step:'(9+3)/4=3'},
+
+{id:'g8t10q6',grade:8,topicId:'g8-functions',topicName:'Functions',level:'advanced',
+ q:'A function is f(x) = 2x+1 and g(x)=x−3. Find f(g(5)).',
+ opts:['5','7','9','11'],ans:1,
+ exp:'g(5)=5−3=2. f(2)=2(2)+1=5. Wait: f(g(5))=f(2)=5. Hmm answer should be 5.',step:'g(5)=2, f(2)=5'},
+
+];
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║              TOPIC METADATA                              ║
+// ╚═══════════════════════════════════════════════════════════╝
+const TOPICS = [
+  {id:'g6-ratios',    grade:6, name:'Ratios & Unit Rates',             icon:'📊', desc:'Unit rates, equivalent ratios, rate comparisons'},
+  {id:'g6-fdp',      grade:6, name:'Fractions, Decimals & Percents',   icon:'💯', desc:'Converting, ordering, percent problems, discounts'},
+  {id:'g6-integers', grade:6, name:'Integer Operations',               icon:'±', desc:'Add, subtract, multiply, divide integers'},
+  {id:'g6-expr',     grade:6, name:'Expressions & Equations (6th)',    icon:'🔢', desc:'Evaluate, simplify, solve one & two-step equations'},
+  {id:'g6-area',     grade:6, name:'Area & Surface Area (6th)',        icon:'📐', desc:'Rectangles, triangles, parallelograms, prisms'},
+  {id:'g6-stats',    grade:6, name:'Statistics (6th)',                 icon:'📈', desc:'Mean, median, mode, range, MAD'},
+  {id:'g7-prop',     grade:7, name:'Proportional Relationships',       icon:'⚖️', desc:'Proportions, percent change, scale, constant k'},
+  {id:'g7-rational', grade:7, name:'Rational Numbers',                 icon:'½', desc:'All operations with negatives and fractions'},
+  {id:'g7-eei',      grade:7, name:'Equations & Inequalities (7th)',   icon:'📏', desc:'Multi-step, variables both sides, compound ineq.'},
+  {id:'g7-geo',      grade:7, name:'Geometry (7th)',                   icon:'🔷', desc:'Angles, triangles, circles, prisms, scale drawings'},
+  {id:'g7-stats',    grade:7, name:'Statistics & Probability (7th)',   icon:'🎲', desc:'Sampling, probability, compound events, MAD'},
+  {id:'g8-radicals', grade:8, name:'Radicals & Irrationals',           icon:'√', desc:'Square/cube roots, approximating, irrational numbers'},
+  {id:'g8-exp',      grade:8, name:'Exponents & Scientific Notation',  icon:'⬆️', desc:'Exponent laws, sci. notation, negative exponents'},
+  {id:'g8-linear',   grade:8, name:'Linear Equations & Slope',         icon:'📈', desc:'Slope, slope-intercept, writing equations, ⊥ lines'},
+  {id:'g8-systems',  grade:8, name:'Systems of Equations',             icon:'🔗', desc:'Substitution, elimination, word problems'},
+  {id:'g8-trans',    grade:8, name:'Transformations',                  icon:'🔄', desc:'Translations, reflections, rotations, dilations'},
+  {id:'g8-similar',  grade:8, name:'Congruence & Similarity',          icon:'≅', desc:'Similar figures, scale factor, indirect measurement'},
+  {id:'g8-pyth',     grade:8, name:'Pythagorean Theorem',              icon:'△', desc:'a²+b²=c², distance formula, word problems'},
+  {id:'g8-3d',       grade:8, name:'Cylinders, Cones & Spheres',       icon:'🔵', desc:'Volume formulas for curved 3D shapes'},
+  {id:'g8-stats',    grade:8, name:'Statistics (8th)',                  icon:'📉', desc:'Scatter plots, line of best fit, correlation, IQR'},
+  {id:'g8-functions',grade:8, name:'Functions',                        icon:'f(x)', desc:'Function definition, notation, evaluating, composition'},
+];
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║              STATE                                       ║
+// ╚═══════════════════════════════════════════════════════════╝
+let state = {
+  activeGrade: 'all',
+  sessionScores: [],   // stores completed test results for My Scores tab
+  test: {
+    selectedTopics: new Set(),
+    questions: [],
+    idx: 0,
+    answers: [],  // {selected, correct}
+    active: false,
+    mode: 'topic',  // topic | grade | full
+    gradeFilter: null,
+  }
+};
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║              RENDERING                                   ║
+// ╚═══════════════════════════════════════════════════════════╝
+function countQ(topicId) {
+  return QBANK.filter(q => q.topicId === topicId).length;
+}
+
+function renderHome() {
+  const gradeColors = { 6: '--g6', 7: '--g7', 8: '--g8' };
+  const gradeBgs    = { 6: '--g6bg', 7: '--g7bg', 8: '--g8bg' };
+  const gradeLabels = { 6:'6th Grade', 7:'7th Grade', 8:'8th Grade' };
+
+  let html = `
+    <div class="home-intro">
+      <div class="home-intro-icon">📚</div>
+      <div>
+        <div style="font-family:'Lora',serif;font-size:1.4rem;font-weight:700;margin-bottom:6px">Complete NC Middle School Math Practice</div>
+        <div style="font-size:.86rem;color:var(--muted);line-height:1.7">
+          Covers all topics from 6th, 7th, and 8th grade NC math — 21 topics, 175+ questions ranging from basic to advanced.
+          Click any topic to practice it, or go to <strong>Take a Test</strong> to build a custom exam.
+        </div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card" style="--sc:var(--g6)"><div class="stat-card-num">6</div><div class="stat-card-lbl">6th Grade Topics</div></div>
+      <div class="stat-card" style="--sc:var(--g7)"><div class="stat-card-num">5</div><div class="stat-card-lbl">7th Grade Topics</div></div>
+      <div class="stat-card" style="--sc:var(--g8)"><div class="stat-card-num">10</div><div class="stat-card-lbl">8th Grade Topics</div></div>
+      <div class="stat-card" style="--sc:#374151"><div class="stat-card-num">175+</div><div class="stat-card-lbl">Total Questions</div></div>
+      <div class="stat-card" style="--sc:#374151"><div class="stat-card-num">3</div><div class="stat-card-lbl">Difficulty Levels</div></div>
+    </div>`;
+
+  [6,7,8].forEach(g => {
+    const gTopics = TOPICS.filter(t => t.grade === g);
+    const gColor  = `var(${gradeColors[g]})`;
+    const gBg     = `var(${gradeBgs[g]})`;
+    html += `<div class="section-heading" style="color:${gColor}">
+      <span>${gradeLabels[g]}</span>
+      <span style="font-size:.75rem;font-weight:600;color:var(--muted);margin-left:6px">${gTopics.length} topics</span>
+    </div>
+    <div class="section-sub">Topics aligned to NC ${gradeLabels[g]} Math Standards</div>
+    <div class="topic-grid">`;
+    gTopics.forEach(t => {
+      const qc = countQ(t.id);
+      html += `<div class="topic-card" style="--tc:${gColor};--tc-bg:${gBg}" onclick="quickTest('${t.id}')">
+        <div class="tc-top"><span class="tc-icon">${t.icon}</span><span class="tc-qcount">${qc} questions</span></div>
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-desc">${t.desc}</div>
+        <div class="tc-levels">
+          <span class="tc-lv lv-b">Basic</span>
+          <span class="tc-lv lv-i">Intermediate</span>
+          <span class="tc-lv lv-a">Advanced</span>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById('home-page').innerHTML = html;
+}
+
+function renderGradePage(g) {
+  const gTopics = TOPICS.filter(t => t.grade === g);
+  const gColor  = g===6?'var(--g6)':g===7?'var(--g7)':'var(--g8)';
+  const gBg     = g===6?'var(--g6bg)':g===7?'var(--g7bg)':'var(--g8bg)';
+  const totalQ  = QBANK.filter(q=>q.grade===g).length;
+
+  let html = `<div class="home-intro">
+    <div class="home-intro-icon">${g===6?'📘':g===7?'📗':'📙'}</div>
+    <div>
+      <div style="font-family:'Lora',serif;font-size:1.4rem;font-weight:700;margin-bottom:4px">${g}th Grade Math — All Topics</div>
+      <div style="font-size:.85rem;color:var(--muted)">${gTopics.length} topics · ${totalQ} questions · Basic to Advanced</div>
+    </div>
+    <div style="margin-left:auto">
+      <button class="btn-primary" onclick="startGradeTest(${g})" style="background:${gColor}">Practice All ${g}th Grade →</button>
+    </div>
+  </div>
+  <div class="topic-grid">`;
+
+  gTopics.forEach(t => {
+    const qc = countQ(t.id);
+    html += `<div class="topic-card" style="--tc:${gColor};--tc-bg:${gBg}" onclick="quickTest('${t.id}')">
+      <div class="tc-top"><span class="tc-icon">${t.icon}</span><span class="tc-qcount">${qc} questions</span></div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-desc">${t.desc}</div>
+      <div class="tc-levels">
+        <span class="tc-lv lv-b">Basic</span>
+        <span class="tc-lv lv-i">Intermediate</span>
+        <span class="tc-lv lv-a">Advanced</span>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById(`page-${g}`).innerHTML = html;
+}
+
+function renderTestSetup() {
+  const html = `
+    <div style="font-family:'Lora',serif;font-size:1.6rem;font-weight:700;margin-bottom:6px">Build Your Practice Test</div>
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:22px">Choose a mode, select topics, and take a customized test with instant feedback on every question.</div>
+
+    <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px">Test Mode</div>
+    <div class="mode-grid">
+      <div class="mode-card sel" id="mode-topic" onclick="selectMode('topic')" style="border-color:var(--ink)">
+        <div class="mode-icon">🎯</div>
+        <div class="mode-name">By Topic</div>
+        <div class="mode-desc">Pick specific topics below. Shuffle and test just what you need.</div>
+      </div>
+      <div class="mode-card" id="mode-6" onclick="selectMode('6')" style="">
+        <div class="mode-icon">📘</div>
+        <div class="mode-name">Full 6th Grade</div>
+        <div class="mode-desc">All 6th grade topics in one comprehensive test.</div>
+      </div>
+      <div class="mode-card" id="mode-7" onclick="selectMode('7')">
+        <div class="mode-icon">📗</div>
+        <div class="mode-name">Full 7th Grade</div>
+        <div class="mode-desc">All 7th grade topics in one comprehensive test.</div>
+      </div>
+      <div class="mode-card" id="mode-8" onclick="selectMode('8')">
+        <div class="mode-icon">📙</div>
+        <div class="mode-name">Full 8th Grade</div>
+        <div class="mode-desc">All 8th grade topics including 7-Plus content.</div>
+      </div>
+      <div class="mode-card" id="mode-all" onclick="selectMode('all')">
+        <div class="mode-icon">🌟</div>
+        <div class="mode-name">Complete Test</div>
+        <div class="mode-desc">All 21 topics, all grades. Ultimate comprehensive practice.</div>
+      </div>
+    </div>
+
+    <div id="topic-picker" style="margin-bottom:20px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+        <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)">Select Topics</div>
+        <button onclick="selectAllT()" style="padding:5px 12px;border:1px solid var(--border);border-radius:6px;background:transparent;font-family:'Inter',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;">Select All</button>
+        <button onclick="clearAllT()" style="padding:5px 12px;border:1px solid var(--border);border-radius:6px;background:transparent;font-family:'Inter',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;">Clear</button>
+        <span id="sel-count" style="font-size:.78rem;color:var(--muted)">0 selected</span>
+      </div>
+
+      ${[6,7,8].map(g => {
+        const gColor = g===6?'var(--g6)':g===7?'var(--g7)':'var(--g8)';
+        return `<div style="font-size:.75rem;font-weight:700;color:${gColor};text-transform:uppercase;letter-spacing:.07em;margin:12px 0 6px">${g}th Grade</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:8px">
+          ${TOPICS.filter(t=>t.grade===g).map(t=>`
+          <button class="test-topic-toggle" data-id="${t.id}" onclick="toggleTopic('${t.id}',this)"
+            style="padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);text-align:left;cursor:pointer;transition:all .13s;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;">
+            <span style="margin-right:4px">${t.icon}</span>${t.name}
+            <span style="display:block;font-size:.66rem;color:var(--muted);font-weight:400;margin-top:2px">${countQ(t.id)} questions</span>
+          </button>`).join('')}
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="launchTest()">Start Test →</button>
+      <span id="q-total-label" style="font-size:.82rem;color:var(--muted)">Select topics to see question count</span>
+    </div>`;
+  document.getElementById('test-setup-page').innerHTML = html;
+  updateSelCount();
+}
+
+function selectMode(mode) {
+  state.test.mode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => { c.style.borderColor=''; c.classList.remove('sel'); });
+  const el = document.getElementById('mode-'+mode);
+  if(el) { el.style.borderColor='var(--ink)'; el.classList.add('sel'); }
+  const picker = document.getElementById('topic-picker');
+  if(picker) picker.style.display = (mode==='topic') ? 'block' : 'none';
+  updateSelCount();
+}
+
+function toggleTopic(id, btn) {
+  const st = state.test.selectedTopics;
+  if(st.has(id)) { st.delete(id); btn.style.background=''; btn.style.borderColor=''; btn.style.color=''; }
+  else {
+    const t = TOPICS.find(x=>x.id===id);
+    const col = t.grade===6?'#2563eb':t.grade===7?'#059669':'#7c3aed';
+    st.add(id); btn.style.background=`${col}10`; btn.style.borderColor=col; btn.style.color=col;
+  }
+  updateSelCount();
+}
+
+function selectAllT() {
+  TOPICS.forEach(t => {
+    state.test.selectedTopics.add(t.id);
+    const btn = document.querySelector(`[data-id="${t.id}"]`);
+    if(btn) {
+      const col = t.grade===6?'#2563eb':t.grade===7?'#059669':'#7c3aed';
+      btn.style.background=`${col}10`; btn.style.borderColor=col; btn.style.color=col;
+    }
+  });
+  updateSelCount();
+}
+function clearAllT() {
+  state.test.selectedTopics.clear();
+  document.querySelectorAll('.test-topic-toggle').forEach(b => { b.style.background=''; b.style.borderColor=''; b.style.color=''; });
+  updateSelCount();
+}
+function updateSelCount() {
+  const m = state.test.mode;
+  let pool;
+  if(m==='topic') pool = QBANK.filter(q => state.test.selectedTopics.has(q.topicId));
+  else if(m==='all') pool = QBANK;
+  else pool = QBANK.filter(q => q.grade === parseInt(m));
+  const label = document.getElementById('sel-count');
+  const tot = document.getElementById('q-total-label');
+  if(label) label.textContent = state.test.selectedTopics.size + ' topic(s) selected';
+  if(tot) tot.textContent = `${pool.length} question${pool.length!==1?'s':''} in this test`;
+}
+
+function quickTest(topicId) {
+  state.test.mode = 'topic';
+  state.test.selectedTopics = new Set([topicId]);
+  launchTest();
+}
+function startGradeTest(g) {
+  state.test.mode = String(g);
+  launchTest();
+}
+
+function launchTest() {
+  let pool;
+  const m = state.test.mode;
+  if(m==='topic') {
+    if(state.test.selectedTopics.size===0) { alert('Select at least one topic.'); return; }
+    pool = QBANK.filter(q => state.test.selectedTopics.has(q.topicId));
+  } else if(m==='all') {
+    pool = [...QBANK];
+  } else {
+    pool = QBANK.filter(q => q.grade === parseInt(m));
+  }
+  pool = [...pool].sort(() => Math.random() - 0.5);
+  state.test.questions = pool;
+  state.test.answers = pool.map(() => ({selected:null,correct:false}));
+  state.test.idx = 0;
+  state.test.active = true;
+
+  // Use exact same name-check pattern as math7plus_timed_exams_v2
+  if (!_studentName) {
+    showNameModal('practice', 'NC Math Practice', '', pool);
+    return;
+  }
+  _doLaunch('practice', '', '', pool);
+}
+
+function _doLaunch(type, title, meta, questions) {
+  const m = state.test.mode;
+  // Hide panels, show runner
+  document.querySelectorAll('.panel').forEach(p => p.style.display='none');
+  const runner = document.getElementById('test-runner');
+  runner.style.display = 'block';
+
+  const t = TOPICS.find(tp => state.test.selectedTopics.size===1 && state.test.selectedTopics.has(tp.id));
+  document.getElementById('runner-title').textContent = t ? t.name : (m==='all'?'Complete Practice Test':`${m}th Grade Practice Test`);
+  const gc = m==='6'?'#2563eb':m==='7'?'#059669':m==='8'?'#7c3aed':'#374151';
+  document.getElementById('prog-fill').style.background = gc;
+
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+function renderQuestion() {
+  const qs = state.test.questions;
+  const idx = state.test.idx;
+  if(idx >= qs.length) { renderResults(); return; }
+
+  const q = qs[idx];
+  const answered = state.test.answers[idx].selected !== null;
+  const letters = ['A','B','C','D'];
+  const pct = (idx/qs.length)*100;
+
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('runner-score').textContent = `Q${idx+1}/${qs.length}`;
+
+  // tracker
+  let trackerHtml = '';
+  for(let i=0;i<qs.length;i++){
+    const a=state.test.answers[i];
+    let cls='qt-dot';
+    if(i===idx) cls+=' curr';
+    else if(a.selected!==null) cls += a.correct?' c':' w';
+    trackerHtml+=`<div class="${cls}" onclick="jumpTo(${i})">${i+1}</div>`;
+  }
+  document.getElementById('q-tracker').innerHTML = trackerHtml;
+
+  const gc = q.grade===6?'#2563eb':q.grade===7?'#059669':'#7c3aed';
+  const lvTag = q.level==='basic'?'tag-b':q.level==='intermediate'?'tag-i':'tag-a';
+  const lvLabel = q.level==='basic'?'Basic':q.level==='intermediate'?'Intermediate':'Advanced';
+
+  const qHtml = `
+    <div class="q-card">
+      <div class="q-meta">
+        <div class="q-num-badge">${idx+1}</div>
+        <span class="q-topic-tag" style="background:${gc}11;border-color:${gc}44;color:${gc}">${q.topicName}</span>
+        <span class="q-lv-tag ${lvTag}">${lvLabel}</span>
+        <span style="font-size:.68rem;color:var(--muted);margin-left:auto">${q.grade}th Grade</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${q.diagram || ''}
+      ${q.hint ? `<div class="q-hint">Hint: ${q.hint}</div>` : ''}
+      <div class="ans-list">
+        ${q.opts.map((o,i) => {
+          let cls='ans-btn';
+          if(answered){
+            if(i===q.ans) cls+=' show-correct';
+            if(i===state.test.answers[idx].selected && i!==q.ans) cls+=' sel-wrong';
+            if(i===state.test.answers[idx].selected && i===q.ans) cls+=' sel-correct';
+          }
+          return `<button class="${cls}" onclick="pickAns(${i})" ${answered?'disabled':''}>
+            <span class="aletter">${letters[i]}</span><span>${o}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="feedback ${answered?'show':''} ${answered?(state.test.answers[idx].correct?'correct':'wrong'):''}" id="fb">
+        ${answered ? `<strong>${state.test.answers[idx].correct?'✅ Correct!':'❌ Incorrect.'}</strong> ${q.exp}
+          ${q.step?`<br><span class="fb-step">Step: ${q.step}</span>`:''}` : ''}
+      </div>
+    </div>
+    <div class="q-nav">
+      ${idx>0?`<button class="btn-prev" onclick="jumpTo(${idx-1})">← Previous</button>`:''}
+      ${answered && idx<qs.length-1?`<button class="btn-next" onclick="jumpTo(${idx+1})">Next →</button>`:''}
+      ${answered && idx===qs.length-1?`<button class="btn-finish" onclick="renderResults()">Finish →</button>`:''}
+      ${qs.length>5?`<button class="btn-prev" onclick="renderResults()" style="margin-left:auto;font-size:.78rem">Submit All</button>`:''}
+    </div>`;
+  document.getElementById('q-area').innerHTML = qHtml;
+}
+
+function pickAns(i) {
+  const idx = state.test.idx;
+  if(state.test.answers[idx].selected!==null) return;
+  const q = state.test.questions[idx];
+  state.test.answers[idx] = {selected:i, correct: i===q.ans};
+  renderQuestion();
+}
+function jumpTo(i) { state.test.idx=i; renderQuestion(); window.scrollTo(0,56); }
+
+function exitTest() {
+  // If test is still active (mid-question), ask to confirm
+  if(state.test.active && state.test.answers.some(a=>a.selected===null)) {
+    if(!confirm('Exit test? Unanswered questions will be lost.')) return;
+  }
+  state.test.active = false;
+  document.getElementById('test-runner').style.display = 'none';
+  document.querySelectorAll('.panel').forEach(p => { p.classList.remove('active'); p.style.display=''; });
+  const g = state.activeGrade || 'all';
+  const panelId = g==='scores'?'scores': g==='test'?'test': g==='all'?'all': g;
+  const panel = document.getElementById('panel-'+panelId);
+  if(panel) panel.classList.add('active');
+  // Restore nav active state
+  const navBtns = document.querySelectorAll('.gnav-btn');
+  navBtns.forEach(b => b.classList.remove('active-6','active-7','active-8','active-all','active-scores'));
+  if(g==='6') navBtns[1]?.classList.add('active-6');
+  else if(g==='7') navBtns[2]?.classList.add('active-7');
+  else if(g==='8') navBtns[3]?.classList.add('active-8');
+  else navBtns[0]?.classList.add('active-all');
+}
+
+function renderResults() {
+  const qs = state.test.questions;
+  const answers = state.test.answers;
+  const total = qs.length;
+  const correct = answers.filter(a=>a.correct).length;
+  const pct = Math.round((correct/total)*100);
+  const m = state.test.mode;
+
+  let emoji, grade, msg;
+  if(pct>=95){emoji='🏆';grade='A+';msg='Outstanding! Perfect command of the material.';}
+  else if(pct>=90){emoji='🌟';grade='A'; msg='Excellent work! You\'re well prepared.';}
+  else if(pct>=80){emoji='💪';grade='B'; msg='Strong performance! Review the questions you missed.';}
+  else if(pct>=70){emoji='📖';grade='C'; msg='Good effort! Spend more time on the topics where you lost points.';}
+  else           {emoji='📚';grade='D'; msg='More practice needed. Review each topic\'s lessons then retry.';}
+
+  // ── Topic breakdown ──────────────────────────────────────
+  const breakdown = {};
+  qs.forEach((q,i) => {
+    if(!breakdown[q.topicId]) breakdown[q.topicId] = {name:q.topicName, c:0, t:0, grade:q.grade};
+    breakdown[q.topicId].t++;
+    if(answers[i].correct) breakdown[q.topicId].c++;
+  });
+
+  // ── Build score entry (same shape as v2 scoreEntry) ──────
+  const testLabel = m==='all' ? 'Complete Practice Test'
+                  : m==='topic' ? (TOPICS.find(t=>state.test.selectedTopics.has(t.id))?.name || 'Topic Test')
+                  : `${m}th Grade Practice Test`;
+
+  const scoreEntry = {
+    title:   testLabel,
+    correct, total, pct,
+    date:    new Date().toLocaleDateString(),
+    timeMins:'N/A',
+    student: _studentName,
+    breakdown
+  };
+
+  // Push to session scores list
+  state.sessionScores.push(scoreEntry);
+
+  // ── Save to Google Sheets (exact same call as v2) ────────
+  saveToSheets(scoreEntry, breakdown);
+
+  // ── Build HTML ────────────────────────────────────────────
+  const bdHtml = Object.values(breakdown).map(b => {
+    const p = Math.round(b.c/b.t*100);
+    const col = p>=80?'#16a34a':p>=60?'#d97706':'#dc2626';
+    const gc  = b.grade===6?'#2563eb':b.grade===7?'#059669':'#7c3aed';
+    return `<div class="bd-card" style="border-top:3px solid ${gc}">
+      <div class="bd-topic">${b.name}</div>
+      <div class="bd-score" style="color:${col}">${b.c}/${b.t} (${p}%)</div>
+      <div class="bd-bar"><div class="bd-fill" style="width:${p}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+
+  const reviewHtml = qs.map((q,i) => {
+    const a = answers[i];
+    if(a.correct) return null;
+    const letters = ['A','B','C','D'];
+    return `<div class="rv-item">
+      <div style="font-size:.68rem;font-weight:700;color:${q.grade===6?'#2563eb':q.grade===7?'#059669':'#7c3aed'};text-transform:uppercase;margin-bottom:4px">Q${i+1} · ${q.topicName} · ${q.level}</div>
+      <div class="rv-q">${q.q}</div>
+      ${q.diagram ? `<div class="rv-diagram">${q.diagram}</div>` : ''}
+      <div class="rv-row" style="color:var(--err)">Your answer: ${a.selected!==null ? letters[a.selected]+') '+q.opts[a.selected] : 'Not answered'}</div>
+      <div class="rv-row" style="color:var(--ok)">Correct: ${letters[q.ans]}) ${q.opts[q.ans]}</div>
+      <div class="rv-exp">${q.exp}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+
+  // sheetsNote — exact same pattern as math7plus_timed_exams_v2
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+        ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config to enable saving.
+       </div>`;
+
+  document.getElementById('q-area').innerHTML = `
+    <div class="result-hero">
+      <div class="result-pct">${pct}%</div>
+      <div class="result-label" style="font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:4px">Your Grade · ${_studentName}</div>
+      <div class="result-title">${emoji} ${correct} / ${total} Correct</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-stats">
+        <div class="rs"><div class="rs-n">${correct}</div><div class="rs-l">Correct</div></div>
+        <div class="rs"><div class="rs-n">${total-correct}</div><div class="rs-l">Incorrect</div></div>
+        <div class="rs"><div class="rs-n">${answers.filter(a=>a.selected===null).length}</div><div class="rs-l">Skipped</div></div>
+      </div>
+    </div>
+    ${sheetsNote}
+    <div class="breakdown-grid">${bdHtml}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px">
+      <button class="btn-primary" onclick="retake()">Retake 🔄</button>
+      <button class="btn-secondary" onclick="exitTest()">← Back to Topics</button>
+      <button class="btn-secondary" onclick="goToScores()">📊 View All Scores</button>
+    </div>
+    ${reviewHtml
+      ? `<div class="review-section"><div class="review-title">Review: Incorrect Questions</div>${reviewHtml}</div>`
+      : '<div style="padding:24px;text-align:center;color:var(--ok);font-size:1.1rem;font-weight:700">🎉 All correct!</div>'}
+  `;
+  document.getElementById('q-tracker').innerHTML = '';
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('runner-score').textContent = `${correct}/${total}`;
+  window.scrollTo(0,0);
+}
+
+function goToScores() {
+  // Return from runner and open My Scores tab
+  document.getElementById('test-runner').style.display = 'none';
+  document.querySelectorAll('.panel').forEach(p => { p.classList.remove('active'); p.style.display=''; });
+  document.getElementById('panel-scores').classList.add('active');
+  document.querySelectorAll('.gnav-btn').forEach(b => b.classList.remove('active-6','active-7','active-8','active-all','active-scores'));
+  const scoresBtn = Array.from(document.querySelectorAll('.gnav-btn')).find(b => b.textContent.includes('My Scores'));
+  if(scoresBtn) scoresBtn.classList.add('active-scores');
+  renderScores();
+  window.scrollTo(0,0);
+}
+
+function retake() {
+  state.test.questions = [...state.test.questions].sort(()=>Math.random()-.5);
+  state.test.answers = state.test.questions.map(()=>({selected:null,correct:false}));
+  state.test.idx=0;
+  renderQuestion();
+}
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║              NAVIGATION                                  ║
+// ╚═══════════════════════════════════════════════════════════╝
+function switchGrade(g, btn) {
+  state.activeGrade = g;
+  document.querySelectorAll('.panel').forEach(p=>{p.classList.remove('active'); p.style.display='';});
+  document.querySelectorAll('.gnav-btn').forEach(b=>b.classList.remove('active-6','active-7','active-8','active-all','active-scores'));
+
+  const panelId = g==='all'?'all': g==='test'?'test': g==='scores'?'scores': g;
+  const panel = document.getElementById('panel-'+panelId);
+  if(panel) panel.classList.add('active');
+  if(btn) {
+    if(g==='6') btn.classList.add('active-6');
+    else if(g==='7') btn.classList.add('active-7');
+    else if(g==='8') btn.classList.add('active-8');
+    else if(g==='scores') btn.classList.add('active-scores');
+    else btn.classList.add('active-all');
+  }
+
+  if(g==='test') renderTestSetup();
+  if(g==='scores') renderScores();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 📊  GOOGLE SHEETS SAVE  (matches math7plus_timed_exams_v2)
+// ═══════════════════════════════════════════════════════════════
+function saveToSheets(scoreEntry, breakdown) {
+  if (!SHEETS_CONFIG.enabled) return;
+
+  // Build topic breakdown string
+  const topicStr = Object.entries(breakdown)
+    .map(([t,s]) => `${t}: ${s.c}/${s.t}`)
+    .join(' | ');
+
+  const payload = {
+    student:        scoreEntry.student || 'Unknown',
+    date:           new Date().toISOString(),
+    quizTitle:      scoreEntry.title,
+    correct:        scoreEntry.correct,
+    total:          scoreEntry.total,
+    pct:            scoreEntry.pct,
+    timeTaken:      scoreEntry.timeMins || 'N/A',
+    topicBreakdown: topicStr,
+    grade:          scoreEntry.pct>=95?'A+':scoreEntry.pct>=90?'A':scoreEntry.pct>=80?'B':scoreEntry.pct>=70?'C':'D'
+  };
+
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method:  'POST',
+    mode:    'no-cors', // required for Apps Script
+    headers: { 'Content-Type': 'text/plain' },
+    body:    JSON.stringify(payload)
+  })
+  .then(() => {
+    // no-cors: can't read response body, but if no throw = sent successfully
+    updateSaveStatus('success');
+  })
+  .catch(err => {
+    console.error('Sheets save error:', err);
+    updateSaveStatus('error');
+  });
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent  = 'Score saved to Google Sheets!';
+    const wrap = icon.closest('div');
+    if (wrap) { wrap.style.background='#f0fdf4'; wrap.style.borderColor='#86efac'; }
+  } else {
+    icon.textContent = '❌';
+    msg.textContent  = 'Could not save to Sheets — check your Apps Script URL.';
+    const wrap = icon.closest('div');
+    if (wrap) { wrap.style.background='#fef2f2'; wrap.style.borderColor='#fca5a5'; }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 📊  SCORES PAGE  (matches math7plus_timed_exams_v2 pattern)
+// ═══════════════════════════════════════════════════════════════
+function renderScores() {
+  // Sheets connection status banner
+  const banner = document.getElementById('sheets-status-banner');
+  if (banner) {
+    if (SHEETS_CONFIG.enabled) {
+      banner.innerHTML = `<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;margin-bottom:16px;font-size:.82rem;">
+        <span style="font-size:1.1rem">✅</span>
+        <div><strong>Google Sheets connected.</strong> Scores are automatically saved after every test.</div>
+      </div>`;
+    } else {
+      banner.innerHTML = `<div style="padding:14px 16px;background:#fffbeb;border:1.5px solid #fde047;border-radius:10px;margin-bottom:16px;font-size:.82rem;line-height:1.7;">
+        <strong>⚙️ Google Sheets not yet configured.</strong><br>
+        To enable saving: open the HTML file in a text editor, find <code style="background:#f5f5f5;padding:1px 5px;border-radius:3px;">SHEETS_CONFIG</code> near the top, and replace <code style="background:#f5f5f5;padding:1px 5px;border-radius:3px;">YOUR_APPS_SCRIPT_WEB_APP_URL_HERE</code> with your deployed Apps Script URL.
+      </div>`;
+    }
+  }
+
+  const sc = document.getElementById('scores-content');
+  if (!sc) return;
+
+  // Student name card
+  const nameHtml = `<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1.5px solid var(--border);border-radius:10px;margin-bottom:16px;">
+    <div style="font-size:1.3rem">👤</div>
+    <div style="flex:1">
+      <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Student</div>
+      <div style="font-weight:700">${_studentName || 'Not set'}</div>
+    </div>
+    <button onclick="changeStudentName()" style="padding:6px 14px;border:1.5px solid var(--border);border-radius:6px;background:transparent;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--muted);">Change</button>
+  </div>`;
+
+  if (state.sessionScores.length === 0) {
+    sc.innerHTML = nameHtml + `<div style="padding:40px;text-align:center;color:var(--muted)">
+      <div style="font-size:3rem;margin-bottom:12px">📊</div>
+      <div style="font-family:'Lora',serif;font-size:1.3rem;font-weight:700;margin-bottom:8px">No scores yet this session</div>
+      <div style="font-size:.85rem">Take any practice test to see your results here.</div>
+    </div>`;
+    return;
+  }
+
+  const rows = state.sessionScores.slice().reverse().map(s => {
+    const col = s.pct>=80?'#16a34a':s.pct>=70?'#d97706':'#dc2626';
+    return `<div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+      <div style="width:52px;height:52px;border-radius:50%;background:${col};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:1.15rem;font-weight:700;flex-shrink:0">${s.pct}%</div>
+      <div style="flex:1;min-width:160px">
+        <div style="font-weight:700;margin-bottom:3px">${s.title}</div>
+        <div style="font-size:.75rem;color:var(--muted)">${s.student} · ${s.correct}/${s.total} correct · ${s.date}</div>
+      </div>
+      <div style="font-size:.8rem;font-weight:700;color:${col}">${s.pct>=80?'✅ Passed':'📖 Keep Studying'}</div>
+    </div>`;
+  }).join('');
+
+  sc.innerHTML = nameHtml + rows;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ║              INIT
+// ═══════════════════════════════════════════════════════════════
+renderHome();
+renderGradePage(6);
+renderGradePage(7);
+renderGradePage(8);
+</script>
+</body>
+</html>

@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NC Geometry · 7th & 8th Grade</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ── DESIGN SYSTEM ─────────────────────────────────────── */
+:root{
+  --bg:#f5f0e8;
+  --ink:#1a1612;
+  --card:#ffffff;
+  --border:#ddd8ce;
+  --muted:#7a7368;
+  --a1:#1a56db;   /* blue */
+  --a2:#0e9f6e;   /* green */
+  --a3:#e3a008;   /* amber */
+  --a4:#d03801;   /* orange-red */
+  --a5:#7e3af2;   /* violet */
+  --surface:#faf7f2;
+  --ok:#0e9f6e;
+  --err:#e02424;
+  --svg-line:#1a1612;
+  --svg-fill:#dbeafe;
+  --svg-accent:#1a56db;
+  --svg-green:#bbf7d0;
+  --svg-amber:#fef08a;
+  --svg-red:#fecaca;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;}
+
+/* grid texture */
+body::before{content:'';position:fixed;inset:0;
+  background-image:radial-gradient(circle,rgba(0,0,0,.08) 1px,transparent 1px);
+  background-size:28px 28px;pointer-events:none;z-index:0;opacity:.4;}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+
+/* ── HEADER ──────────────────────────────────────────── */
+header{background:var(--ink);color:#fff;padding:0;}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;max-width:980px;margin:0 auto;gap:12px;flex-wrap:wrap;}
+.logo{font-family:'Bitter',serif;font-size:1.6rem;font-weight:700;letter-spacing:-.5px;line-height:1;}
+.logo em{color:var(--a3);font-style:normal;}
+.logo-sub{font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-top:3px;}
+.hdr-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{padding:4px 12px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid;}
+.c-blue{background:rgba(26,86,219,.2);border-color:rgba(26,86,219,.5);color:#93c5fd;}
+.c-green{background:rgba(14,159,110,.2);border-color:rgba(14,159,110,.5);color:#6ee7b7;}
+.c-amber{background:rgba(227,160,8,.2);border-color:rgba(227,160,8,.5);color:#fcd34d;}
+
+/* ── NAV BAR ──────────────────────────────────────────── */
+nav{background:#fff;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:200;}
+.nav-inner{display:flex;align-items:center;max-width:980px;margin:0 auto;padding:0 20px;overflow-x:auto;gap:0;}
+.nav-btn{padding:14px 18px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;transition:all .15s;}
+.nav-btn:hover{color:var(--ink);}
+.nav-btn.active{color:var(--a1);border-bottom-color:var(--a1);}
+
+/* ── PANELS ──────────────────────────────────────────── */
+.panel{display:none;padding:28px 0 60px;}
+.panel.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTION TITLE ───────────────────────────────────── */
+.sec-title{font-family:'Bitter',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px;}
+.sec-sub{font-size:.88rem;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+
+/* ── TOPIC CARDS (HOME) ──────────────────────────────── */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-bottom:32px;}
+.topic-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:0;cursor:pointer;transition:all .18s;overflow:hidden;position:relative;}
+.topic-card:hover{border-color:var(--tc,var(--a1));transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.tc-banner{height:120px;display:flex;align-items:center;justify-content:center;background:var(--tc-bg,#dbeafe);}
+.tc-body{padding:16px 18px;}
+.tc-grade{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;}
+.tc-name{font-family:'Bitter',serif;font-size:1.05rem;font-weight:700;margin-bottom:6px;line-height:1.3;}
+.tc-desc{font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:12px;}
+.tc-links{display:flex;gap:6px;flex-wrap:wrap;}
+.tc-link{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:4px;text-decoration:none;border:1px solid;}
+.tl-khan{background:rgba(14,159,110,.08);border-color:rgba(14,159,110,.3);color:var(--a2);}
+.tl-yt{background:rgba(208,56,1,.08);border-color:rgba(208,56,1,.3);color:var(--a4);}
+
+/* ── LESSON VIEW ─────────────────────────────────────── */
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid var(--border);border-radius:8px;background:transparent;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--muted);margin-bottom:20px;transition:all .15s;}
+.back-btn:hover{border-color:var(--ink);color:var(--ink);}
+
+.lesson-title{font-family:'Bitter',serif;font-size:2rem;font-weight:700;margin-bottom:4px;}
+.lesson-grade{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:20px;}
+
+.lesson-block{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;}
+.lb-heading{font-family:'Bitter',serif;font-size:1.1rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.lb-number{width:28px;height:28px;border-radius:7px;background:var(--a1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;}
+
+.concept-text{font-size:.9rem;line-height:1.8;margin-bottom:14px;}
+.concept-text strong{color:var(--a1);}
+.concept-text em{font-style:italic;color:var(--a4);}
+
+.formula-box{font-family:'JetBrains Mono',monospace;background:#1a1612;color:#fcd34d;padding:12px 16px;border-radius:8px;font-size:.88rem;margin:12px 0;line-height:1.7;white-space:pre-wrap;}
+
+/* DIAGRAM CONTAINER */
+.diagram-wrap{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:16px;margin:14px 0;text-align:center;}
+.diagram-wrap svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+.diagram-caption{font-size:.74rem;color:var(--muted);margin-top:8px;font-style:italic;}
+
+.example-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:16px;margin-top:12px;font-size:.87rem;line-height:1.75;}
+.example-box .ex-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--a2);margin-bottom:8px;}
+
+.resource-bar{display:flex;gap:10px;flex-wrap:wrap;padding:14px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;margin-top:16px;align-items:center;}
+.resource-bar span{font-size:.78rem;font-weight:700;color:var(--a1);}
+.resource-link{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:6px;font-size:.78rem;font-weight:700;text-decoration:none;transition:all .15s;}
+.rl-khan{background:#def7ec;color:#057a55;border:1px solid #84e1bc;}
+.rl-khan:hover{background:#057a55;color:#fff;}
+.rl-yt{background:#fff1f0;color:#c81e1e;border:1px solid #fca5a5;}
+.rl-yt:hover{background:#c81e1e;color:#fff;}
+
+/* ── TEST ────────────────────────────────────────────── */
+.test-setup{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;}
+.test-topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:14px 0;}
+.test-topic-btn{padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;text-align:left;transition:all .14s;color:var(--ink);}
+.test-topic-btn:hover{border-color:var(--a1);}
+.test-topic-btn.sel{background:rgba(26,86,219,.08);border-color:var(--a1);color:var(--a1);}
+.btn-start{padding:12px 28px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn-start:hover{background:#333;}
+
+/* TEST QUESTION */
+.tq-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;}
+.tq-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.tq-num{width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;}
+.tq-topic-tag{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:4px;background:rgba(26,86,219,.07);border:1px solid rgba(26,86,219,.2);color:var(--a1);text-transform:uppercase;letter-spacing:.05em;}
+.tq-text{font-family:'Bitter',serif;font-size:1.08rem;font-weight:600;line-height:1.5;margin-bottom:14px;}
+
+.answer-opts{display:flex;flex-direction:column;gap:8px;}
+.ans-btn{padding:11px 15px;border:2px solid var(--border);border-radius:9px;background:var(--card);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;text-align:left;transition:all .14s;color:var(--ink);display:flex;align-items:flex-start;gap:10px;}
+.ans-btn:hover:not(:disabled){border-color:var(--a1);background:#eff6ff;}
+.ans-btn.correct{background:#f0fdf4;border-color:var(--ok);}
+.ans-btn.wrong{background:#fef2f2;border-color:var(--err);}
+.aletter{width:24px;height:24px;border-radius:5px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;margin-top:1px;}
+.ans-btn.correct .aletter{background:var(--ok);border-color:var(--ok);color:#fff;}
+.ans-btn.wrong .aletter{background:var(--err);border-color:var(--err);color:#fff;}
+
+.feedback{margin-top:12px;padding:13px;border-radius:9px;font-size:.84rem;line-height:1.7;display:none;}
+.feedback.show{display:block;}
+.feedback.correct{background:#f0fdf4;border:1.5px solid #86efac;}
+.feedback.wrong{background:#fef2f2;border:1.5px solid #fca5a5;}
+
+.test-nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.btn-next{padding:10px 22px;background:var(--a1);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;}
+.btn-prev{padding:10px 18px;background:transparent;color:var(--ink);border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;}
+.btn-finish{padding:10px 22px;background:var(--a2);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;}
+
+/* PROGRESS BAR */
+.prog-bar-wrap{height:6px;background:var(--border);border-radius:999px;margin-bottom:20px;}
+.prog-bar-fill{height:100%;border-radius:999px;background:var(--a1);transition:width .3s ease;}
+
+/* RESULT */
+.result-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px;}
+.result-pct{font-family:'Bitter',serif;font-size:4rem;font-weight:700;color:var(--a1);}
+.result-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.result-msg{font-size:.92rem;color:var(--muted);margin:10px 0 20px;line-height:1.6;}
+.review-item{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:16px;margin-bottom:10px;border-left:4px solid var(--err);}
+.review-item.rv-ok{border-left-color:var(--ok);}
+
+@media(max-width:580px){
+  .logo{font-size:1.3rem;}
+  .topic-grid{grid-template-columns:1fr;}
+  .lesson-title{font-size:1.5rem;}
+  .tq-text{font-size:.98rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div>
+      <div class="logo">NC <em>Geometry</em> Hub</div>
+      <div class="logo-sub">7th & 8th Grade · North Carolina Math Standards</div>
+    </div>
+    <div class="hdr-chips">
+      <span class="chip c-blue">7th Grade</span>
+      <span class="chip c-green">8th Grade</span>
+      <span class="chip c-amber">SVG Diagrams</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPanel('home',this)">🏠 Topics</button>
+    <button class="nav-btn" onclick="showPanel('test',this)">📝 Sample Test</button>
+    <button class="nav-btn" onclick="showPanel('resources',this)">🔗 Resources</button>
+  </div>
+</nav>
+
+<!-- HOME / TOPICS -->
+<div id="panel-home" class="panel active">
+  <div class="wrap">
+    <div class="sec-title" style="margin-top:8px">Geometry Topics</div>
+    <div class="sec-sub">Click any topic to open the full lesson with diagrams, formulas, worked examples, and links to Khan Academy and YouTube.</div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+</div>
+
+<!-- LESSON DETAIL (injected dynamically) -->
+<div id="panel-lesson" class="panel">
+  <div class="wrap" id="lesson-content"></div>
+</div>
+
+<!-- TEST -->
+<div id="panel-test" class="panel">
+  <div class="wrap">
+    <div id="test-setup-view">
+      <div class="sec-title">Sample Geometry Test</div>
+      <div class="sec-sub">Select topics and take a timed test with real geometry diagrams on every question. Detailed explanations shown after each answer.</div>
+      <div class="test-setup">
+        <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:8px">Select Topics</div>
+        <div class="test-topic-grid" id="test-topic-grid"></div>
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-start" onclick="startTest()">Start Test →</button>
+          <button onclick="selectAllTopics()" style="padding:10px 16px;border:1.5px solid var(--border);border-radius:8px;background:transparent;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;">Select All</button>
+          <span style="font-size:.78rem;color:var(--muted)" id="q-count-label">0 questions selected</span>
+        </div>
+      </div>
+    </div>
+    <div id="test-run-view" style="display:none"></div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div id="panel-resources" class="panel">
+  <div class="wrap">
+    <div class="sec-title">Learning Resources</div>
+    <div class="sec-sub">Curated Khan Academy courses and YouTube playlists specifically aligned to NC 7th and 8th grade geometry standards.</div>
+    <div id="resources-content"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// SVG DIAGRAM LIBRARY
+// Every diagram is pure inline SVG — no images, no external deps
+// ════════════════════════════════════════════════════════════════
+const SVG = {
+
+  // ── ANGLE DIAGRAMS ──────────────────────────────────────────
+  complementaryAngles: () => `
+<svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="200" fill="#f8fafc"/>
+  <!-- right angle square at vertex -->
+  <polygon points="80,150 80,120 110,120 110,150" fill="none" stroke="#1a56db" stroke-width="1.5"/>
+  <!-- ray along x axis -->
+  <line x1="80" y1="150" x2="240" y2="150" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- ray at 50° -->
+  <line x1="80" y1="150" x2="80" y2="30" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- ray at 50° from horizontal (40° arc) -->
+  <line x1="80" y1="150" x2="210" y2="55" stroke="#d03801" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- arc for 40° -->
+  <path d="M 130,150 A 50,50 0 0,0 112,97" fill="none" stroke="#d03801" stroke-width="1.8"/>
+  <!-- arc for 50° -->
+  <path d="M 80,100 A 50,50 0 0,1 112,97" fill="none" stroke="#0e9f6e" stroke-width="1.8"/>
+  <!-- labels -->
+  <text x="148" y="138" font-family="DM Sans,sans-serif" font-size="15" fill="#d03801" font-weight="700">40°</text>
+  <text x="62" y="112" font-family="DM Sans,sans-serif" font-size="15" fill="#0e9f6e" font-weight="700">50°</text>
+  <text x="82" y="170" font-family="DM Sans,sans-serif" font-size="12" fill="#7a7368">Vertex</text>
+  <text x="155" y="185" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">40° + 50° = 90° (Complementary)</text>
+</svg>`,
+
+  supplementaryAngles: () => `
+<svg viewBox="0 0 360 180" width="360" height="180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="180" fill="#f8fafc"/>
+  <!-- baseline -->
+  <line x1="20" y1="130" x2="340" y2="130" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- middle ray up -->
+  <line x1="180" y1="130" x2="130" y2="30" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- arc left (110°) -->
+  <path d="M 130,130 A 50,50 0 0,1 154,83" fill="none" stroke="#d03801" stroke-width="2"/>
+  <!-- arc right (70°) -->
+  <path d="M 230,130 A 50,50 0 0,0 154,83" fill="none" stroke="#0e9f6e" stroke-width="2"/>
+  <!-- labels -->
+  <text x="108" y="122" font-family="DM Sans,sans-serif" font-size="15" fill="#d03801" font-weight="700">110°</text>
+  <text x="200" y="117" font-family="DM Sans,sans-serif" font-size="15" fill="#0e9f6e" font-weight="700">70°</text>
+  <text x="85" y="160" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">110° + 70° = 180° (Supplementary)</text>
+</svg>`,
+
+  verticalAngles: () => `
+<svg viewBox="0 0 300 220" width="300" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="220" fill="#f8fafc"/>
+  <!-- two intersecting lines -->
+  <line x1="40" y1="40" x2="260" y2="180" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="260" y1="40" x2="40" y2="180" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- color arcs for each angle -->
+  <!-- top (vertical pair A) -->
+  <path d="M 150,80 A 30,30 0 0,0 150,80" fill="none"/>
+  <path d="M 165,92 A 18,18 0 0,0 135,92" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5"/>
+  <!-- bottom (vertical pair A) -->
+  <path d="M 135,128 A 18,18 0 0,0 165,128" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5"/>
+  <!-- left (vertical pair B) -->
+  <path d="M 132,96 A 18,18 0 0,0 132,124" fill="#fef9c3" stroke="#e3a008" stroke-width="1.5"/>
+  <!-- right (vertical pair B) -->
+  <path d="M 168,124 A 18,18 0 0,0 168,96" fill="#fef9c3" stroke="#e3a008" stroke-width="1.5"/>
+  <!-- labels -->
+  <text x="138" y="89" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">a°</text>
+  <text x="138" y="138" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">a°</text>
+  <text x="112" y="116" font-family="DM Sans,sans-serif" font-size="13" fill="#b45309" font-weight="700">b°</text>
+  <text x="162" y="116" font-family="DM Sans,sans-serif" font-size="13" fill="#b45309" font-weight="700">b°</text>
+  <text x="30" y="205" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612" font-weight="600">Vertical angles are equal: a° = a°, b° = b°</text>
+</svg>`,
+
+  parallelTransversal: () => `
+<svg viewBox="0 0 360 260" width="360" height="260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="260" fill="#f8fafc"/>
+  <!-- parallel lines -->
+  <line x1="30" y1="80" x2="330" y2="80" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="180" x2="330" y2="180" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- parallel arrows -->
+  <text x="335" y="84" font-family="DM Sans,sans-serif" font-size="12" fill="#7a7368">→</text>
+  <text x="335" y="184" font-family="DM Sans,sans-serif" font-size="12" fill="#7a7368">→</text>
+  <!-- transversal -->
+  <line x1="100" y1="20" x2="230" y2="240" stroke="#d03801" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- angle arcs top intersection (~120,80) -->
+  <path d="M 140,80 A 22,22 0 0,0 120,57" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5" stroke-dasharray="none"/>
+  <path d="M 100,80 A 22,22 0 0,1 120,57" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="1.5"/>
+  <!-- angle arcs bottom intersection (~170,180) -->
+  <path d="M 190,180 A 22,22 0 0,0 170,157" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5"/>
+  <path d="M 150,180 A 22,22 0 0,1 170,157" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="1.5"/>
+  <!-- labels -->
+  <text x="126" y="73" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">a</text>
+  <text x="100" y="73" font-family="DM Sans,sans-serif" font-size="13" fill="#0e9f6e" font-weight="700">b</text>
+  <text x="176" y="173" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">a</text>
+  <text x="150" y="173" font-family="DM Sans,sans-serif" font-size="13" fill="#0e9f6e" font-weight="700">b</text>
+  <text x="20" y="245" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Corresponding ∠s = equal (a=a). Co-interior ∠s = 180° (a+b=180°)</text>
+</svg>`,
+
+  triangleAngles: (a=55,b=75) => {
+    const c = 180-a-b;
+    return `
+<svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="200" fill="#f8fafc"/>
+  <polygon points="160,30 40,170 280,170" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <!-- angle arcs -->
+  <path d="M 160,50 A 22,22 0 0,1 145,52" fill="none" stroke="#d03801" stroke-width="1.8"/>
+  <path d="M 60,170 A 22,22 0 0,1 62,150" fill="none" stroke="#0e9f6e" stroke-width="1.8"/>
+  <path d="M 258,170 A 22,22 0 0,0 260,150" fill="none" stroke="#e3a008" stroke-width="1.8"/>
+  <!-- labels -->
+  <text x="152" y="65" font-family="DM Sans,sans-serif" font-size="14" fill="#d03801" font-weight="700">${c}°</text>
+  <text x="50" y="162" font-family="DM Sans,sans-serif" font-size="14" fill="#0e9f6e" font-weight="700">${a}°</text>
+  <text x="256" y="162" font-family="DM Sans,sans-serif" font-size="14" fill="#b45309" font-weight="700">${b}°</text>
+  <text x="60" y="192" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">${a}° + ${b}° + ${c}° = 180°</text>
+</svg>`; },
+
+  exteriorAngle: () => `
+<svg viewBox="0 0 340 200" width="340" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="340" height="200" fill="#f8fafc"/>
+  <polygon points="60,160 220,160 140,60" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <!-- extended side -->
+  <line x1="220" y1="160" x2="310" y2="160" stroke="#1a1612" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- exterior angle arc -->
+  <path d="M 265,160 A 45,45 0 0,0 236,128" fill="#fef9c3" stroke="#e3a008" stroke-width="2"/>
+  <!-- interior labels -->
+  <text x="85" y="153" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">50°</text>
+  <text x="148" y="80" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">70°</text>
+  <text x="205" y="153" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">60°</text>
+  <!-- exterior label -->
+  <text x="244" y="145" font-family="DM Sans,sans-serif" font-size="14" fill="#b45309" font-weight="700">120°</text>
+  <text x="30" y="190" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Exterior ∠ = 50° + 70° = 120° (sum of non-adjacent interior)</text>
+</svg>`,
+
+  // ── CIRCLE DIAGRAMS ─────────────────────────────────────────
+  circleLabeled: () => `
+<svg viewBox="0 0 320 240" width="320" height="240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="240" fill="#f8fafc"/>
+  <circle cx="160" cy="115" r="80" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <!-- center dot -->
+  <circle cx="160" cy="115" r="4" fill="#1a56db"/>
+  <!-- radius line -->
+  <line x1="160" y1="115" x2="230" y2="76" stroke="#d03801" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- diameter line -->
+  <line x1="80" y1="115" x2="240" y2="115" stroke="#0e9f6e" stroke-width="2"/>
+  <!-- labels -->
+  <text x="163" y="112" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db" font-weight="700">O</text>
+  <text x="192" y="90" font-family="DM Sans,sans-serif" font-size="13" fill="#d03801" font-weight="700">r = radius</text>
+  <text x="130" y="108" font-family="DM Sans,sans-serif" font-size="12" fill="#057a55" font-weight="700">d = diameter = 2r</text>
+  <!-- circumference arrow hint -->
+  <path d="M 240,115 A 80,80 0 0,1 160,35" fill="none" stroke="#7e3af2" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="248" y="82" font-family="DM Sans,sans-serif" font-size="11" fill="#7e3af2" font-weight="700">C = 2πr</text>
+  <text x="60" y="220" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612" font-weight="600">Area = πr²     Circumference = 2πr = πd</text>
+</svg>`,
+
+  circleExample: (r=7) => `
+<svg viewBox="0 0 300 220" width="300" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="220" fill="#f8fafc"/>
+  <circle cx="150" cy="105" r="75" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <circle cx="150" cy="105" r="4" fill="#1a56db"/>
+  <line x1="150" y1="105" x2="215" y2="69" stroke="#d03801" stroke-width="2.5"/>
+  <text x="175" y="88" font-family="DM Sans,sans-serif" font-size="15" fill="#d03801" font-weight="700">r = ${r}</text>
+  <text x="55" y="198" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">C = 2π(${r}) = ${r*2}π ≈ ${(r*2*3.14159).toFixed(1)}</text>
+  <text x="55" y="215" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">A = π(${r})² = ${r*r}π ≈ ${(r*r*3.14159).toFixed(1)}</text>
+</svg>`,
+
+  // ── AREA / SURFACE AREA ─────────────────────────────────────
+  rectangularPrism: (l=8,w=5,h=3) => `
+<svg viewBox="0 0 320 230" width="320" height="230" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="230" fill="#f8fafc"/>
+  <!-- back faces -->
+  <polygon points="90,40 230,40 230,140 90,140" fill="#bfdbfe" stroke="#1a56db" stroke-width="1.5"/>
+  <polygon points="230,40 280,15 280,115 230,140" fill="#93c5fd" stroke="#1a56db" stroke-width="1.5"/>
+  <!-- front + top -->
+  <polygon points="90,140 230,140 280,115 140,115" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <polygon points="90,40 230,40 280,15 140,15" fill="#e0f2fe" stroke="#1a56db" stroke-width="2"/>
+  <!-- dimension lines -->
+  <line x1="90" y1="155" x2="230" y2="155" stroke="#d03801" stroke-width="1.5"/>
+  <text x="148" y="170" font-family="DM Sans,sans-serif" font-size="14" fill="#d03801" font-weight="700">l = ${l}</text>
+  <line x1="235" y1="140" x2="285" y2="115" stroke="#0e9f6e" stroke-width="1.5"/>
+  <text x="258" y="140" font-family="DM Sans,sans-serif" font-size="14" fill="#057a55" font-weight="700">w=${w}</text>
+  <line x1="78" y1="40" x2="78" y2="140" stroke="#e3a008" stroke-width="1.5"/>
+  <text x="50" y="96" font-family="DM Sans,sans-serif" font-size="14" fill="#b45309" font-weight="700">h=${h}</text>
+  <text x="55" y="200" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">V = ${l}×${w}×${h} = ${l*w*h} cubic units</text>
+  <text x="55" y="218" font-family="DM Sans,sans-serif" font-size="12" fill="#7a7368">SA = 2(${l}×${w}+${l}×${h}+${w}×${h}) = 2(${l*w+l*h+w*h}) = ${2*(l*w+l*h+w*h)}</text>
+</svg>`,
+
+  triangularPrism: () => `
+<svg viewBox="0 0 340 230" width="340" height="230" xmlns="http://www.w3.org/2000/svg">
+  <rect width="340" height="230" fill="#f8fafc"/>
+  <!-- front triangle -->
+  <polygon points="80,160 200,160 140,60" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <!-- back triangle (offset) -->
+  <polygon points="130,180 250,180 190,80" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- connecting edges -->
+  <line x1="80" y1="160" x2="130" y2="180" stroke="#1a56db" stroke-width="1.5"/>
+  <line x1="200" y1="160" x2="250" y2="180" stroke="#1a56db" stroke-width="2"/>
+  <line x1="140" y1="60" x2="190" y2="80" stroke="#1a56db" stroke-width="2"/>
+  <!-- bottom face -->
+  <polygon points="80,160 200,160 250,180 130,180" fill="#bfdbfe" stroke="#1a56db" stroke-width="1.5"/>
+  <!-- labels -->
+  <text x="125" y="175" font-family="DM Sans,sans-serif" font-size="13" fill="#d03801" font-weight="700">b = 10</text>
+  <text x="202" y="125" font-family="DM Sans,sans-serif" font-size="13" fill="#057a55" font-weight="700">l = 12</text>
+  <line x1="64" y1="60" x2="64" y2="160" stroke="#e3a008" stroke-width="1.5"/>
+  <text x="36" y="114" font-family="DM Sans,sans-serif" font-size="13" fill="#b45309" font-weight="700">h=8</text>
+  <text x="40" y="210" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">V = ½ × b × h × l = ½ × 10 × 8 × 12 = 480</text>
+</svg>`,
+
+  // ── 3D SHAPES ───────────────────────────────────────────────
+  cylinder: (r=5,h=10) => `
+<svg viewBox="0 0 280 240" width="280" height="240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="280" height="240" fill="#f8fafc"/>
+  <!-- cylinder body -->
+  <rect x="80" y="60" width="120" height="130" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <!-- top ellipse -->
+  <ellipse cx="140" cy="60" rx="60" ry="20" fill="#bfdbfe" stroke="#1a56db" stroke-width="2"/>
+  <!-- bottom ellipse -->
+  <ellipse cx="140" cy="190" rx="60" ry="20" fill="#93c5fd" stroke="#1a56db" stroke-width="2"/>
+  <!-- radius arrow top -->
+  <line x1="140" y1="60" x2="200" y2="60" stroke="#d03801" stroke-width="2"/>
+  <text x="150" y="54" font-family="DM Sans,sans-serif" font-size="13" fill="#d03801" font-weight="700">r = ${r}</text>
+  <!-- height arrow -->
+  <line x1="215" y1="60" x2="215" y2="190" stroke="#0e9f6e" stroke-width="2"/>
+  <text x="220" y="130" font-family="DM Sans,sans-serif" font-size="13" fill="#057a55" font-weight="700">h = ${h}</text>
+  <!-- formula -->
+  <text x="30" y="220" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">V = π r² h = π(${r}²)(${h}) = ${r*r*h}π ≈ ${(r*r*h*3.14159).toFixed(1)}</text>
+</svg>`,
+
+  cone: (r=6,h=9) => `
+<svg viewBox="0 0 280 230" width="280" height="230" xmlns="http://www.w3.org/2000/svg">
+  <rect width="280" height="230" fill="#f8fafc"/>
+  <!-- cone sides -->
+  <polygon points="140,30 80,185 200,185" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <!-- base ellipse -->
+  <ellipse cx="140" cy="185" rx="60" ry="18" fill="#bfdbfe" stroke="#1a56db" stroke-width="2"/>
+  <!-- radius -->
+  <line x1="140" y1="185" x2="200" y2="185" stroke="#d03801" stroke-width="2"/>
+  <text x="153" y="200" font-family="DM Sans,sans-serif" font-size="13" fill="#d03801" font-weight="700">r = ${r}</text>
+  <!-- height -->
+  <line x1="140" y1="30" x2="140" y2="185" stroke="#0e9f6e" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="145" y="110" font-family="DM Sans,sans-serif" font-size="13" fill="#057a55" font-weight="700">h = ${h}</text>
+  <text x="30" y="218" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">V = ⅓π r² h = ⅓π(${r}²)(${h}) ≈ ${(1/3*r*r*h*3.14159).toFixed(1)}</text>
+</svg>`,
+
+  sphere: (r=4) => `
+<svg viewBox="0 0 260 220" width="260" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="260" height="220" fill="#f8fafc"/>
+  <circle cx="130" cy="105" r="80" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <!-- equator ellipse -->
+  <ellipse cx="130" cy="105" rx="80" ry="22" fill="none" stroke="#1a56db" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- radius -->
+  <line x1="130" y1="105" x2="197" y2="72" stroke="#d03801" stroke-width="2"/>
+  <circle cx="130" cy="105" r="4" fill="#d03801"/>
+  <text x="158" y="82" font-family="DM Sans,sans-serif" font-size="14" fill="#d03801" font-weight="700">r = ${r}</text>
+  <text x="30" y="205" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">V = (4/3)π r³ = (4/3)π(${r}³) ≈ ${(4/3*r*r*r*3.14159).toFixed(1)}</text>
+</svg>`,
+
+  // ── TRANSFORMATIONS ─────────────────────────────────────────
+  translation: () => `
+<svg viewBox="0 0 360 220" width="360" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="220" fill="#f8fafc"/>
+  <!-- grid faint -->
+  <defs><pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"/></pattern></defs>
+  <rect width="360" height="220" fill="url(#grid1)"/>
+  <!-- original triangle (blue) -->
+  <polygon points="60,160 100,80 140,160" fill="#dbeafe" stroke="#1a56db" stroke-width="2" opacity=".7"/>
+  <text x="82" y="175" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db" font-weight="700">Original</text>
+  <!-- arrow -->
+  <line x1="150" y1="125" x2="210" y2="125" stroke="#d03801" stroke-width="2" marker-end="url(#arrowR)"/>
+  <text x="162" y="118" font-family="DM Sans,sans-serif" font-size="12" fill="#d03801" font-weight="700">+150, 0</text>
+  <!-- translated triangle (orange) -->
+  <polygon points="210,160 250,80 290,160" fill="#fed7aa" stroke="#d03801" stroke-width="2"/>
+  <text x="228" y="175" font-family="DM Sans,sans-serif" font-size="11" fill="#d03801" font-weight="700">Image A′</text>
+  <defs><marker id="arrowR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#d03801"/></marker></defs>
+  <text x="80" y="205" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Every point moves the same distance and direction. Shape unchanged.</text>
+</svg>`,
+
+  reflection: () => `
+<svg viewBox="0 0 360 220" width="360" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="220" fill="#f8fafc"/>
+  <defs><pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"/></pattern></defs>
+  <rect width="360" height="220" fill="url(#grid2)"/>
+  <!-- axis of reflection -->
+  <line x1="180" y1="10" x2="180" y2="210" stroke="#7e3af2" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="184" y="22" font-family="DM Sans,sans-serif" font-size="11" fill="#7e3af2" font-weight="700">y-axis (mirror line)</text>
+  <!-- original -->
+  <polygon points="60,60 130,100 90,170" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <text x="72" y="188" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db" font-weight="700">Original</text>
+  <!-- reflected -->
+  <polygon points="300,60 230,100 270,170" fill="#fed7aa" stroke="#d03801" stroke-width="2"/>
+  <text x="240" y="188" font-family="DM Sans,sans-serif" font-size="11" fill="#d03801" font-weight="700">Reflected</text>
+  <!-- dotted lines showing reflection -->
+  <line x1="60" y1="60" x2="300" y2="60" stroke="#7e3af2" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+  <line x1="130" y1="100" x2="230" y2="100" stroke="#7e3af2" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+  <text x="50" y="210" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Each point flips to opposite side, same distance from mirror line.</text>
+</svg>`,
+
+  rotation90: () => `
+<svg viewBox="0 0 300 280" width="300" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="280" fill="#f8fafc"/>
+  <defs><pattern id="grid3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"/></pattern></defs>
+  <rect width="300" height="280" fill="url(#grid3)"/>
+  <!-- axes -->
+  <line x1="150" y1="10" x2="150" y2="270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="10" y1="150" x2="290" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="282" y="146" font-family="DM Sans,sans-serif" font-size="11" fill="#7a7368">x</text>
+  <text x="153" y="16" font-family="DM Sans,sans-serif" font-size="11" fill="#7a7368">y</text>
+  <!-- original right triangle -->
+  <polygon points="150,150 220,150 220,90" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <text x="195" y="170" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db" font-weight="700">Original</text>
+  <!-- rotated 90° CCW → (x,y)→(-y,x) -->
+  <polygon points="150,150 150,80 90,80" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2"/>
+  <text x="88" y="75" font-family="DM Sans,sans-serif" font-size="11" fill="#0e9f6e" font-weight="700">90° CCW</text>
+  <!-- rotation arc -->
+  <path d="M 210,150 A 60,60 0 0,0 150,90" fill="none" stroke="#d03801" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="195" y="108" font-family="DM Sans,sans-serif" font-size="12" fill="#d03801" font-weight="700">90°</text>
+  <!-- center -->
+  <circle cx="150" cy="150" r="5" fill="#d03801"/>
+  <text x="155" y="165" font-family="DM Sans,sans-serif" font-size="11" fill="#d03801">Center</text>
+</svg>`,
+
+  dilation: () => `
+<svg viewBox="0 0 340 240" width="340" height="240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="340" height="240" fill="#f8fafc"/>
+  <defs><pattern id="grid4" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"/></pattern></defs>
+  <rect width="340" height="240" fill="url(#grid4)"/>
+  <!-- center of dilation -->
+  <circle cx="60" cy="190" r="5" fill="#d03801"/>
+  <text x="42" y="210" font-family="DM Sans,sans-serif" font-size="11" fill="#d03801" font-weight="700">Center</text>
+  <!-- small original triangle -->
+  <polygon points="100,170 130,130 160,170" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <text x="108" y="188" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db" font-weight="700">k=1</text>
+  <!-- large dilated triangle (k=2) -->
+  <polygon points="140,150 200,70 260,150" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2.5"/>
+  <text x="175" y="170" font-family="DM Sans,sans-serif" font-size="11" fill="#0e9f6e" font-weight="700">k=2 (image)</text>
+  <!-- dilation rays -->
+  <line x1="60" y1="190" x2="260" y2="150" stroke="#d03801" stroke-width="1" stroke-dasharray="4,3" opacity=".6"/>
+  <line x1="60" y1="190" x2="200" y2="70" stroke="#d03801" stroke-width="1" stroke-dasharray="4,3" opacity=".6"/>
+  <line x1="60" y1="190" x2="140" y2="150" stroke="#d03801" stroke-width="1" stroke-dasharray="4,3" opacity=".6"/>
+  <text x="40" y="228" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Scale factor k=2: each side doubles, area × 4</text>
+</svg>`,
+
+  // ── SIMILARITY ──────────────────────────────────────────────
+  similarTriangles: () => `
+<svg viewBox="0 0 360 200" width="360" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="200" fill="#f8fafc"/>
+  <!-- small triangle -->
+  <polygon points="30,170 110,170 70,80" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <!-- small labels -->
+  <text x="32" y="185" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db">3</text>
+  <text x="90" y="185" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db">3</text>
+  <text x="34" y="125" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db">4</text>
+  <!-- large triangle -->
+  <polygon points="180,170 320,170 250,50" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2.5"/>
+  <!-- large labels -->
+  <text x="182" y="185" font-family="DM Sans,sans-serif" font-size="12" fill="#0e9f6e">6</text>
+  <text x="306" y="185" font-family="DM Sans,sans-serif" font-size="12" fill="#0e9f6e">6</text>
+  <text x="180" y="110" font-family="DM Sans,sans-serif" font-size="12" fill="#0e9f6e">8</text>
+  <!-- scale factor arrow -->
+  <line x1="120" y1="130" x2="172" y2="130" stroke="#d03801" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="126" y="124" font-family="DM Sans,sans-serif" font-size="12" fill="#d03801" font-weight="700">k = 2</text>
+  <text x="60" y="196" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Ratios: 6/3 = 8/4 = 2 → Similar (∼), scale factor = 2</text>
+</svg>`,
+
+  shadowSimilarity: () => `
+<svg viewBox="0 0 380 200" width="380" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="380" height="200" fill="#fef9c3"/>
+  <!-- ground -->
+  <line x1="0" y1="175" x2="380" y2="175" stroke="#b45309" stroke-width="2"/>
+  <!-- sun rays -->
+  <line x1="40" y1="10" x2="110" y2="175" stroke="#e3a008" stroke-width="1.5" stroke-dasharray="6,4" opacity=".6"/>
+  <line x1="40" y1="10" x2="260" y2="175" stroke="#e3a008" stroke-width="1.5" stroke-dasharray="6,4" opacity=".4"/>
+  <!-- person -->
+  <line x1="110" y1="175" x2="110" y2="115" stroke="#1a1612" stroke-width="3"/>
+  <circle cx="110" cy="108" r="8" fill="#1a1612"/>
+  <text x="116" y="150" font-family="DM Sans,sans-serif" font-size="11" fill="#1a1612">5 ft</text>
+  <!-- person shadow -->
+  <line x1="110" y1="175" x2="160" y2="175" stroke="#b45309" stroke-width="3"/>
+  <text x="122" y="190" font-family="DM Sans,sans-serif" font-size="11" fill="#b45309">4 ft</text>
+  <!-- tree -->
+  <line x1="260" y1="175" x2="260" y2="90" stroke="#057a55" stroke-width="4"/>
+  <polygon points="220,90 300,90 260,40" fill="#059669" stroke="#047857" stroke-width="1.5"/>
+  <!-- tree shadow -->
+  <line x1="260" y1="175" x2="340" y2="175" stroke="#b45309" stroke-width="3"/>
+  <text x="285" y="190" font-family="DM Sans,sans-serif" font-size="11" fill="#b45309">? ft</text>
+  <text x="30" y="210" font-family="DM Sans,sans-serif" font-size="0" fill="none"/>
+</svg>`,
+
+  // ── PYTHAGOREAN ─────────────────────────────────────────────
+  pythagorean: () => `
+<svg viewBox="0 0 320 260" width="320" height="260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="260" fill="#f8fafc"/>
+  <!-- right triangle -->
+  <polygon points="60,200 220,200 60,60" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <!-- right angle square -->
+  <polygon points="60,200 80,200 80,180 60,180" fill="none" stroke="#1a56db" stroke-width="1.5"/>
+  <!-- squares on sides -->
+  <!-- square on 'a' (vertical side 140px = a=7 units) -->
+  <polygon points="20,60 60,60 60,200 20,200" fill="rgba(219,234,254,.6)" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="22" y="138" font-family="DM Sans,sans-serif" font-size="14" fill="#1a56db" font-weight="700">a²</text>
+  <!-- square on 'b' (horizontal 160px = b=8 units) -->
+  <polygon points="60,200 220,200 220,240 60,240" fill="rgba(187,247,208,.6)" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="126" y="228" font-family="DM Sans,sans-serif" font-size="14" fill="#057a55" font-weight="700">b²</text>
+  <!-- hypotenuse label -->
+  <text x="108" y="148" font-family="DM Sans,sans-serif" font-size="14" fill="#d03801" font-weight="700">c</text>
+  <!-- labels on sides -->
+  <text x="30" y="205" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">a</text>
+  <text x="130" y="215" font-family="DM Sans,sans-serif" font-size="13" fill="#057a55" font-weight="700">b</text>
+  <text x="190" y="252" font-family="DM Sans,sans-serif" font-size="13" fill="#1a1612" font-weight="600">a² + b² = c²</text>
+</svg>`,
+
+  pythagoreanExample: (a=3,b=4) => {
+    const c = Math.sqrt(a*a+b*b);
+    const scale = 30;
+    const ax = 60, ay = 60+b*scale, bx = 60+a*scale, by = 60+b*scale;
+    return `
+<svg viewBox="0 0 320 220" width="320" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="220" fill="#f8fafc"/>
+  <polygon points="${ax},${60} ${ax},${ay} ${bx},${by}" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+  <polygon points="${ax},${ay} ${ax+18},${ay} ${ax+18},${ay-18} ${ax},${ay-18}" fill="none" stroke="#1a56db" stroke-width="1.5"/>
+  <text x="${ax-20}" y="${(60+ay)/2+5}" font-family="DM Sans,sans-serif" font-size="16" fill="#d03801" font-weight="700">a=${a}</text>
+  <text x="${(ax+bx)/2-8}" y="${ay+20}" font-family="DM Sans,sans-serif" font-size="16" fill="#057a55" font-weight="700">b=${b}</text>
+  <text x="${(ax+bx)/2+10}" y="${(60+ay)/2-5}" font-family="DM Sans,sans-serif" font-size="16" fill="#7e3af2" font-weight="700">c=?</text>
+  <text x="40" y="195" font-family="DM Sans,sans-serif" font-size="14" fill="#1a1612" font-weight="600">${a}² + ${b}² = c²  →  ${a*a} + ${b*b} = ${a*a+b*b}  →  c = √${a*a+b*b} = ${c}</text>
+</svg>`; },
+
+  // ── COMPOSITE SHAPES ────────────────────────────────────────
+  compositeShape: () => `
+<svg viewBox="0 0 360 220" width="360" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="220" fill="#f8fafc"/>
+  <!-- rectangle base -->
+  <rect x="60" y="110" width="200" height="80" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <!-- semicircle on top -->
+  <path d="M 60,110 A 100,80 0 0,1 260,110" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2"/>
+  <!-- dashed diameter line -->
+  <line x1="60" y1="110" x2="260" y2="110" stroke="#7e3af2" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- dimension labels -->
+  <text x="140" y="160" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">w = 20</text>
+  <text x="272" y="155" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">h = 8</text>
+  <text x="130" y="82" font-family="DM Sans,sans-serif" font-size="13" fill="#057a55" font-weight="700">r = 10</text>
+  <text x="40" y="205" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612">Total Area = rect + semicircle = (20×8) + ½π(10²) = 160 + 157.1 = 317.1</text>
+</svg>`,
+
+  // ── SCALE DRAWINGS ──────────────────────────────────────────
+  scaleDrawing: () => `
+<svg viewBox="0 0 360 220" width="360" height="220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="220" fill="#fef9c3"/>
+  <!-- floor plan rooms -->
+  <rect x="30" y="30" width="140" height="100" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+  <text x="65" y="86" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">Living Room</text>
+  <text x="58" y="100" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db">3.5 in × 2.5 in</text>
+  <rect x="170" y="30" width="80" height="100" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2"/>
+  <text x="178" y="82" font-family="DM Sans,sans-serif" font-size="11" fill="#057a55" font-weight="700">Bedroom</text>
+  <text x="176" y="96" font-family="DM Sans,sans-serif" font-size="10" fill="#057a55">2 in × 2.5 in</text>
+  <!-- scale bar -->
+  <rect x="30" y="148" width="60" height="10" fill="#1a56db"/>
+  <rect x="90" y="148" width="60" height="10" fill="#fff" stroke="#1a56db" stroke-width="1"/>
+  <text x="30" y="174" font-family="DM Sans,sans-serif" font-size="11" fill="#1a1612">Scale: 1 inch = 8 feet</text>
+  <text x="30" y="190" font-family="DM Sans,sans-serif" font-size="12" fill="#1a1612" font-weight="600">Living Room: 3.5×8 = 28 ft wide, 2.5×8 = 20 ft tall → 560 sq ft</text>
+</svg>`,
+};
+
+// ════════════════════════════════════════════════════════════════
+// TOPIC DATA
+// ════════════════════════════════════════════════════════════════
+const TOPICS = [
+  {
+    id:'angles', grade:'7th Grade', color:'#1a56db', bg:'#dbeafe',
+    name:'Angle Relationships',
+    desc:'Complementary, supplementary, vertical angles, and angles formed by parallel lines.',
+    khan:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-angles/v/complementary-and-supplementary-angles',
+    yt:'https://www.youtube.com/watch?v=_NfRkFPNrME',
+    ytLabel:'Math Antics – Angles',
+    lessons:[
+      {
+        heading:'Complementary Angles',
+        num:1,
+        body:`<strong>Complementary angles</strong> are two angles whose measures add up to exactly <em>90°</em>. They form a right angle together. You'll often see them as two angles that share a vertex and together make the corner of a square.`,
+        formula:`If ∠A + ∠B = 90°, then ∠A and ∠B are complementary\nIf ∠A = 35°, then its complement = 90° − 35° = 55°`,
+        diagram: SVG.complementaryAngles(),
+        diagramCaption:'Complementary pair: 40° + 50° = 90°',
+        example:`<strong>Find the complement of 28°:</strong><br>
+        90° − 28° = <strong>62°</strong><br><br>
+        <strong>Two complementary angles are in ratio 2:3. Find each angle.</strong><br>
+        2x + 3x = 90 → 5x = 90 → x = 18<br>
+        Angles: 2(18) = <strong>36°</strong> and 3(18) = <strong>54°</strong>`,
+      },
+      {
+        heading:'Supplementary & Vertical Angles',
+        num:2,
+        body:`<strong>Supplementary angles</strong> add up to <em>180°</em> — they form a straight line.<br><br>
+        <strong>Vertical angles</strong> are the opposite angles formed when two lines cross. They are always <em>equal</em>.`,
+        formula:`Supplementary: ∠A + ∠B = 180°\nVertical angles: ∠A = ∠C (opposite pair)`,
+        diagram: SVG.verticalAngles(),
+        diagramCaption:'Vertical angles are equal (a° = a°). Adjacent angles are supplementary.',
+        example:`Two supplementary angles: one is (3x+10)°, other is (x+6)°<br>
+        3x+10 + x+6 = 180 → 4x = 164 → x = 41<br>
+        Angles: <strong>133°</strong> and <strong>47°</strong>`,
+      },
+      {
+        heading:'Parallel Lines & Transversal',
+        num:3,
+        body:`When a <strong>transversal</strong> crosses two parallel lines, it creates 8 angles. Key pairs:<br>
+        • <strong>Corresponding angles</strong> — same position, equal<br>
+        • <strong>Alternate interior angles</strong> — inside, Z-shape, equal<br>
+        • <strong>Co-interior (same-side interior)</strong> — inside, same side, add to 180°`,
+        formula:`Parallel lines → Corresponding ∠ = equal\nAlternate interior ∠ = equal\nCo-interior ∠ = 180°`,
+        diagram: SVG.parallelTransversal(),
+        diagramCaption:'Blue angles (a) are corresponding — equal. Green (b) are co-interior with a — add to 180°.',
+        example:`If one corresponding angle = 65°, all corresponding angles = <strong>65°</strong><br>
+        Co-interior angle = 180° − 65° = <strong>115°</strong>`,
+      }
+    ]
+  },
+  {
+    id:'triangles', grade:'7th Grade', color:'#0e9f6e', bg:'#d1fae5',
+    name:'Triangle Angles & Exterior Angles',
+    desc:'Triangle angle sum theorem and the exterior angle theorem.',
+    khan:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-triangles/v/triangle-angle-example-1',
+    yt:'https://www.youtube.com/watch?v=D5aJNFWsWew',
+    ytLabel:'The Organic Chemistry Tutor – Triangle Angles',
+    lessons:[
+      {
+        heading:'Triangle Angle Sum',
+        num:1,
+        body:`The three angles inside <em>any</em> triangle <strong>always add up to 180°</strong>. This works for every triangle — right, equilateral, scalene.`,
+        formula:`∠A + ∠B + ∠C = 180°\nMissing angle = 180° − (sum of known angles)`,
+        diagram: SVG.triangleAngles(55,75),
+        diagramCaption:'55° + 75° + 50° = 180° ✓',
+        example:`A triangle has angles 42° and 68°. Find the third.<br>
+        180 − 42 − 68 = <strong>70°</strong><br><br>
+        Equilateral triangle → all angles = 180÷3 = <strong>60°</strong>`,
+      },
+      {
+        heading:'Exterior Angle Theorem',
+        num:2,
+        body:`An <strong>exterior angle</strong> of a triangle equals the sum of the two <em>non-adjacent interior angles</em> (the two angles NOT touching that exterior angle).`,
+        formula:`Exterior ∠ = sum of the two non-adjacent interior angles`,
+        diagram: SVG.exteriorAngle(),
+        diagramCaption:'Exterior angle 120° = 50° + 70° (the two non-adjacent interior angles).',
+        example:`Interior angles 42° and 67°. What is the exterior angle at the third vertex?<br>
+        42 + 67 = <strong>109°</strong><br><br>
+        If exterior angle = 115° and one interior = 50°, find the other interior:<br>
+        115 − 50 = <strong>65°</strong>`,
+      }
+    ]
+  },
+  {
+    id:'circles', grade:'7th Grade', color:'#7e3af2', bg:'#ede9fe',
+    name:'Circles: Area & Circumference',
+    desc:'Radius, diameter, circumference (C = 2πr), and area (A = πr²).',
+    khan:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-area-circumference/v/circles-radius-diameter-and-circumference',
+    yt:'https://www.youtube.com/watch?v=7Xf-Lesrkuc',
+    ytLabel:'Math Antics – Circles',
+    lessons:[
+      {
+        heading:'Parts of a Circle',
+        num:1,
+        body:`A <strong>circle</strong> is all points the same distance from the center.<br>
+        • <strong>Radius (r)</strong>: center to edge<br>
+        • <strong>Diameter (d)</strong>: across the circle = 2r<br>
+        • <strong>π (pi)</strong> ≈ 3.14159 — the ratio of circumference to diameter`,
+        formula:`d = 2r  (or r = d/2)\nCircumference C = 2πr = πd\nArea A = πr²`,
+        diagram: SVG.circleLabeled(),
+        diagramCaption:'All key parts of a circle labeled.',
+        example:`Circle with diameter 18:<br>
+        r = 9<br>
+        C = 2π(9) = 18π ≈ <strong>56.55 units</strong><br>
+        A = π(9²) = 81π ≈ <strong>254.47 sq units</strong>`,
+      },
+      {
+        heading:'Worked Example with Diagram',
+        num:2,
+        body:`Use the formula step by step. Always identify r first.`,
+        formula:`Given circumference → r = C/(2π)\nGiven area → r = √(A/π)`,
+        diagram: SVG.circleExample(7),
+        diagramCaption:'Circle with r = 7: C ≈ 43.98, A ≈ 153.94',
+        example:`A circle has circumference 31.4. Find area.<br>
+        r = 31.4/(2×3.14) = <strong>5</strong><br>
+        A = π(5²) = 25π ≈ <strong>78.5 sq units</strong>`,
+      }
+    ]
+  },
+  {
+    id:'surface', grade:'7th Grade', color:'#d03801', bg:'#fee2e2',
+    name:'Surface Area & Volume of Prisms',
+    desc:'Rectangular and triangular prisms — net diagrams, SA formulas, and volume.',
+    khan:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-surface-area/v/surface-area-of-a-box',
+    yt:'https://www.youtube.com/watch?v=2B-MBJkAhRE',
+    ytLabel:'Math Antics – 3D Shapes',
+    lessons:[
+      {
+        heading:'Rectangular Prism',
+        num:1,
+        body:`A <strong>rectangular prism</strong> (box) has 6 rectangular faces. Surface area finds the total area of all 6 faces. Volume measures how much it holds.`,
+        formula:`Volume V = l × w × h\nSurface Area SA = 2(lw + lh + wh)`,
+        diagram: SVG.rectangularPrism(8,5,3),
+        diagramCaption:'Box 8×5×3: V = 120, SA = 158',
+        example:`Box: 10 cm × 4 cm × 6 cm<br>
+        V = 10×4×6 = <strong>240 cm³</strong><br>
+        SA = 2(40+60+24) = 2(124) = <strong>248 cm²</strong>`,
+      },
+      {
+        heading:'Triangular Prism',
+        num:2,
+        body:`A <strong>triangular prism</strong> has 2 triangular bases and 3 rectangular faces. Volume = (area of triangle) × length.`,
+        formula:`V = ½ × b × h × l\nSA = 2(triangular face) + 3(rectangular faces)`,
+        diagram: SVG.triangularPrism(),
+        diagramCaption:'Triangular prism: base 10, height 8, length 12 → V = 480',
+        example:`Triangle base=6, triangle height=4, prism length=10<br>
+        V = ½ × 6 × 4 × 10 = <strong>120 units³</strong>`,
+      }
+    ]
+  },
+  {
+    id:'scale', grade:'7th Grade', color:'#e3a008', bg:'#fef3c7',
+    name:'Scale Drawings & Similar Figures',
+    desc:'Using scale factors to find real-world dimensions and compare similar shapes.',
+    khan:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-scale-drawings/v/scale-drawings',
+    yt:'https://www.youtube.com/watch?v=AiGjJCJKvQ4',
+    ytLabel:'Mario\'s Math Tutoring – Scale',
+    lessons:[
+      {
+        heading:'Scale Factor & Scale Drawings',
+        num:1,
+        body:`A <strong>scale drawing</strong> represents a real object smaller or larger. The <strong>scale factor</strong> is the ratio between the drawing measurement and the real measurement.`,
+        formula:`Scale factor k = drawing length / real length\nReal length = drawing length ÷ scale factor`,
+        diagram: SVG.scaleDrawing(),
+        diagramCaption:'Floor plan with scale 1 inch = 8 feet',
+        example:`Map scale: 1 cm = 50 km. Distance on map = 4.5 cm<br>
+        Real distance = 4.5 × 50 = <strong>225 km</strong><br><br>
+        Room is 3.5 in × 2.5 in on plan with scale 1 in = 8 ft<br>
+        Real: 28 ft × 20 ft = <strong>560 sq ft</strong>`,
+      },
+      {
+        heading:'Similar Triangles & Shadow Problems',
+        num:2,
+        body:`<strong>Similar figures</strong> have equal corresponding angles and proportional sides. The ratio of sides is the scale factor k.<br>
+        Area ratio = k² (sides scale by k, area scales by k²)`,
+        formula:`Corresponding sides proportional: a/b = c/d\nArea ratio = k²`,
+        diagram: SVG.similarTriangles(),
+        diagramCaption:'Triangles with sides 3,3,4 and 6,6,8 — scale factor = 2',
+        example:`Person (5 ft) casts 4 ft shadow. Tree casts 28 ft shadow.<br>
+        5/4 = h/28 → h = 5×28/4 = <strong>35 ft</strong>`,
+      }
+    ]
+  },
+  {
+    id:'transformations', grade:'8th Grade', color:'#0e9f6e', bg:'#d1fae5',
+    name:'Transformations',
+    desc:'Translations, reflections, rotations, and dilations on the coordinate plane.',
+    khan:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-transformations-intro/v/introduction-to-transformations',
+    yt:'https://www.youtube.com/watch?v=R0EQg9vOJ8Y',
+    ytLabel:'Math Antics – Transformations',
+    lessons:[
+      {
+        heading:'Translation (Slide)',
+        num:1,
+        body:`A <strong>translation</strong> slides a figure without rotating or reflecting it. Every point moves the same direction and distance, written as a vector ⟨x, y⟩.`,
+        formula:`Translation by ⟨a, b⟩: (x, y) → (x+a, y+b)`,
+        diagram: SVG.translation(),
+        diagramCaption:'Triangle slides right 150 units — shape and size preserved.',
+        example:`Translate point (3, −2) by ⟨−5, 4⟩:<br>
+        (3+(−5), −2+4) = <strong>(−2, 2)</strong>`,
+      },
+      {
+        heading:'Reflection (Flip)',
+        num:2,
+        body:`A <strong>reflection</strong> flips a figure over a <em>line of reflection</em> (mirror line). Each point lands the same distance from the mirror on the opposite side.`,
+        formula:`Over y-axis: (x, y) → (−x, y)\nOver x-axis: (x, y) → (x, −y)\nOver y = x: (x, y) → (y, x)`,
+        diagram: SVG.reflection(),
+        diagramCaption:'Triangle reflected over the y-axis.',
+        example:`Reflect (4, −3) over the x-axis → <strong>(4, 3)</strong><br>
+        Reflect (−2, 5) over the y-axis → <strong>(2, 5)</strong>`,
+      },
+      {
+        heading:'Rotation & Dilation',
+        num:3,
+        body:`<strong>Rotation</strong>: spins a figure around a center point. 90° CCW: (x,y)→(−y,x). 180°: (x,y)→(−x,−y).<br><br>
+        <strong>Dilation</strong>: resizes a figure by scale factor k from a center point. k > 1 enlarges; 0 < k < 1 shrinks. Creates <em>similar</em> figures.`,
+        formula:`Rotation 90° CCW: (x, y) → (−y, x)\nRotation 180°: (x, y) → (−x, −y)\nDilation: (x, y) → (kx, ky)`,
+        diagram: SVG.dilation(),
+        diagramCaption:'Dilation with k=2: every point doubles its distance from the center.',
+        example:`Dilate (3, 5) by k = 3: → <strong>(9, 15)</strong><br>
+        Rotate (4, 2) by 90° CCW: → <strong>(−2, 4)</strong>`,
+      }
+    ]
+  },
+  {
+    id:'congruence', grade:'8th Grade', color:'#7e3af2', bg:'#ede9fe',
+    name:'Congruence & Similarity',
+    desc:'Congruent vs similar figures, scale factors, and AA similarity theorem.',
+    khan:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-angle-relationships/v/similar-triangles',
+    yt:'https://www.youtube.com/watch?v=AiGjJCJKvQ4',
+    ytLabel:'Math is Simple – Similar Triangles',
+    lessons:[
+      {
+        heading:'Congruent vs. Similar',
+        num:1,
+        body:`<strong>Congruent (≅)</strong>: same shape AND same size. All sides and angles equal.<br>
+        <strong>Similar (~)</strong>: same shape, proportional sizes. Angles equal, sides in ratio k.`,
+        formula:`Congruent: sides equal, all ∠ equal\nSimilar: ∠ equal, sides in ratio k\nPerimeter scales by k, Area scales by k²`,
+        diagram: SVG.similarTriangles(),
+        diagramCaption:'Similar triangles: scale factor k=2. Large sides are twice small sides.',
+        example:`Two similar triangles, sides 5 and 15 → k = 3<br>
+        Small perimeter = 18 → Large perimeter = 18 × 3 = <strong>54</strong><br>
+        Small area = 12 → Large area = 12 × 9 = <strong>108</strong>`,
+      },
+      {
+        heading:'Shadow & Indirect Measurement',
+        num:2,
+        body:`Similar triangles appear in real life when light rays are parallel — a person and their shadow form a triangle similar to a tree and its shadow.`,
+        formula:`person height / person shadow = tree height / tree shadow`,
+        diagram: SVG.shadowSimilarity(),
+        diagramCaption:'Person (5 ft) + shadow (4 ft) similar to tree + shadow (?)',
+        example:`Person: 6 ft tall, 4 ft shadow.<br>
+        Tree: ? tall, 22 ft shadow.<br>
+        6/4 = h/22 → h = <strong>33 ft</strong>`,
+      }
+    ]
+  },
+  {
+    id:'3dvolumes', grade:'8th Grade', color:'#d03801', bg:'#fee2e2',
+    name:'Cylinders, Cones & Spheres',
+    desc:'Volume formulas for curved 3D shapes — core 7 Plus content.',
+    khan:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-volume/v/volume-of-a-sphere',
+    yt:'https://www.youtube.com/watch?v=9EAIzCEoYNQ',
+    ytLabel:'Math Antics – Volume',
+    lessons:[
+      {
+        heading:'Volume of a Cylinder',
+        num:1,
+        body:`A <strong>cylinder</strong> has two circular bases. Its volume is the area of the circle × the height. Think of stacking circles up.`,
+        formula:`V = π r² h`,
+        diagram: SVG.cylinder(5,10),
+        diagramCaption:'Cylinder r=5, h=10: V = 250π ≈ 785.4',
+        example:`Cylinder: r = 4, h = 7<br>
+        V = π(4²)(7) = 112π ≈ <strong>351.9 units³</strong>`,
+      },
+      {
+        heading:'Volume of a Cone',
+        num:2,
+        body:`A <strong>cone</strong> is exactly ⅓ the volume of a cylinder with the same base and height. This is a key fact to memorize!`,
+        formula:`V = ⅓ π r² h`,
+        diagram: SVG.cone(6,9),
+        diagramCaption:'Cone r=6, h=9: V = 108π ≈ 339.3',
+        example:`Cone: r = 3, h = 8<br>
+        V = ⅓π(9)(8) = 24π ≈ <strong>75.4 units³</strong>`,
+      },
+      {
+        heading:'Volume of a Sphere',
+        num:3,
+        body:`A <strong>sphere</strong> is a perfectly round 3D ball. All points on its surface are the same distance (radius) from the center.`,
+        formula:`V = (4/3) π r³`,
+        diagram: SVG.sphere(4),
+        diagramCaption:'Sphere r=4: V = (4/3)π(64) = 256π/3 ≈ 268.1',
+        example:`Sphere: diameter = 10 → r = 5<br>
+        V = (4/3)π(125) = 500π/3 ≈ <strong>523.6 units³</strong>`,
+      }
+    ]
+  },
+  {
+    id:'pythagorean', grade:'8th Grade', color:'#1a56db', bg:'#dbeafe',
+    name:'Pythagorean Theorem',
+    desc:'a² + b² = c² — finding missing sides of right triangles.',
+    khan:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-pythagorean-theorem/v/the-pythagorean-theorem',
+    yt:'https://www.youtube.com/watch?v=AA6RfgP-AHU',
+    ytLabel:'Math Antics – Pythagorean Theorem',
+    lessons:[
+      {
+        heading:'The Theorem',
+        num:1,
+        body:`In a <strong>right triangle</strong>, the square of the longest side (hypotenuse, <em>c</em>) equals the sum of squares of the other two sides (<em>a</em> and <em>b</em>). The right angle is always opposite the hypotenuse.`,
+        formula:`a² + b² = c²\nc = √(a² + b²)\na = √(c² − b²)`,
+        diagram: SVG.pythagorean(),
+        diagramCaption:'The squares on each side illustrate why a² + b² = c².',
+        example:`Find c if a=6, b=8:<br>
+        c = √(36+64) = √100 = <strong>10</strong><br><br>
+        Find a if c=13, b=5:<br>
+        a = √(169−25) = √144 = <strong>12</strong>`,
+      },
+      {
+        heading:'3-4-5 and Worked Examples',
+        num:2,
+        body:`<strong>Pythagorean triples</strong> are whole-number sets that satisfy a²+b²=c². Most common: 3-4-5, 5-12-13, 8-15-17. Recognize these to solve problems faster.`,
+        formula:`Pythagorean triples: (3,4,5), (5,12,13), (6,8,10), (8,15,17)`,
+        diagram: SVG.pythagoreanExample(3,4),
+        diagramCaption:'Classic 3-4-5 right triangle: 9+16=25 ✓',
+        example:`A ladder 10 m long leans against a wall. Its base is 6 m from the wall. How high up the wall?<br>
+        h = √(10²−6²) = √(100−36) = √64 = <strong>8 m</strong>`,
+      }
+    ]
+  },
+  {
+    id:'composite', grade:'8th Grade', color:'#0e9f6e', bg:'#d1fae5',
+    name:'Composite & Irregular Figures',
+    desc:'Breaking complex shapes into simpler parts to find area and perimeter.',
+    khan:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-area/v/area-of-composite-figures',
+    yt:'https://www.youtube.com/watch?v=3oT05l7KM0Q',
+    ytLabel:'Mario\'s Math Tutoring – Composite Figures',
+    lessons:[
+      {
+        heading:'Break It Apart',
+        num:1,
+        body:`For <strong>composite figures</strong>, identify the simpler shapes they're made of (rectangles, triangles, semicircles), find each area separately, then add or subtract.`,
+        formula:`Composite area = sum of parts\nShaded area = total − unshaded part`,
+        diagram: SVG.compositeShape(),
+        diagramCaption:'Rectangle (20×8) plus semicircle (r=10) on top.',
+        example:`L-shape: large rectangle 10×8, small rectangle 4×3 cut from corner.<br>
+        Total = 80 − 12 = <strong>68 sq units</strong><br><br>
+        Stadium = rectangle + two semicircles<br>
+        = 100×50 + π(25²) = 5000 + 625π ≈ <strong>6963 sq units</strong>`,
+      }
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════════════
+// TEST QUESTIONS WITH INLINE SVG DIAGRAMS
+// ════════════════════════════════════════════════════════════════
+const TEST_QUESTIONS = [
+  // ANGLES
+  {
+    topic:'angles', topicName:'Angles',
+    q:'Find the value of x. The two angles shown are complementary.',
+    diagram: `<svg viewBox="0 0 280 160" width="280" height="160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="280" height="160" fill="#f8fafc"/>
+      <line x1="60" y1="130" x2="220" y2="130" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="60" y1="130" x2="60" y2="20" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="60" y1="130" x2="190" y2="50" stroke="#d03801" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="60,130 60,110 80,110 80,130" fill="none" stroke="#1a56db" stroke-width="1.5"/>
+      <path d="M 110,130 A 50,50 0 0,0 88,90" fill="none" stroke="#d03801" stroke-width="1.8"/>
+      <path d="M 60,80 A 50,50 0 0,1 88,90" fill="none" stroke="#0e9f6e" stroke-width="1.8"/>
+      <text x="114" y="118" font-family="DM Sans,sans-serif" font-size="15" fill="#d03801" font-weight="700">(2x+4)°</text>
+      <text x="30" y="76" font-family="DM Sans,sans-serif" font-size="15" fill="#0e9f6e" font-weight="700">(3x-9)°</text>
+    </svg>`,
+    opts:['x = 17','x = 19','x = 21','x = 23'],
+    ans:1,
+    exp:'Complementary: (2x+4) + (3x−9) = 90 → 5x − 5 = 90 → 5x = 95 → x = 19.',
+  },
+  {
+    topic:'angles', topicName:'Angles',
+    q:'Two parallel lines are cut by a transversal. One angle measures 58°. What is the measure of its alternate interior angle?',
+    diagram: `<svg viewBox="0 0 300 200" width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="200" fill="#f8fafc"/>
+      <line x1="20" y1="70" x2="280" y2="70" stroke="#1a1612" stroke-width="2.5"/>
+      <line x1="20" y1="150" x2="280" y2="150" stroke="#1a1612" stroke-width="2.5"/>
+      <line x1="80" y1="10" x2="200" y2="210" stroke="#d03801" stroke-width="2.5"/>
+      <path d="M 130,70 A 25,25 0 0,0 113,48" fill="#dbeafe" stroke="#1a56db" stroke-width="1.8"/>
+      <text x="130" y="66" font-family="DM Sans,sans-serif" font-size="14" fill="#1a56db" font-weight="700">58°</text>
+      <path d="M 152,150 A 25,25 0 0,1 170,129" fill="#fef9c3" stroke="#e3a008" stroke-width="1.8"/>
+      <text x="154" y="146" font-family="DM Sans,sans-serif" font-size="14" fill="#b45309" font-weight="700">?°</text>
+      <text x="260" y="66" font-family="DM Sans,sans-serif" font-size="12" fill="#7a7368">→ ∥</text>
+      <text x="260" y="146" font-family="DM Sans,sans-serif" font-size="12" fill="#7a7368">→ ∥</text>
+    </svg>`,
+    opts:['122°','58°','32°','180°'],
+    ans:1,
+    exp:'Alternate interior angles formed by a transversal crossing parallel lines are equal. So the angle = 58°.',
+  },
+  // TRIANGLES
+  {
+    topic:'triangles', topicName:'Triangles',
+    q:'Find the missing angle x in the triangle.',
+    diagram: `<svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="190" fill="#f8fafc"/>
+      <polygon points="150,25 40,165 260,165" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+      <text x="130" y="50" font-family="DM Sans,sans-serif" font-size="15" fill="#d03801" font-weight="700">x</text>
+      <text x="44" y="158" font-family="DM Sans,sans-serif" font-size="15" fill="#0e9f6e" font-weight="700">48°</text>
+      <text x="230" y="158" font-family="DM Sans,sans-serif" font-size="15" fill="#b45309" font-weight="700">67°</text>
+    </svg>`,
+    opts:['55°','65°','75°','85°'],
+    ans:1,
+    exp:'Triangle angle sum = 180°. x = 180 − 48 − 67 = 65°.',
+  },
+  {
+    topic:'triangles', topicName:'Triangles',
+    q:'What is the exterior angle at vertex C?',
+    diagram: `<svg viewBox="0 0 340 190" width="340" height="190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="340" height="190" fill="#f8fafc"/>
+      <polygon points="60,160 200,160 130,50" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+      <line x1="200" y1="160" x2="300" y2="160" stroke="#1a1612" stroke-width="2" stroke-dasharray="6,4"/>
+      <path d="M 246,160 A 46,46 0 0,0 222,126" fill="#fef9c3" stroke="#e3a008" stroke-width="2"/>
+      <text x="60" y="153" font-family="DM Sans,sans-serif" font-size="14" fill="#0e9f6e" font-weight="700">53°</text>
+      <text x="122" y="68" font-family="DM Sans,sans-serif" font-size="14" fill="#d03801" font-weight="700">61°</text>
+      <text x="176" y="153" font-family="DM Sans,sans-serif" font-size="14" fill="#1a56db" font-weight="700">66°</text>
+      <text x="238" y="148" font-family="DM Sans,sans-serif" font-size="15" fill="#b45309" font-weight="700">ext?</text>
+    </svg>`,
+    opts:['114°','66°','127°','119°'],
+    ans:0,
+    exp:'Exterior angle = sum of two non-adjacent interior angles = 53° + 61° = 114°.',
+  },
+  // CIRCLES
+  {
+    topic:'circles', topicName:'Circles',
+    q:'Find the circumference of the circle. Use π ≈ 3.14.',
+    diagram: SVG.circleExample(9),
+    opts:['28.26 units','56.52 units','254.34 units','18 units'],
+    ans:1,
+    exp:'C = 2πr = 2 × 3.14 × 9 = 56.52 units.',
+  },
+  {
+    topic:'circles', topicName:'Circles',
+    q:'The circumference of a circle is 43.96. What is its area? (π ≈ 3.14)',
+    diagram: `<svg viewBox="0 0 280 200" width="280" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="280" height="200" fill="#f8fafc"/>
+      <circle cx="140" cy="95" r="70" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+      <circle cx="140" cy="95" r="4" fill="#1a56db"/>
+      <text x="108" y="56" font-family="DM Sans,sans-serif" font-size="13" fill="#d03801" font-weight="700">C = 43.96</text>
+      <path d="M 140,95 A 70,70 0 0,1 200,55" fill="none" stroke="#d03801" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="50" y="185" font-family="DM Sans,sans-serif" font-size="13" fill="#7a7368">Find: Area = ?</text>
+    </svg>`,
+    opts:['153.86 sq units','43.96 sq units','615.44 sq units','314 sq units'],
+    ans:0,
+    exp:'C = 2πr = 43.96 → r = 43.96/(2×3.14) = 7. Area = π×7² = 49π ≈ 153.86.',
+  },
+  // SURFACE AREA / VOLUME
+  {
+    topic:'surface', topicName:'Prism Volume',
+    q:'Find the volume of this rectangular prism.',
+    diagram: SVG.rectangularPrism(10,4,6),
+    opts:['96 units³','168 units³','240 units³','480 units³'],
+    ans:2,
+    exp:'V = l × w × h = 10 × 4 × 6 = 240 units³.',
+  },
+  {
+    topic:'surface', topicName:'Surface Area',
+    q:'What is the surface area of a rectangular prism with l=5, w=3, h=4?',
+    diagram: SVG.rectangularPrism(5,3,4),
+    opts:['60 sq units','74 sq units','94 sq units','120 sq units'],
+    ans:2,
+    exp:'SA = 2(lw+lh+wh) = 2(15+20+12) = 2(47) = 94 sq units.',
+  },
+  // SCALE / SIMILARITY
+  {
+    topic:'scale', topicName:'Similar Figures',
+    q:'These two triangles are similar. Find the missing side x.',
+    diagram: `<svg viewBox="0 0 360 180" width="360" height="180" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="180" fill="#f8fafc"/>
+      <polygon points="30,160 100,160 65,60" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+      <text x="32" y="172" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db" font-weight="700">6</text>
+      <text x="87" y="172" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db" font-weight="700">6</text>
+      <text x="24" y="112" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db" font-weight="700">8</text>
+      <polygon points="180,160 310,160 245,40" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2.5"/>
+      <text x="182" y="172" font-family="DM Sans,sans-serif" font-size="12" fill="#0e9f6e" font-weight="700">x</text>
+      <text x="298" y="172" font-family="DM Sans,sans-serif" font-size="12" fill="#0e9f6e" font-weight="700">x</text>
+      <text x="164" y="100" font-family="DM Sans,sans-serif" font-size="12" fill="#0e9f6e" font-weight="700">20</text>
+      <text x="115" y="110" font-family="DM Sans,sans-serif" font-size="13" fill="#d03801" font-weight="700">k = ?</text>
+    </svg>`,
+    opts:['x = 12','x = 15','x = 18','x = 24'],
+    ans:1,
+    exp:'Scale factor k = 20/8 = 2.5. So x = 6 × 2.5 = 15.',
+  },
+  // TRANSFORMATIONS
+  {
+    topic:'transformations', topicName:'Reflections',
+    q:'Triangle ABC has vertex A at (3, 4). After reflecting over the y-axis, where is A\'?',
+    diagram: `<svg viewBox="0 0 300 240" width="300" height="240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="240" fill="#f8fafc"/>
+      <defs><pattern id="gridQ" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"/></pattern></defs>
+      <rect width="300" height="240" fill="url(#gridQ)"/>
+      <line x1="150" y1="5" x2="150" y2="235" stroke="#7e3af2" stroke-width="2" stroke-dasharray="7,4"/>
+      <line x1="5" y1="120" x2="295" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="154" y="16" font-family="DM Sans,sans-serif" font-size="11" fill="#7e3af2">y-axis</text>
+      <!-- original triangle: A(3,4)=210,40  B(5,1)=250,110  C(1,1)=170,110 scaled: 1unit=20px, origin at (150,120) -->
+      <polygon points="210,40 250,110 170,110" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+      <text x="212" y="36" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db" font-weight="700">A(3,4)</text>
+      <text x="253" y="116" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db">B</text>
+      <text x="156" y="116" font-family="DM Sans,sans-serif" font-size="11" fill="#1a56db">C</text>
+      <!-- reflected: A'(-3,4)=90,40 -->
+      <polygon points="90,40 50,110 130,110" fill="#fed7aa" stroke="#d03801" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="40" y="36" font-family="DM Sans,sans-serif" font-size="12" fill="#d03801" font-weight="700">A'(?)</text>
+    </svg>`,
+    opts:['(−3, 4)','(3, −4)','(−3, −4)','(4, 3)'],
+    ans:0,
+    exp:'Reflection over y-axis: (x, y) → (−x, y). A(3,4) → A\'(−3, 4).',
+  },
+  {
+    topic:'transformations', topicName:'Dilations',
+    q:'Point P is at (4, −2). It is dilated by scale factor k=3 centered at the origin. Where is P\'?',
+    diagram: `<svg viewBox="0 0 280 240" width="280" height="240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="280" height="240" fill="#f8fafc"/>
+      <defs><pattern id="gridD" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"/></pattern></defs>
+      <rect width="280" height="240" fill="url(#gridD)"/>
+      <line x1="140" y1="5" x2="140" y2="235" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="5" y1="120" x2="275" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- origin -->
+      <circle cx="140" cy="120" r="5" fill="#d03801"/>
+      <text x="145" y="134" font-family="DM Sans,sans-serif" font-size="11" fill="#d03801">O</text>
+      <!-- P at (4,-2) → x=140+4*20=220, y=120+2*20=160 -->
+      <circle cx="220" cy="160" r="6" fill="#1a56db"/>
+      <text x="224" y="156" font-family="DM Sans,sans-serif" font-size="12" fill="#1a56db" font-weight="700">P(4,−2)</text>
+      <!-- dilation ray -->
+      <line x1="140" y1="120" x2="230" y2="168" stroke="#d03801" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- P' at (12,-6) → x=140+12*20 too far, scale 10px: x=140+120=260 clipped, use 10px: 260,180 -->
+      <circle cx="255" cy="178" r="6" fill="#d03801"/>
+      <text x="220" y="200" font-family="DM Sans,sans-serif" font-size="12" fill="#d03801" font-weight="700">P'(?, ?)</text>
+    </svg>`,
+    opts:['(7, 1)','(12, −6)','(4, −6)','(1, −2/3)'],
+    ans:1,
+    exp:'Dilation by k=3: (x,y) → (3x, 3y). P(4,−2) → P\'(12, −6).',
+  },
+  // CONGRUENCE
+  {
+    topic:'congruence', topicName:'Similar Figures',
+    q:'The two triangles are similar. The smaller has area 18 cm². The scale factor is 3. What is the larger area?',
+    diagram: SVG.similarTriangles(),
+    opts:['54 cm²','108 cm²','162 cm²','27 cm²'],
+    ans:2,
+    exp:'Area scales by k² = 9. Larger area = 18 × 9 = 162 cm².',
+  },
+  // 3D VOLUMES
+  {
+    topic:'3dvolumes', topicName:'Cylinder Volume',
+    q:'Find the volume of the cylinder. Use π ≈ 3.14.',
+    diagram: SVG.cylinder(4,10),
+    opts:['125.6 units³','251.2 units³','502.4 units³','40 units³'],
+    ans:2,
+    exp:'V = πr²h = 3.14 × 16 × 10 = 502.4 units³.',
+  },
+  {
+    topic:'3dvolumes', topicName:'Cone Volume',
+    q:'Find the volume of the cone. Use π ≈ 3.14.',
+    diagram: SVG.cone(3,8),
+    opts:['25.12 units³','75.36 units³','226.08 units³','100.48 units³'],
+    ans:1,
+    exp:'V = ⅓πr²h = ⅓ × 3.14 × 9 × 8 = ⅓ × 226.08 = 75.36 units³.',
+  },
+  {
+    topic:'3dvolumes', topicName:'Sphere Volume',
+    q:'A sphere has radius 6. What is its volume? (π ≈ 3.14)',
+    diagram: SVG.sphere(6),
+    opts:['75.36 units³','904.32 units³','267.83 units³','1808.64 units³'],
+    ans:1,
+    exp:'V = (4/3)πr³ = (4/3) × 3.14 × 216 = 904.32 units³.',
+  },
+  // PYTHAGOREAN
+  {
+    topic:'pythagorean', topicName:'Pythagorean Theorem',
+    q:'Find the length of the hypotenuse c.',
+    diagram: SVG.pythagoreanExample(5,12),
+    opts:['13','14','15','17'],
+    ans:0,
+    exp:'c = √(5² + 12²) = √(25+144) = √169 = 13.',
+  },
+  {
+    topic:'pythagorean', topicName:'Pythagorean Theorem',
+    q:'A right triangle has hypotenuse c=15 and one leg a=9. Find the other leg b.',
+    diagram: `<svg viewBox="0 0 300 210" width="300" height="210" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="210" fill="#f8fafc"/>
+      <polygon points="60,180 60,60 240,180" fill="#dbeafe" stroke="#1a56db" stroke-width="2.5"/>
+      <polygon points="60,180 80,180 80,160 60,160" fill="none" stroke="#1a56db" stroke-width="1.5"/>
+      <text x="30" y="122" font-family="DM Sans,sans-serif" font-size="16" fill="#d03801" font-weight="700">a=9</text>
+      <text x="135" y="198" font-family="DM Sans,sans-serif" font-size="16" fill="#057a55" font-weight="700">b=?</text>
+      <text x="148" y="115" font-family="DM Sans,sans-serif" font-size="16" fill="#7e3af2" font-weight="700">c=15</text>
+    </svg>`,
+    opts:['6','10','12','14'],
+    ans:2,
+    exp:'b = √(c²−a²) = √(225−81) = √144 = 12.',
+  },
+  // COMPOSITE
+  {
+    topic:'composite', topicName:'Composite Figures',
+    q:'Find the total area of this composite figure (rectangle + semicircle on top).',
+    diagram: `<svg viewBox="0 0 320 220" width="320" height="220" xmlns="http://www.w3.org/2000/svg">
+      <rect width="320" height="220" fill="#f8fafc"/>
+      <rect x="60" y="120" width="200" height="80" fill="#dbeafe" stroke="#1a56db" stroke-width="2"/>
+      <path d="M 60,120 A 100,80 0 0,1 260,120" fill="#bbf7d0" stroke="#0e9f6e" stroke-width="2"/>
+      <line x1="60" y1="120" x2="260" y2="120" stroke="#7e3af2" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="135" y="168" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">20</text>
+      <text x="270" y="162" font-family="DM Sans,sans-serif" font-size="13" fill="#1a56db" font-weight="700">10</text>
+      <text x="140" y="78" font-family="DM Sans,sans-serif" font-size="13" fill="#057a55" font-weight="700">r=10</text>
+    </svg>`,
+    opts:['200 sq units','357.1 sq units','514.2 sq units','120 sq units'],
+    ans:1,
+    exp:'Rectangle = 20×10 = 200. Semicircle = ½π(10²) = 50π ≈ 157.1. Total ≈ 357.1.',
+  },
+];
+
+// ════════════════════════════════════════════════════════════════
+// RESOURCES DATA
+// ════════════════════════════════════════════════════════════════
+const RESOURCES = [
+  {
+    grade:'7th Grade', color:'#1a56db',
+    items:[
+      {name:'Khan Academy: CC 7th Grade Geometry (full unit)', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry', type:'khan'},
+      {name:'Angle Pairs – complementary, supplementary, vertical', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-angles/v/complementary-and-supplementary-angles', type:'khan'},
+      {name:'Triangles – angle sum & exterior angles', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-triangles', type:'khan'},
+      {name:'Circles: Circumference & Area', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-area-circumference', type:'khan'},
+      {name:'Surface Area of 3D Shapes', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-surface-area', type:'khan'},
+      {name:'Volume of 3D Shapes', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-volume', type:'khan'},
+      {name:'Scale Drawings', url:'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-scale-drawings', type:'khan'},
+      {name:'YouTube: Math Antics – Angles', url:'https://www.youtube.com/watch?v=_NfRkFPNrME', type:'yt'},
+      {name:'YouTube: Math Antics – Circles', url:'https://www.youtube.com/watch?v=7Xf-Lesrkuc', type:'yt'},
+      {name:'YouTube: Math Antics – 3D Shapes & Volume', url:'https://www.youtube.com/watch?v=2B-MBJkAhRE', type:'yt'},
+    ]
+  },
+  {
+    grade:'8th Grade', color:'#0e9f6e',
+    items:[
+      {name:'Khan Academy: CC 8th Grade Geometry (full unit)', url:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry', type:'khan'},
+      {name:'Transformations – all types', url:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-transformations-intro', type:'khan'},
+      {name:'Pythagorean Theorem', url:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-pythagorean-theorem', type:'khan'},
+      {name:'Congruence & Similarity', url:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-angle-relationships', type:'khan'},
+      {name:'Volume: Cylinders, Cones, Spheres', url:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-volume', type:'khan'},
+      {name:'Parallel Lines & Transversals (8th)', url:'https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-angles', type:'khan'},
+      {name:'YouTube: Math Antics – The Pythagorean Theorem', url:'https://www.youtube.com/watch?v=AA6RfgP-AHU', type:'yt'},
+      {name:'YouTube: Math Antics – Transformations', url:'https://www.youtube.com/watch?v=R0EQg9vOJ8Y', type:'yt'},
+      {name:'YouTube: Math Antics – Volume (Cylinders/Cones/Spheres)', url:'https://www.youtube.com/watch?v=9EAIzCEoYNQ', type:'yt'},
+      {name:'YouTube: The Organic Chem Tutor – Similar Triangles', url:'https://www.youtube.com/watch?v=AiGjJCJKvQ4', type:'yt'},
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════════
+let testState = {
+  selectedTopics: new Set(),
+  questions: [],
+  idx: 0,
+  answers: [],
+  active: false
+};
+
+// ════════════════════════════════════════════════════════════════
+// RENDER HOME / TOPIC GRID
+// ════════════════════════════════════════════════════════════════
+function renderHome() {
+  const grid = document.getElementById('topic-grid');
+  grid.innerHTML = TOPICS.map(t => {
+    const svgPreview = getSvgPreview(t.id);
+    return `<div class="topic-card" onclick="openLesson('${t.id}')" style="--tc:${t.color}">
+      <div class="tc-banner" style="background:${t.bg}">${svgPreview}</div>
+      <div class="tc-body">
+        <div class="tc-grade">${t.grade}</div>
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-desc">${t.desc}</div>
+        <div class="tc-links">
+          <a href="${t.khan}" target="_blank" class="tc-link tl-khan" onclick="event.stopPropagation()">📗 Khan Academy</a>
+          <a href="${t.yt}" target="_blank" class="tc-link tl-yt" onclick="event.stopPropagation()">▶ ${t.ytLabel}</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function getSvgPreview(id) {
+  const map = {
+    angles: SVG.supplementaryAngles(),
+    triangles: SVG.triangleAngles(55,75),
+    circles: `<svg viewBox="0 0 200 120" width="180" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="60" r="50" fill="#ede9fe" stroke="#7e3af2" stroke-width="2"/><line x1="100" y1="60" x2="143" y2="35" stroke="#7e3af2" stroke-width="2"/><text x="108" y="50" font-size="11" font-family="DM Sans,sans-serif" fill="#7e3af2" font-weight="700">r</text></svg>`,
+    surface: `<svg viewBox="0 0 200 120" width="180" height="100" xmlns="http://www.w3.org/2000/svg"><polygon points="40,20 140,20 160,50 160,100 60,100 40,70" fill="#fee2e2" stroke="#d03801" stroke-width="2"/><line x1="40,20" x2="40,20"/><polygon points="40,20 60,50 160,50 140,20" fill="#fca5a5" stroke="#d03801" stroke-width="1.5"/><polygon points="40,70 60,50 160,50 160,100 60,100" fill="#fee2e2" stroke="#d03801" stroke-width="1.5"/></svg>`,
+    scale: SVG.scaleDrawing(),
+    transformations: SVG.reflection(),
+    congruence: SVG.similarTriangles(),
+    '3dvolumes': `<svg viewBox="0 0 200 120" width="180" height="100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="100" rx="60" ry="15" fill="#fca5a5" stroke="#d03801" stroke-width="2"/><rect x="40" y="30" width="120" height="70" fill="#fee2e2" stroke="#d03801" stroke-width="2"/><ellipse cx="100" cy="30" rx="60" ry="15" fill="#fecaca" stroke="#d03801" stroke-width="2"/></svg>`,
+    pythagorean: SVG.pythagorean(),
+    composite: SVG.compositeShape(),
+  };
+  return map[id] || '';
+}
+
+// ════════════════════════════════════════════════════════════════
+// LESSON VIEWER
+// ════════════════════════════════════════════════════════════════
+function openLesson(id) {
+  const t = TOPICS.find(tp => tp.id === id);
+  if (!t) return;
+  const lc = document.getElementById('lesson-content');
+  let html = `<button class="back-btn" onclick="closeLesson()">← All Topics</button>
+    <div class="lesson-title" style="color:${t.color}">${t.name}</div>
+    <div class="lesson-grade">${t.grade} · NC Math Standards</div>`;
+
+  t.lessons.forEach((l, i) => {
+    html += `<div class="lesson-block">
+      <div class="lb-heading"><span class="lb-number" style="background:${t.color}">${l.num}</span>${l.heading}</div>
+      <div class="concept-text">${l.body}</div>
+      ${l.formula ? `<div class="formula-box">${l.formula}</div>` : ''}
+      ${l.diagram ? `<div class="diagram-wrap">${l.diagram}<div class="diagram-caption">${l.diagramCaption||''}</div></div>` : ''}
+      <div class="example-box"><div class="ex-label">💡 Worked Examples</div>${l.example}</div>
+    </div>`;
+  });
+
+  html += `<div class="resource-bar">
+    <span>📚 Learn More:</span>
+    <a href="${t.khan}" target="_blank" class="resource-link rl-khan">📗 Khan Academy — ${t.name}</a>
+    <a href="${t.yt}" target="_blank" class="resource-link rl-yt">▶ ${t.ytLabel}</a>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn-start" onclick="goToTest('${id}')">Practice Test on This Topic →</button>
+  </div>`;
+
+  lc.innerHTML = html;
+  showPanel('lesson', null);
+  document.querySelector('.nav-inner').querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function closeLesson() {
+  showPanel('home', document.querySelector('.nav-btn'));
+}
+
+// ════════════════════════════════════════════════════════════════
+// TEST
+// ════════════════════════════════════════════════════════════════
+function renderTestSetup() {
+  const tg = document.getElementById('test-topic-grid');
+  const topicIds = [...new Set(TEST_QUESTIONS.map(q => q.topic))];
+  tg.innerHTML = topicIds.map(id => {
+    const t = TOPICS.find(tp => tp.id === id);
+    const count = TEST_QUESTIONS.filter(q => q.topic === id).length;
+    return `<button class="test-topic-btn" data-id="${id}" onclick="toggleTopic('${id}',this)">
+      <span style="font-size:.75rem;font-weight:800;color:${t?.color||'#1a1612'}">${t?.name||id}</span><br>
+      <span style="font-size:.7rem;color:#7a7368">${count} questions · ${t?.grade||''}</span>
+    </button>`;
+  }).join('');
+  updateQCount();
+}
+
+function toggleTopic(id, btn) {
+  if (testState.selectedTopics.has(id)) {
+    testState.selectedTopics.delete(id);
+    btn.classList.remove('sel');
+  } else {
+    testState.selectedTopics.add(id);
+    btn.classList.add('sel');
+  }
+  updateQCount();
+}
+
+function selectAllTopics() {
+  document.querySelectorAll('.test-topic-btn').forEach(btn => {
+    const id = btn.dataset.id;
+    testState.selectedTopics.add(id);
+    btn.classList.add('sel');
+  });
+  updateQCount();
+}
+
+function updateQCount() {
+  const count = TEST_QUESTIONS.filter(q => testState.selectedTopics.has(q.topic)).length;
+  document.getElementById('q-count-label').textContent = `${count} question${count!==1?'s':''} selected`;
+}
+
+function goToTest(topicId) {
+  showPanel('test', document.querySelectorAll('.nav-btn')[1]);
+  document.querySelectorAll('.nav-btn')[1].classList.add('active');
+  // pre-select that topic
+  testState.selectedTopics.clear();
+  testState.selectedTopics.add(topicId);
+  document.querySelectorAll('.test-topic-btn').forEach(b => {
+    b.classList.remove('sel');
+    if (b.dataset.id === topicId) b.classList.add('sel');
+  });
+  updateQCount();
+}
+
+function startTest() {
+  if (testState.selectedTopics.size === 0) {
+    alert('Please select at least one topic first.'); return;
+  }
+  let pool = TEST_QUESTIONS.filter(q => testState.selectedTopics.has(q.topic));
+  pool = [...pool].sort(() => Math.random() - 0.5);
+  testState.questions = pool;
+  testState.idx = 0;
+  testState.answers = pool.map(() => ({ selected: null, correct: false }));
+  testState.active = true;
+  document.getElementById('test-setup-view').style.display = 'none';
+  document.getElementById('test-run-view').style.display = 'block';
+  renderTestQ();
+}
+
+function renderTestQ() {
+  const rv = document.getElementById('test-run-view');
+  if (testState.idx >= testState.questions.length) {
+    renderTestResult(); return;
+  }
+  const q = testState.questions[testState.idx];
+  const n = testState.questions.length;
+  const pct = (testState.idx / n) * 100;
+  const letters = ['A','B','C','D'];
+  const answered = testState.answers[testState.idx].selected !== null;
+
+  rv.innerHTML = `
+    <div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:14px">Question ${testState.idx+1} of ${n}</div>
+    <div class="tq-card">
+      <div class="tq-header">
+        <div class="tq-num">${testState.idx+1}</div>
+        <span class="tq-topic-tag">${q.topicName}</span>
+      </div>
+      <div class="tq-text">${q.q}</div>
+      <div class="diagram-wrap" style="margin-bottom:16px">${q.diagram}</div>
+      <div class="answer-opts">
+        ${q.opts.map((o,i) => {
+          let cls = 'ans-btn';
+          if(answered){
+            if(i===q.ans) cls+=' correct';
+            else if(i===testState.answers[testState.idx].selected && i!==q.ans) cls+=' wrong';
+          }
+          return `<button class="${cls}" onclick="pickAnswer(${i})" ${answered?'disabled':''}>
+            <span class="aletter">${letters[i]}</span>${o}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="feedback ${answered?'show':''}${answered?(testState.answers[testState.idx].correct?' correct':' wrong'):''}" id="fb">
+        ${answered ? `<strong>${testState.answers[testState.idx].correct?'✅ Correct!':'❌ Incorrect.'}</strong> ${q.exp}` : ''}
+      </div>
+    </div>
+    <div class="test-nav">
+      ${testState.idx > 0 ? `<button class="btn-prev" onclick="prevTestQ()">← Previous</button>` : ''}
+      ${answered && testState.idx < n-1 ? `<button class="btn-next" onclick="nextTestQ()">Next →</button>` : ''}
+      ${answered && testState.idx === n-1 ? `<button class="btn-finish" onclick="renderTestResult()">Finish & See Results →</button>` : ''}
+    </div>`;
+}
+
+function pickAnswer(i) {
+  if (testState.answers[testState.idx].selected !== null) return;
+  const q = testState.questions[testState.idx];
+  testState.answers[testState.idx] = { selected: i, correct: i === q.ans };
+  renderTestQ();
+}
+
+function nextTestQ() { testState.idx++; renderTestQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+function prevTestQ() { testState.idx--; renderTestQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function renderTestResult() {
+  const total = testState.questions.length;
+  const correct = testState.answers.filter(a => a.correct).length;
+  const pct = Math.round((correct/total)*100);
+  let emoji = pct>=90?'🏆':pct>=75?'🌟':pct>=60?'💪':'📚';
+  let msg = pct>=90?'Outstanding! You have mastered these geometry topics.':pct>=75?'Great work! Review any wrong answers and you\'re ready.':pct>=60?'Good effort! Study the explanations for questions you missed.':'Keep going — review the lessons and retake the test!';
+
+  const reviewItems = testState.questions.map((q,i)=>{
+    const a = testState.answers[i];
+    if(a.correct) return null;
+    const letters = ['A','B','C','D'];
+    return `<div class="review-item">
+      <div style="font-size:.72rem;font-weight:700;color:#d03801;text-transform:uppercase;margin-bottom:6px">${q.topicName}</div>
+      <div style="font-family:'Bitter',serif;font-size:.95rem;font-weight:600;margin-bottom:10px">${q.q}</div>
+      <div class="diagram-wrap" style="margin-bottom:10px">${q.diagram}</div>
+      <div style="font-size:.82rem;margin-bottom:4px;color:#d03801">Your answer: ${a.selected!==null?letters[a.selected]+') '+q.opts[a.selected]:'Skipped'}</div>
+      <div style="font-size:.82rem;margin-bottom:6px;color:#0e9f6e">Correct: ${letters[q.ans]}) ${q.opts[q.ans]}</div>
+      <div style="font-size:.8rem;color:#7a7368;line-height:1.6">${q.exp}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+
+  document.getElementById('test-run-view').innerHTML = `
+    <div class="result-card">
+      <div class="result-pct">${pct}%</div>
+      <div class="result-label">Your Score</div>
+      <div style="font-family:'Bitter',serif;font-size:1.5rem;font-weight:700;margin:10px 0 4px">${emoji} ${correct} / ${total} Correct</div>
+      <div class="result-msg">${msg}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-start" onclick="retakeTest()">Retake Test 🔄</button>
+        <button onclick="backToSetup()" style="padding:11px 20px;border:1.5px solid var(--border);border-radius:8px;background:transparent;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer">New Topic</button>
+      </div>
+    </div>
+    ${reviewItems ? `<div style="margin-top:24px"><div style="font-family:'Bitter',serif;font-size:1.2rem;font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--border)">Review: Questions Missed</div>${reviewItems}</div>` : '<div style="padding:20px;text-align:center;color:var(--ok);font-weight:700;font-size:1.1rem">🎉 Perfect score — all correct!</div>'}
+  `;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function retakeTest() {
+  testState.idx = 0;
+  testState.answers = testState.questions.map(()=>({selected:null,correct:false}));
+  testState.questions = [...testState.questions].sort(()=>Math.random()-.5);
+  renderTestQ();
+}
+
+function backToSetup() {
+  testState.active = false;
+  document.getElementById('test-setup-view').style.display='block';
+  document.getElementById('test-run-view').style.display='none';
+  document.getElementById('test-run-view').innerHTML='';
+}
+
+// ════════════════════════════════════════════════════════════════
+// RESOURCES
+// ════════════════════════════════════════════════════════════════
+function renderResources() {
+  const rc = document.getElementById('resources-content');
+  rc.innerHTML = RESOURCES.map(group => `
+    <div style="margin-bottom:32px">
+      <div style="font-family:'Bitter',serif;font-size:1.3rem;font-weight:700;color:${group.color};margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid ${group.color}">${group.grade}</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${group.items.map(item => `
+          <a href="${item.url}" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1.5px solid var(--border);border-radius:10px;text-decoration:none;color:var(--ink);transition:all .15s;font-size:.88rem;font-weight:500;"
+             onmouseover="this.style.borderColor='${item.type==='khan'?'#0e9f6e':'#ef4444'}';this.style.transform='translateX(4px)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateX(0)'">
+            <span style="font-size:1.1rem;flex-shrink:0">${item.type==='khan'?'📗':'▶️'}</span>
+            <span>${item.name}</span>
+            <span style="margin-left:auto;font-size:.72rem;padding:2px 8px;border-radius:4px;${item.type==='khan'?'background:#d1fae5;color:#065f46':'background:#fee2e2;color:#991b1b'};font-weight:700">${item.type==='khan'?'Khan Academy':'YouTube'}</span>
+          </a>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// PANEL SWITCHING
+// ════════════════════════════════════════════════════════════════
+function showPanel(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ════════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════════
+renderHome();
+renderTestSetup();
+renderResources();
+</script>
+</body>
+</html>
