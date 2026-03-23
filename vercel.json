@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/studyhub",
+      "destination": "/studyhub/science_olympiad_tutor.html"
+    },
+    {
+      "source": "/studyhub/",
+      "destination": "/studyhub/science_olympiad_tutor.html"
+    }
+  ]
+}
