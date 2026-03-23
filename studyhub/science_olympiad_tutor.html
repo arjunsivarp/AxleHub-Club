@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Science Olympiad Div B — Study Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--border:#1e2d45;
   --cb:#f59e0b;--cl:#22d3ee;--dd:#a78bfa;
   --text:#e2e8f0;--muted:#64748b;--success:#34d399;--danger:#f87171;
-  --mono:'Space Mono',monospace;--sans:'Syne',sans-serif;--body:'Inter',sans-serif;
+  --mono:'Space Mono',monospace;--sans:'DM Sans',sans-serif;--body:'Inter',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
 header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:13px;background:rgba(10,14,26,.95);backdrop-filter:blur(12px);}
 .logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ef4444,#a78bfa);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;color:#000;flex-shrink:0;}
-.header-text h1{font-family:var(--sans);font-size:16px;font-weight:800;color:#f8fafc;}
+.header-text h1{font-family:var(--sans);font-size:17px;font-weight:700;color:#f8fafc;letter-spacing:-.2px;}
 .header-text p{font-size:9px;color:var(--muted);font-family:var(--mono);}
 .header-right{margin-left:auto;display:flex;gap:7px;align-items:center;}
 .hbtn{padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--mono);cursor:pointer;border:none;transition:all .2s;}
@@ -54,7 +54,7 @@ header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid va
 .li-cl{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);}
 .li-dd{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.3);}
 .li-gs{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);}
-.lh-info h2{font-family:var(--sans);font-size:20px;font-weight:800;color:#f8fafc;}
+.lh-info h2{font-family:var(--sans);font-size:21px;font-weight:700;color:#f8fafc;letter-spacing:-.3px;line-height:1.25;}
 .lh-info p{color:var(--muted);font-size:12px;margin-top:3px;}
 .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:9px;font-family:var(--mono);margin-top:6px;}
 .t-cb{background:rgba(245,158,11,.12);color:var(--cb);}
@@ -65,7 +65,7 @@ header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid va
 .cgrid{display:grid;grid-template-columns:1fr 305px;gap:16px;}
 @media(max-width:1080px){.cgrid{grid-template-columns:1fr;}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:14px;}
-.card h3{font-family:var(--sans);font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:10px;}
+.card h3{font-family:var(--sans);font-size:14px;font-weight:600;color:#f8fafc;margin-bottom:10px;letter-spacing:-.1px;}
 .card p,.card li{font-size:13px;line-height:1.72;color:#94a3b8;}
 .card ul,.card ol{padding-left:17px;}
 .card li{margin-bottom:2px;}
@@ -140,7 +140,8 @@ header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid va
 .wsched{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:18px;}
 .wsched h3{font-family:var(--sans);font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:12px;}
 .wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
-.wday{text-align:center;padding:8px 3px;border-radius:8px;border:1px solid var(--border);font-size:10px;}
+.wday{text-align:center;padding:8px 3px;border-radius:8px;border:1px solid var(--border);font-size:10px;cursor:pointer;transition:all .15s;}
+.wday:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18);filter:brightness(1.15);}
 .wday .dn{color:var(--muted);font-family:var(--mono);font-size:7px;margin-bottom:2px;}
 .wday .dt{font-weight:600;font-size:9px;}
 .w-cb{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05);}.w-cb .dt{color:var(--cb);}
@@ -274,11 +275,19 @@ header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid va
     <div class="lh-info"><h2>Welcome, Science Olympiad Champion!</h2><p>Your complete study hub for NC Div B — track scores, monitor your time, and master all 3 events.</p><span class="tag t-g">NC DIVISION B · 2025-26</span></div>
   </div>
   <div class="dash-cards">
-    <div class="dc dc-cb" onclick="go('dash-cb')"><div class="dc-icon">🔐</div><div class="dc-title">Codebusters</div><div class="dc-sub">Cryptanalysis — 9 cipher types, frequency analysis, practice quiz</div><div class="dc-pb"><div class="dc-pf pf-cb" style="width:8%"></div></div><div class="dc-meta"><span style="color:var(--cb)">9 modules</span><span style="color:var(--muted)">Click →</span></div></div>
-    <div class="dc dc-cl" onclick="go('dash-cl')"><div class="dc-icon">⚡</div><div class="dc-title">Circuit Lab</div><div class="dc-sub">Electricity, magnetism, Ohm's Law, series/parallel, multimeter</div><div class="dc-pb"><div class="dc-pf pf-cl" style="width:8%"></div></div><div class="dc-meta"><span style="color:var(--cl)">7 modules</span><span style="color:var(--muted)">Click →</span></div></div>
-    <div class="dc dc-dd" onclick="go('dash-dd')"><div class="dc-icon">🔬</div><div class="dc-title">Disease Detectives</div><div class="dc-sub">Epidemiology, outbreak investigation, attack rates, epi curves</div><div class="dc-pb"><div class="dc-pf pf-dd" style="width:8%"></div></div><div class="dc-meta"><span style="color:var(--dd)">7 modules</span><span style="color:var(--muted)">Click →</span></div></div>
+    <div class="dc dc-cb" onclick="go('dash-cb')"><div class="dc-icon">🔐</div><div class="dc-title">Codebusters</div><div class="dc-sub">Cryptanalysis — 9 cipher types, frequency analysis, practice quiz</div><div class="dc-pb"><div class="dc-pf pf-cb" id="prog-cb" style="width:0%"></div></div><div class="dc-meta"><span style="color:var(--cb)" id="prog-cb-label">0 / 10 modules visited</span><span style="color:var(--muted)">Click to start →</span></div></div>
+    <div class="dc dc-cl" onclick="go('dash-cl')"><div class="dc-icon">⚡</div><div class="dc-title">Circuit Lab</div><div class="dc-sub">Electricity, magnetism, Ohm's Law, series/parallel, multimeter</div><div class="dc-pb"><div class="dc-pf pf-cl" id="prog-cl" style="width:0%"></div></div><div class="dc-meta"><span style="color:var(--cl)" id="prog-cl-label">0 / 8 modules visited</span><span style="color:var(--muted)">Click to start →</span></div></div>
+    <div class="dc dc-dd" onclick="go('dash-dd')"><div class="dc-icon">🔬</div><div class="dc-title">Disease Detectives</div><div class="dc-sub">Epidemiology, outbreak investigation, attack rates, epi curves</div><div class="dc-pb"><div class="dc-pf pf-dd" id="prog-dd" style="width:0%"></div></div><div class="dc-meta"><span style="color:var(--dd)" id="prog-dd-label">0 / 8 modules visited</span><span style="color:var(--muted)">Click to start →</span></div></div>
   </div>
-  <div class="wsched"><h3>📅 Weekly Study Schedule</h3><div class="wgrid"><div class="wday w-cb"><div class="dn">MON</div><div class="dt">Codebusters Theory</div></div><div class="wday w-cb"><div class="dn">TUE</div><div class="dt">Cipher Practice</div></div><div class="wday w-cl"><div class="dn">WED</div><div class="dt">Circuit Lab Theory</div></div><div class="wday w-cl"><div class="dn">THU</div><div class="dt">Circuit Problems</div></div><div class="wday w-dd"><div class="dn">FRI</div><div class="dt">Disease Det. Theory</div></div><div class="wday w-dd"><div class="dn">SAT</div><div class="dt">Epi Case Studies</div></div><div class="wday w-r"><div class="dn">SUN</div><div class="dt">Review + Rest</div></div></div></div>
+  <div class="wsched"><h3>📅 Weekly Study Schedule <span style="font-size:10px;font-weight:400;color:var(--muted);font-family:var(--mono)">(click any day to start)</span></h3><div class="wgrid">
+    <div class="wday w-cb" onclick="go('cb1')" title="Go to Cipher Types Intro"><div class="dn">MON</div><div class="dt">Cipher Intro</div></div>
+    <div class="wday w-cb" onclick="go('cb5')" title="Go to Aristocrat Practice"><div class="dn">TUE</div><div class="dt">Cipher Practice</div></div>
+    <div class="wday w-cl" onclick="go('cl1')" title="Go to Electricity Fundamentals"><div class="dn">WED</div><div class="dt">Circuit Theory</div></div>
+    <div class="wday w-cl" onclick="go('cl2')" title="Go to Ohm's Law"><div class="dn">THU</div><div class="dt">Circuit Problems</div></div>
+    <div class="wday w-dd" onclick="go('dd1')" title="Go to Epidemiology 101"><div class="dn">FRI</div><div class="dt">Disease Theory</div></div>
+    <div class="wday w-dd" onclick="go('dd6')" title="Go to Outbreak Investigation"><div class="dn">SAT</div><div class="dt">Epi Case Study</div></div>
+    <div class="wday w-r"><div class="dn">SUN</div><div class="dt">Review + Rest</div></div>
+  </div></div>
   <div class="card" style="border-color:rgba(52,211,153,.2)">
     <h3>📊 Scores & Tracking</h3>
     <p>Every practice quiz you complete is <strong style="color:var(--success)">automatically saved</strong> to Google Sheets when configured. Page time is tracked too — see <strong style="color:var(--success)">My Scores</strong> to view your progress across all topics.</p>
@@ -712,8 +721,7 @@ header{position:relative;z-index:20;padding:12px 22px;border-bottom:1px solid va
 // ⚙️  GOOGLE SHEETS CONFIG — PASTE YOUR WEB APP URL
 // ═══════════════════════════════════════════════════
 const SHEETS_CONFIG = {
-webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
- // webAppUrl: 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+  webAppUrl: 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
   enabled: false
 };
 if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
@@ -727,7 +735,29 @@ let _studentName = localStorage.getItem('math7plus_studentName') || '';
 let sessionScores = [];
 let _pendingQuizTopic = null;
 
-// ── PAGE TIME TRACKING ─────────────────────────────
+// ── PROGRESS TRACKING ─────────────────────────────
+// All module page IDs per topic (excluding overview + quiz pages — those don't count as "content")
+var TOPIC_MODULES = {
+  cb: ['cb1','cb2','cb3','cb4','cb5','cb6','cb7','cb8','cb9','cbq'],
+  cl: ['cl1','cl2','cl3','cl4','cl5','cl6','cl7','clq'],
+  dd: ['dd1','dd2','dd3','dd4','dd5','dd6','dd7','ddq']
+};
+
+function updateDashboardProgress() {
+  var topics = ['cb','cl','dd'];
+  topics.forEach(function(t) {
+    var modules = TOPIC_MODULES[t];
+    var visited = modules.filter(function(id) { return pageTimings[id] && pageTimings[id] >= 5; }).length;
+    var total = modules.length;
+    var pct = Math.round(visited / total * 100);
+    var bar = document.getElementById('prog-' + t);
+    var lbl = document.getElementById('prog-' + t + '-label');
+    if (bar) { bar.style.width = pct + '%'; }
+    if (lbl) { lbl.textContent = visited + ' / ' + total + ' modules visited (' + pct + '%)'; }
+  });
+}
+
+
 const pageTimings = JSON.parse(localStorage.getItem('so_pageTimings') || '{}');
 let _currentPage = 'home';
 let _pageStart = Date.now();
@@ -741,11 +771,13 @@ const PAGE_LABELS = {
 
 function savePageTime(pageId) {
   if (!pageId) { return; }
-  const elapsed = Math.round((Date.now() - _pageStart) / 1000);
+  var elapsed = Math.round((Date.now() - _pageStart) / 1000);
   if (elapsed < 3) { return; }
   if (!pageTimings[pageId]) { pageTimings[pageId] = 0; }
   pageTimings[pageId] += elapsed;
   localStorage.setItem('so_pageTimings', JSON.stringify(pageTimings));
+  // Update progress bars whenever a page visit is recorded
+  updateDashboardProgress();
 }
 
 function sendPageTimeToSheets(pageId, seconds) {
@@ -802,6 +834,7 @@ function go(id) {
   if (id === 'cb1' || id === 'cb3') { buildFreqChart(); buildMorseRef(); }
   if (id === 'cb3') { buildMorseRef(); }
   if (id === 'scores') { renderScores(); }
+  if (id === 'home') { updateDashboardProgress(); }
 }
 
 // ── NAME MODAL ─────────────────────────────────────
@@ -812,10 +845,10 @@ function showNameModal(pendingTopic) {
   modal.id = 'name-modal';
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
   modal.innerHTML = '<div style="background:#111827;border:1px solid #1e2d45;border-radius:16px;padding:32px 28px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.5);">' +
-    '<div style="font-family:\'Syne\',sans-serif;font-size:1.5rem;font-weight:800;color:#f8fafc;margin-bottom:5px;">Who\'s studying? 👋</div>' +
+    '<div style="font-family:\'DM Sans\',sans-serif;font-size:1.5rem;font-weight:800;color:#f8fafc;margin-bottom:5px;">Who\'s studying? 👋</div>' +
     '<div style="font-size:.82rem;color:#64748b;margin-bottom:20px;line-height:1.6;">Enter your name so quiz scores are saved correctly to Google Sheets. You won\'t need to enter it again.</div>' +
     '<input id="name-input" type="text" placeholder="e.g. Alex Johnson" style="width:100%;padding:11px 13px;border:1.5px solid #1e2d45;border-radius:8px;font-size:.95rem;margin-bottom:12px;outline:none;background:#0d1117;color:#e2e8f0;box-sizing:border-box;" value="' + (_studentName || '') + '" onkeydown="if(event.key===\'Enter\')submitName()">' +
-    '<button onclick="submitName()" style="width:100%;padding:12px;background:linear-gradient(135deg,#f59e0b,#a78bfa);color:#000;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:\'Syne\',sans-serif;">Start Quiz →</button>' +
+    '<button onclick="submitName()" style="width:100%;padding:12px;background:linear-gradient(135deg,#f59e0b,#a78bfa);color:#000;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:\'DM Sans\',sans-serif;">Start Quiz →</button>' +
     '<div style="font-size:.7rem;color:#475569;text-align:center;margin-top:9px;">Your name is saved in this browser for all future quizzes.</div>' +
     '</div>';
   modal._pendingLaunch = { topic: pendingTopic };
@@ -901,7 +934,7 @@ function renderScores() {
   // Student name card
   var nameHtml = '<div style="background:#111827;border:1px solid #1e2d45;border-radius:11px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
     '<div><div style="font-size:10px;font-family:\'Space Mono\',monospace;color:#64748b;margin-bottom:3px;">STUDENT</div>' +
-    '<div style="font-family:\'Syne\',sans-serif;font-size:16px;font-weight:700;color:#f8fafc;">' + (_studentName || '<em style="color:#64748b">Not set yet</em>') + '</div></div>' +
+    '<div style="font-family:\'DM Sans\',sans-serif;font-size:16px;font-weight:700;color:#f8fafc;">' + (_studentName || '<em style="color:#64748b">Not set yet</em>') + '</div></div>' +
     '<button onclick="changeStudentName()" class="btn btn-g" style="font-size:11px">✏️ Change</button></div>';
 
   // Session scores
@@ -1011,7 +1044,7 @@ function buildPQ(topic) {
   var btnClass = topic === 'cb' ? 'btn-cb' : topic === 'cl' ? 'btn-cl' : 'btn-dd';
   var tagClass = topic === 'cb' ? 't-cb' : topic === 'cl' ? 't-cl' : 't-dd';
 
-  var html = '<div style="margin-bottom:16px;font-family:\'Syne\',sans-serif;font-size:16px;font-weight:800;color:#f8fafc">' + topicName + ' Practice — ' + questions.length + ' Questions</div>';
+  var html = '<div style="margin-bottom:16px;font-family:\'DM Sans\',sans-serif;font-size:16px;font-weight:800;color:#f8fafc">' + topicName + ' Practice — ' + questions.length + ' Questions</div>';
 
   // sheetsNote
   var sheetsNote = SHEETS_CONFIG.enabled
@@ -1070,6 +1103,7 @@ function finishQuiz(topic) {
   var topicName = topic === 'cb' ? 'Codebusters' : topic === 'cl' ? 'Circuit Lab' : 'Disease Detectives';
   var pctClass = pct >= 85 ? 'pct-a' : pct >= 70 ? 'pct-b' : pct >= 50 ? 'pct-c' : 'pct-d';
 
+  // Push to session scores
   var entry = {
     title: topicName + ' Practice Quiz',
     correct: correct, total: total, pct: pct,
@@ -1078,7 +1112,7 @@ function finishQuiz(topic) {
   };
   sessionScores.push(entry);
 
-  // Payload for Sheets
+  // Build payload and save once
   var payload = {
     student: _studentName,
     quizTitle: topicName + ' Practice Quiz',
@@ -1090,13 +1124,11 @@ function finishQuiz(topic) {
   };
   saveToSheets(payload);
 
-  // Update save status icon immediately
-  if (SHEETS_CONFIG.enabled) {
-    var icon = document.getElementById('sheets-save-icon');
-    var msg = document.getElementById('sheets-save-msg');
-    if (icon) { icon.textContent = '⏳'; }
-    if (msg) { msg.textContent = 'Saving to Google Sheets...'; }
-  }
+  // Mark quiz page as visited so progress bar counts it
+  if (!pageTimings[topic + 'q']) { pageTimings[topic + 'q'] = 0; }
+  pageTimings[topic + 'q'] += elapsed;
+  localStorage.setItem('so_pageTimings', JSON.stringify(pageTimings));
+  updateDashboardProgress();
 
   var resultsDiv = document.getElementById('pq-results-' + topic);
   if (resultsDiv) {
@@ -1105,7 +1137,7 @@ function finishQuiz(topic) {
       '<h3>🎉 Quiz Complete!</h3>' +
       '<div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">' +
       '<div style="font-family:\'Space Mono\',monospace;font-size:36px;font-weight:700" class="' + pctClass + '">' + pct + '%</div>' +
-      '<div><div style="font-family:\'Syne\',sans-serif;font-size:18px;font-weight:700;color:#f8fafc">' + grade + ' &nbsp;·&nbsp; ' + correct + '/' + total + ' correct</div>' +
+      '<div><div style="font-family:\'DM Sans\',sans-serif;font-size:18px;font-weight:700;color:#f8fafc">' + grade + ' &nbsp;·&nbsp; ' + correct + '/' + total + ' correct</div>' +
       '<div style="font-size:12px;color:#64748b">Time: ' + timeStr + ' &nbsp;·&nbsp; ' + new Date().toLocaleDateString() + '</div>' +
       '<div style="font-size:12px;color:#64748b;margin-top:3px">Student: <strong style="color:#e2e8f0">' + (_studentName || 'Not set') + '</strong></div></div></div>' +
       (SHEETS_CONFIG.enabled
@@ -1114,8 +1146,6 @@ function finishQuiz(topic) {
       '<button onclick="go(\'scores\')" class="btn btn-s" style="margin-right:8px">View My Scores →</button>' +
       '<button onclick="buildPQ(\'' + topic + '\')" class="btn btn-g">Retry Quiz</button></div>';
     resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    // Re-trigger save status update
-    saveToSheets(payload);
   }
 }
 
@@ -1328,6 +1358,17 @@ function toggleAI() {
   f.style.display = o ? 'none' : 'flex';
 }
 
+// ── AI TUTOR SYSTEM PROMPT ──────────────────────────
+var AI_SYSTEM = 'You are a friendly, encouraging Science Olympiad tutor for middle school Div B students. ' +
+  'You specialize in three events: ' +
+  '(1) CODEBUSTERS: Caesar, Atbash, Aristocrat (frequency analysis), Vigenère, Affine, Hill, Baconian, Morse, Porta, K1/K2 alphabets. ' +
+  '(2) CIRCUIT LAB: Ohm\'s law (V=IR), power (P=IV, P=I²R, P=V²/R), series circuits, parallel circuits, capacitors (Q=CV, E=½CV²), magnetism, Faraday\'s law, multimeter use. ' +
+  '(3) DISEASE DETECTIVES: epidemiology, person/place/time, attack rate, relative risk, odds ratio, incidence, prevalence, epi curves, the 10 CDC outbreak steps, epidemiological triad. ' +
+  'Be concise (3-5 sentences max), warm and encouraging, use concrete examples, and show math step by step.';
+
+// Conversation history (kept in memory for multi-turn context)
+var _aiHistory = [];
+
 function sendAI() {
   var inp = document.getElementById('ai-in');
   var msg = inp.value.trim();
@@ -1335,20 +1376,36 @@ function sendAI() {
   inp.value = '';
   addMsg('user', msg);
   var loading = addMsg('bot', '⏳ Thinking...', true);
-  fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST', headers: {'Content-Type':'application/json'},
+
+  // Append to history
+  _aiHistory.push({ role: 'user', content: msg });
+
+  // Call our Vercel proxy at /api/chat (avoids CORS)
+  fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514', max_tokens: 1000,
-      system: 'You are a friendly Science Olympiad tutor for middle school Div B students. You specialize in Codebusters (Caesar, Atbash, Aristocrat, Vigenère, Affine, Hill, Baconian, Morse, Porta, K1/K2), Circuit Lab (Ohm\'s law, V=IR, power, series/parallel, capacitors, magnetism, multimeter), and Disease Detectives (epidemiology, attack rate, relative risk, odds ratio, incidence, prevalence, epi curves, 10 outbreak steps, epi triad). Be concise (3-5 sentences), friendly, use examples, and work through math step by step.',
-      messages: [{role:'user', content:msg}]
+      system: AI_SYSTEM,
+      messages: _aiHistory
     })
   })
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    var txt = (d.content && d.content[0] && d.content[0].text) ? d.content[0].text : 'Sorry, try again!';
-    loading.remove(); addMsg('bot', txt);
+  .then(function(r) {
+    if (!r.ok) { return r.json().then(function(e) { throw new Error(e.error || r.status); }); }
+    return r.json();
   })
-  .catch(function() { loading.remove(); addMsg('bot', '⚠️ Connection issue. Please try again!'); });
+  .then(function(d) {
+    var txt = (d.content && d.content[0] && d.content[0].text) ? d.content[0].text : 'Sorry, I could not get a response. Try again!';
+    loading.remove();
+    addMsg('bot', txt);
+    // Keep assistant reply in history for multi-turn
+    _aiHistory.push({ role: 'assistant', content: txt });
+    // Trim history to last 10 turns to stay within context limits
+    if (_aiHistory.length > 20) { _aiHistory = _aiHistory.slice(_aiHistory.length - 20); }
+  })
+  .catch(function(err) {
+    loading.remove();
+    addMsg('bot', '⚠️ Could not reach the AI tutor. Make sure /api/chat is deployed on Vercel. (' + err.message + ')');
+  });
   document.getElementById('ai-msgs').scrollTop = 9999;
 }
 
@@ -1370,7 +1427,7 @@ window.addEventListener('beforeunload', function() {
 });
 
 // ── INIT ───────────────────────────────────────────
-setTimeout(function() { buildFreqChart(); buildMorseRef(); fcUpd(); }, 300);
+setTimeout(function() { buildFreqChart(); buildMorseRef(); fcUpd(); updateDashboardProgress(); }, 300);
 </script>
 </body>
 </html>
