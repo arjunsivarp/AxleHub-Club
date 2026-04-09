@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6th Grade Science Practice Tests — Wake County NC</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f7f4;color:#1c1917;min-height:100vh;}
+  /* NAV */
+  .nav{background:#1e293b;color:#fff;padding:0;position:sticky;top:0;z-index:100;}
+  .nav-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:0;}
+  .nav-brand{padding:14px 20px;font-size:1rem;font-weight:700;color:#fff;white-space:nowrap;}
+  .nav-brand span{color:#4ade80;font-size:.75rem;font-weight:400;display:block;margin-top:1px;}
+  .nav-tabs{display:flex;flex:1;overflow-x:auto;}
+  .nav-tab{padding:16px 18px;font-size:.82rem;font-weight:600;color:#94a3b8;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;}
+  .nav-tab:hover{color:#e2e8f0;}
+  .nav-tab.active{color:#4ade80;border-bottom-color:#4ade80;}
+  /* MAIN */
+  .main{max-width:860px;margin:0 auto;padding:24px 16px 60px;}
+  /* PANEL */
+  .panel{display:none;}
+  .panel.active{display:block;}
+  /* TEST SELECTOR */
+  .test-selector{display:flex;gap:10px;margin-bottom:24px;}
+  .test-btn{flex:1;padding:12px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;color:#374151;}
+  .test-btn.active{border-color:#1e293b;background:#1e293b;color:#fff;}
+  /* PROGRESS */
+  .progress-wrap{margin-bottom:20px;}
+  .progress-label{font-size:.78rem;color:#6b7280;margin-bottom:6px;}
+  .progress-bar{height:7px;background:#e5e7eb;border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;background:#4ade80;border-radius:99px;transition:width .4s;}
+  /* QUESTION CARD */
+  .q-card{background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:14px;}
+  .q-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .q-num{font-size:.72rem;font-weight:700;color:#6b7280;background:#f3f4f6;padding:2px 8px;border-radius:99px;}
+  .q-tag{font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:99px;}
+  .tag-flower{background:#fce7f3;color:#9d174d;}
+  .tag-prt{background:#d1fae5;color:#065f46;}
+  .tag-adapt{background:#fef3c7;color:#92400e;}
+  .tag-energy{background:#dbeafe;color:#1e40af;}
+  .tag-biome{background:#ede9fe;color:#5b21b6;}
+  .q-text{font-size:.97rem;line-height:1.6;color:#111827;margin-bottom:14px;}
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .opt{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:9px;cursor:pointer;transition:all .15s;}
+  .opt:hover{border-color:#94a3b8;background:#f9fafb;}
+  .opt.selected{border-color:#1e293b;background:#f0fdf4;}
+  .opt.correct{border-color:#16a34a;background:#f0fdf4;}
+  .opt.wrong{border-color:#dc2626;background:#fef2f2;}
+  .opt-ltr{width:28px;height:28px;border-radius:50%;border:1.5px solid #d1d5db;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;color:#6b7280;transition:all .15s;}
+  .opt.selected .opt-ltr{background:#1e293b;border-color:#1e293b;color:#fff;}
+  .opt.correct .opt-ltr{background:#16a34a;border-color:#16a34a;color:#fff;}
+  .opt.wrong .opt-ltr{background:#dc2626;border-color:#dc2626;color:#fff;}
+  .opt-text{font-size:.88rem;color:#374151;line-height:1.4;}
+  .feedback-box{margin-top:10px;padding:10px 14px;background:#f0fdf4;border-left:4px solid #16a34a;border-radius:0 8px 8px 0;font-size:.8rem;color:#166534;}
+  .feedback-box.wrong-fb{background:#fef2f2;border-color:#dc2626;color:#991b1b;}
+  /* ACTIONS */
+  .action-row{display:flex;gap:10px;margin-top:24px;}
+  .btn{flex:1;padding:13px;border:1.5px solid #d1d5db;border-radius:10px;background:#fff;font-size:.88rem;font-weight:700;cursor:pointer;color:#374151;transition:all .2s;}
+  .btn:hover{background:#f9fafb;}
+  .btn.primary{background:#1e293b;border-color:#1e293b;color:#fff;}
+  .btn.primary:hover{background:#0f172a;}
+  .btn:disabled{opacity:.35;cursor:not-allowed;}
+  /* SCORE SCREEN */
+  .score-header{text-align:center;padding:28px 0 20px;}
+  .grade-circle{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:700;color:#fff;margin:0 auto 14px;}
+  .grade-A{background:#16a34a;} .grade-B{background:#65a30d;} .grade-C{background:#d97706;} .grade-D{background:#ea580c;} .grade-F{background:#dc2626;}
+  .score-sub{font-size:1.05rem;color:#374151;margin-bottom:6px;}
+  .score-pct{font-size:.85rem;color:#6b7280;}
+  .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 24px;}
+  .topic-stat{background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;padding:14px;text-align:center;}
+  .topic-stat-label{font-size:.68rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+  .topic-stat-val{font-size:1.3rem;font-weight:700;color:#111827;}
+  .topic-stat-pct{font-size:.72rem;color:#6b7280;margin-top:2px;}
+  /* SHEETS STATUS */
+  .sheets-saving{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;}
+  .sheets-warn{padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;}
+  /* SCORES TAB */
+  .name-card{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;margin-bottom:16px;}
+  /* SETUP TAB */
+  .setup-card{background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:16px;}
+  .setup-card h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:#1e293b;}
+  .setup-card p{font-size:.85rem;color:#374151;line-height:1.7;margin-bottom:10px;}
+  .setup-card code{font-family:'Courier New',monospace;font-size:.78rem;background:#f3f4f6;padding:1px 6px;border-radius:4px;color:#1e293b;}
+  .code-block{font-family:'Courier New',monospace;font-size:.75rem;background:#1e293b;color:#e2e8f0;padding:14px;border-radius:10px;margin:10px 0;line-height:1.6;overflow-x:auto;white-space:pre;}
+  .setup-input{width:100%;padding:10px 12px;font-size:.88rem;border:1.5px solid #d1d5db;border-radius:8px;color:#1e293b;margin-bottom:8px;background:#fff;}
+  .setup-input:focus{outline:none;border-color:#1e293b;}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#1e293b;color:#fff;border-radius:50%;font-size:.7rem;font-weight:700;margin-right:8px;flex-shrink:0;}
+  /* NAME MODAL */
+  #name-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;}
+  .modal-box{background:#fff;border-radius:16px;padding:36px 32px;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+  .modal-title{font-size:1.7rem;font-weight:700;margin-bottom:6px;}
+  .modal-sub{font-size:.83rem;color:#78716c;margin-bottom:22px;line-height:1.6;}
+  #name-input{width:100%;padding:12px 14px;border:2px solid #e5e0d8;border-radius:8px;font-size:1rem;margin-bottom:14px;outline:none;box-sizing:border-box;}
+  .modal-btn{width:100%;padding:13px;background:#18181b;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+  .modal-note{font-size:.72rem;color:#a8a29e;text-align:center;margin-top:10px;}
+  @media(max-width:540px){.nav-brand span{display:none;} .topic-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">🌿 NC Science 6th Grade<span>Wake County · 6.L.1.1</span></div>
+    <div class="nav-tabs">
+      <div class="nav-tab active" onclick="showPanel('tests')">Practice Tests</div>
+      <div class="nav-tab" onclick="showPanel('scores')">My Scores</div>
+      <div class="nav-tab" onclick="showPanel('setup')">Setup / Sheets</div>
+    </div>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- ══════════════════ TESTS PANEL ══════════════════ -->
+  <div class="panel active" id="panel-tests">
+    <div class="test-selector">
+      <button class="test-btn active" id="btn-testA" onclick="switchTest(0)">Test A — 35 Questions</button>
+      <button class="test-btn" id="btn-testB" onclick="switchTest(1)">Test B — 35 Questions</button>
+    </div>
+    <div id="test-area"></div>
+  </div>
+
+  <!-- ══════════════════ SCORES PANEL ══════════════════ -->
+  <div class="panel" id="panel-scores">
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </div>
+
+  <!-- ══════════════════ SETUP PANEL ══════════════════ -->
+  <div class="panel" id="panel-setup">
+    <div class="setup-card">
+      <h3>Connect Google Sheets (one-time setup)</h3>
+      <p>Scores save automatically to your sheet every time a student finishes a test. Follow these steps once — then it works forever.</p>
+      <p><span class="step-num">1</span><strong>Create a Google Sheet</strong> at <a href="https://sheets.google.com" target="_blank" style="color:#1e40af;">sheets.google.com</a>. Leave the first tab blank — the script creates headers automatically.</p>
+      <p><span class="step-num">2</span><strong>Open Apps Script:</strong> Extensions → Apps Script → delete existing code → paste the script below → Save.</p>
+      <div class="code-block">const SHEET_TAB_NAME = 'Scores';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_TAB_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_TAB_NAME);
+      sheet.appendRow(['Timestamp','Student','Quiz/Test Title','Correct','Total','Score %','Grade','Time Taken','Topic Breakdown','Date']);
+      sheet.getRange(1,1,1,10).setBackground('#1e293b').setFontColor('#ffffff').setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+    const now = new Date();
+    sheet.appendRow([
+      now.toLocaleString('en-US',{timeZone:'America/New_York'}),
+      data.student || 'Unknown',
+      data.quizTitle || '',
+      Number(data.correct)||0,
+      Number(data.total)||0,
+      data.pct || '0%',
+      data.grade || '',
+      data.timeTaken || 'N/A',
+      data.topicBreakdown || '',
+      data.date || now.toISOString()
+    ]);
+    const lastRow = sheet.getLastRow();
+    const pct = parseInt(data.pct);
+    const c = sheet.getRange(lastRow,6);
+    if(pct>=85) c.setFontColor('#16a34a').setFontWeight('bold');
+    else if(pct>=70) c.setFontColor('#d97706').setFontWeight('bold');
+    else c.setFontColor('#dc2626').setFontWeight('bold');
+    return ContentService.createTextOutput(JSON.stringify({status:'success'})).setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({status:'error',message:err.toString()})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
+}
+function testSetup() {
+  doPost({postData:{contents:JSON.stringify({student:'Test',quizTitle:'Test Quiz',correct:8,total:10,pct:'80%',grade:'B',date:new Date().toLocaleDateString()})}});
+  SpreadsheetApp.getUi().alert('✅ Test row added!');
+}</div>
+      <p><span class="step-num">3</span><strong>Run testSetup()</strong> — select it from the function dropdown → Run → Authorize when prompted → check your sheet for a test row.</p>
+      <p><span class="step-num">4</span><strong>Deploy:</strong> Deploy → New deployment → Web app → Execute as: Me → Who has access: <strong>Anyone</strong> → Deploy → Copy URL.</p>
+      <p><span class="step-num">5</span><strong>Paste your URL below:</strong></p>
+      <input class="setup-input" id="url-input" type="text" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveUrl()" />
+      <div id="url-feedback"></div>
+    </div>
+    <div class="setup-card">
+      <h3>Student name</h3>
+      <p>Scores are labeled with this name. Students only enter it once — it's remembered in the browser.</p>
+      <input class="setup-input" id="name-setup-input" type="text" placeholder="Enter student name" oninput="saveNameFromSetup()" />
+      <p style="font-size:.75rem;color:#6b7280;margin-top:4px;">Saved to this browser automatically.</p>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// ⚙️  GOOGLE SHEETS CONFIG — PASTE YOUR WEB APP URL BELOW
+// ═══════════════════════════════════════════════════════════════
+const SHEETS_CONFIG = {
+webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+// ── Student name (shared localStorage key — never rename) ──
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+
+// ── Session scores array ──
+let sessionScores = [];
+
+// ── App state ──
+let activeTest = 0;
+let answers = [new Array(35).fill(null), new Array(35).fill(null)];
+let submitted = [false, false];
+
+// ════════════════════════════════════════════════════════════════
+//  TEST DATA
+// ════════════════════════════════════════════════════════════════
+const TOPIC_LABELS = {
+  flower: 'Parts of a Flower',
+  prt:    'PRT',
+  adapt:  'Adaptations',
+  energy: 'Energy Flow',
+  biome:  'Biomes'
+};
+
+const TESTS = [
+  {
+    id: 'Test A',
+    title: '6th Grade Science — Test A',
+    questions: [
+      {q:'What is the primary role of the stamen in a flower?', opts:['Attract insects','Produce pollen','Receive pollen','Store seeds'], ans:1, topic:'flower'},
+      {q:'Which part of the pistil catches pollen during pollination?', opts:['Ovary','Style','Stigma','Petal'], ans:2, topic:'flower'},
+      {q:'Where are ovules located in a flower?', opts:['Anther','Stigma','Style','Ovary'], ans:3, topic:'flower'},
+      {q:'What is the main function of brightly colored petals?', opts:['Absorb water','Transport sugar','Attract pollinators','Perform photosynthesis'], ans:2, topic:'flower'},
+      {q:'Which flower part develops into a fruit after fertilization?', opts:['Petal','Sepal','Ovary','Stigma'], ans:2, topic:'flower'},
+      {q:'What is the function of the style in a flower?', opts:['Produce pollen','Connect stigma to ovary','Store water','Attract insects'], ans:1, topic:'flower'},
+      {q:'Pollen is produced in which structure?', opts:['Pistil','Style','Filament','Anther'], ans:3, topic:'flower'},
+      {q:'What are the two main reproductive organs of a flower?', opts:['Petal and sepal','Stamen and pistil','Root and stem','Xylem and phloem'], ans:1, topic:'flower'},
+      {q:'Which gas is used by plants during photosynthesis?', opts:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'], ans:2, topic:'prt'},
+      {q:'Where does photosynthesis take place in plant cells?', opts:['Mitochondria','Nucleus','Vacuole','Chloroplast'], ans:3, topic:'prt'},
+      {q:'What sugar is produced by photosynthesis?', opts:['Fructose','Glucose','Starch','Sucrose'], ans:1, topic:'prt'},
+      {q:'Which gas is released by plants during photosynthesis?', opts:['Carbon dioxide','Nitrogen','Oxygen','Water vapor'], ans:2, topic:'prt'},
+      {q:'What is the energy source for photosynthesis?', opts:['ATP','Heat','Sunlight','Glucose'], ans:2, topic:'prt'},
+      {q:'Where does cellular respiration occur in plant cells?', opts:['Chloroplast','Cell wall','Vacuole','Mitochondria'], ans:3, topic:'prt'},
+      {q:'What gas do plants take in during cellular respiration?', opts:['CO₂','N₂','O₂','H₂'], ans:2, topic:'prt'},
+      {q:'What is released when plants break down glucose during respiration?', opts:['More glucose','Light energy','CO₂ and H₂O','Starch'], ans:2, topic:'prt'},
+      {q:'Transpiration is the process of water moving through a plant and evaporating from its:', opts:['Roots','Leaves, stems, and flowers','Seeds','Bark'], ans:1, topic:'prt'},
+      {q:'Which tissue carries water upward through the plant?', opts:['Phloem','Cortex','Xylem','Epidermis'], ans:2, topic:'prt'},
+      {q:'Which tiny openings on leaves regulate gas exchange and transpiration?', opts:['Root hairs','Chloroplasts','Stomata','Mitochondria'], ans:2, topic:'prt'},
+      {q:'When stomata close on a hot day, what is the main benefit?', opts:['More photosynthesis','Reduced water loss','Faster nutrient transport','More pollen production'], ans:1, topic:'prt'},
+      {q:'A cactus has spines instead of leaves mainly to:', opts:['Increase photosynthesis','Attract pollinators','Reduce water loss','Store more sugar'], ans:2, topic:'adapt'},
+      {q:'What is the purpose of a waxy cuticle on plant leaves?', opts:['Perform photosynthesis','Prevent water loss','Absorb more sunlight','Attract insects'], ans:1, topic:'adapt'},
+      {q:'Which adaptation helps desert plants store water?', opts:['Thin flat leaves','Large surface area','Thick fleshy stems','Deep shade-seeking roots'], ans:2, topic:'adapt'},
+      {q:'Why do water lilies have air spaces in their leaves?', opts:['To absorb more nutrients','To float on water','To block sunlight','To reduce gas exchange'], ans:1, topic:'adapt'},
+      {q:'Thorns on a rose bush are an adaptation for:', opts:['Photosynthesis','Water storage','Protection from predators','Pollination'], ans:2, topic:'adapt'},
+      {q:'A plant in a very dark rainforest floor would most likely have:', opts:['Small thick leaves','Large broad leaves','No leaves','Spiny leaves'], ans:1, topic:'adapt'},
+      {q:'Which adaptation would help a plant survive in a windy, dry environment?', opts:['Small leaves','Large leaves','Wide leaves','Thin cuticle'], ans:0, topic:'adapt'},
+      {q:'What is the original source of almost all energy in an ecosystem?', opts:['Water','Soil','The Sun','Decomposers'], ans:2, topic:'energy'},
+      {q:'Which group of organisms are always producers in a food web?', opts:['Fungi','Animals','Bacteria','Plants'], ans:3, topic:'energy'},
+      {q:'A rabbit eating grass is an example of a:', opts:['Producer','Decomposer','Primary consumer','Secondary consumer'], ans:2, topic:'energy'},
+      {q:'What do decomposers do in an ecosystem?', opts:['Produce oxygen','Eat only plants','Break down dead organisms','Store energy underground'], ans:2, topic:'energy'},
+      {q:'Why does energy decrease at each level of a food chain?', opts:['Organisms get smarter','Energy is lost as heat','Producers stop working','Water removes energy'], ans:1, topic:'energy'},
+      {q:'Which level in a food pyramid contains the MOST stored energy?', opts:['Top predator','Secondary consumer','Primary consumer','Producer'], ans:3, topic:'energy'},
+      {q:'If all the grass in a meadow died, what would most directly happen to rabbits?', opts:['They would grow larger','Their food source would decrease','They would eat more foxes','Nothing would change'], ans:1, topic:'energy'},
+      {q:'Which biome receives the most annual rainfall?', opts:['Desert','Temperate forest','Tropical rainforest','Grassland'], ans:2, topic:'biome'},
+    ]
+  },
+  {
+    id: 'Test B',
+    title: '6th Grade Science — Test B',
+    questions: [
+      {q:'Which part of a flower is considered the female reproductive organ?', opts:['Stamen','Sepal','Pistil','Filament'], ans:2, topic:'flower'},
+      {q:'The filament is the stalk that supports which flower structure?', opts:['Stigma','Petal','Anther','Ovary'], ans:2, topic:'flower'},
+      {q:'After a pollen grain lands on the stigma, it travels down the style to reach the:', opts:['Petal','Anther','Sepal','Ovary'], ans:3, topic:'flower'},
+      {q:'What role do sepals play in a flower?', opts:['Produce pollen','Attract pollinators','Protect the bud','Conduct water'], ans:2, topic:'flower'},
+      {q:'A flower that has both stamen and pistil is called:', opts:['Incomplete','Complete','Imperfect','Simple'], ans:1, topic:'flower'},
+      {q:'Which part of the flower becomes the seed after fertilization?', opts:['Stigma','Petal','Ovule','Style'], ans:2, topic:'flower'},
+      {q:'Wind-pollinated flowers tend to have:', opts:['Brightly colored petals','Sweet fragrance','Small dull petals and light pollen','Large sticky stigmas'], ans:2, topic:'flower'},
+      {q:'Which statement best describes the stamen?', opts:['Female structure that receives pollen','Male structure that produces pollen','Leaf that captures sunlight','Root that absorbs water'], ans:1, topic:'flower'},
+      {q:'The equation for photosynthesis shows that plants need water and CO₂ to make:', opts:['Starch and nitrogen','Glucose and oxygen','Water and ATP','Protein and fat'], ans:1, topic:'prt'},
+      {q:'Which organelle is responsible for respiration in plant cells?', opts:['Chloroplast','Vacuole','Cell wall','Mitochondria'], ans:3, topic:'prt'},
+      {q:'Phloem transports which substance away from leaves to other plant parts?', opts:['Water','Minerals','Glucose (sugar)','Oxygen'], ans:2, topic:'prt'},
+      {q:'Guard cells surround the stomata and control:', opts:['Water uptake by roots','How much gas and water vapor escape the leaf','The amount of pollen produced','Photosynthesis in the roots'], ans:1, topic:'prt'},
+      {q:'Which process uses the oxygen produced during photosynthesis?', opts:['Transpiration','Cellular respiration','Fertilization','Diffusion'], ans:1, topic:'prt'},
+      {q:'During cellular respiration, glucose is broken down to release:', opts:['More glucose','Carbon dioxide, water, and energy','Only oxygen','Chlorophyll'], ans:1, topic:'prt'},
+      {q:'What would happen to a plant if its chloroplasts were destroyed?', opts:['Respiration would speed up','Transpiration would increase','Photosynthesis would stop','Roots would grow faster'], ans:2, topic:'prt'},
+      {q:'Transpiration helps move water and nutrients from roots to leaves through a process called:', opts:['Osmosis pull','Transpiration pull','Diffusion push','Root pressure only'], ans:1, topic:'prt'},
+      {q:'On a humid day, stomata open less because:', opts:['There is less need for water loss','Plants need more CO₂','Humidity increases photosynthesis','Roots stop absorbing water'], ans:0, topic:'prt'},
+      {q:'Xylem vessels carry water in which direction?', opts:['Downward from leaves to roots','Sideways across the stem','Upward from roots to leaves','In all directions equally'], ans:2, topic:'prt'},
+      {q:'A plant living in very salty soil might have adaptations to:', opts:['Increase water loss','Limit excess salt intake and retain water','Grow very large leaves','Reduce root size'], ans:1, topic:'adapt'},
+      {q:'An arctic plant growing close to the ground is adapting to:', opts:['Avoid insects','Escape predators','Reduce wind damage and retain heat','Get more sunlight'], ans:2, topic:'adapt'},
+      {q:'A Venus flytrap catches insects because it lives in soil that is low in:', opts:['Water','Oxygen','Sunlight','Nutrients (especially nitrogen)'], ans:3, topic:'adapt'},
+      {q:'Mangrove trees grow roots above water level. This adaptation helps them:', opts:['Absorb more sunlight','Get oxygen in waterlogged soil','Reduce water loss','Attract pollinators'], ans:1, topic:'adapt'},
+      {q:'Which adaptation is MOST useful for a plant in a cold tundra biome?', opts:['Very tall growth','Large broad leaves','Low growth, waxy leaves, shallow roots','Thin delicate stems'], ans:2, topic:'adapt'},
+      {q:'Why do many desert plants have very long tap roots?', opts:['To anchor against wind only','To store glucose','To reach deep underground water sources','To release more oxygen'], ans:2, topic:'adapt'},
+      {q:'Which adaptation helps plants in a rainforest compete for sunlight?', opts:['Small compact leaves','Growing quickly and tall','Thick waxy cuticle','Spiny stems'], ans:1, topic:'adapt'},
+      {q:'An omnivore is an organism that eats:', opts:['Only plants','Only animals','Both plants and animals','Only decomposing material'], ans:2, topic:'energy'},
+      {q:'In the food chain: grass → grasshopper → frog → snake → hawk, the frog is a:', opts:['Producer','Primary consumer','Secondary consumer','Top predator'], ans:2, topic:'energy'},
+      {q:'Which organism in a food web receives energy from both plants and animals?', opts:['Producer','Herbivore','Omnivore','Decomposer'], ans:2, topic:'energy'},
+      {q:'What would most likely happen to foxes if rabbits in an ecosystem disappeared?', opts:['Fox population would increase','Fox population would decrease','Fox population would not change','Foxes would become producers'], ans:1, topic:'energy'},
+      {q:'Mushrooms are decomposers. They get their energy by:', opts:['Making their own food from sunlight','Eating small animals','Breaking down dead organic matter','Absorbing rainwater only'], ans:2, topic:'energy'},
+      {q:'Why are producers so important to an ecosystem?', opts:['They eat the most organisms','They store the most water','They convert sunlight into food energy that all other organisms depend on','They produce the most offspring'], ans:2, topic:'energy'},
+      {q:'Which biome has permafrost and very little plant life?', opts:['Tropical rainforest','Desert','Grassland','Tundra'], ans:3, topic:'biome'},
+      {q:'What type of plants dominate the grassland biome?', opts:['Tall trees','Mosses and lichens','Grasses and shrubs','Dense tropical plants'], ans:2, topic:'biome'},
+      {q:'Animals in cold biomes like the tundra often have thick fur because:', opts:['It helps them swim faster','It reduces water loss','It provides insulation against freezing temperatures','It helps them attract mates'], ans:2, topic:'biome'},
+      {q:'Which biome would most likely have plants with large broad leaves and high water availability?', opts:['Desert','Tundra','Tropical rainforest','Grassland'], ans:2, topic:'biome'},
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════════════
+//  NAME MODAL — gates every test start
+// ════════════════════════════════════════════════════════════════
+function launchTest(testIdx) {
+  if (!_studentName) {
+    showNameModal(testIdx);
+    return;
+  }
+  _doLaunch(testIdx);
+}
+
+function showNameModal(testIdx) {
+  const modal = document.createElement('div');
+  modal.id = 'name-modal';
+  modal.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-title">Who's taking this? 👋</div>
+      <div class="modal-sub">Enter your name so your score gets saved to Google Sheets. You won't need to enter it again.</div>
+      <input id="name-input" type="text" placeholder="e.g. Jordan Smith"
+        value="${_studentName}"
+        onkeydown="if(event.key==='Enter')submitName()">
+      <button class="modal-btn" onclick="submitName()">Start →</button>
+      <div class="modal-note">Your name is saved in this browser for future use.</div>
+    </div>`;
+  document.body.appendChild(modal);
+  modal._pendingLaunch = { testIdx: testIdx };
+  setTimeout(function() {
+    var inp = document.getElementById('name-input');
+    if (inp) { inp.focus(); }
+  }, 100);
+}
+
+function submitName() {
+  var input = document.getElementById('name-input');
+  var name = input ? input.value.trim() : '';
+  if (!name) {
+    input.style.borderColor = '#cf1322';
+    input.placeholder = 'Please enter your name';
+    return;
+  }
+  _studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  var modal = document.getElementById('name-modal');
+  var pending = modal._pendingLaunch;
+  modal.remove();
+  // Sync setup panel input
+  var setupInp = document.getElementById('name-setup-input');
+  if (setupInp) { setupInp.value = _studentName; }
+  _doLaunch(pending.testIdx);
+}
+
+function changeStudentName() {
+  var newName = prompt('Enter name:', _studentName);
+  if (newName && newName.trim()) {
+    _studentName = newName.trim();
+    localStorage.setItem('math7plus_studentName', _studentName);
+    var setupInp = document.getElementById('name-setup-input');
+    if (setupInp) { setupInp.value = _studentName; }
+    renderScores();
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════════════════════════
+function showPanel(name) {
+  var panels = ['tests','scores','setup'];
+  panels.forEach(function(p) {
+    document.getElementById('panel-' + p).classList.toggle('active', p === name);
+  });
+  document.querySelectorAll('.nav-tab').forEach(function(t, i) {
+    t.classList.toggle('active', ['tests','scores','setup'][i] === name);
+  });
+  if (name === 'scores') { renderScores(); }
+  if (name === 'setup') { syncSetupPanel(); }
+}
+
+// ════════════════════════════════════════════════════════════════
+//  TEST RENDERING
+// ════════════════════════════════════════════════════════════════
+function switchTest(idx) {
+  activeTest = idx;
+  document.getElementById('btn-testA').classList.toggle('active', idx === 0);
+  document.getElementById('btn-testB').classList.toggle('active', idx === 1);
+  renderTest();
+}
+
+function renderTest() {
+  var idx = activeTest;
+  if (submitted[idx]) {
+    renderResults(idx);
+    return;
+  }
+  var test = TESTS[idx];
+  var answered = answers[idx].filter(function(a) { return a !== null; }).length;
+  var total = test.questions.length;
+  var pct = Math.round(answered / total * 100);
+
+  var html = '<div class="progress-wrap">';
+  html += '<div class="progress-label">' + answered + ' of ' + total + ' answered</div>';
+  html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+  html += '</div>';
+
+  test.questions.forEach(function(q, qi) {
+    var chosen = answers[idx][qi];
+    html += '<div class="q-card" id="qcard-' + qi + '">';
+    html += '<div class="q-meta">';
+    html += '<span class="q-num">' + (qi + 1) + '</span>';
+    html += '<span class="q-tag tag-' + q.topic + '">' + TOPIC_LABELS[q.topic] + '</span>';
+    html += '</div>';
+    html += '<div class="q-text">' + q.q + '</div>';
+    html += '<div class="options">';
+    ['A','B','C','D'].forEach(function(ltr, oi) {
+      var cls = (chosen === oi) ? 'opt selected' : 'opt';
+      html += '<div class="' + cls + '" onclick="selectOpt(' + qi + ',' + oi + ')">';
+      html += '<div class="opt-ltr">' + ltr + '</div>';
+      html += '<div class="opt-text">' + q.opts[oi] + '</div>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  var allDone = answered === total;
+  html += '<div class="action-row">';
+  html += '<button class="btn" onclick="confirmReset()">Reset Test</button>';
+  html += '<button class="btn primary" ' + (allDone ? '' : 'disabled') + ' onclick="submitTest()">Submit Test ✓</button>';
+  html += '</div>';
+
+  document.getElementById('test-area').innerHTML = html;
+}
+
+function selectOpt(qi, oi) {
+  if (submitted[activeTest]) { return; }
+  answers[activeTest][qi] = oi;
+  renderTest();
+  var card = document.getElementById('qcard-' + qi);
+  if (card) { card.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+}
+
+function confirmReset() {
+  if (confirm('Reset this test? All answers will be cleared.')) {
+    answers[activeTest] = new Array(35).fill(null);
+    submitted[activeTest] = false;
+    renderTest();
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+//  SUBMIT + RESULTS
+// ════════════════════════════════════════════════════════════════
+function submitTest() {
+  submitted[activeTest] = true;
+  var idx = activeTest;
+  var test = TESTS[idx];
+  var ans = answers[idx];
+
+  var correct = 0;
+  var topicC = {};
+  var topicT = {};
+  test.questions.forEach(function(q, qi) {
+    if (!topicT[q.topic]) { topicT[q.topic] = 0; topicC[q.topic] = 0; }
+    topicT[q.topic]++;
+    if (ans[qi] === q.ans) { correct++; topicC[q.topic]++; }
+  });
+
+  var total = test.questions.length;
+  var pct = Math.round(correct / total * 100);
+  var grade = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+
+  var breakdownParts = Object.keys(TOPIC_LABELS).filter(function(t) { return topicT[t]; }).map(function(t) {
+    return TOPIC_LABELS[t] + ': ' + (topicC[t] || 0) + '/' + topicT[t];
+  });
+  var topicBreakdown = breakdownParts.join(' | ');
+
+  var scoreEntry = {
+    title:   test.title,
+    correct: correct,
+    total:   total,
+    pct:     pct,
+    date:    new Date().toLocaleDateString(),
+    student: _studentName
+  };
+  sessionScores.push(scoreEntry);
+
+  saveToSheets({
+    student:        _studentName,
+    quizTitle:      test.title,
+    correct:        correct,
+    total:          total,
+    pct:            pct + '%',
+    grade:          grade,
+    date:           new Date().toLocaleDateString(),
+    timeTaken:      'N/A',
+    topicBreakdown: topicBreakdown
+  });
+
+  renderResults(idx);
+}
+
+function renderResults(idx) {
+  var test = TESTS[idx];
+  var ans = answers[idx];
+
+  var correct = 0;
+  var topicC = {};
+  var topicT = {};
+  test.questions.forEach(function(q, qi) {
+    if (!topicT[q.topic]) { topicT[q.topic] = 0; topicC[q.topic] = 0; }
+    topicT[q.topic]++;
+    if (ans[qi] === q.ans) { correct++; topicC[q.topic]++; }
+  });
+
+  var total = test.questions.length;
+  var pct = Math.round(correct / total * 100);
+  var grade = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+
+  var sheetsNote = SHEETS_CONFIG.enabled
+    ? '<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;"><span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets...</span></div>'
+    : '<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">⚠️ <strong>Google Sheets not configured.</strong> Go to the Setup tab to add your Apps Script URL.</div>';
+
+  var topicHTML = Object.keys(TOPIC_LABELS).filter(function(t) { return topicT[t]; }).map(function(t) {
+    var tp = Math.round((topicC[t] || 0) / topicT[t] * 100);
+    return '<div class="topic-stat"><div class="topic-stat-label">' + TOPIC_LABELS[t] + '</div><div class="topic-stat-val">' + (topicC[t]||0) + '/' + topicT[t] + '</div><div class="topic-stat-pct">' + tp + '%</div></div>';
+  }).join('');
+
+  var reviewHTML = '';
+  test.questions.forEach(function(q, qi) {
+    var chosen = ans[qi];
+    var isRight = chosen === q.ans;
+    reviewHTML += '<div class="q-card">';
+    reviewHTML += '<div class="q-meta"><span class="q-num">' + (qi+1) + '</span><span class="q-tag tag-' + q.topic + '">' + TOPIC_LABELS[q.topic] + '</span></div>';
+    reviewHTML += '<div class="q-text">' + q.q + '</div><div class="options">';
+    ['A','B','C','D'].forEach(function(ltr, oi) {
+      var cls = 'opt';
+      if (oi === q.ans) { cls += ' correct'; }
+      else if (oi === chosen && !isRight) { cls += ' wrong'; }
+      reviewHTML += '<div class="' + cls + '"><div class="opt-ltr">' + ltr + '</div><div class="opt-text">' + q.opts[oi] + '</div></div>';
+    });
+    reviewHTML += '</div>';
+    if (!isRight) {
+      reviewHTML += '<div class="feedback-box wrong-fb">Correct answer: ' + ['A','B','C','D'][q.ans] + ' — ' + q.opts[q.ans] + '</div>';
+    }
+    reviewHTML += '</div>';
+  });
+
+  document.getElementById('test-area').innerHTML =
+    sheetsNote +
+    '<div class="score-header">' +
+    '<div class="grade-circle grade-' + grade + '">' + grade + '</div>' +
+    '<div class="score-sub"><strong>' + correct + ' out of ' + total + ' correct</strong></div>' +
+    '<div class="score-pct">' + pct + '% &nbsp;·&nbsp; ' + test.id + '</div>' +
+    '</div>' +
+    '<div class="topic-grid">' + topicHTML + '</div>' +
+    reviewHTML +
+    '<div class="action-row"><button class="btn primary" onclick="retakeTest()">Retake This Test</button></div>';
+}
+
+function retakeTest() {
+  answers[activeTest] = new Array(35).fill(null);
+  submitted[activeTest] = false;
+  renderTest();
+}
+
+// ════════════════════════════════════════════════════════════════
+//  GOOGLE SHEETS SAVE
+// ════════════════════════════════════════════════════════════════
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) { return; }
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method:  'POST',
+    mode:    'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body:    JSON.stringify(payload)
+  })
+  .then(function() {
+    updateSaveStatus('success');
+  })
+  .catch(function(err) {
+    console.error('Sheets save error:', err);
+    updateSaveStatus('error');
+  });
+}
+
+function updateSaveStatus(status) {
+  var icon = document.getElementById('sheets-save-icon');
+  var msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) { return; }
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent  = 'Score saved to Google Sheets!';
+    var wrap = icon.closest('div');
+    if (wrap) { wrap.style.background='#f0fdf4'; wrap.style.borderColor='#86efac'; }
+  } else {
+    icon.textContent = '❌';
+    msg.textContent  = 'Could not save to Sheets — check your Apps Script URL.';
+    var wrap2 = icon.closest('div');
+    if (wrap2) { wrap2.style.background='#fef2f2'; wrap2.style.borderColor='#fca5a5'; }
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+//  SCORES PAGE
+// ════════════════════════════════════════════════════════════════
+function renderScores() {
+  var banner = document.getElementById('sheets-status-banner');
+  if (banner) {
+    banner.innerHTML = SHEETS_CONFIG.enabled
+      ? '<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;margin-bottom:16px;font-size:.82rem;"><span style="font-size:1.1rem">✅</span><div><strong>Google Sheets connected.</strong> Scores are automatically saved after every test.</div></div>'
+      : '<div style="padding:14px 16px;background:#fffbeb;border:1.5px solid #fde047;border-radius:10px;margin-bottom:16px;font-size:.82rem;line-height:1.7;"><strong>⚙️ Google Sheets not yet configured.</strong><br>Go to the Setup tab, find <code>SHEETS_CONFIG</code> in the HTML file, and replace <code>YOUR_APPS_SCRIPT_WEB_APP_URL_HERE</code> with your deployed Apps Script URL.</div>';
+  }
+
+  var sc = document.getElementById('scores-content');
+  if (!sc) { return; }
+
+  var nameCard = '<div class="name-card"><div style="font-size:1.3rem">👤</div><div style="flex:1"><div style="font-size:.72rem;color:#6b7280;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Student</div><div style="font-weight:700">' + (_studentName || 'Not set') + '</div></div><button onclick="changeStudentName()" style="padding:6px 14px;border:1.5px solid #e5e7eb;border-radius:6px;background:transparent;font-size:.78rem;font-weight:700;cursor:pointer;color:#6b7280;">Change</button></div>';
+
+  if (!sessionScores || sessionScores.length === 0) {
+    sc.innerHTML = nameCard + '<div style="padding:40px;text-align:center;color:#6b7280;"><div style="font-size:3rem;margin-bottom:12px">📊</div><div style="font-size:1.2rem;font-weight:700;margin-bottom:8px">No scores yet this session</div><div style="font-size:.85rem">Complete a test to see results here.</div></div>';
+    return;
+  }
+
+  var rows = sessionScores.slice().reverse().map(function(s) {
+    var col = s.pct >= 80 ? '#16a34a' : s.pct >= 70 ? '#d97706' : '#dc2626';
+    return '<div style="background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;"><div style="width:52px;height:52px;border-radius:50%;background:' + col + ';color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;flex-shrink:0;">' + s.pct + '%</div><div style="flex:1;min-width:160px;"><div style="font-weight:700;margin-bottom:3px;">' + s.title + '</div><div style="font-size:.75rem;color:#6b7280;">' + s.student + ' · ' + s.correct + '/' + s.total + ' correct · ' + s.date + '</div></div><div style="font-size:.8rem;font-weight:700;color:' + col + ';">' + (s.pct >= 80 ? '✅ Passed' : '📖 Keep Studying') + '</div></div>';
+  }).join('');
+
+  sc.innerHTML = nameCard + rows;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  SETUP PANEL
+// ════════════════════════════════════════════════════════════════
+function saveUrl() {
+  var val = document.getElementById('url-input').value.trim();
+  if (val && val !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+    SHEETS_CONFIG.webAppUrl = val;
+    SHEETS_CONFIG.enabled = true;
+    document.getElementById('url-feedback').innerHTML = '<div style="font-size:.78rem;color:#166534;background:#f0fdf4;border:1px solid #86efac;border-radius:6px;padding:6px 10px;margin-top:4px;">✅ URL saved. Scores will be sent to Google Sheets when you complete a test.</div>';
+  } else {
+    SHEETS_CONFIG.enabled = false;
+    document.getElementById('url-feedback').innerHTML = '';
+  }
+}
+
+function saveNameFromSetup() {
+  var val = document.getElementById('name-setup-input').value.trim();
+  if (val) {
+    _studentName = val;
+    localStorage.setItem('math7plus_studentName', val);
+  }
+}
+
+function syncSetupPanel() {
+  var urlInp = document.getElementById('url-input');
+  if (urlInp && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+    urlInp.value = SHEETS_CONFIG.webAppUrl;
+  }
+  var nameInp = document.getElementById('name-setup-input');
+  if (nameInp) { nameInp.value = _studentName; }
+}
+
+// ════════════════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════════════════
+renderTest();
+</script>
+</body>
+</html>
