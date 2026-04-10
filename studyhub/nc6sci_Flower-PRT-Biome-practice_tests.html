@@ -117,6 +117,8 @@
     <div class="test-selector">
       <button class="test-btn active" id="btn-testA" onclick="switchTest(0)">Test A — 35 Questions</button>
       <button class="test-btn" id="btn-testB" onclick="switchTest(1)">Test B — 35 Questions</button>
+      <button class="test-btn" id="btn-testC" onclick="switchTest(2)">Test C — 35 Questions</button>
+      <button class="test-btn" id="btn-testD" onclick="switchTest(3)">Test D — 35 Questions</button>
     </div>
     <div id="test-area"></div>
   </div>
@@ -214,8 +216,8 @@ let sessionScores = [];
 
 // ── App state ──
 let activeTest = 0;
-let answers = [new Array(35).fill(null), new Array(35).fill(null)];
-let submitted = [false, false];
+let answers = [new Array(35).fill(null), new Array(35).fill(null), new Array(35).fill(null), new Array(35).fill(null)];
+let submitted = [false, false, false, false];
 
 // ════════════════════════════════════════════════════════════════
 //  TEST DATA
@@ -310,6 +312,88 @@ const TESTS = [
       {q:'Animals in cold biomes like the tundra often have thick fur because:', opts:['It helps them swim faster','It reduces water loss','It provides insulation against freezing temperatures','It helps them attract mates'], ans:2, topic:'biome'},
       {q:'Which biome would most likely have plants with large broad leaves and high water availability?', opts:['Desert','Tundra','Tropical rainforest','Grassland'], ans:2, topic:'biome'},
     ]
+  },
+  {
+    id: 'Test C',
+    title: '6th Grade Science — Test C',
+    questions: [
+      {q:'Which flower part is directly responsible for producing male gametes (sperm cells)?', opts:['Stigma','Ovary','Anther','Style'], ans:2, topic:'flower'},
+      {q:'What is the collective term for all the petals of a flower?', opts:['Calyx','Corolla','Stamen','Pistil'], ans:1, topic:'flower'},
+      {q:'What is the collective term for all the sepals of a flower?', opts:['Corolla','Pistil','Calyx','Stamen'], ans:2, topic:'flower'},
+      {q:'Self-pollination occurs when pollen moves from the anther to the stigma of:', opts:['A different plant','The same flower or plant','A wind-blown flower','An insect-visited plant'], ans:1, topic:'flower'},
+      {q:'Which structure connects the anther to the rest of the stamen?', opts:['Style','Sepal','Filament','Receptacle'], ans:2, topic:'flower'},
+      {q:'After fertilization, the ovule develops into a:', opts:['Fruit','Petal','Seed','Flower'], ans:2, topic:'flower'},
+      {q:'A flower that is missing petals or sepals is called:', opts:['Perfect','Complete','Imperfect','Incomplete'], ans:3, topic:'flower'},
+      {q:'Which of the following is NOT part of the pistil?', opts:['Stigma','Style','Ovary','Filament'], ans:3, topic:'flower'},
+      {q:'The green pigment in plant leaves that absorbs sunlight for photosynthesis is called:', opts:['Glucose','Chlorophyll','Starch','Cellulose'], ans:1, topic:'prt'},
+      {q:'Which of the following is a PRODUCT of photosynthesis?', opts:['Carbon dioxide','Water','Oxygen','Nitrogen'], ans:2, topic:'prt'},
+      {q:'Which of the following is a REACTANT (ingredient) needed for photosynthesis?', opts:['Glucose','Oxygen','Chlorophyll','Water'], ans:3, topic:'prt'},
+      {q:'Cellular respiration and photosynthesis are nearly opposite processes. What does cellular respiration consume that photosynthesis produces?', opts:['Carbon dioxide','Water','Nitrogen','Oxygen'], ans:3, topic:'prt'},
+      {q:'What happens to water molecules during the light reactions of photosynthesis?', opts:['They are combined with CO₂','They are split, releasing oxygen','They are stored as starch','They travel to the roots'], ans:1, topic:'prt'},
+      {q:'Which vessel carries food (sugars) made in leaves downward to roots?', opts:['Xylem','Cortex','Phloem','Epidermis'], ans:2, topic:'prt'},
+      {q:'When a plant wilts, it is most likely because:', opts:['It has too much sunlight','It has lost more water than it has taken in','It is producing too much glucose','Its stomata are wide open'], ans:1, topic:'prt'},
+      {q:'Which process describes water moving from high concentration to low concentration through a membrane?', opts:['Photosynthesis','Transpiration','Osmosis','Respiration'], ans:2, topic:'prt'},
+      {q:'Root hairs increase the plant\'s ability to:', opts:['Perform photosynthesis','Absorb water and minerals from soil','Produce pollen','Store glucose'], ans:1, topic:'prt'},
+      {q:'During the night, plants primarily carry out:', opts:['Photosynthesis only','Both photosynthesis and respiration','Cellular respiration only','Transpiration only'], ans:2, topic:'prt'},
+      {q:'A plant with very small, thick, rolled-up leaves is most likely adapted to survive in a:', opts:['Rainforest','Wetland','Desert or very dry environment','Shady forest floor'], ans:2, topic:'adapt'},
+      {q:'Deciduous trees drop their leaves in autumn. This adaptation helps them:', opts:['Absorb more sunlight','Conserve water and energy during cold months','Attract more pollinators','Increase photosynthesis'], ans:1, topic:'adapt'},
+      {q:'Pitcher plants and sundews are carnivorous plants. They trap insects mainly because their habitat soil is low in:', opts:['Water','Carbon dioxide','Oxygen','Nitrogen and other nutrients'], ans:3, topic:'adapt'},
+      {q:'A plant with very shallow, wide-spreading roots lives in a biome where water is:', opts:['Deep underground','Very abundant','Found only near the surface after rain','Carried by wind'], ans:2, topic:'adapt'},
+      {q:'Which structural adaptation do mangrove trees have that helps them survive in salty coastal water?', opts:['Large flat leaves','Special roots that filter salt and access oxygen','Very small leaves to reduce water loss','Thick waxy bark'], ans:1, topic:'adapt'},
+      {q:'Why might a flower in a rainforest be white and bloom only at night?', opts:['It is adapted for bat or moth pollination','It avoids daytime insects','It reduces photosynthesis','It conserves water during the day'], ans:0, topic:'adapt'},
+      {q:'Storing water in thick fleshy leaves or stems is a plant adaptation called:', opts:['Deciduousness','Transpiration','Succulence','Photoperiodism'], ans:2, topic:'adapt'},
+      {q:'A food chain always begins with a(n):', opts:['Carnivore','Decomposer','Producer','Secondary consumer'], ans:2, topic:'energy'},
+      {q:'Which percentage of energy is typically passed from one trophic level to the next in a food chain?', opts:['100%','50%','25%','About 10%'], ans:3, topic:'energy'},
+      {q:'If a hawk eats a snake, the hawk is acting as a:', opts:['Producer','Primary consumer','Decomposer','Tertiary consumer'], ans:3, topic:'energy'},
+      {q:'Which of the following best represents a food chain?', opts:['Sun → hawk → snake → frog','Grass → grasshopper → frog → snake','Decomposer → producer → consumer','Rabbit → grass → fox'], ans:1, topic:'energy'},
+      {q:'A population of deer increases greatly. What will most likely happen to the wolves that eat deer?', opts:['Wolf population decreases','Wolf population stays the same','Wolf population increases','Wolves become producers'], ans:2, topic:'energy'},
+      {q:'Bacteria that break down dead leaves on a forest floor are acting as:', opts:['Producers','Primary consumers','Decomposers','Herbivores'], ans:2, topic:'energy'},
+      {q:'The temperate deciduous forest biome is characterized by:', opts:['Year-round warm temperatures','Trees that shed leaves seasonally and four distinct seasons','Permanent ice and permafrost','Mostly grasses with very few trees'], ans:1, topic:'biome'},
+      {q:'Which biome has the greatest biodiversity (variety of species)?', opts:['Tundra','Desert','Temperate forest','Tropical rainforest'], ans:3, topic:'biome'},
+      {q:'Cacti, roadrunners, and Gila woodpeckers are most likely found in which biome?', opts:['Tundra','Temperate forest','Desert','Grassland'], ans:2, topic:'biome'},
+      {q:'Which characteristic best describes a grassland biome?', opts:['Dense forest canopy','Permafrost layer underground','Few trees and dominated by grasses and seasonal rain','Year-round heavy rainfall'], ans:2, topic:'biome'},
+    ]
+  },
+  {
+    id: 'Test D',
+    title: '6th Grade Science — Test D',
+    questions: [
+      {q:'Cross-pollination occurs when pollen is transferred between:', opts:['Two anthers on the same flower','Two flowers on different plants','A stamen and the ovary of the same flower','The stigma and anther of the same plant'], ans:1, topic:'flower'},
+      {q:'Which of the following animals is MOST likely a pollinator?', opts:['Earthworm','Hawk','Bumblebee','Catfish'], ans:2, topic:'flower'},
+      {q:'The ovary wall develops into which part of a fruit?', opts:['The seed','The flesh (pericarp)','The stem','The flower petal'], ans:1, topic:'flower'},
+      {q:'A plant produces large, colorful, sweet-smelling flowers. This plant is MOST likely pollinated by:', opts:['Wind','Water','Animals such as bees or butterflies','Gravity'], ans:2, topic:'flower'},
+      {q:'What is the function of nectar produced by flowers?', opts:['To feed the plant\'s own roots','To attract pollinators','To produce seeds directly','To protect from predators'], ans:1, topic:'flower'},
+      {q:'Which of the following correctly orders the parts of a pistil from top to bottom?', opts:['Ovary → Style → Stigma','Stigma → Style → Ovary','Style → Stigma → Ovary','Stigma → Ovary → Style'], ans:1, topic:'flower'},
+      {q:'Pollen travels from the stigma down through the style in a structure called a:', opts:['Pollen tube','Seed coat','Vascular bundle','Anther wall'], ans:0, topic:'flower'},
+      {q:'Which flower part protects the developing flower bud before it opens?', opts:['Petal','Anther','Sepal','Stigma'], ans:2, topic:'flower'},
+      {q:'A plant is placed in a dark room for several days. Which process will be most severely reduced?', opts:['Cellular respiration','Transpiration','Photosynthesis','Osmosis'], ans:2, topic:'prt'},
+      {q:'During photosynthesis, light energy is converted into:', opts:['Kinetic energy','Chemical energy stored in glucose','Thermal energy','Sound energy'], ans:1, topic:'prt'},
+      {q:'A student cuts a white carnation stem and places it in blue-dyed water. The petals slowly turn blue. Which tissue transported the water?', opts:['Phloem','Cortex','Epidermis','Xylem'], ans:3, topic:'prt'},
+      {q:'Which environmental factor does NOT directly affect the rate of photosynthesis?', opts:['Light intensity','Carbon dioxide concentration','Temperature','Soil pH'], ans:3, topic:'prt'},
+      {q:'The overall equation for cellular respiration shows glucose + oxygen → :', opts:['Water and starch','Carbon dioxide + water + energy','Glucose + chlorophyll','Oxygen + sugar'], ans:1, topic:'prt'},
+      {q:'Guard cells open stomata when they:', opts:['Lose water and shrink','Fill with water and swell','Run out of sugar','Sense cold temperatures'], ans:1, topic:'prt'},
+      {q:'Which statement about transpiration is TRUE?', opts:['It moves water downward from leaves to roots','It only occurs at night','It creates a pulling force that draws water up from roots','It releases CO₂ into the air'], ans:2, topic:'prt'},
+      {q:'Phloem cells transport sugars in which direction?', opts:['Only upward','Only downward','In both directions as needed','Only sideways'], ans:2, topic:'prt'},
+      {q:'If you cover a plant\'s leaves with petroleum jelly (blocking stomata), what will happen?', opts:['Photosynthesis will increase','Transpiration will decrease and the plant may overheat','The plant will grow faster','Respiration will stop completely'], ans:1, topic:'prt'},
+      {q:'Which molecule carries the energy released from glucose during cellular respiration?', opts:['DNA','Chlorophyll','ATP','Starch'], ans:2, topic:'prt'},
+      {q:'An alpine plant grows very close to the ground in a rocky mountain environment. This low-growing habit helps it:', opts:['Access more sunlight','Avoid strong, cold winds and reduce heat loss','Absorb more rainfall','Reduce the need for photosynthesis'], ans:1, topic:'adapt'},
+      {q:'Kelp (a large seaweed) has gas-filled floats called pneumatocysts. This adaptation helps it:', opts:['Absorb nutrients from the seafloor','Stay upright and near sunlight at the water\'s surface','Reduce wave damage','Attract fish for pollination'], ans:1, topic:'adapt'},
+      {q:'Some desert plants bloom and complete their life cycle in just a few weeks after rain. This is an example of adapting to:', opts:['Continuous sunlight','Unpredictable and infrequent rainfall','High soil nutrient levels','Cool temperatures'], ans:1, topic:'adapt'},
+      {q:'Epiphytes are plants that grow on tree branches high in the rainforest canopy. Their main adaptation benefit is:', opts:['Access to deep underground water','Avoiding rainforest flooding','Getting more sunlight without competing on the ground','Reducing wind damage'], ans:2, topic:'adapt'},
+      {q:'A plant in a shady understory environment would most likely have leaves that are:', opts:['Very small and light-colored','Large, thin, and dark green to capture more light','Thick and waxy to store water','Rolled up to reduce transpiration'], ans:1, topic:'adapt'},
+      {q:'Trees in tropical rainforests often have large buttress roots. These help the tree:', opts:['Access deeper water','Absorb more carbon dioxide','Support the tall trunk in shallow rainforest soils','Reduce water loss'], ans:2, topic:'adapt'},
+      {q:'Salt marshes have plants called halophytes. These plants are adapted to survive in:', opts:['Very acidic soil','Extremely salty environments','Frozen ground','Low-light conditions'], ans:1, topic:'adapt'},
+      {q:'Energy enters most ecosystems through:', opts:['Decomposers breaking down dead matter','Rain bringing dissolved nutrients','Producers converting sunlight into food','Consumers eating other consumers'], ans:2, topic:'energy'},
+      {q:'In a food web, arrows represent the flow of:', opts:['Water','Energy','Carbon dioxide','Sunlight'], ans:1, topic:'energy'},
+      {q:'A hawk, a snake, a frog, a grasshopper, and grass are part of a food chain. Which organism would have the LEAST amount of available energy?', opts:['Grass','Grasshopper','Frog','Hawk'], ans:3, topic:'energy'},
+      {q:'An invasive plant species takes over a meadow, reducing native grasses. Which organism would be FIRST affected?', opts:['Top predators','Decomposers','Herbivores that eat native grass','Carnivores'], ans:2, topic:'energy'},
+      {q:'Which term describes an organism that only eats plants?', opts:['Carnivore','Omnivore','Herbivore','Decomposer'], ans:2, topic:'energy'},
+      {q:'In a healthy ecosystem, what keeps any one species from taking over completely?', opts:['Unlimited resources','Lack of sunlight','Predators, disease, competition, and limited resources','Gravity'], ans:2, topic:'energy'},
+      {q:'The boreal forest (taiga) biome is characterized by:', opts:['Year-round warmth and heavy rain','Long cold winters and coniferous (evergreen) trees','Mostly grasses and seasonal drought','Permanent ice with no trees'], ans:1, topic:'biome'},
+      {q:'Which biome receives less than 25 cm (10 inches) of rainfall per year and has extreme temperature swings between day and night?', opts:['Tropical rainforest','Temperate forest','Desert','Grassland'], ans:2, topic:'biome'},
+      {q:'Polar bears, arctic foxes, and caribou are most likely found in which biome?', opts:['Tropical rainforest','Desert','Temperate grassland','Tundra'], ans:3, topic:'biome'},
+      {q:'Which adaptation do many tundra animals share that helps them survive freezing temperatures?', opts:['Thin skin and large ears','Thick layers of fat (blubber) or fur','Very long legs for speed','Bright warning colors'], ans:1, topic:'biome'},
+    ]
   }
 ];
 
@@ -397,6 +481,8 @@ function switchTest(idx) {
   activeTest = idx;
   document.getElementById('btn-testA').classList.toggle('active', idx === 0);
   document.getElementById('btn-testB').classList.toggle('active', idx === 1);
+  document.getElementById('btn-testC').classList.toggle('active', idx === 2);
+  document.getElementById('btn-testD').classList.toggle('active', idx === 3);
   renderTest();
 }
 
