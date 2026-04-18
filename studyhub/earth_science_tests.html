@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth's Movement & Seasons — 6th Grade Science Tests</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #0f172a;
+    --sky2: #1e293b;
+    --earth: #166534;
+    --earth2: #15803d;
+    --sun: #f59e0b;
+    --sun2: #fbbf24;
+    --moon: #94a3b8;
+    --star: #e2e8f0;
+    --card: #1e293b;
+    --card2: #0f172a;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text2: #94a3b8;
+    --accent: #38bdf8;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sky);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Starfield */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, #fff 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 60%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 55%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 70%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 90%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 5%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 90%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 48%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 35%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 55%, #fff 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .app { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    padding: 32px 20px 24px;
+    margin-bottom: 32px;
+  }
+  .header .planet-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .sun-icon { font-size: 52px; animation: spin 20s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .earth-icon { font-size: 44px; animation: orbit 8s linear infinite; display: inline-block; }
+  @keyframes orbit {
+    0% { transform: translateX(-12px); }
+    50% { transform: translateX(12px); }
+    100% { transform: translateX(-12px); }
+  }
+  .header h1 {
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--sun), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .header p { color: var(--text2); font-size: .95rem; margin-top: 8px; }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== HOME / TEST SELECT ===== */
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .test-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .test-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(56,189,248,.08), transparent);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .test-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(56,189,248,.2); }
+  .test-card:hover::before { opacity: 1; }
+  .test-card .test-num { font-size: 2.2rem; margin-bottom: 8px; }
+  .test-card h3 { font-size: 1rem; font-weight: 800; color: var(--text); }
+  .test-card p { font-size: .78rem; color: var(--text2); margin-top: 4px; }
+  .test-card .badge {
+    display: inline-block;
+    background: var(--sun);
+    color: #000;
+    font-size: .65rem;
+    font-weight: 800;
+    border-radius: 99px;
+    padding: 2px 10px;
+    margin-top: 10px;
+    letter-spacing: .5px;
+  }
+  .score-pill {
+    display: inline-block;
+    background: var(--correct);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 800;
+    border-radius: 99px;
+    padding: 2px 10px;
+    margin-top: 6px;
+    letter-spacing: .5px;
+  }
+
+  /* ===== MODAL ===== */
+  #name-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  #name-modal.show { display: flex; }
+  .modal-box {
+    background: var(--card2);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 36px 32px;
+    width: min(440px, 92vw);
+    text-align: center;
+  }
+  .modal-box h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 8px; }
+  .modal-box p { color: var(--text2); font-size: .9rem; margin-bottom: 22px; }
+  #name-input {
+    width: 100%;
+    background: var(--sky2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    margin-bottom: 16px;
+  }
+  #name-input:focus { border-color: var(--accent); }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--sun), #f97316);
+    color: #000;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: .95rem;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 24px;
+    cursor: pointer;
+    transition: all .18s;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,.35); }
+  .btn.secondary {
+    background: var(--sky2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    box-shadow: none;
+  }
+  .btn.secondary:hover { border-color: var(--accent); box-shadow: none; transform: translateY(-2px); }
+  .btn.small { font-size: .8rem; padding: 7px 16px; }
+
+  /* ===== QUIZ SCREEN ===== */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .quiz-meta { font-size: .85rem; color: var(--text2); }
+  .quiz-meta strong { color: var(--text); }
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sun), var(--accent));
+    border-radius: 99px;
+    transition: width .4s ease;
+  }
+  .question-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 16px;
+    animation: fadeSlide .3s ease;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .question-topic {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--sun2);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 10px;
+  }
+  .question-text { font-size: 1.05rem; font-weight: 700; line-height: 1.55; margin-bottom: 20px; }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    background: var(--sky2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: left;
+    transition: all .15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: rgba(56,189,248,.08); }
+  .choice:disabled { cursor: default; }
+  .choice.correct { background: rgba(34,197,94,.15); border-color: var(--correct); color: var(--correct); }
+  .choice.wrong { background: rgba(239,68,68,.12); border-color: var(--wrong); color: var(--wrong); }
+  .choice .letter {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--border);
+    color: var(--text2);
+    font-size: .78rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+
+  .feedback-box {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .feedback-box.correct { background: rgba(34,197,94,.12); border: 1.5px solid var(--correct); color: #4ade80; display: block; }
+  .feedback-box.wrong { background: rgba(239,68,68,.1); border: 1.5px solid var(--wrong); color: #f87171; display: block; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+
+  /* ===== RESULTS SCREEN ===== */
+  .results-hero {
+    text-align: center;
+    padding: 32px 20px 24px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 24px;
+  }
+  .grade-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 3rem;
+    font-weight: 900;
+    border: 4px solid;
+  }
+  .grade-A { border-color: var(--correct); color: var(--correct); background: rgba(34,197,94,.1); }
+  .grade-B { border-color: #60a5fa; color: #60a5fa; background: rgba(96,165,250,.1); }
+  .grade-C { border-color: var(--sun2); color: var(--sun2); background: rgba(251,191,36,.1); }
+  .grade-D { border-color: #f97316; color: #f97316; background: rgba(249,115,22,.1); }
+  .grade-F { border-color: var(--wrong); color: var(--wrong); background: rgba(239,68,68,.1); }
+
+  .results-hero h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+  .results-hero .pct { font-size: 1rem; color: var(--text2); }
+
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--sky2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 6px 18px;
+    font-size: .82rem;
+    font-weight: 700;
+  }
+  .stat-chip span { color: var(--accent); }
+
+  .topic-breakdown {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px;
+    margin-bottom: 20px;
+  }
+  .topic-breakdown h3 { font-size: .9rem; font-weight: 800; margin-bottom: 14px; color: var(--text2); text-transform: uppercase; letter-spacing: .7px; }
+  .topic-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .topic-label { font-size: .85rem; font-weight: 700; min-width: 190px; }
+  .topic-bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; min-width: 80px; }
+  .topic-bar-fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
+  .topic-score-txt { font-size: .8rem; font-weight: 800; color: var(--text2); min-width: 36px; text-align: right; }
+
+  /* ===== SCORES SCREEN ===== */
+  .scores-list { display: flex; flex-direction: column; gap: 12px; }
+  .score-entry {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .score-entry-grade {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    flex-shrink: 0;
+    border: 2px solid;
+  }
+  .score-entry-info { flex: 1; min-width: 160px; }
+  .score-entry-info .title { font-weight: 800; font-size: .95rem; }
+  .score-entry-info .meta { font-size: .78rem; color: var(--text2); margin-top: 2px; }
+  .score-entry-pct { font-size: 1.2rem; font-weight: 900; color: var(--accent); }
+
+  #sheets-status-banner { margin-bottom: 16px; }
+  #scores-content { }
+
+  /* ===== NAV TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 28px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 9px 12px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--text2);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .tab-btn.active { background: var(--sky2); color: var(--text); border: 1px solid var(--border); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* misc */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .center { text-align: center; }
+  .mt16 { margin-top: 16px; }
+  .name-change-row { display: flex; align-items: center; gap: 12px; background: var(--sky2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; }
+  .name-change-row .name-txt { flex: 1; font-weight: 800; }
+  @media (max-width:520px) {
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+    .stats-row { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="planet-row">
+      <span class="sun-icon">☀️</span>
+      <span class="earth-icon">🌍</span>
+      <span style="font-size:32px">🌙</span>
+    </div>
+    <h1>Earth's Movement &amp; Seasons</h1>
+    <p>6th Grade Science · Wake County Public Schools, NC</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('home')">🏠 Tests</button>
+    <button class="tab-btn" onclick="showTab('scores')">📊 Scores</button>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div id="screen-home" class="screen active">
+    <div class="test-grid" id="test-grid"></div>
+    <p style="text-align:center;color:var(--text2);font-size:.82rem;">Select a test to begin. Each test has 35 unique questions. ✨</p>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <strong id="quiz-title-label">Test 1</strong> &nbsp;·&nbsp; Question <strong id="q-num">1</strong> of <strong id="q-total">35</strong>
+      </div>
+      <div class="quiz-meta">Student: <strong id="quiz-student-name"></strong></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="question-area"></div>
+    <div class="nav-row">
+      <button class="btn secondary small" onclick="goHome()">✕ Exit</button>
+      <button class="btn small" id="next-btn" onclick="nextQuestion()" style="display:none;">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="screen-results" class="screen">
+    <div class="results-hero">
+      <div class="grade-circle" id="grade-circle"></div>
+      <h2 id="results-title">Test Complete!</h2>
+      <div class="pct" id="results-pct"></div>
+      <div class="stats-row" id="stats-row"></div>
+      <div id="sheets-save-status-wrap" style="margin-top:18px;"></div>
+    </div>
+    <div class="topic-breakdown">
+      <h3>📚 Topic Breakdown</h3>
+      <div id="topic-breakdown-content"></div>
+    </div>
+    <div class="center">
+      <button class="btn secondary" onclick="goHome()" style="margin-right:10px;">← Back to Tests</button>
+      <button class="btn" onclick="retakeTest()">🔄 Retake Test</button>
+    </div>
+  </div>
+
+  <!-- SCORES SCREEN -->
+  <div id="screen-scores" class="screen">
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </div>
+</div>
+
+<!-- NAME MODAL -->
+<div id="name-modal">
+  <div class="modal-box">
+    <div style="font-size:2.5rem;margin-bottom:12px;">🌍</div>
+    <h2>What's your name?</h2>
+    <p>Enter your first and last name so your score can be saved.</p>
+    <input id="name-input" type="text" placeholder="First Last" maxlength="50" autocomplete="name">
+    <br>
+    <button class="btn" onclick="submitName()" style="width:100%;justify-content:center;">Start Test 🚀</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG & GLOBALS
+   ============================================================ */
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+
+let _currentTest = null;
+let _questions = [];
+let _currentQ = 0;
+let _score = 0;
+let _topicScores = {};
+let _answered = false;
+let _startTime = null;
+
+/* ============================================================
+   ALL 140 QUESTIONS (4 tests × 35)
+   Topics: Rotation/Revolution, Day/Night, Seasons, Diagrams
+   ============================================================ */
+const TOPICS = {
+  ROT: 'Rotation & Revolution',
+  DN:  'Day & Night Cycle',
+  SEA: 'Seasons & Earth\'s Tilt',
+  DIA: 'Diagrams & Interpretation'
+};
+
+const TESTS = [
+  // ===================== TEST 1 =====================
+  {
+    id: 1, title: 'Test 1', emoji: '🌍',
+    questions: [
+      { topic: TOPICS.ROT, q: 'What is Earth\'s rotation?', choices: ['Earth spinning on its axis','Earth traveling around the Sun','The Moon orbiting Earth','Earth moving toward the Sun'], correct: 0, exp: 'Rotation is Earth spinning on its imaginary axis, completing one full spin in about 24 hours.' },
+      { topic: TOPICS.ROT, q: 'Approximately how long does one complete rotation of Earth take?', choices: ['12 hours','24 hours','365 days','28 days'], correct: 1, exp: 'One full rotation takes about 24 hours — this is one day.' },
+      { topic: TOPICS.ROT, q: 'What is Earth\'s revolution?', choices: ['Earth spinning on its axis','Earth traveling around the Sun','The Moon spinning on its axis','Sunlight moving across Earth'], correct: 1, exp: 'Revolution is Earth\'s path (orbit) around the Sun, which takes about 365 days.' },
+      { topic: TOPICS.ROT, q: 'How long does one revolution of Earth around the Sun take?', choices: ['24 hours','30 days','~365 days','7 days'], correct: 2, exp: 'Earth completes one revolution around the Sun in approximately 365 days — one year.' },
+      { topic: TOPICS.ROT, q: 'What shape is Earth\'s orbit around the Sun?', choices: ['Perfect circle','Square','Elliptical (oval)','Spiral'], correct: 2, exp: 'Earth\'s orbit is elliptical (oval-shaped), not a perfect circle.' },
+      { topic: TOPICS.ROT, q: 'What force keeps Earth in orbit around the Sun?', choices: ['Magnetism','Gravity','Friction','Wind'], correct: 1, exp: 'Gravity is the force that attracts objects to each other, keeping Earth in its orbit.' },
+      { topic: TOPICS.ROT, q: 'Why do we have a leap year every four years?', choices: ['Because Earth speeds up','To keep seasons aligned since a revolution takes 365.25 days','Because the Moon causes extra days','To reset Earth\'s tilt'], correct: 1, exp: 'A full revolution takes 365 and a quarter days, so we add an extra day every 4 years to keep seasons aligned.' },
+      { topic: TOPICS.ROT, q: 'In which direction does the Sun appear to rise due to Earth\'s rotation?', choices: ['West','North','South','East'], correct: 3, exp: 'Because Earth rotates west to east, the Sun appears to rise in the east.' },
+      { topic: TOPICS.ROT, q: 'Which of the following is TRUE about rotation vs. revolution?', choices: ['Rotation takes one year','Revolution takes one day','Rotation takes one day; revolution takes one year','Both take the same time'], correct: 2, exp: 'Rotation = one day (~24 hrs); Revolution = one year (~365 days).' },
+      { topic: TOPICS.DN, q: 'What causes the day and night cycle on Earth?', choices: ['Earth revolving around the Sun','Earth\'s rotation on its axis','The Moon blocking sunlight','Earth\'s tilt'], correct: 1, exp: 'Earth\'s rotation on its axis causes day and night — half of Earth faces the Sun (day) while the other half faces away (night).' },
+      { topic: TOPICS.DN, q: 'Which part of Earth experiences daytime?', choices: ['The side facing away from the Sun','The side facing the Sun','The polar regions only','The entire Earth at once'], correct: 1, exp: 'The side of Earth facing the Sun receives sunlight and experiences daytime.' },
+      { topic: TOPICS.DN, q: 'As Earth rotates, what happens to sunlight on its surface?', choices: ['Sunlight stays in one spot','Sunlight moves as Earth moves','Sunlight disappears completely','Sunlight only hits the poles'], correct: 1, exp: 'As Earth rotates, the band of sunlight shifts across the surface, causing day and night.' },
+      { topic: TOPICS.SEA, q: 'What is the PRIMARY cause of Earth\'s seasons?', choices: ['Earth\'s distance from the Sun','Earth\'s tilt on its axis','The Moon\'s gravity','Earth\'s speed of revolution'], correct: 1, exp: 'Earth\'s 23.5° tilt on its axis is the primary cause of seasons — not its distance from the Sun.' },
+      { topic: TOPICS.SEA, q: 'At what angle is Earth tilted on its axis?', choices: ['10°','15°','23.5°','45°'], correct: 2, exp: 'Earth is tilted at 23.5° on its axis.' },
+      { topic: TOPICS.SEA, q: 'When the Northern Hemisphere is tilted TOWARD the Sun, what season does it experience?', choices: ['Winter','Spring','Summer','Fall'], correct: 2, exp: 'When the Northern Hemisphere tilts toward the Sun, it receives more direct sunlight, causing summer.' },
+      { topic: TOPICS.SEA, q: 'When the Northern Hemisphere is tilted AWAY from the Sun, what season occurs?', choices: ['Summer','Fall','Spring','Winter'], correct: 3, exp: 'When the Northern Hemisphere tilts away from the Sun, it receives less direct sunlight, causing winter.' },
+      { topic: TOPICS.SEA, q: 'What is a solstice?', choices: ['When day and night are equal','When the noon Sun is at its farthest north or south (23.5°)','When Earth is closest to the Sun','When seasons change from spring to fall'], correct: 1, exp: 'A solstice happens when the noon Sun is at 23.5° north or south — the longest or shortest day of the year.' },
+      { topic: TOPICS.SEA, q: 'When does the Summer Solstice occur in the Northern Hemisphere?', choices: ['March 21st','September 23rd','December 21st','June 21st'], correct: 3, exp: 'The Summer Solstice in the Northern Hemisphere occurs around June 21st — the longest day of the year.' },
+      { topic: TOPICS.SEA, q: 'What is an equinox?', choices: ['When one hemisphere has more sunlight','When there are 12 hours of daylight and 12 hours of night','When Earth is farthest from the Sun','When winter begins'], correct: 1, exp: 'An equinox has equal day and night — 12 hours each — and happens twice a year.' },
+      { topic: TOPICS.SEA, q: 'In which months do equinoxes occur?', choices: ['January and July','February and August','March and September','April and October'], correct: 2, exp: 'Equinoxes occur in March (Spring/Vernal) and September (Fall/Autumnal).' },
+      { topic: TOPICS.SEA, q: 'When the Northern Hemisphere has its Summer Solstice, what season is the Southern Hemisphere experiencing?', choices: ['Summer','Spring','Fall','Winter'], correct: 3, exp: 'When the Northern Hemisphere tilts toward the Sun (summer), the Southern Hemisphere tilts away (winter).' },
+      { topic: TOPICS.SEA, q: 'The word "equinox" means:', choices: ['Long night','Equal day and night','Short day','Changing seasons'], correct: 1, exp: '"Equinox" comes from Latin meaning "equal night" — day and night are equal lengths.' },
+      { topic: TOPICS.SEA, q: 'What is a common MISCONCEPTION about seasons?', choices: ['Earth\'s tilt causes seasons','Seasons are caused by Earth\'s distance from the Sun','Both hemispheres have opposite seasons','The Sun\'s angle affects temperature'], correct: 1, exp: 'A common misconception is that Earth is closer to the Sun in summer. Actually, Earth\'s tilt causes seasons — not distance.' },
+      { topic: TOPICS.SEA, q: 'How many hours of daylight does the Northern Hemisphere have near June 21st?', choices: ['9 hours','12 hours','15 hours','24 hours'], correct: 2, exp: 'Around June 21st (Summer Solstice), the Northern Hemisphere has about 15 hours of daylight.' },
+      { topic: TOPICS.SEA, q: 'How many hours of daylight does the Northern Hemisphere have near December 21st?', choices: ['15 hours','12 hours','6 hours','9 hours'], correct: 3, exp: 'Around December 21st (Winter Solstice), the Northern Hemisphere has the least daylight — about 9 hours.' },
+      { topic: TOPICS.DIA, q: 'In a diagram showing Earth at different orbital positions, what determines the season for a hemisphere?', choices: ['How large Earth appears in the diagram','Whether the hemisphere is tilted toward or away from the Sun','The color used for each hemisphere','How close Earth is to the Sun in the diagram'], correct: 1, exp: 'In a diagram, the key is whether the hemisphere is tilted toward the Sun (summer) or away (winter).' },
+      { topic: TOPICS.DIA, q: 'A diagram shows Earth tilted so that the North Pole points toward the Sun. What season is it in North Carolina?', choices: ['Winter','Spring','Summer','Fall'], correct: 2, exp: 'When the North Pole tilts toward the Sun, the Northern Hemisphere (including NC) experiences summer.' },
+      { topic: TOPICS.DIA, q: 'In an Earth-Sun diagram, at which position would Earth have equal day and night everywhere?', choices: ['When one pole faces the Sun directly','When Earth is closest to the Sun','When Earth\'s axis is perpendicular (sideways) to the Sun\'s rays','When Earth is farthest from the Sun'], correct: 2, exp: 'During an equinox, Earth\'s axis is sideways relative to the Sun\'s rays, giving equal day and night everywhere.' },
+      { topic: TOPICS.DIA, q: 'A diagram shows Earth on December 21st. Which hemisphere has more hours of daylight?', choices: ['Northern Hemisphere','Both are equal','Southern Hemisphere','Neither — it\'s night everywhere'], correct: 2, exp: 'On December 21st, the Southern Hemisphere tilts toward the Sun and has more daylight (their summer).' },
+      { topic: TOPICS.DIA, q: 'Looking at an orbital diagram, you see Earth labeled "Position A" with the Northern Hemisphere tilted away from the Sun. What season is it in Australia?', choices: ['Winter','Summer','Spring','Fall'], correct: 1, exp: 'Australia is in the Southern Hemisphere. If the Northern Hemisphere tilts away (Northern winter), the Southern Hemisphere tilts toward the Sun — so it\'s summer in Australia.' },
+      { topic: TOPICS.DIA, q: 'In a diagram, which ray type indicates a region experiencing SUMMER?', choices: ['Indirect rays hitting at a low angle','Direct rays hitting more perpendicularly','Rays that bounce off the surface','Rays that travel parallel to the surface'], correct: 1, exp: 'Direct, more perpendicular rays bring more energy per area — characteristic of summer.' },
+      { topic: TOPICS.DIA, q: 'A diagram shows the Sun\'s rays hitting the Northern Hemisphere at a very low (indirect) angle. What is most likely happening in the Northern Hemisphere?', choices: ['Summer Solstice','Spring Equinox','Winter Solstice','Earth is at its closest point to the Sun'], correct: 2, exp: 'Indirect rays at a low angle indicate winter — the hemisphere is tilted away from the Sun.' },
+      { topic: TOPICS.DIA, q: 'In an Earth orbit diagram with 4 positions labeled (A, B, C, D), equinoxes occur at:', choices: ['A and C only if they show Earth with its axis sideways to the Sun','B and D only','The position closest to the Sun','The position farthest from the Sun'], correct: 0, exp: 'Equinoxes occur when Earth\'s axis is perpendicular (sideways) to the direction of the Sun\'s rays — neither pole tilts toward or away.' },
+      { topic: TOPICS.DIA, q: 'Which tool best represents how Earth\'s tilt causes different amounts of sunlight in different regions?', choices: ['A flat map of North America','A diagram showing Earth at four positions around the Sun with its tilted axis','A weather thermometer','A chart showing distance between Earth and Sun throughout the year'], correct: 1, exp: 'An orbital diagram showing Earth at four positions with its tilted axis best illustrates how tilt causes seasonal changes in sunlight.' },
+      { topic: TOPICS.SEA, q: 'Which hemisphere experiences the Fall (Autumnal) Equinox on or around September 23rd?', choices: ['Southern Hemisphere','Northern Hemisphere','Both hemispheres at different times','Neither hemisphere'], correct: 1, exp: 'The Northern Hemisphere\'s Fall (Autumnal) Equinox occurs around September 23rd.' },
+    ]
+  },
+
+  // ===================== TEST 2 =====================
+  {
+    id: 2, title: 'Test 2', emoji: '☀️',
+    questions: [
+      { topic: TOPICS.ROT, q: 'Earth spins on an imaginary line called its:', choices: ['Orbit','Equator','Axis','Revolution path'], correct: 2, exp: 'Earth spins on its imaginary axis — an imaginary line from the North Pole to the South Pole.' },
+      { topic: TOPICS.ROT, q: 'How many rotations does Earth complete in one year?', choices: ['1','12','About 365','About 52'], correct: 2, exp: 'Earth completes about 365 rotations per year (one rotation per day).' },
+      { topic: TOPICS.ROT, q: 'One complete revolution of Earth around the Sun equals:', choices: ['One day','One month','One week','One year'], correct: 3, exp: 'One complete revolution takes about 365 days — one year.' },
+      { topic: TOPICS.ROT, q: 'What do we call the path Earth takes around the Sun?', choices: ['Rotation','Axis','Orbit','Arc'], correct: 2, exp: 'Earth\'s path around the Sun is called its orbit.' },
+      { topic: TOPICS.ROT, q: 'Which BEST describes the difference between rotation and revolution?', choices: ['Rotation = around the Sun; revolution = on its axis','Rotation = on its axis; revolution = around the Sun','They are the same thing','Rotation causes seasons; revolution causes day/night'], correct: 1, exp: 'Rotation is spinning on its axis (day/night); revolution is orbiting around the Sun (one year).' },
+      { topic: TOPICS.ROT, q: 'A leap year has 366 days because:', choices: ['Earth slows down every 4 years','A full revolution takes 365.25 days so extra time accumulates','The Moon adds a day','The Sun is farther away'], correct: 1, exp: 'Since a revolution takes 365.25 days, we accumulate an extra day every 4 years.' },
+      { topic: TOPICS.ROT, q: 'What causes the Sun to appear to move across our sky during a day?', choices: ['The Sun is actually moving around Earth','Earth\'s rotation on its axis','Earth\'s revolution around the Sun','The Moon\'s gravity'], correct: 1, exp: 'It\'s Earth\'s rotation that makes the Sun appear to move across the sky — the Sun doesn\'t actually orbit Earth.' },
+      { topic: TOPICS.ROT, q: 'Which statement correctly describes gravity\'s role in Earth\'s revolution?', choices: ['Gravity has no effect on revolution','Gravity between Earth and the Sun keeps Earth in its orbit','Gravity causes Earth\'s tilt','Gravity makes Earth spin faster'], correct: 1, exp: 'Gravity between Earth and the Sun is the force that keeps Earth in its elliptical orbit.' },
+      { topic: TOPICS.ROT, q: 'If a student says "Earth rotates around the Sun," what is WRONG with this statement?', choices: ['Nothing — it is correct','Earth revolves (not rotates) around the Sun','Earth actually orbits the Moon','The Sun rotates around Earth'], correct: 1, exp: '"Rotation" means spinning on an axis. Earth revolves (orbits) around the Sun. The student confused the two terms.' },
+      { topic: TOPICS.DN, q: 'Which part of Earth is experiencing NIGHT?', choices: ['The side facing the Sun','The side tilted toward the Sun','The side facing away from the Sun','The side closest to the Moon'], correct: 2, exp: 'The side of Earth facing away from the Sun is in shadow — it experiences night.' },
+      { topic: TOPICS.DN, q: 'If it is noon in North Carolina, what is likely happening on the opposite side of Earth?', choices: ['It is also noon','It is sunrise','It is nighttime / midnight','It is sunset'], correct: 2, exp: 'When it\'s noon on one side of Earth, the opposite side is facing away from the Sun — it\'s nighttime there.' },
+      { topic: TOPICS.DN, q: 'What would happen to day and night if Earth stopped rotating?', choices: ['Day and night would stay the same','One side would always be daytime; the other always nighttime','There would be no day or night anywhere','Night would last one year'], correct: 1, exp: 'If Earth stopped rotating, one side would permanently face the Sun (always day) and the other would be permanently dark (always night).' },
+      { topic: TOPICS.DN, q: 'The movement of sunlight across Earth\'s surface is caused by:', choices: ['The Sun moving west to east','Earth\'s revolution','Earth\'s rotation','The Moon\'s shadow'], correct: 2, exp: 'Earth\'s rotation is what moves the sunlit portion across the surface, giving us day and night.' },
+      { topic: TOPICS.SEA, q: 'Earth\'s axis tilt is approximately:', choices: ['0°','10°','23.5°','90°'], correct: 2, exp: 'Earth\'s axis is tilted at 23.5° relative to its orbital plane.' },
+      { topic: TOPICS.SEA, q: 'Why does the Northern Hemisphere experience summer when it is tilted toward the Sun?', choices: ['It is physically closer to the Sun','It receives more direct sunlight and longer days','The Moon reflects more light','Gravity is stronger'], correct: 1, exp: 'Tilting toward the Sun means more direct sunlight and longer days — both warm the surface, causing summer.' },
+      { topic: TOPICS.SEA, q: 'What is the Winter Solstice date for the Northern Hemisphere?', choices: ['June 21st','March 21st','September 23rd','December 21st'], correct: 3, exp: 'The Northern Hemisphere\'s Winter Solstice occurs around December 21st.' },
+      { topic: TOPICS.SEA, q: 'At the Winter Solstice, which hemisphere is tilted toward the Sun?', choices: ['Northern Hemisphere','Both hemispheres equally','Southern Hemisphere','Neither hemisphere'], correct: 2, exp: 'During the Northern Hemisphere\'s winter, the Southern Hemisphere is tilted toward the Sun (their summer).' },
+      { topic: TOPICS.SEA, q: 'How does Earth\'s distance from the Sun change with the seasons?', choices: ['Earth is much closer in summer and farther in winter','Distance does not cause seasons; tilt causes seasons','Earth is farthest in June and closest in December','Distance changes by millions of miles causing summer'], correct: 1, exp: 'While Earth\'s distance does vary slightly, it does NOT cause seasons. Earth\'s tilt is the cause.' },
+      { topic: TOPICS.SEA, q: 'What causes temperature to change with the seasons?', choices: ['The Moon blocks sunlight','Earth\'s changing distance from the Sun','The angle of sunlight and length of daylight due to Earth\'s tilt','Cloud cover changes with the seasons'], correct: 2, exp: 'Temperature changes because Earth\'s tilt changes the angle of sunlight and the number of daylight hours.' },
+      { topic: TOPICS.SEA, q: 'How many solstices happen in one year?', choices: ['One','Two','Three','Four'], correct: 1, exp: 'There are two solstices per year — one in June (Summer Solstice in the Northern Hemisphere) and one in December (Winter Solstice).' },
+      { topic: TOPICS.SEA, q: 'The Spring (Vernal) Equinox occurs around:', choices: ['December 21st','June 21st','March 20th','September 23rd'], correct: 2, exp: 'The Spring (Vernal) Equinox occurs around March 20th in the Northern Hemisphere.' },
+      { topic: TOPICS.SEA, q: 'After the Spring Equinox (March 20), what happens to daylight hours in the Northern Hemisphere through June 21st?', choices: ['They decrease until summer','They stay at 12 hours','They increase toward about 15 hours','They immediately jump to 15 hours'], correct: 2, exp: 'After the Spring Equinox, daylight hours gradually increase until reaching about 15 hours at the Summer Solstice on June 21st.' },
+      { topic: TOPICS.SEA, q: 'During the Northern Hemisphere\'s Summer Solstice, the Southern Hemisphere is having its:', choices: ['Spring Equinox','Summer Solstice','Winter Solstice','Fall Equinox'], correct: 2, exp: 'When it is the Summer Solstice in the Northern Hemisphere (June 21), it is the Winter Solstice in the Southern Hemisphere.' },
+      { topic: TOPICS.SEA, q: 'What does "indirect sunlight" mean in relation to seasons?', choices: ['Sunlight that bounces off the Moon','Sunlight hitting at a low angle, spreading over a larger area with less intensity','Sunlight blocked by clouds','Sunlight that only hits in the morning and evening'], correct: 1, exp: 'Indirect sunlight hits at a low angle and spreads over a larger surface area, delivering less energy — typical of winter months.' },
+      { topic: TOPICS.SEA, q: 'What season does the Northern Hemisphere experience from December 21 through March 20?', choices: ['Summer','Fall transitioning to Winter','Winter (gaining daylight until Spring Equinox)','Spring'], correct: 2, exp: 'From December 21 to March 20, the Northern Hemisphere is in winter but gradually gaining daylight each day toward the Spring Equinox.' },
+      { topic: TOPICS.DIA, q: 'In a diagram of Earth\'s orbit, the label "June Solstice" with the Northern Hemisphere tilted toward the Sun means it is _____ in the Northern Hemisphere.', choices: ['Winter','Fall','Spring','Summer'], correct: 3, exp: 'When labeled "June Solstice" with the Northern Hemisphere toward the Sun, it is summer in the Northern Hemisphere.' },
+      { topic: TOPICS.DIA, q: 'A diagram shows two positions of Earth where day and night are equal. These represent:', choices: ['The two solstices','The two equinoxes','Earth\'s closest and farthest points from the Sun','The beginning and end of summer'], correct: 1, exp: 'The two positions where day and night are equal are the equinoxes (March and September).' },
+      { topic: TOPICS.DIA, q: 'In a diagram, if you see the Southern Hemisphere tilted toward the Sun, what month is likely labeled?', choices: ['June','March','December','September'], correct: 2, exp: 'When the Southern Hemisphere tilts toward the Sun, it is the Southern Hemisphere\'s summer — around December.' },
+      { topic: TOPICS.DIA, q: 'What does the arrow showing Earth\'s axis tilt in a diagram represent?', choices: ['The direction of Earth\'s revolution','The path of sunlight','The imaginary line Earth spins on, showing how it is tilted','The equator'], correct: 2, exp: 'The axis arrow in a diagram shows the imaginary line Earth rotates on and how it is tilted at 23.5°.' },
+      { topic: TOPICS.DIA, q: 'A student looks at a diagram and sees Earth labeled "Position: March 20th." What should the student conclude about daylight hours?', choices: ['The Northern Hemisphere has 15 hours of daylight','Both hemispheres have about 12 hours of daylight','The Southern Hemisphere has 15 hours of daylight','Only the poles have sunlight'], correct: 1, exp: 'March 20th is the Spring Equinox — day and night are equal (12 hours each) everywhere on Earth.' },
+      { topic: TOPICS.DIA, q: 'In a four-position orbital diagram, which position shows the Northern Hemisphere with the MOST daylight?', choices: ['Position where Northern Hemisphere tilts away from the Sun','Position where axis is sideways to the Sun\'s rays','Position where Northern Hemisphere tilts toward the Sun','Position where Earth is farthest from the Sun'], correct: 2, exp: 'The Northern Hemisphere has the most daylight when it tilts toward the Sun — the Summer Solstice position.' },
+      { topic: TOPICS.DIA, q: 'You see a diagram where the Sun\'s rays are shown hitting South America more directly than North America. What season is it in North America?', choices: ['Summer','Spring','Winter','Fall'], correct: 2, exp: 'If the Sun\'s rays hit South America more directly, the Southern Hemisphere tilts toward the Sun — meaning the Northern Hemisphere (North America) tilts away and experiences winter.' },
+      { topic: TOPICS.DIA, q: 'What is the purpose of showing Earth at 4 different positions in an orbit diagram?', choices: ['To show how Earth\'s size changes throughout the year','To illustrate how Earth\'s tilt relative to the Sun changes, causing different seasons','To show the Moon\'s orbit','To show Earth getting closer and farther from the Sun'], correct: 1, exp: 'The four positions show how Earth\'s tilt relative to the Sun varies throughout the year, explaining the four seasons.' },
+      { topic: TOPICS.DIA, q: 'In a diagram, a student is asked which hemisphere has more hours of darkness on December 21st. The correct answer is:', choices: ['Southern Hemisphere','Northern Hemisphere','Both hemispheres equally','It depends on Earth\'s distance from the Sun'], correct: 1, exp: 'On December 21st (Winter Solstice), the Northern Hemisphere is tilted away from the Sun and has the fewest hours of daylight — and most hours of darkness.' },
+      { topic: TOPICS.SEA, q: 'The Fall (Autumnal) Equinox in the Northern Hemisphere occurs around:', choices: ['June 21st','March 20th','December 21st','September 23rd'], correct: 3, exp: 'The Northern Hemisphere\'s Fall (Autumnal) Equinox occurs around September 23rd.' },
+    ]
+  },
+
+  // ===================== TEST 3 =====================
+  {
+    id: 3, title: 'Test 3', emoji: '🌙',
+    questions: [
+      { topic: TOPICS.ROT, q: 'Earth\'s axis is described as "imaginary" because:', choices: ['It can only be seen at night','No physical line actually exists — it is a reference concept','It changes position each year','It is too small to see'], correct: 1, exp: 'The axis is described as imaginary because it is a reference concept — no actual solid line runs through Earth.' },
+      { topic: TOPICS.ROT, q: 'Which motion of Earth is responsible for us having a 24-hour day?', choices: ['Revolution around the Sun','Tilting of the axis','Rotation on its axis','Orbiting the Moon'], correct: 2, exp: 'Earth\'s rotation on its axis creates the 24-hour cycle of day and night.' },
+      { topic: TOPICS.ROT, q: 'What type of path does Earth follow as it revolves around the Sun?', choices: ['A perfect circle','A straight line','An ellipse (oval)','A zigzag'], correct: 2, exp: 'Earth\'s orbit is elliptical — it is slightly oval, not a perfect circle.' },
+      { topic: TOPICS.ROT, q: 'Which planet does Earth revolve around?', choices: ['Mars','Jupiter','The Moon','The Sun'], correct: 3, exp: 'Earth revolves (orbits) around the Sun.' },
+      { topic: TOPICS.ROT, q: 'What would happen if Earth had NO gravitational pull from the Sun?', choices: ['Earth would rotate faster','Earth would stop spinning','Earth would fly off into space instead of orbiting','Earth would orbit the Moon instead'], correct: 2, exp: 'Without the Sun\'s gravity, Earth would no longer be held in orbit and would travel in a straight line into space.' },
+      { topic: TOPICS.ROT, q: 'How many complete revolutions does Earth make around the Sun in 4 years?', choices: ['1','2','4','8'], correct: 2, exp: 'Earth completes one revolution per year, so in 4 years it completes 4 revolutions.' },
+      { topic: TOPICS.ROT, q: 'In what direction does Earth rotate when viewed from the North Pole?', choices: ['Clockwise','Counter-clockwise','North to south','South to north'], correct: 1, exp: 'Viewed from the North Pole, Earth rotates counter-clockwise (west to east).' },
+      { topic: TOPICS.ROT, q: 'Which statement is CORRECT?', choices: ['Revolution causes day and night; rotation causes seasons','Rotation causes day and night; revolution causes seasons','Both cause seasons','Neither causes day and night'], correct: 1, exp: 'Rotation causes day/night (short cycle); revolution around the Sun over one year contributes to our seasonal cycle (with Earth\'s tilt).' },
+      { topic: TOPICS.ROT, q: 'A student says "Earth makes one revolution every 24 hours." What is wrong?', choices: ['Nothing — it is correct','Earth makes one revolution every 365 days (one year), not 24 hours','Earth actually makes two revolutions per year','Revolution happens in 12 hours'], correct: 1, exp: 'One revolution takes ~365 days. The 24-hour cycle is Earth\'s rotation, not revolution.' },
+      { topic: TOPICS.DN, q: 'Where on Earth is it always experiencing daytime?', choices: ['The North Pole','The South Pole','The hemisphere currently tilted toward the Sun (day side)','The side facing away from the Sun'], correct: 2, exp: 'The side (hemisphere) of Earth currently facing the Sun is experiencing daytime.' },
+      { topic: TOPICS.DN, q: 'As Earth rotates, cities on the eastern side of a continent see sunrise BEFORE cities on the western side. Why?', choices: ['Eastern cities are closer to the Moon','Earth rotates from west to east, so eastern regions enter sunlight first','Western cities block sunlight for eastern cities','The Sun rises in the west'], correct: 1, exp: 'Earth rotates from west to east, so eastern locations rotate into sunlight before western locations.' },
+      { topic: TOPICS.DN, q: 'How long is a "day" on Earth defined as?', choices: ['The time from sunrise to sunset only','The time it takes Earth to complete one full rotation (~24 hours)','365 days','The amount of daylight in one season'], correct: 1, exp: 'A day is defined as the time for Earth to complete one full rotation — approximately 24 hours.' },
+      { topic: TOPICS.DN, q: 'The day/night cycle repeats because:', choices: ['Earth continuously revolves around the Sun','Earth continuously rotates on its axis','The Moon orbits Earth every 24 hours','The Sun moves around Earth each day'], correct: 1, exp: 'Because Earth continuously rotates on its axis, day and night repeat in a 24-hour cycle.' },
+      { topic: TOPICS.SEA, q: 'If Earth\'s axis were NOT tilted (0°), we would expect:', choices: ['More extreme seasons','No seasons — all regions would receive the same sunlight year-round','Only summer and winter, no spring or fall','Seasons to last longer'], correct: 1, exp: 'With no axial tilt, neither hemisphere would tilt toward or away from the Sun — there would be no seasons.' },
+      { topic: TOPICS.SEA, q: 'Which season does North Carolina experience in June?', choices: ['Winter','Fall','Spring','Summer'], correct: 3, exp: 'North Carolina is in the Northern Hemisphere. In June (near the Summer Solstice), it experiences summer.' },
+      { topic: TOPICS.SEA, q: 'Brazil (Southern Hemisphere) experiences summer during North America\'s:', choices: ['Summer','Spring','Winter','Fall in September'], correct: 2, exp: 'When North America (Northern Hemisphere) has winter, the Southern Hemisphere (Brazil) tilts toward the Sun and has summer.' },
+      { topic: TOPICS.SEA, q: 'What happens to daylight hours in the Northern Hemisphere from June 21 to December 21?', choices: ['Daylight increases','Daylight stays at 15 hours','Daylight decreases from ~15 to ~9 hours','Daylight stays at 12 hours'], correct: 2, exp: 'From June 21 to December 21, daylight hours in the Northern Hemisphere decrease from about 15 hours to about 9 hours.' },
+      { topic: TOPICS.SEA, q: 'What is the relationship between the angle of the Sun\'s rays and temperature?', choices: ['Lower (more indirect) rays bring higher temperatures','Direct, more perpendicular rays bring higher temperatures','Angle has no effect on temperature','Only the number of hours of sunlight matters for temperature'], correct: 1, exp: 'More direct (perpendicular) rays concentrate energy on a smaller area, producing higher temperatures.' },
+      { topic: TOPICS.SEA, q: 'Which describes the Summer Solstice in the Northern Hemisphere?', choices: ['Shortest day and longest night','Day and night are equal','Longest day and shortest night','The Sun is directly overhead the equator'], correct: 2, exp: 'The Summer Solstice is the longest day and shortest night of the year in the Northern Hemisphere.' },
+      { topic: TOPICS.SEA, q: 'Which describes the Winter Solstice in the Northern Hemisphere?', choices: ['Longest day and shortest night','Day and night are equal','Shortest day and longest night','Equal daylight and darkness'], correct: 2, exp: 'The Winter Solstice is the shortest day (least daylight) and longest night of the year in the Northern Hemisphere.' },
+      { topic: TOPICS.SEA, q: 'Why does the Southern Hemisphere\'s Summer Solstice occur in December?', choices: ['The Southern Hemisphere is closer to the Sun in December','In December, the Southern Hemisphere tilts toward the Sun','The Southern Hemisphere rotates faster in December','Australia and South America are hotter countries'], correct: 1, exp: 'In December, Earth is positioned so the Southern Hemisphere tilts toward the Sun — this is their summer (and their Summer Solstice).' },
+      { topic: TOPICS.SEA, q: 'From September 23rd through December 21st, how do daylight hours change in the Northern Hemisphere?', choices: ['They increase toward 15 hours','They stay at 12 hours','They continue decreasing to about 9 hours','They do not change'], correct: 2, exp: 'After the Fall Equinox (September 23), the Northern Hemisphere continues losing daylight until the Winter Solstice (~9 hours on December 21).' },
+      { topic: TOPICS.SEA, q: 'When the Sun\'s rays strike a region at a LOW angle, that region is experiencing:', choices: ['The season with the most daylight','More heating of its surface','Less heating — typical of winter','Summer because sunlight reaches farther'], correct: 2, exp: 'Low-angle (indirect) rays spread their energy over a larger area, reducing heating — typical of winter conditions.' },
+      { topic: TOPICS.SEA, q: 'How many equinoxes occur per year?', choices: ['One','Two','Three','Four'], correct: 1, exp: 'There are two equinoxes per year: Spring (Vernal) in March and Fall (Autumnal) in September.' },
+      { topic: TOPICS.SEA, q: 'What does the sun being directly overhead the equator at noon indicate?', choices: ['Summer Solstice in the Northern Hemisphere','An equinox','Winter Solstice in the Northern Hemisphere','A lunar eclipse'], correct: 1, exp: 'When the noon Sun is directly over the equator, it indicates an equinox — day and night are equal everywhere.' },
+      { topic: TOPICS.DIA, q: 'In a diagram, if Earth\'s axis arrow points toward the Sun at the top of the image, what does this indicate?', choices: ['Winter Solstice for the Northern Hemisphere','Spring Equinox','Summer Solstice for the Northern Hemisphere if the North Pole points toward the Sun','The axis is not tilted'], correct: 2, exp: 'If the North Pole\'s axis points toward the Sun, the Northern Hemisphere is receiving the most direct sunlight — Summer Solstice.' },
+      { topic: TOPICS.DIA, q: 'In a diagram, which label tells you an equinox is occurring?', choices: ['"Northern Hemisphere receives most sunlight"','Equal length arrows representing day and night on both hemispheres','Arrow showing Northern Hemisphere tilted toward Sun','Shorter arrows on the Southern Hemisphere'], correct: 1, exp: 'Equal day/night arrows (or an equal split of lit/dark hemispheres) indicate an equinox — equal daylight on both hemispheres.' },
+      { topic: TOPICS.DIA, q: 'A diagram shows Earth in four seasonal positions. Which position has the Southern Hemisphere tilted away from the Sun?', choices: ['December Solstice','June Solstice','March Equinox','September Equinox'], correct: 1, exp: 'At the June Solstice, the Northern Hemisphere tilts toward the Sun, which means the Southern Hemisphere tilts away (their winter).' },
+      { topic: TOPICS.DIA, q: 'Reading a season diagram: the equator always receives ______ sunlight year-round compared to the poles.', choices: ['Less','More direct','Less direct','No'], correct: 1, exp: 'The equator always receives more direct sunlight than the poles because it is always relatively perpendicular to the Sun\'s rays.' },
+      { topic: TOPICS.DIA, q: 'A diagram shows both hemispheres with the same shading. This most likely represents:', choices: ['A Summer Solstice','A Winter Solstice','An equinox','A time when Earth is closest to the Sun'], correct: 2, exp: 'When both hemispheres have equal shading (equal light and dark), it represents an equinox — equal day and night.' },
+      { topic: TOPICS.DIA, q: 'Which reading strategy is BEST when interpreting an Earth-Sun seasonal diagram?', choices: ['Look at how large Earth appears','Ignore the axis arrow','First look at the tilt of the axis relative to the Sun to determine which hemisphere points toward the Sun','Look at how many clouds are shown'], correct: 2, exp: 'The most important first step is identifying which direction the axis tilts relative to the Sun — that tells you which hemisphere has summer or winter.' },
+      { topic: TOPICS.DIA, q: 'In a seasonal diagram, arrows representing the Sun\'s rays are drawn perpendicular to the equator. This indicates:', choices: ['A solstice','An equinox','The Northern Hemisphere\'s summer','The Southern Hemisphere\'s winter'], correct: 1, exp: 'When the Sun\'s rays are perpendicular to the equator, the Sun is directly overhead the equator — this is an equinox.' },
+      { topic: TOPICS.DIA, q: 'You are given a diagram and asked "What season is it in the Northern Hemisphere?" The North Pole is pointing away from the Sun. Your answer should be:', choices: ['Summer — the North Pole points away means more sunlight','Spring — the axis is sideways','Winter — the Northern Hemisphere tilts away from the Sun','Fall — the Sun is to the left'], correct: 2, exp: 'When the North Pole points away from the Sun, the Northern Hemisphere receives indirect sunlight and less of it — this is winter.' },
+      { topic: TOPICS.DIA, q: 'If a diagram shows the Summer Solstice in the Northern Hemisphere, which of the following descriptions is CORRECT?', choices: ['Both hemispheres have equal daylight','The Southern Hemisphere has more daylight','The Northern Hemisphere has its longest day of the year','The Sun is directly overhead the South Pole'], correct: 2, exp: 'The Northern Hemisphere\'s Summer Solstice is its longest day of the year (~15 hours of daylight).' },
+      { topic: TOPICS.SEA, q: 'NC gets warmer temperatures in summer primarily because:', choices: ['Earth is closer to the Sun','NC is at the equator in summer','The Northern Hemisphere tilts toward the Sun, bringing more direct rays and longer daylight','The wind changes direction in summer'], correct: 2, exp: 'NC gets warmer because the Northern Hemisphere tilts toward the Sun in summer, resulting in more direct sunlight and longer days.' },
+      { topic: TOPICS.ROT, q: 'Complete the analogy: Rotation is to DAY as Revolution is to _____.', choices: ['Night','Month','Year','Season'], correct: 2, exp: 'Rotation creates one day (24 hours); revolution creates one year (~365 days). Rotation:Day = Revolution:Year.' },
+    ]
+  },
+
+  // ===================== TEST 4 =====================
+  {
+    id: 4, title: 'Test 4', emoji: '⭐',
+    questions: [
+      { topic: TOPICS.ROT, q: 'Earth rotates on its axis approximately once every:', choices: ['6 hours','12 hours','24 hours','48 hours'], correct: 2, exp: 'Earth completes one full rotation in about 24 hours, giving us a day.' },
+      { topic: TOPICS.ROT, q: 'What is the term for Earth traveling AROUND the Sun?', choices: ['Rotation','Gravity','Revolution','Spinning'], correct: 2, exp: 'Revolution is the term for Earth traveling (orbiting) around the Sun over the course of about 365 days.' },
+      { topic: TOPICS.ROT, q: 'Earth\'s orbit around the Sun is:', choices: ['A perfect circle','Flat and straight','Elliptical (oval-shaped)','Triangular'], correct: 2, exp: 'Earth\'s orbit is elliptical — a slightly oval-shaped path.' },
+      { topic: TOPICS.ROT, q: 'What keeps Earth in orbit around the Sun rather than flying off into space?', choices: ['Earth\'s rotation','The Moon\'s gravity','Gravity between Earth and the Sun','Magnetic fields'], correct: 2, exp: 'The gravitational attraction between Earth and the Sun keeps Earth in its elliptical orbit.' },
+      { topic: TOPICS.ROT, q: 'Each year, Earth completes exactly ___ revolution(s) around the Sun.', choices: ['12','365','1','24'], correct: 2, exp: 'Earth completes one revolution around the Sun per year — hence "one year."' },
+      { topic: TOPICS.ROT, q: 'Why do we add an extra day to February every 4 years?', choices: ['Because Earth speeds up every 4 years','Because seasons need resetting','Because one revolution takes 365.25 days; the extra quarter-days add up to a full day every 4 years','Because the Sun is farther away every 4 years'], correct: 2, exp: 'A revolution takes 365.25 days. Over 4 years, the extra 0.25 days add up to 1 full day — Leap Day.' },
+      { topic: TOPICS.ROT, q: 'The Sun appears to set in the WEST because Earth:', choices: ['Moves away from the Sun in the evening','Rotates from west to east, so the eastern side enters sunlight first and the western side enters darkness first','The Sun moves from east to west','The Moon pulls the Sun westward'], correct: 1, exp: 'Earth\'s west-to-east rotation causes the Sun to appear to rise in the east and set in the west.' },
+      { topic: TOPICS.ROT, q: 'Which comparison is CORRECT?', choices: ['1 rotation = 1 year; 1 revolution = 1 day','1 rotation = 1 day; 1 revolution = 1 year','1 rotation = 1 month; 1 revolution = 1 week','1 rotation = 12 hours; 1 revolution = 6 months'], correct: 1, exp: '1 rotation ≈ 24 hours (1 day); 1 revolution ≈ 365 days (1 year).' },
+      { topic: TOPICS.ROT, q: 'If Earth completed its rotation in 48 hours instead of 24, what would happen?', choices: ['Seasons would change','Days and nights would each be about 24 hours long','We would have no seasons','Earth would orbit the Sun faster'], correct: 1, exp: 'If a rotation took 48 hours, each "day" would be 48 hours long — daytime would be about 24 hours and night about 24 hours.' },
+      { topic: TOPICS.DN, q: 'What creates the boundary between the light (day) and dark (night) sides of Earth?', choices: ['The equator','The circle of illumination — the line where sunlight meets shadow','The Tropic of Cancer','The International Date Line'], correct: 1, exp: 'The "circle of illumination" is the boundary between the sunlit (day) and shadowed (night) sides of Earth.' },
+      { topic: TOPICS.DN, q: 'Night occurs on the side of Earth facing:', choices: ['The Moon','The equator','Away from the Sun','Toward the Sun'], correct: 2, exp: 'Night occurs on the side of Earth facing away from the Sun — it is in Earth\'s shadow.' },
+      { topic: TOPICS.DN, q: 'Why does it look like the Sun is moving across the sky during a day?', choices: ['The Sun is orbiting Earth','Earth\'s revolution makes the Sun appear to move','Earth\'s rotation makes the Sun appear to move from east to west','The atmosphere moves the Sun\'s image'], correct: 2, exp: 'Earth\'s rotation causes the Sun to appear to travel from east to west across the sky during the day.' },
+      { topic: TOPICS.DN, q: 'At any given moment, approximately what fraction of Earth is experiencing daytime?', choices: ['One quarter (25%)','Three quarters (75%)','One half (50%)','The entire Earth (100%)'], correct: 2, exp: 'At any given moment, roughly half of Earth faces the Sun (day) and half faces away (night).' },
+      { topic: TOPICS.SEA, q: 'Earth\'s seasonal changes are caused PRIMARILY by:', choices: ['Earth\'s changing speed around the Sun','The Moon\'s orbit around Earth','Earth\'s 23.5° tilt on its axis as it revolves around the Sun','Earth\'s distance from the Sun changing dramatically'], correct: 2, exp: 'Earth\'s 23.5° axial tilt is the primary cause of seasons as Earth orbits the Sun.' },
+      { topic: TOPICS.SEA, q: 'Which hemisphere has summer when the Northern Hemisphere has winter?', choices: ['Western Hemisphere','Eastern Hemisphere','Southern Hemisphere','There is no summer occurring anywhere'], correct: 2, exp: 'The Northern and Southern Hemispheres have opposite seasons. When the Northern Hemisphere has winter, the Southern Hemisphere has summer.' },
+      { topic: TOPICS.SEA, q: 'What season occurs in the Northern Hemisphere on December 21st?', choices: ['Summer','Spring','Fall','Winter'], correct: 3, exp: 'December 21st is the Winter Solstice in the Northern Hemisphere — the official start of winter.' },
+      { topic: TOPICS.SEA, q: 'On June 21st in the Northern Hemisphere, indirect or direct sun rays hit the surface?', choices: ['Indirect rays','Direct rays','No rays — it\'s the solstice','Rays that travel around Earth'], correct: 1, exp: 'On June 21st (Summer Solstice), the Northern Hemisphere tilts toward the Sun and receives more direct sun rays, making it summer.' },
+      { topic: TOPICS.SEA, q: 'What would the Fall Equinox and Spring Equinox have in common?', choices: ['Both have 15 hours of daylight','Both have 12 hours of daylight and 12 hours of night','Both are in December','Both have only 9 hours of daylight'], correct: 1, exp: 'Both equinoxes (Spring in March and Fall in September) have 12 hours of daylight and 12 hours of night everywhere on Earth.' },
+      { topic: TOPICS.SEA, q: 'The four seasons in order from the Northern Hemisphere\'s perspective (starting from December) are:', choices: ['Winter, Spring, Summer, Fall','Summer, Fall, Winter, Spring','Fall, Winter, Spring, Summer','Spring, Summer, Fall, Winter'], correct: 0, exp: 'Starting from December: Winter (Dec 21), Spring (Mar 20), Summer (Jun 21), Fall (Sep 23).' },
+      { topic: TOPICS.SEA, q: 'The Spring Equinox is sometimes called the "Vernal" Equinox. "Vernal" means:', choices: ['Cold','Related to spring/new beginning','Equal length','Related to the Sun'], correct: 1, exp: '"Vernal" is from Latin "vernum" meaning spring — the Vernal Equinox marks the beginning of spring in the Northern Hemisphere.' },
+      { topic: TOPICS.SEA, q: 'How long does each season last approximately?', choices: ['About 1 month','About 6 months','About 3 months','About 2 months'], correct: 2, exp: 'With 4 seasons in a year (~365 days), each season lasts approximately 3 months.' },
+      { topic: TOPICS.SEA, q: 'If you live in the Southern Hemisphere, which month would you expect the hottest temperatures?', choices: ['July','December or January','March','September'], correct: 1, exp: 'In the Southern Hemisphere, December/January is summer (Southern Hemisphere tilts toward the Sun), so those are the hottest months.' },
+      { topic: TOPICS.SEA, q: 'During an equinox, the Sun rises in the _____ and sets in the _____.', choices: ['North, South','East, West','West, East','East, North'], correct: 1, exp: 'During any equinox, the Sun rises due east and sets due west — and this is when it happens most precisely.' },
+      { topic: TOPICS.SEA, q: 'Why are temperatures cooler in winter even on sunny days?', choices: ['The Sun gives off less energy in winter','Indirect rays spread the same solar energy over a larger surface area, reducing intensity','There are more clouds in winter','Earth is farther from the Sun in winter'], correct: 1, exp: 'In winter, the Sun\'s rays hit at a low (indirect) angle, spreading energy over more surface area — this reduces heating intensity, making it cooler.' },
+      { topic: TOPICS.SEA, q: 'What is the maximum number of daylight hours the Northern Hemisphere receives (around June 21)?', choices: ['12 hours','24 hours','About 15 hours','About 18 hours'], correct: 2, exp: 'At the Summer Solstice, the Northern Hemisphere receives about 15 hours of daylight at mid-latitudes.' },
+      { topic: TOPICS.DIA, q: 'In a diagram of Earth\'s four orbital positions, which position label would have the Northern Hemisphere with the FEWEST hours of sunlight?', choices: ['"June 21" with Northern Hemisphere toward Sun','"December 21" with Northern Hemisphere away from Sun','"March 20" with axis sideways to Sun','"September 23" with axis sideways to Sun'], correct: 1, exp: '"December 21" with the Northern Hemisphere tilted away from the Sun = Winter Solstice = fewest daylight hours (~9 hrs).' },
+      { topic: TOPICS.DIA, q: 'A diagram shows North America in darkness at a specific Earth position. The axis is tilted so the North Pole points away from the Sun. What season is it?', choices: ['Summer','Spring','Fall','Winter'], correct: 3, exp: 'When the North Pole tilts away from the Sun, North America (Northern Hemisphere) experiences winter.' },
+      { topic: TOPICS.DIA, q: 'Two students disagree about a diagram. Student A says the Northern Hemisphere is having summer; Student B says winter. The diagram shows the Northern Hemisphere tilted toward the Sun. Who is correct?', choices: ['Student A — tilting toward the Sun = summer for that hemisphere','Student B — tilting toward the Sun = winter','Both are wrong — tilt does not affect seasons','It depends on the distance from the Sun shown'], correct: 0, exp: 'Student A is correct. When a hemisphere tilts toward the Sun, it receives more direct sunlight — that hemisphere has summer.' },
+      { topic: TOPICS.DIA, q: 'In a season diagram, the arrows representing sunlight are shown hitting the Southern Hemisphere more steeply (directly) than the Northern Hemisphere. This means:', choices: ['The Northern Hemisphere is warmer','The Southern Hemisphere is experiencing summer','The equinox is occurring','The Sun has moved closer to the Southern Hemisphere'], correct: 1, exp: 'More direct (steeper) rays on the Southern Hemisphere mean it is receiving more solar energy — it\'s experiencing summer.' },
+      { topic: TOPICS.DIA, q: 'Which of the following BEST describes how to use a season diagram to identify an equinox vs. a solstice?', choices: ['Equinox: one hemisphere has more daylight; Solstice: equal daylight','Equinox: axis is sideways to Sun\'s rays and day/night are equal; Solstice: axis leans toward or away from Sun','Equinox: Earth is farthest from the Sun; Solstice: Earth is closest to the Sun','They look identical in diagrams'], correct: 1, exp: 'Equinox: axis appears sideways to incoming rays, hemispheres have equal daylight. Solstice: axis leans clearly toward or away from the Sun.' },
+      { topic: TOPICS.DIA, q: 'In a diagram, you notice the Sun\'s rays are shown parallel to Earth\'s axis. What does this indicate?', choices: ['Summer Solstice for the Northern Hemisphere','An equinox is occurring','The Winter Solstice for the Northern Hemisphere','Earth is at its closest point to the Sun'], correct: 0, exp: 'When the Sun\'s rays are parallel to Earth\'s axis, the axis is tilted toward the Sun as much as possible — this is the Summer Solstice.' },
+      { topic: TOPICS.DIA, q: 'A student correctly labels all four seasons on an orbital diagram. Starting at "June Solstice" and going counterclockwise, the order is:', choices: ['Summer → Fall → Winter → Spring','Summer → Spring → Winter → Fall','Winter → Spring → Summer → Fall','Fall → Summer → Spring → Winter'], correct: 0, exp: 'Going counterclockwise from June Solstice: Summer (June) → Fall Equinox (Sep) → Winter Solstice (Dec) → Spring Equinox (Mar) → back to Summer.' },
+      { topic: TOPICS.DIA, q: 'You interpret a diagram and see that North Carolina is on the night side of Earth, AND the Northern Hemisphere is tilted away from the Sun. What can you conclude?', choices: ['It is summer and nighttime in NC','It is the Summer Solstice and NC is on the correct side','It is winter in NC AND it is currently nighttime there','It is an equinox'], correct: 2, exp: 'Northern Hemisphere tilted away from Sun = winter in NC. NC is also on the night side = currently nighttime there. Both conditions are simultaneously true.' },
+      { topic: TOPICS.DIA, q: 'Looking at an orbit diagram, if a student can\'t find any tilt shown between Earth\'s axis and a line perpendicular to the Sun, what is occurring?', choices: ['A solstice','An equinox','The axis has disappeared','Winter in both hemispheres'], correct: 1, exp: 'When the axis appears perpendicular to the Sun\'s direction (no lean toward or away), it is an equinox — equal day and night.' },
+      { topic: TOPICS.SEA, q: 'In Wake County, NC, which months are MOST associated with winter?', choices: ['June, July, August','March, April, May','December, January, February','September, October, November'], correct: 2, exp: 'In NC (Northern Hemisphere), winter occurs from approximately December through February, centered on the December 21st Winter Solstice.' },
+    ]
+  }
+];
+
+/* ============================================================
+   RENDER HOME
+   ============================================================ */
+function renderHome() {
+  const grid = document.getElementById('test-grid');
+  grid.innerHTML = '';
+  TESTS.forEach(t => {
+    const prev = sessionScores.find(s => s.title === t.title);
+    const card = document.createElement('div');
+    card.className = 'test-card';
+    card.onclick = () => launchTest(t.id);
+    card.innerHTML = `
+      <div class="test-num">${t.emoji}</div>
+      <h3>${t.title}</h3>
+      <p>35 questions · Multiple choice</p>
+      <span class="badge">35 QUESTIONS</span>
+      ${prev ? `<br><span class="score-pill">Last: ${prev.pct}%</span>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================================
+   NAME MODAL
+   ============================================================ */
+let _pendingTestId = null;
+function launchTest(testId) {
+  if (!_studentName) {
+    _pendingTestId = testId;
+    document.getElementById('name-modal').classList.add('show');
+    setTimeout(() => document.getElementById('name-input').focus(), 100);
+  } else {
+    _doLaunch(testId);
+  }
+}
+function submitName() {
+  const inp = document.getElementById('name-input');
+  const name = inp.value.trim();
+  if (!name) { inp.focus(); return; }
+  _studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  document.getElementById('name-modal').classList.remove('show');
+  _doLaunch(_pendingTestId);
+}
+document.getElementById('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+
+/* ============================================================
+   LAUNCH / QUIZ LOGIC
+   ============================================================ */
+function _doLaunch(testId) {
+  _currentTest = TESTS.find(t => t.id === testId);
+  _questions = [..._currentTest.questions];
+  _currentQ = 0;
+  _score = 0;
+  _answered = false;
+  _startTime = Date.now();
+  _topicScores = {};
+  Object.values(TOPICS).forEach(t => { _topicScores[t] = { correct: 0, total: 0 }; });
+  document.getElementById('quiz-title-label').textContent = _currentTest.title;
+  document.getElementById('q-total').textContent = _questions.length;
+  document.getElementById('quiz-student-name').textContent = _studentName;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = _questions[_currentQ];
+  document.getElementById('q-num').textContent = _currentQ + 1;
+  const pct = ((_currentQ) / _questions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('next-btn').style.display = 'none';
+  _answered = false;
+
+  const letters = ['A','B','C','D'];
+  const choicesHTML = q.choices.map((c, i) =>
+    `<button class="choice" onclick="selectChoice(${i})" data-idx="${i}">
+      <span class="letter">${letters[i]}</span> ${c}
+    </button>`
+  ).join('');
+
+  document.getElementById('question-area').innerHTML = `
+    <div class="question-card">
+      <div class="question-topic">📌 ${q.topic}</div>
+      <div class="question-text">${_currentQ + 1}. ${q.q}</div>
+      <div class="choices">${choicesHTML}</div>
+      <div class="feedback-box" id="feedback-box"></div>
+    </div>
+  `;
+}
+
+function selectChoice(idx) {
+  if (_answered) return;
+  _answered = true;
+  const q = _questions[_currentQ];
+  const buttons = document.querySelectorAll('.choice');
+  buttons.forEach(b => b.disabled = true);
+  const correct = idx === q.correct;
+
+  _topicScores[q.topic].total++;
+  if (correct) {
+    _score++;
+    _topicScores[q.topic].correct++;
+    buttons[idx].classList.add('correct');
+    buttons[idx].querySelector('.letter').style.background = 'var(--correct)';
+    buttons[idx].querySelector('.letter').style.color = '#fff';
+    document.getElementById('feedback-box').className = 'feedback-box correct';
+    document.getElementById('feedback-box').textContent = '✅ Correct! ' + q.exp;
+  } else {
+    buttons[idx].classList.add('wrong');
+    buttons[idx].querySelector('.letter').style.background = 'var(--wrong)';
+    buttons[idx].querySelector('.letter').style.color = '#fff';
+    buttons[q.correct].classList.add('correct');
+    buttons[q.correct].querySelector('.letter').style.background = 'var(--correct)';
+    buttons[q.correct].querySelector('.letter').style.color = '#fff';
+    document.getElementById('feedback-box').className = 'feedback-box wrong';
+    document.getElementById('feedback-box').textContent = '❌ Not quite. ' + q.exp;
+  }
+
+  const isLast = _currentQ === _questions.length - 1;
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.style.display = 'inline-flex';
+  nextBtn.textContent = isLast ? '🏁 See Results' : 'Next →';
+}
+
+function nextQuestion() {
+  if (_currentQ < _questions.length - 1) {
+    _currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function getGrade(pct) {
+  if (pct >= 90) return 'A+';
+  if (pct >= 80) return 'A';
+  if (pct >= 70) return 'B';
+  if (pct >= 60) return 'C';
+  if (pct >= 50) return 'D';
+  return 'F';
+}
+function getGradeClass(grade) {
+  if (grade.startsWith('A')) return 'grade-A';
+  if (grade === 'B') return 'grade-B';
+  if (grade === 'C') return 'grade-C';
+  if (grade === 'D') return 'grade-D';
+  return 'grade-F';
+}
+
+function showResults() {
+  const total = _questions.length;
+  const pct = Math.round((_score / total) * 100);
+  const grade = getGrade(pct);
+  const elapsed = Math.floor((Date.now() - _startTime) / 1000);
+  const mins = Math.floor(elapsed / 60).toString().padStart(2,'0');
+  const secs = (elapsed % 60).toString().padStart(2,'0');
+  const timeTaken = `${mins}:${secs}`;
+
+  // Topic breakdown string
+  const tbArr = Object.entries(_topicScores)
+    .filter(([,v]) => v.total > 0)
+    .map(([k,v]) => `${k}: ${v.correct}/${v.total}`);
+  const topicBreakdownStr = tbArr.join(' | ');
+
+  // Session entry
+  const entry = {
+    title: _currentTest.title,
+    correct: _score,
+    total,
+    pct,
+    date: new Date().toLocaleDateString(),
+    student: _studentName,
+    grade,
+    timeTaken,
+    topicBreakdown: topicBreakdownStr
+  };
+  sessionScores.push(entry);
+
+  // Payload
+  const payload = {
+    student: _studentName,
+    quizTitle: `Earth\'s Movement & Seasons — ${_currentTest.title}`,
+    correct: _score,
+    total,
+    pct: pct + '%',
+    grade,
+    date: new Date().toLocaleDateString(),
+    timeTaken,
+    topicBreakdown: topicBreakdownStr
+  };
+
+  saveToSheets(payload);
+
+  // Grade display
+  const circle = document.getElementById('grade-circle');
+  circle.className = 'grade-circle ' + getGradeClass(grade);
+  circle.textContent = grade;
+
+  document.getElementById('results-title').textContent = `${_currentTest.title} Complete!`;
+  document.getElementById('results-pct').textContent = `${_studentName} · ${pct}% · ${_score} / ${total} correct`;
+
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-chip">⏱ Time: <span>${timeTaken}</span></div>
+    <div class="stat-chip">✅ Correct: <span>${_score}</span></div>
+    <div class="stat-chip">❌ Missed: <span>${total - _score}</span></div>
+    <div class="stat-chip">📊 Grade: <span>${grade}</span></div>
+  `;
+
+  // Sheets status
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;font-size:.82rem;">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;font-size:.78rem;color:#854d0e;">
+        ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+       </div>`;
+  document.getElementById('sheets-save-status-wrap').innerHTML = sheetsNote;
+
+  // Topic breakdown bars
+  let tbHTML = '';
+  Object.entries(_topicScores).forEach(([topic, val]) => {
+    if (val.total === 0) return;
+    const p = Math.round((val.correct / val.total) * 100);
+    const color = p >= 80 ? '#22c55e' : p >= 60 ? '#f59e0b' : '#ef4444';
+    tbHTML += `<div class="topic-row">
+      <div class="topic-label">${topic}</div>
+      <div class="topic-bar-wrap"><div class="topic-bar-fill" style="width:${p}%;background:${color};"></div></div>
+      <div class="topic-score-txt">${val.correct}/${val.total}</div>
+    </div>`;
+  });
+  document.getElementById('topic-breakdown-content').innerHTML = tbHTML;
+
+  showScreen('results');
+}
+
+function retakeTest() {
+  _doLaunch(_currentTest.id);
+}
+
+/* ============================================================
+   SCORES PAGE
+   ============================================================ */
+function renderScores() {
+  // Status banner
+  const banner = SHEETS_CONFIG.enabled
+    ? `<div style="padding:10px 16px;background:rgba(34,197,94,.1);border:1.5px solid #22c55e;border-radius:10px;font-size:.85rem;font-weight:700;color:#4ade80;">✅ Connected to Google Sheets — scores save automatically.</div>`
+    : `<div style="padding:10px 16px;background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:10px;font-size:.85rem;font-weight:700;color:#fbbf24;">⚠️ Google Sheets not configured. Add your Apps Script URL to enable saving.</div>`;
+  document.getElementById('sheets-status-banner').innerHTML = banner;
+
+  // Student card
+  let nameCard = '';
+  if (_studentName) {
+    nameCard = `<div class="name-change-row">
+      <span style="font-size:1.5rem;">👤</span>
+      <span class="name-txt">Student: ${_studentName}</span>
+      <button class="btn secondary small" onclick="changeName()">Change</button>
+    </div>`;
+  }
+
+  let scoresHTML = '';
+  if (sessionScores.length === 0) {
+    scoresHTML = `<div style="text-align:center;color:var(--text2);padding:40px 20px;"><div style="font-size:2.5rem;margin-bottom:12px;">📊</div><p>No scores yet this session.<br>Complete a test to see results here.</p></div>`;
+  } else {
+    scoresHTML = `<div class="scores-list">` + sessionScores.slice().reverse().map(s => {
+      const gc = getGradeClass(s.grade);
+      return `<div class="score-entry">
+        <div class="score-entry-grade ${gc}">${s.grade}</div>
+        <div class="score-entry-info">
+          <div class="title">${s.title}</div>
+          <div class="meta">${s.student} · ${s.date} · ⏱ ${s.timeTaken}</div>
+        </div>
+        <div class="score-entry-pct">${s.pct}%</div>
+      </div>`;
+    }).join('') + '</div>';
+  }
+
+  document.getElementById('scores-content').innerHTML = nameCard + scoresHTML;
+}
+
+function changeName() {
+  _studentName = '';
+  localStorage.removeItem('math7plus_studentName');
+  renderScores();
+}
+
+/* ============================================================
+   SHEETS SAVE
+   ============================================================ */
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌';
+    msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  // update tabs
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (name === 'home') document.querySelector('.tab-btn:first-child').classList.add('active');
+  if (name === 'scores') document.querySelector('.tab-btn:last-child').classList.add('active');
+}
+
+function showTab(name) {
+  if (name === 'scores') { renderScores(); }
+  showScreen(name);
+}
+
+function goHome() {
+  renderHome();
+  showScreen('home');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderHome();
+</script>
+</body>
+</html>
