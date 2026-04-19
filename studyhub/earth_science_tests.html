@@ -374,29 +374,56 @@
   .topic-bar-fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
   .topic-score-txt { font-size: .8rem; font-weight: 800; color: var(--text2); min-width: 36px; text-align: right; }
 
-  /* ===== SCORES SCREEN ===== */
-  .scores-list { display: flex; flex-direction: column; gap: 12px; }
-  .score-entry {
+  /* ===== SCORE ENTRY CARDS (expandable) ===== */
+  .score-entry-card {
     background: var(--card);
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 18px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .score-entry-card:hover { border-color: var(--accent); }
+  .score-entry-summary {
     display: flex;
     align-items: center;
     gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
     flex-wrap: wrap;
   }
+  .score-detail { padding: 0 18px 18px; }
+  .expand-arrow {
+    font-size: .8rem;
+    color: var(--text2);
+    transition: transform .2s;
+    min-width: 16px;
+  }
+
+  /* ===== MISSED QUESTION REVIEW ===== */
+  .review-item {
+    background: var(--sky2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .review-num { font-size: .72rem; font-weight: 800; background: var(--border); color: var(--text2); border-radius: 99px; padding: 2px 10px; }
+  .review-topic { font-size: .72rem; font-weight: 700; color: var(--sun2); }
+  .review-question { font-size: .9rem; font-weight: 700; margin-bottom: 10px; line-height: 1.45; }
+  .review-answer { font-size: .82rem; font-weight: 600; margin-bottom: 4px; }
+  .wrong-answer { color: #f87171; }
+  .correct-answer { color: #4ade80; }
+  .ra-label { font-weight: 800; }
+  .review-exp { font-size: .8rem; color: var(--text2); margin-top: 8px; line-height: 1.5; background: rgba(56,189,248,.06); border-radius: 8px; padding: 8px 10px; }
+
+  /* ===== SCORES LIST ===== */
+  .scores-list { display: flex; flex-direction: column; gap: 0; }
   .score-entry-grade {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 1rem;
-    flex-shrink: 0;
-    border: 2px solid;
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem; flex-shrink: 0; border: 2px solid;
   }
   .score-entry-info { flex: 1; min-width: 160px; }
   .score-entry-info .title { font-weight: 800; font-size: .95rem; }
@@ -497,6 +524,10 @@
       <h3>📚 Topic Breakdown</h3>
       <div id="topic-breakdown-content"></div>
     </div>
+    <div class="topic-breakdown" style="margin-bottom:20px;">
+      <h3>❌ Missed Questions — Review</h3>
+      <div id="missed-review-content"></div>
+    </div>
     <div class="center">
       <button class="btn secondary" onclick="goHome()" style="margin-right:10px;">← Back to Tests</button>
       <button class="btn" onclick="retakeTest()">🔄 Retake Test</button>
@@ -544,6 +575,7 @@ let _score = 0;
 let _topicScores = {};
 let _answered = false;
 let _startTime = null;
+let _questionLog = []; // full per-question record
 
 /* ============================================================
    ALL 140 QUESTIONS (4 tests × 35)
@@ -783,6 +815,7 @@ function _doLaunch(testId) {
   _score = 0;
   _answered = false;
   _startTime = Date.now();
+  _questionLog = [];
   _topicScores = {};
   Object.values(TOPICS).forEach(t => { _topicScores[t] = { correct: 0, total: 0 }; });
   document.getElementById('quiz-title-label').textContent = _currentTest.title;
@@ -845,6 +878,20 @@ function selectChoice(idx) {
     document.getElementById('feedback-box').textContent = '❌ Not quite. ' + q.exp;
   }
 
+  // Log this answer with full detail
+  _questionLog.push({
+    qNum: _currentQ + 1,
+    topic: q.topic,
+    question: q.q,
+    choices: q.choices,
+    chosenIdx: idx,
+    chosenText: q.choices[idx],
+    correctIdx: q.correct,
+    correctText: q.choices[q.correct],
+    isCorrect: correct,
+    explanation: q.exp
+  });
+
   const isLast = _currentQ === _questions.length - 1;
   const nextBtn = document.getElementById('next-btn');
   nextBtn.style.display = 'inline-flex';
@@ -888,13 +935,19 @@ function showResults() {
   const secs = (elapsed % 60).toString().padStart(2,'0');
   const timeTaken = `${mins}:${secs}`;
 
-  // Topic breakdown string
+  // Topic breakdown string for Sheets
   const tbArr = Object.entries(_topicScores)
     .filter(([,v]) => v.total > 0)
-    .map(([k,v]) => `${k}: ${v.correct}/${v.total}`);
+    .map(([k,v]) => `${k}: ${v.correct}/${v.total} (${Math.round(v.correct/v.total*100)}%)`);
   const topicBreakdownStr = tbArr.join(' | ');
 
-  // Session entry
+  // Build detailed Q&A log for Sheets (missed questions only, space-efficient)
+  const missedLog = _questionLog
+    .filter(l => !l.isCorrect)
+    .map(l => `Q${l.qNum}[${l.topic}]: "${l.question}" — Chosen: "${l.chosenText}" | Correct: "${l.correctText}"`)
+    .join('\n');
+
+  // Session entry (stored locally with full log)
   const entry = {
     title: _currentTest.title,
     correct: _score,
@@ -904,26 +957,33 @@ function showResults() {
     student: _studentName,
     grade,
     timeTaken,
-    topicBreakdown: topicBreakdownStr
+    topicBreakdown: topicBreakdownStr,
+    topicScores: JSON.parse(JSON.stringify(_topicScores)),
+    questionLog: _questionLog.slice()
   };
   sessionScores.push(entry);
 
-  // Payload
+  // Payload for Google Sheets — rich detail
   const payload = {
     student: _studentName,
-    quizTitle: `Earth\'s Movement & Seasons — ${_currentTest.title}`,
+    quizTitle: `Earth's Movement & Seasons — ${_currentTest.title}`,
     correct: _score,
     total,
     pct: pct + '%',
     grade,
     date: new Date().toLocaleDateString(),
     timeTaken,
-    topicBreakdown: topicBreakdownStr
+    topicBreakdown: topicBreakdownStr,
+    missedQuestions: missedLog || 'None — Perfect Score!',
+    totalMissed: total - _score,
+    questionDetails: _questionLog.map(l =>
+      `Q${l.qNum} [${l.isCorrect ? '✓' : '✗'}] ${l.topic} | Q: ${l.question} | Chosen: ${l.chosenText} | Correct: ${l.correctText}`
+    ).join('\n')
   };
 
   saveToSheets(payload);
 
-  // Grade display
+  // Grade circle
   const circle = document.getElementById('grade-circle');
   circle.className = 'grade-circle ' + getGradeClass(grade);
   circle.textContent = grade;
@@ -938,7 +998,7 @@ function showResults() {
     <div class="stat-chip">📊 Grade: <span>${grade}</span></div>
   `;
 
-  // Sheets status
+  // Sheets status banner
   const sheetsNote = SHEETS_CONFIG.enabled
     ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;font-size:.82rem;">
         <span id="sheets-save-icon">⏳</span>
@@ -949,19 +1009,71 @@ function showResults() {
        </div>`;
   document.getElementById('sheets-save-status-wrap').innerHTML = sheetsNote;
 
-  // Topic breakdown bars
+  // Topic breakdown bars + study recommendation
+  const topicEntries = Object.entries(_topicScores).filter(([,v]) => v.total > 0);
+  const weakTopics = topicEntries
+    .map(([k,v]) => ({ topic: k, pct: Math.round(v.correct/v.total*100), correct: v.correct, total: v.total }))
+    .sort((a,b) => a.pct - b.pct);
+
   let tbHTML = '';
-  Object.entries(_topicScores).forEach(([topic, val]) => {
-    if (val.total === 0) return;
-    const p = Math.round((val.correct / val.total) * 100);
-    const color = p >= 80 ? '#22c55e' : p >= 60 ? '#f59e0b' : '#ef4444';
+  weakTopics.forEach(({ topic, pct: tp, correct: tc, total: tt }) => {
+    const color = tp >= 80 ? '#22c55e' : tp >= 60 ? '#f59e0b' : '#ef4444';
+    const badge = tp >= 80 ? '' : tp >= 60 ? '<span style="font-size:.7rem;background:#f59e0b22;color:#f59e0b;border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:800;">Review</span>'
+      : '<span style="font-size:.7rem;background:#ef444422;color:#ef4444;border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:800;">⚠ Focus Here</span>';
     tbHTML += `<div class="topic-row">
-      <div class="topic-label">${topic}</div>
-      <div class="topic-bar-wrap"><div class="topic-bar-fill" style="width:${p}%;background:${color};"></div></div>
-      <div class="topic-score-txt">${val.correct}/${val.total}</div>
+      <div class="topic-label">${topic}${badge}</div>
+      <div class="topic-bar-wrap"><div class="topic-bar-fill" style="width:${tp}%;background:${color};"></div></div>
+      <div class="topic-score-txt">${tc}/${tt} · ${tp}%</div>
     </div>`;
   });
-  document.getElementById('topic-breakdown-content').innerHTML = tbHTML;
+
+  // Study tip block for weak topics
+  const needsWork = weakTopics.filter(t => t.pct < 80);
+  let studyTipHTML = '';
+  if (needsWork.length > 0) {
+    const tips = {
+      [TOPICS.ROT]: 'Review the difference between rotation (spinning on axis = 1 day) and revolution (orbiting the Sun = 1 year). Remember: gravity keeps Earth in its elliptical orbit.',
+      [TOPICS.DN]: 'Remember: it\'s Earth\'s rotation that causes day and night — the side facing the Sun has day, the side facing away has night.',
+      [TOPICS.SEA]: 'Focus on Earth\'s 23.5° tilt: hemisphere tilted TOWARD Sun = summer; tilted AWAY = winter. Distance from the Sun does NOT cause seasons!',
+      [TOPICS.DIA]: 'Practice reading orbital diagrams — always check the axis tilt direction first. Axis pointing toward Sun = summer for that hemisphere. Equal shading = equinox.'
+    };
+    studyTipHTML = `<div style="margin-top:18px;background:rgba(239,68,68,.07);border:1.5px solid #ef444455;border-radius:12px;padding:16px 18px;">
+      <div style="font-size:.85rem;font-weight:800;color:#f87171;margin-bottom:10px;">📖 Study Recommendations</div>
+      ${needsWork.map(t => `<div style="margin-bottom:10px;">
+        <div style="font-size:.82rem;font-weight:800;color:${t.pct < 60 ? '#f87171' : '#fbbf24'};">▸ ${t.topic} (${t.pct}%)</div>
+        <div style="font-size:.8rem;color:var(--text2);margin-top:3px;line-height:1.5;">${tips[t.topic] || 'Review your notes on this topic.'}</div>
+      </div>`).join('')}
+    </div>`;
+  } else {
+    studyTipHTML = `<div style="margin-top:18px;background:rgba(34,197,94,.07);border:1.5px solid #22c55e55;border-radius:12px;padding:14px 18px;font-size:.85rem;font-weight:700;color:#4ade80;">🌟 Great job! You scored 80%+ in every topic. Keep it up!</div>`;
+  }
+
+  document.getElementById('topic-breakdown-content').innerHTML = tbHTML + studyTipHTML;
+
+  // Missed questions review (Q&A log)
+  const missed = _questionLog.filter(l => !l.isCorrect);
+  let reviewHTML = '';
+  if (missed.length === 0) {
+    reviewHTML = `<div style="text-align:center;padding:18px;color:#4ade80;font-weight:800;font-size:.95rem;">🎉 Perfect score! No questions to review.</div>`;
+  } else {
+    reviewHTML = missed.map((l, i) => `
+      <div class="review-item">
+        <div class="review-header">
+          <span class="review-num">Q${l.qNum}</span>
+          <span class="review-topic">${l.topic}</span>
+        </div>
+        <div class="review-question">${l.question}</div>
+        <div class="review-answer wrong-answer">
+          <span class="ra-label">Your answer:</span> ${l.chosenText}
+        </div>
+        <div class="review-answer correct-answer">
+          <span class="ra-label">Correct answer:</span> ${l.correctText}
+        </div>
+        <div class="review-exp">💡 ${l.explanation}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('missed-review-content').innerHTML = reviewHTML;
 
   showScreen('results');
 }
@@ -976,8 +1088,8 @@ function retakeTest() {
 function renderScores() {
   // Status banner
   const banner = SHEETS_CONFIG.enabled
-    ? `<div style="padding:10px 16px;background:rgba(34,197,94,.1);border:1.5px solid #22c55e;border-radius:10px;font-size:.85rem;font-weight:700;color:#4ade80;">✅ Connected to Google Sheets — scores save automatically.</div>`
-    : `<div style="padding:10px 16px;background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:10px;font-size:.85rem;font-weight:700;color:#fbbf24;">⚠️ Google Sheets not configured. Add your Apps Script URL to enable saving.</div>`;
+    ? `<div style="padding:10px 16px;background:rgba(34,197,94,.1);border:1.5px solid #22c55e;border-radius:10px;font-size:.85rem;font-weight:700;color:#4ade80;margin-bottom:16px;">✅ Connected to Google Sheets — scores save automatically.</div>`
+    : `<div style="padding:10px 16px;background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:10px;font-size:.85rem;font-weight:700;color:#fbbf24;margin-bottom:16px;">⚠️ Google Sheets not configured. Add your Apps Script URL to enable saving.</div>`;
   document.getElementById('sheets-status-banner').innerHTML = banner;
 
   // Student card
@@ -994,20 +1106,100 @@ function renderScores() {
   if (sessionScores.length === 0) {
     scoresHTML = `<div style="text-align:center;color:var(--text2);padding:40px 20px;"><div style="font-size:2.5rem;margin-bottom:12px;">📊</div><p>No scores yet this session.<br>Complete a test to see results here.</p></div>`;
   } else {
-    scoresHTML = `<div class="scores-list">` + sessionScores.slice().reverse().map(s => {
+    scoresHTML = sessionScores.slice().reverse().map((s, ri) => {
+      const idx = sessionScores.length - 1 - ri;
       const gc = getGradeClass(s.grade);
-      return `<div class="score-entry">
-        <div class="score-entry-grade ${gc}">${s.grade}</div>
-        <div class="score-entry-info">
-          <div class="title">${s.title}</div>
-          <div class="meta">${s.student} · ${s.date} · ⏱ ${s.timeTaken}</div>
-        </div>
-        <div class="score-entry-pct">${s.pct}%</div>
-      </div>`;
-    }).join('') + '</div>';
+
+      // Topic bars
+      const topicRows = Object.entries(s.topicScores || {})
+        .filter(([,v]) => v.total > 0)
+        .map(([topic, val]) => {
+          const tp = Math.round(val.correct / val.total * 100);
+          const color = tp >= 80 ? '#22c55e' : tp >= 60 ? '#f59e0b' : '#ef4444';
+          const badge = tp < 60
+            ? `<span style="font-size:.65rem;background:#ef444420;color:#ef4444;border-radius:99px;padding:1px 7px;margin-left:5px;font-weight:800;">⚠ Focus</span>`
+            : tp < 80
+            ? `<span style="font-size:.65rem;background:#f59e0b20;color:#f59e0b;border-radius:99px;padding:1px 7px;margin-left:5px;font-weight:800;">Review</span>` : '';
+          return `<div class="topic-row" style="margin-bottom:8px;">
+            <div class="topic-label" style="font-size:.8rem;">${topic}${badge}</div>
+            <div class="topic-bar-wrap"><div class="topic-bar-fill" style="width:${tp}%;background:${color};"></div></div>
+            <div class="topic-score-txt" style="font-size:.75rem;">${val.correct}/${val.total} · ${tp}%</div>
+          </div>`;
+        }).join('');
+
+      // Missed Q&A log
+      const missedQs = (s.questionLog || []).filter(l => !l.isCorrect);
+      const missedRows = missedQs.length === 0
+        ? `<div style="color:#4ade80;font-size:.82rem;font-weight:700;padding:8px 0;">🎉 No missed questions!</div>`
+        : missedQs.map(l => `
+            <div class="review-item" style="margin-bottom:10px;padding:10px 12px;background:var(--sky);border-radius:10px;border:1px solid var(--border);">
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
+                <span style="font-size:.7rem;font-weight:800;background:var(--border);color:var(--text2);border-radius:99px;padding:2px 10px;">Q${l.qNum}</span>
+                <span style="font-size:.7rem;font-weight:700;color:var(--sun2);">${l.topic}</span>
+              </div>
+              <div style="font-size:.83rem;font-weight:700;margin-bottom:6px;line-height:1.4;">${l.question}</div>
+              <div style="font-size:.78rem;color:#f87171;margin-bottom:3px;">✗ Your answer: <em>${l.chosenText}</em></div>
+              <div style="font-size:.78rem;color:#4ade80;margin-bottom:5px;">✓ Correct: <em>${l.correctText}</em></div>
+              <div style="font-size:.75rem;color:var(--text2);line-height:1.4;">💡 ${l.explanation}</div>
+            </div>`).join('');
+
+      // Study tips
+      const weakTopics = Object.entries(s.topicScores || {})
+        .filter(([,v]) => v.total > 0 && Math.round(v.correct/v.total*100) < 80)
+        .sort((a,b) => Math.round(a[1].correct/a[1].total*100) - Math.round(b[1].correct/b[1].total*100));
+      const tips = {
+        [TOPICS.ROT]: 'Review rotation (spinning on axis = 1 day) vs. revolution (orbiting the Sun = 1 year). Remember gravity keeps Earth in its elliptical orbit.',
+        [TOPICS.DN]: 'The side of Earth FACING the Sun = day. The side AWAY = night. Rotation causes this 24-hr cycle.',
+        [TOPICS.SEA]: 'Earth\'s 23.5° tilt causes seasons — NOT distance from the Sun. Tilted TOWARD Sun = summer; AWAY = winter.',
+        [TOPICS.DIA]: 'On diagrams: always check axis direction first. Toward Sun = summer. Equal shading on both hemispheres = equinox.'
+      };
+      const studyBlock = weakTopics.length > 0
+        ? `<div style="margin-top:12px;background:rgba(239,68,68,.06);border:1px solid #ef444433;border-radius:10px;padding:12px 14px;">
+            <div style="font-size:.78rem;font-weight:800;color:#f87171;margin-bottom:8px;">📖 Study These Topics:</div>
+            ${weakTopics.map(([topic, val]) => {
+              const tp = Math.round(val.correct/val.total*100);
+              return `<div style="margin-bottom:8px;">
+                <div style="font-size:.78rem;font-weight:800;color:${tp<60?'#f87171':'#fbbf24'};">▸ ${topic} (${tp}%)</div>
+                <div style="font-size:.75rem;color:var(--text2);margin-top:2px;line-height:1.4;">${tips[topic]||''}</div>
+              </div>`;
+            }).join('')}
+           </div>` : `<div style="margin-top:10px;font-size:.78rem;color:#4ade80;font-weight:700;">🌟 Strong across all topics!</div>`;
+
+      return `
+        <div class="score-entry-card" id="score-card-${idx}">
+          <div class="score-entry-summary" onclick="toggleScoreDetail(${idx})">
+            <div class="score-entry-grade ${gc}">${s.grade}</div>
+            <div class="score-entry-info">
+              <div class="title">${s.title}</div>
+              <div class="meta">${s.student} · ${s.date} · ⏱ ${s.timeTaken} · ${s.correct}/${s.total} correct</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="score-entry-pct">${s.pct}%</div>
+              <div class="expand-arrow" id="arrow-${idx}">▼</div>
+            </div>
+          </div>
+          <div class="score-detail" id="score-detail-${idx}" style="display:none;">
+            <hr style="border:none;border-top:1px solid var(--border);margin:0 0 16px;">
+            <div style="font-size:.8rem;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;">📊 Topic Performance</div>
+            ${topicRows}
+            ${studyBlock}
+            <div style="font-size:.8rem;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 10px;">❌ Missed Questions (${missedQs.length})</div>
+            ${missedRows}
+          </div>
+        </div>`;
+    }).join('');
   }
 
-  document.getElementById('scores-content').innerHTML = nameCard + scoresHTML;
+  document.getElementById('scores-content').innerHTML = nameCard + `<div class="scores-list">${scoresHTML}</div>`;
+}
+
+function toggleScoreDetail(idx) {
+  const detail = document.getElementById('score-detail-' + idx);
+  const arrow = document.getElementById('arrow-' + idx);
+  if (!detail) return;
+  const open = detail.style.display !== 'none';
+  detail.style.display = open ? 'none' : 'block';
+  arrow.textContent = open ? '▼' : '▲';
 }
 
 function changeName() {
