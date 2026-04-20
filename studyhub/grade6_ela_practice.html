@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 ELA EOG Practice Tests — Wake County</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --paper: #fdf6e8;
+    --paper2: #f5ead0;
+    --accent: #c0392b;
+    --gold: #b8860b;
+    --sage: #4a7c59;
+    --sky: #2563a8;
+    --muted: #7a6a55;
+    --border: #d4b896;
+    --correct: #2d6a4f;
+    --wrong: #9b2226;
+    --warn: #ca6702;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    min-height: 100vh;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,160,120,0.15) 28px),
+      radial-gradient(ellipse at 20% 0%, rgba(180,120,60,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(80,120,90,0.06) 0%, transparent 50%);
+  }
+
+  /* ── HEADER ── */
+  #app-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 4px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+  }
+  #app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; letter-spacing: 0.02em;
+  }
+  #app-header h1 span { color: var(--gold); }
+  .header-right { display: flex; align-items: center; gap: 14px; }
+  #student-pill {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px; padding: 5px 14px; font-size: 0.82rem;
+    cursor: pointer; transition: background 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  #student-pill:hover { background: rgba(255,255,255,0.2); }
+  .nav-btn {
+    background: none; border: 1.5px solid rgba(255,255,255,0.35);
+    color: var(--paper); padding: 6px 16px; border-radius: 6px;
+    cursor: pointer; font-size: 0.82rem; transition: all 0.2s;
+    font-family: 'Source Serif 4', serif;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); color: var(--gold); }
+  .nav-btn.active { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 700; }
+
+  /* ── MODALS ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(20,12,5,0.75);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; backdrop-filter: blur(4px);
+  }
+  .modal-box {
+    background: var(--paper); border: 2px solid var(--border);
+    border-radius: 12px; padding: 40px; max-width: 420px; width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .modal-box h2 {
+    font-family: 'Playfair Display', serif; font-size: 1.7rem;
+    margin-bottom: 8px; color: var(--ink);
+  }
+  .modal-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; line-height: 1.5; }
+  .modal-input {
+    width: 100%; padding: 12px 16px; border: 2px solid var(--border);
+    border-radius: 8px; font-size: 1rem; background: white;
+    font-family: 'Source Serif 4', serif; outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-input:focus { border-color: var(--sky); }
+  .modal-submit {
+    width: 100%; margin-top: 14px; padding: 13px;
+    background: var(--ink); color: var(--paper);
+    border: none; border-radius: 8px; font-size: 1rem;
+    cursor: pointer; font-family: 'Playfair Display', serif;
+    font-weight: 700; letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .modal-submit:hover { background: var(--accent); }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── HOME ── */
+  #home-view {
+    max-width: 1100px; margin: 0 auto; padding: 40px 24px;
+  }
+  .home-hero {
+    text-align: center; margin-bottom: 44px;
+    padding: 36px; background: white;
+    border: 2px solid var(--border); border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .home-hero h2 {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem;
+    font-weight: 900; margin-bottom: 10px;
+  }
+  .home-hero p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .tag {
+    background: var(--paper2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px 14px; font-size: 0.78rem;
+    color: var(--muted); font-family: 'DM Mono', monospace;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 18px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-heading span { color: var(--accent); }
+
+  .test-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px; margin-bottom: 48px;
+  }
+  .test-card {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 20px 22px;
+    cursor: pointer; transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .test-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--border); transition: background 0.2s;
+  }
+  .test-card:hover { border-color: var(--sky); box-shadow: 0 4px 20px rgba(37,99,168,0.12); transform: translateY(-2px); }
+  .test-card:hover::before { background: var(--sky); }
+  .card-number {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 6px; line-height: 1.3;
+  }
+  .card-type {
+    font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;
+    font-style: italic;
+  }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .card-tag {
+    font-size: 0.7rem; padding: 2px 10px; border-radius: 12px;
+    font-family: 'DM Mono', monospace;
+    background: var(--paper2); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .card-done {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 0.75rem; padding: 3px 10px; border-radius: 10px;
+    background: #e8f5e9; color: var(--sage); font-family: 'DM Mono', monospace;
+    border: 1px solid #a5d6a7;
+  }
+  .card-score-badge {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 0.75rem; padding: 3px 10px; border-radius: 10px;
+    font-family: 'DM Mono', monospace; font-weight: 700;
+  }
+
+  /* ── TEST VIEW ── */
+  #test-view { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+  .test-header-bar {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 20px 24px; margin-bottom: 28px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .test-meta h2 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900;
+  }
+  .test-meta p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .progress-pill {
+    font-family: 'DM Mono', monospace; font-size: 0.85rem;
+    background: var(--paper2); padding: 6px 16px; border-radius: 20px;
+    border: 1px solid var(--border); color: var(--ink);
+  }
+
+  .article-box {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 32px 36px; margin-bottom: 28px;
+    line-height: 1.8; font-size: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .article-box h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900;
+    margin-bottom: 6px; line-height: 1.2;
+  }
+  .article-byline {
+    font-style: italic; color: var(--muted); font-size: 0.88rem;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-body p { margin-bottom: 14px; text-indent: 1.8em; }
+  .article-body p:first-child { text-indent: 0; }
+  .article-body h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    margin: 20px 0 10px; color: var(--ink); font-weight: 700;
+  }
+
+  .questions-section { }
+  .question-card {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 24px 26px; margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .question-card.answered { border-left: 4px solid var(--gold); }
+  .question-num {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .question-text {
+    font-size: 1rem; line-height: 1.5; margin-bottom: 16px; font-weight: 600;
+  }
+  .skill-label {
+    font-size: 0.72rem; color: var(--sky); font-family: 'DM Mono', monospace;
+    margin-bottom: 14px; background: rgba(37,99,168,0.07);
+    display: inline-block; padding: 2px 10px; border-radius: 10px;
+    border: 1px solid rgba(37,99,168,0.15);
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    background: var(--paper); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 11px 16px; cursor: pointer;
+    text-align: left; font-size: 0.95rem; transition: all 0.15s;
+    font-family: 'Source Serif 4', serif; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .option-btn:hover { border-color: var(--sky); background: rgba(37,99,168,0.04); }
+  .option-btn.selected { border-color: var(--sky); background: rgba(37,99,168,0.08); }
+  .option-btn.correct-reveal { border-color: var(--correct); background: rgba(45,106,79,0.1); color: var(--correct); }
+  .option-btn.wrong-reveal { border-color: var(--wrong); background: rgba(155,34,38,0.08); color: var(--wrong); }
+  .opt-letter {
+    font-family: 'DM Mono', monospace; font-weight: 500; font-size: 0.85rem;
+    min-width: 22px; color: var(--muted);
+  }
+
+  .submit-row { text-align: center; margin: 32px 0 48px; }
+  .submit-btn {
+    background: var(--ink); color: var(--paper);
+    border: none; border-radius: 10px; padding: 15px 48px;
+    font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .submit-btn:hover { background: var(--accent); transform: translateY(-1px); }
+  .submit-btn:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+
+  /* ── RESULTS ── */
+  #results-view { max-width: 860px; margin: 0 auto; padding: 32px 24px; }
+  .results-hero {
+    background: var(--ink); color: var(--paper);
+    border-radius: 14px; padding: 40px; margin-bottom: 28px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .results-hero::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(184,134,11,0.15);
+  }
+  .score-big {
+    font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900;
+    color: var(--gold); line-height: 1; margin-bottom: 8px;
+  }
+  .results-hero h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 6px; }
+  .results-hero p { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media(max-width:600px){.results-grid{grid-template-columns:1fr;}}
+  .results-card {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 22px;
+  }
+  .results-card h3 {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+    margin-bottom: 14px; color: var(--ink);
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .skill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .skill-name { font-size: 0.82rem; min-width: 130px; color: var(--ink); }
+  .skill-bar-wrap { flex: 1; height: 8px; background: var(--paper2); border-radius: 4px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+  .skill-pct { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--muted); min-width: 36px; text-align: right; }
+
+  .question-review { margin-bottom: 12px; }
+  .qr-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .qr-icon { font-size: 1rem; min-width: 20px; margin-top: 2px; }
+  .qr-text { font-size: 0.88rem; line-height: 1.4; }
+  .qr-text strong { display: block; margin-bottom: 3px; }
+  .qr-text .chosen { color: var(--wrong); font-size: 0.82rem; }
+  .qr-text .right { color: var(--correct); font-size: 0.82rem; }
+
+  .weakness-box {
+    background: #fff8e1; border: 1.5px solid #ffe082;
+    border-radius: 10px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .weakness-box h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--warn); }
+  .weakness-box ul { padding-left: 18px; }
+  .weakness-box li { font-size: 0.88rem; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+
+  .results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .result-btn {
+    padding: 12px 28px; border-radius: 8px; cursor: pointer;
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+    transition: all 0.2s; border: 2px solid var(--ink); letter-spacing: 0.02em;
+  }
+  .result-btn.primary { background: var(--ink); color: var(--paper); }
+  .result-btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .result-btn.secondary { background: white; color: var(--ink); }
+  .result-btn.secondary:hover { background: var(--paper2); }
+
+  /* ── SCORES VIEW ── */
+  #scores-view { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+  #sheets-status-banner { margin-bottom: 20px; }
+  .scores-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .scores-header h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; }
+  .student-card {
+    background: var(--ink); color: var(--paper);
+    border-radius: 10px; padding: 18px 22px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .student-card strong { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .student-card p { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 3px; }
+  .change-btn {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: var(--paper); padding: 6px 14px; border-radius: 6px;
+    cursor: pointer; font-size: 0.8rem;
+  }
+  #scores-content { }
+  .no-scores { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .no-scores p { font-size: 1.05rem; margin-bottom: 10px; }
+  .score-entry {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 18px 22px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .score-entry-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .score-entry-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .score-pct {
+    font-family: 'DM Mono', monospace; font-size: 1.4rem; font-weight: 700;
+  }
+  .score-pct.high { color: var(--correct); }
+  .score-pct.mid { color: var(--warn); }
+  .score-pct.low { color: var(--wrong); }
+  .score-breakdown { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  /* Sheets save status */
+  #sheets-save-status { }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="app-header">
+  <h1>Grade 6 ELA <span>EOG Practice</span></h1>
+  <div class="header-right">
+    <div id="student-pill">👤 Set your name</div>
+    <button class="nav-btn active" onclick="showView('home')">Tests</button>
+    <button class="nav-btn" onclick="showView('scores')">My Scores</button>
+  </div>
+</header>
+
+<!-- NAME MODAL -->
+<div class="modal-overlay" id="name-modal" style="display:none;">
+  <div class="modal-box">
+    <h2>Welcome, Reader!</h2>
+    <p>Enter your name to track your progress across all practice tests. Your scores will be saved to Google Sheets automatically.</p>
+    <input class="modal-input" id="name-input" type="text" placeholder="Your full name..." maxlength="60" />
+    <button class="modal-submit" id="name-submit">Start Practicing →</button>
+  </div>
+</div>
+
+<!-- HOME VIEW -->
+<div class="view active" id="home-view">
+  <div style="max-width:1100px;margin:0 auto;padding:40px 24px;">
+    <div class="home-hero">
+      <h2>Wake County Grade 6 ELA — EOG Practice Tests</h2>
+      <p>30 full-length practice tests aligned to NC Standard Course of Study. Each test includes an original reading passage and 8+ questions covering Reading, Language, and Vocabulary skills.</p>
+      <div class="tag-row">
+        <span class="tag">Key Ideas & Evidence</span>
+        <span class="tag">Craft & Structure</span>
+        <span class="tag">Vocabulary</span>
+        <span class="tag">Author's Purpose</span>
+        <span class="tag">Figurative Language</span>
+        <span class="tag">Text Structure</span>
+        <span class="tag">Point of View</span>
+        <span class="tag">Word Meaning</span>
+      </div>
+    </div>
+    <div class="section-heading">All <span>30</span> Practice Tests</div>
+    <div class="test-grid" id="test-grid"></div>
+  </div>
+</div>
+
+<!-- TEST VIEW -->
+<div class="view" id="test-view">
+  <div style="max-width:900px;margin:0 auto;padding:32px 24px;">
+    <div class="test-header-bar">
+      <div class="test-meta">
+        <h2 id="tv-title"></h2>
+        <p id="tv-subtitle"></p>
+      </div>
+      <div id="tv-progress" class="progress-pill"></div>
+    </div>
+    <div class="article-box">
+      <h3 id="tv-article-title"></h3>
+      <div class="article-byline" id="tv-byline"></div>
+      <div class="article-body" id="tv-article-body"></div>
+    </div>
+    <div class="questions-section" id="tv-questions"></div>
+    <div class="submit-row">
+      <button class="submit-btn" id="tv-submit" onclick="submitTest()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS VIEW -->
+<div class="view" id="results-view">
+  <div style="max-width:860px;margin:0 auto;padding:32px 24px;">
+    <div class="results-hero" id="rv-hero"></div>
+    <div id="rv-sheets-status" style="margin-bottom:16px;"></div>
+    <div class="weakness-box" id="rv-weakness" style="display:none;"></div>
+    <div class="results-grid">
+      <div class="results-card" id="rv-skills"></div>
+      <div class="results-card" id="rv-review-card">
+        <h3>Question Review</h3>
+        <div id="rv-review"></div>
+      </div>
+    </div>
+    <div class="results-actions">
+      <button class="result-btn secondary" onclick="showView('home')">← All Tests</button>
+      <button class="result-btn primary" id="rv-retry" onclick="retryTest()">Retry This Test</button>
+      <button class="result-btn secondary" onclick="showView('scores')">View My Scores</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCORES VIEW -->
+<div class="view" id="scores-view">
+  <div style="max-width:900px;margin:0 auto;padding:32px 24px;">
+    <div class="scores-header">
+      <h2>My Scores</h2>
+      <button class="nav-btn" onclick="showView('home')">← Back to Tests</button>
+    </div>
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  SHEETS CONFIG
+// ═══════════════════════════════════════════════
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+let currentTestIdx = null;
+let userAnswers = {};
+let testScores = JSON.parse(localStorage.getItem('ela6_scores') || '{}');
+
+// ═══════════════════════════════════════════════
+//  TEST DATA — 30 TESTS
+// ═══════════════════════════════════════════════
+const TESTS = [
+{
+  id: 0,
+  title: "Frozen in Time: The Baby Mammoth",
+  type: "Science / Informational Text",
+  tags: ["Key Ideas","Text Structure","Vocabulary","Scientific Article"],
+  article: {
+    title: "Frozen in Time: The Baby Mammoth Named Lyuba",
+    byline: "Adapted from Mammoths and Mastodons: Titans of the Ice Age",
+    body: `<p>Ten-year-old Kostia and his brother Edik were loading a reindeer sledge in Siberia when they spotted something strange by the river. It looked like an injured reindeer, but when they drew closer, they saw a creature with a trunk like an elephant. They had stumbled upon something incredible — a frozen baby woolly mammoth, perfectly preserved for 40,000 years.</p>
+<p>Their father, Yuri, belonged to the Nenets people — nomadic reindeer herders. He believed the creature had come from the underworld and could bring terrible luck. He hiked 73 miles over four days to the nearest village to report the discovery. Scientists named the baby mammoth Lyuba, and she became one of the most important prehistoric finds in history.</p>
+<h4>Why Lyuba Matters</h4>
+<p>Lyuba was remarkable because she was completely whole. Scientists had found mammoth bones before, and even large frozen sections of mammoth bodies, but never one so fully preserved. Lyuba's wrinkles still creased her skin; her eyeballs rested in their sockets; her internal organs had retained nearly all their original shapes. Scientists could study not just her bones but her actual tissue.</p>
+<p>From Lyuba, scientists confirmed that mammoths behaved like elephants. Dung found in her intestine proved mammoths, like baby elephants, ate bacteria from their mothers' waste to build the gut flora needed to digest plants. Lyuba also revealed that mammoths had thick, spongy tissue on the soles of their feet — just like modern elephants — to help support their enormous weight.</p>
+<h4>Permafrost: Nature's Deep Freeze</h4>
+<p>The Arctic's extreme cold created the conditions that preserved Lyuba. Near the Arctic Circle, summer sunlight thaws only the top few inches of soil. Below that lies permafrost — soil that may stay frozen for thousands of years. When a mammoth crashed through ice into a river and was quickly covered by mud, the permafrost froze it solid, stopping decay before it could begin. Woolly mammoths were particularly likely to end up preserved this way because of their enormous size and Arctic habitat.</p>
+<p>Dr. Daniel Fisher, a paleontologist at the University of Michigan, explains that scientists usually know long-lost animals only from their bones. Without physical evidence, theories about how animals behaved remain guesses. Lyuba changed that. Dr. Fisher hopes that understanding mammoths may ultimately help scientists save elephants, which today face their own threats of extinction.</p>`
+  },
+  questions: [
+    { q: "What is the MAIN idea of this passage?", skill: "Key Ideas & Evidence (RI.6.2)", opts: ["The Nenets people hunt mammoths for ivory.","Lyuba is an important discovery that has helped scientists learn about mammoths.","Permafrost is dangerous for Arctic animals.","Dr. Fisher wants to clone a woolly mammoth."], correct: 1 },
+    { q: "According to the passage, why did Yuri hike 73 miles to the nearest village?", skill: "Key Ideas & Evidence (RI.6.1)", opts: ["To sell the mammoth tusk for ivory.","To escape the bad luck from the underworld creature.","To report his sons' discovery so scientists could study it.","To find food for his reindeer herd."], correct: 2 },
+    { q: "Based on the passage, what does the word 'permafrost' mean?", skill: "Vocabulary (L.6.4)", opts: ["Ice that forms on the surface of rivers.","A layer of soil that remains frozen for thousands of years.","Snow that falls only in winter.","The top layer of Arctic soil."], correct: 1 },
+    { q: "What evidence does the author use to prove that mammoths behaved like elephants?", skill: "Integration of Ideas (RI.6.8)", opts: ["Mammoth bones look like elephant bones.","Mammoth dung and spongy foot tissue matched what is found in modern elephants.","Scientists have watched living mammoths in Siberia.","Mammoth paintings in caves resemble elephant art."], correct: 1 },
+    { q: "How does the section 'Permafrost: Nature's Deep Freeze' contribute to the passage?", skill: "Craft & Structure (RI.6.5)", opts: ["It tells a story about Kostia finding Lyuba.","It explains the scientific process of studying fossils.","It explains why Lyuba was so well preserved.","It describes how elephants survive in cold climates."], correct: 2 },
+    { q: "What is the author's MOST LIKELY purpose in writing this passage?", skill: "Author's Purpose (RI.6.6)", opts: ["To warn readers about the dangers of Arctic weather.","To inform readers about why Lyuba is a valuable scientific discovery.","To persuade readers to donate money to mammoth research.","To entertain readers with a story about a Siberian boy."], correct: 1 },
+    { q: "Based on context, what does the word 'prehistoric' mean in the passage?", skill: "Vocabulary — Prefix (L.6.4b)", opts: ["Existing only in history books.","From a time before recorded history.","Relating to scientists who study history.","Very old but still living today."], correct: 1 },
+    { q: "Which detail BEST supports the idea that Lyuba was an extraordinary find?", skill: "Key Ideas & Evidence (RI.6.1)", opts: ["She was found in Siberia.","No one had ever found a completely whole, preserved prehistoric animal before.","She had a trunk like an elephant.","Kostia thought she was an injured reindeer."], correct: 1 }
+  ]
+},
+{
+  id: 1,
+  title: "Emily Geiger: Teenage Patriot",
+  type: "Historical Fiction / Drama",
+  tags: ["Theme","Character","Stage Directions","Historical Text"],
+  article: {
+    title: "Emily Geiger: Teenage Patriot",
+    byline: "Based on the historical play by Tara Wise Montgomery",
+    body: `<p>It was June 1781, and General Nathanael Greene faced a crisis. He needed to send an urgent message to General Thomas Sumter — but no man was willing to ride through the South Carolina countryside, which was thick with enemy Redcoats. Then an unlikely volunteer appeared: eighteen-year-old Emily Geiger.</p>
+<p>Emily had heard that General Greene needed a messenger. She rode to his headquarters and presented herself as a candidate. General Greene laughed at first. He asked how old she was. When she told him eighteen, he shook his head — the mission was too dangerous, he said. The woods were crawling with Redcoats.</p>
+<p>But Emily persisted. She told Greene she was not afraid. Her father could not fight because of an illness, and she was tired of sitting at the farmhouse while brave men died. She was the best rider in Newberry County and knew the area well. She insisted she could deliver the message safely.</p>
+<p>Greene finally relented. He read Emily the message so she would remember it if anything happened, and she set off on horseback. Sure enough, she was captured by Lord Rawdon's men. But before they could search her, Emily ate the message — destroying the evidence. Without proof, the British had to let her go.</p>
+<p>Emily then rode on to General Sumter's camp and recited the message from memory, word for word. Thanks to her bravery and cleverness, Sumter joined Greene, and together they forced the Redcoats to retreat. Emily Geiger became one of the unsung heroes of the American Revolution.</p>`
+  },
+  questions: [
+    { q: "Which word BEST describes Emily Geiger's character throughout the story?", skill: "Key Ideas — Character Trait (RL.6.3)", opts: ["Timid and obedient","Determined and courageous","Careless and reckless","Quiet and thoughtful"], correct: 1 },
+    { q: "Why did General Greene hesitate to send Emily on the mission?", skill: "Key Ideas & Evidence (RL.6.1)", opts: ["He did not trust women messengers.","He thought she was too young and the mission was dangerous.","He already had another messenger ready.","He could not read the message aloud to her."], correct: 1 },
+    { q: "What is the THEME of this story?", skill: "Theme (RL.6.2)", opts: ["War is always a terrible mistake.","Courage and determination can make a difference even against great odds.","Women should not be involved in military affairs.","Memorizing things is an important school skill."], correct: 1 },
+    { q: "Why did Emily eat General Greene's message?", skill: "Key Ideas & Evidence (RL.6.1)", opts: ["She had already memorized it and did not need it anymore.","She was captured and needed to destroy the evidence to protect the mission.","She was hungry after riding for many hours.","She was angry at General Greene."], correct: 1 },
+    { q: "What does the word 'persisted' mean as used in the third paragraph?", skill: "Vocabulary in Context (L.6.4a)", opts: ["Gave up and walked away","Kept trying despite resistance","Agreed to the general's terms","Spoke very quietly"], correct: 1 },
+    { q: "How does the author MOST LIKELY want readers to feel about Emily Geiger?", skill: "Author's Purpose & Point of View (RL.6.6)", opts: ["Sympathetic — Emily suffered greatly and deserves pity.","Admiring — Emily showed exceptional bravery for her country.","Worried — Emily put herself in unnecessary danger.","Confused — Emily's motivations are unclear."], correct: 1 },
+    { q: "What event caused the TURNING POINT in the story?", skill: "Plot Structure (RL.6.5)", opts: ["General Greene laughing at Emily's idea.","Emily being captured by the British.","Emily arriving at General Sumter's camp.","Emily's father being too ill to fight."], correct: 1 },
+    { q: "Based on context, what does 'relented' mean in paragraph four?", skill: "Vocabulary (L.6.4a)", opts: ["Gave in after resisting","Became angry suddenly","Asked for more information","Ran away quickly"], correct: 0 }
+  ]
+},
+{
+  id: 2,
+  title: "The Economics of School Lunch",
+  type: "Informational / Economics Article",
+  tags: ["Central Idea","Argument","Evidence","Economics"],
+  article: {
+    title: "What's Really on Your Lunch Tray: The Economics of School Meals",
+    byline: "A feature article on food policy and student nutrition",
+    body: `<p>Every school day, about 30 million children in the United States eat lunch at school. For many of them, this meal is the most nutritious one they will have all day. But behind every lunch tray is a complex economic system involving the federal government, local school districts, food companies, and farmers.</p>
+<h4>The National School Lunch Program</h4>
+<p>The United States government created the National School Lunch Program (NSLP) in 1946. The idea was simple: children who are well-fed learn better. The government pays schools a fixed amount for every free or reduced-price lunch they serve. In return, schools must meet federal nutrition standards — meals must include certain amounts of fruits, vegetables, protein, grains, and milk.</p>
+<p>Today, about 22 million students qualify for free or reduced-price meals based on their family's income. For these students, the school cafeteria is a crucial safety net. Studies have consistently shown that children who eat nutritious breakfasts and lunches score higher on tests and miss fewer days of school.</p>
+<h4>The Budget Crunch</h4>
+<p>Running a school cafeteria is surprisingly difficult financially. Schools receive a federal reimbursement — currently around $4.25 per free lunch — but the actual cost of preparing and serving a meal is often higher. Labor, equipment, energy, and food costs all eat into the budget. Many cafeterias operate at a loss, forcing them to rely on less-expensive, more processed foods to stay within budget.</p>
+<p>Some school districts have found creative solutions. Farm-to-school programs buy fresh produce directly from local farmers, cutting out the middleman and reducing costs while improving quality. Other schools have partnered with culinary schools to have student chefs prepare meals. These programs have been shown to improve both the quality of food and students' willingness to eat vegetables.</p>
+<h4>Why It Matters</h4>
+<p>The food choices made in school cafeterias have consequences beyond lunch time. Research shows that eating habits formed in childhood often last a lifetime. Schools that offer diverse, healthy options teach students to see nutritious food as normal and appealing. Economists who study education point out that investing in school nutrition now reduces healthcare costs and increases worker productivity decades later — making good school lunches one of the most cost-effective investments a society can make.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["School lunches are always unhealthy and need to be replaced.","School meal programs are economically complex and have significant effects on students' health and learning.","The federal government spends too much money on school lunches.","Farm-to-school programs are the only solution to cafeteria budget problems."], correct: 1 },
+    { q: "According to the article, why was the National School Lunch Program created?", skill: "Key Ideas (RI.6.1)", opts: ["To help American farmers sell more food.","To create jobs in school cafeterias.","Because children who are well-fed learn better.","To teach students about economics."], correct: 2 },
+    { q: "What does the phrase 'safety net' mean in paragraph three?", skill: "Figurative Language / Vocabulary (L.6.5a)", opts: ["A physical net used in the cafeteria.","A program that prevents people from falling into serious hardship.","A type of government food inspection.","A way of catching students who skip meals."], correct: 1 },
+    { q: "What problem do school cafeterias face according to the 'Budget Crunch' section?", skill: "Key Ideas & Text Structure (RI.6.5)", opts: ["Students do not like healthy food.","Federal reimbursements are often less than the actual cost of preparing meals.","There are not enough cafeteria workers.","The government has stopped funding school lunches."], correct: 1 },
+    { q: "How does the author support the claim that good school lunches are a worthwhile investment?", skill: "Argument & Evidence (RI.6.8)", opts: ["By describing how much students enjoy eating pizza.","By citing research that reducing poor nutrition now lowers healthcare costs and increases productivity later.","By interviewing school cafeteria workers.","By showing photographs of healthy school meals."], correct: 1 },
+    { q: "What is a 'farm-to-school program' as described in the article?", skill: "Vocabulary & Key Details (RI.6.4)", opts: ["A field trip where students visit farms.","A program that buys produce directly from local farmers for school cafeterias.","A class where students learn to grow food.","A government program that pays farmers to donate food."], correct: 1 },
+    { q: "Which organizational structure does the author MAINLY use in this article?", skill: "Text Structure (RI.6.5)", opts: ["Problem and solution","Chronological order (time order)","Compare and contrast","Cause and effect only"], correct: 0 },
+    { q: "Based on the article, what would MOST LIKELY happen if a school cut its lunch budget significantly?", skill: "Inference (RI.6.1)", opts: ["Students would bring healthier food from home.","The school would receive more federal funding.","Food quality would decline and students might not eat as well.","The cafeteria would make a larger profit."], correct: 2 }
+  ]
+},
+{
+  id: 3,
+  title: "Malala Yousafzai: Voice for Education",
+  type: "Biography / Social Article",
+  tags: ["Biography","Theme","Inference","Social Issues"],
+  article: {
+    title: "Malala Yousafzai: The Girl Who Stood for Education",
+    byline: "A biography of the world's youngest Nobel Prize laureate",
+    body: `<p>In the Swat Valley of Pakistan, Malala Yousafzai grew up in a household where education was prized above almost everything else. Her father, Ziauddin, ran a school and believed deeply that every child — boy or girl — deserved to learn. This belief would shape Malala's life and eventually bring her to the attention of the entire world.</p>
+<p>When the Taliban took control of the Swat Valley in 2008, they banned girls from attending school. For Malala, then just eleven years old, this was unacceptable. She began writing an anonymous blog for the BBC, describing life under Taliban rule and arguing passionately that girls had the right to education. Her words reached readers around the globe.</p>
+<h4>A Dangerous Stand</h4>
+<p>As Malala grew older, she began speaking publicly under her own name. She gave interviews, spoke at conferences, and became a symbol of the fight for girls' education. The Taliban noticed. In October 2012, when Malala was fifteen, a gunman boarded her school bus and shot her in the head.</p>
+<p>The attack shocked the world. Malala was airlifted to a hospital in Birmingham, England, where surgeons worked to save her life. After months of treatment and recovery, she did not just survive — she came back more determined than ever. At sixteen, she addressed the United Nations on her birthday, saying, "One child, one teacher, one book, and one pen can change the world."</p>
+<h4>A Nobel Prize and Beyond</h4>
+<p>In 2014, Malala Yousafzai was awarded the Nobel Peace Prize, becoming the youngest person ever to receive it. She used the prize money — about $500,000 — to build a school for girls in Pakistan. She also founded the Malala Fund, an organization that works to ensure twelve years of quality education for every girl on Earth.</p>
+<p>Malala's story is not just about surviving an attack. It is about the power of one person's voice to challenge injustice and inspire millions. She once said, "When the whole world is silent, even one voice becomes powerful."</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this biography?", skill: "Central Idea (RI.6.2)", opts: ["Malala Yousafzai became famous because of her shooting.","Malala Yousafzai's courage and determination made her a global advocate for girls' education.","The Taliban was defeated by Malala's speeches.","Pakistan has improved education for girls significantly."], correct: 1 },
+    { q: "Why did Malala begin writing an anonymous blog?", skill: "Key Ideas (RI.6.1)", opts: ["Her teacher required her to write a blog for school.","She wanted to become a journalist.","She wanted to describe life under Taliban rule and argue for girls' right to education.","She was hoping to win a writing prize."], correct: 2 },
+    { q: "What does the word 'anonymous' mean in paragraph two?", skill: "Vocabulary (L.6.4a)", opts: ["Written in a foreign language","Without the writer's real name revealed","Very long and detailed","Broadcast on television"], correct: 1 },
+    { q: "Based on the passage, what can you infer about Malala's father, Ziauddin?", skill: "Inference (RI.6.1)", opts: ["He did not support Malala's decision to speak publicly.","He believed education was equally important for boys and girls.","He worked for the Taliban to keep peace in the valley.","He was afraid of the Taliban and wanted Malala to be quiet."], correct: 1 },
+    { q: "What does Malala's quote — 'When the whole world is silent, even one voice becomes powerful' — MOST LIKELY mean?", skill: "Figurative Language / Theme (RL.6.4)", opts: ["Speaking loudly in a quiet room is effective.","A single person who speaks up when others are afraid can make a difference.","The world needs more technology to communicate.","Silence is always wrong."], correct: 1 },
+    { q: "How did the attempted assassination CHANGE the situation for Malala?", skill: "Plot Development (RI.6.3)", opts: ["It ended her ability to speak publicly.","It caused her to abandon the fight for education.","It shocked the world and made her more determined and more widely known.","It forced her to return to Pakistan permanently."], correct: 2 },
+    { q: "Which of the following BEST describes the author's point of view toward Malala?", skill: "Point of View (RI.6.6)", opts: ["Neutral — the author presents facts without opinions.","Critical — the author questions Malala's decisions.","Admiring — the author presents Malala as an inspiring figure.","Worried — the author is concerned Malala is still in danger."], correct: 2 },
+    { q: "What is the PURPOSE of the section 'A Nobel Prize and Beyond'?", skill: "Text Structure (RI.6.5)", opts: ["To explain why Malala was shot.","To describe Malala's recovery from surgery.","To show what Malala accomplished after surviving and what she continues to do.","To argue that Nobel Prizes are important for young people."], correct: 2 }
+  ]
+},
+{
+  id: 4,
+  title: "The Secret Garden (Fiction)",
+  type: "Literary Fiction / Character Study",
+  tags: ["Character","Theme","Setting","Literary Fiction"],
+  article: {
+    title: "A New Beginning at Misselthwaite Manor",
+    byline: "An original story in the tradition of classic literary fiction",
+    body: `<p>The morning Mary Lennox arrived at Misselthwaite Manor, she was the most disagreeable child in England. She had grown up in India with servants who did everything for her, and she had learned to be sour and demanding. Now, orphaned and sent to live with her reclusive uncle in the cold moors of Yorkshire, Mary stood in the enormous entrance hall and scowled at the housekeeper.</p>
+<p>"I don't like this place," Mary announced.</p>
+<p>Mrs. Medlock, who had long experience with difficult children, did not flinch. "You may like it or not like it," she replied calmly. "It makes no difference to the manor."</p>
+<p>Mary spent her first days at Misselthwaite wandering the endless corridors, peering into locked rooms, and watching the wind bend the heather on the moors. She was deeply bored and more deeply lonely, though she would not have admitted either. Then, one gray morning, she discovered a door in a garden wall — a door that had no handle, only a keyhole thick with rust.</p>
+<p>A robin perched on the wall and tilted its red head at her. Mary had never paid much attention to animals before, but something about the bird's bright eyes made her stop. She watched it hop along the wall and then drop to the ground, scratching at the earth near an old, half-buried piece of iron. Mary crouched down and dug it out with her fingers. It was a key.</p>
+<h4>The Garden</h4>
+<p>Beyond the locked door lay a garden that had been left untended for ten years. The rose vines had gone wild, tangling over stone benches and climbing the old walls in a chaotic curtain. The ground was covered in dead leaves and dormant bulbs. But as Mary looked more carefully, she noticed something: tiny green points pushing up through the soil — the beginnings of life, waiting for someone to notice.</p>
+<p>Mary knelt in the cold dirt and began pulling weeds. She did not know why she did it. No one had asked her to. No one was watching. But something about clearing the earth and exposing those fragile green shoots gave her a feeling she had never experienced before — a feeling of quiet satisfaction, of being useful, of being connected to something larger than herself.</p>
+<p>By the time she went inside for dinner, her hands were dirty and her cheeks were red with cold, and for the first time since arriving at Misselthwaite, she was hungry.</p>`
+  },
+  questions: [
+    { q: "How does the author FIRST describe Mary Lennox?", skill: "Character (RL.6.3)", opts: ["Cheerful and curious","Disagreeable and demanding","Shy and quiet","Lonely but polite"], correct: 1 },
+    { q: "What does Mary's discovery of the key MOST LIKELY represent in the story?", skill: "Symbolism / Theme (RL.6.4)", opts: ["Mary's ability to solve puzzles.","The beginning of a change in Mary's character and attitude.","The fact that Misselthwaite Manor has many secrets.","The robin's fondness for finding buried objects."], correct: 1 },
+    { q: "What new feeling does Mary experience at the END of the passage?", skill: "Character Development (RL.6.3)", opts: ["Anger at having to do work no one asked her to do","A feeling of quiet satisfaction and connection","Fear of what might be hiding in the garden","Homesickness for India"], correct: 1 },
+    { q: "What does the word 'dormant' mean in paragraph six?", skill: "Vocabulary (L.6.4a)", opts: ["Fully grown and blooming","Dead and gone forever","Inactive, but capable of becoming active","Very small and weak"], correct: 2 },
+    { q: "Which THEME is MOST clearly developed in this passage?", skill: "Theme (RL.6.2)", opts: ["Nature has no effect on a person's mood.","A neglected garden can be dangerous.","Connecting with nature can begin to change a person for the better.","Children should always obey the adults in charge."], correct: 2 },
+    { q: "What does the detail 'she was hungry' at the end suggest about Mary?", skill: "Inference (RL.6.1)", opts: ["Mrs. Medlock forgot to feed her.","Mary is beginning to reconnect with life and feel things she hadn't before.","The garden work was too strenuous for her.","Mary is still as disagreeable as when she arrived."], correct: 1 },
+    { q: "What is the MOOD of the garden scene?", skill: "Mood & Tone (RL.6.4)", opts: ["Frightening and threatening","Hopeful and quietly magical","Loud and chaotic","Playful and humorous"], correct: 1 },
+    { q: "How does the setting of the moors and the manor CONTRIBUTE to the story?", skill: "Setting (RL.6.5)", opts: ["It shows that England is a beautiful place to live.","It reflects Mary's own emotional state — cold, isolated, and bleak at first.","It explains why Mary's uncle never leaves the house.","It proves that gardens are more important than houses."], correct: 1 }
+  ]
+},
+{
+  id: 5,
+  title: "Climate Change and Coral Reefs",
+  type: "Scientific / Environmental Article",
+  tags: ["Scientific Text","Evidence","Cause-Effect","Vocabulary"],
+  article: {
+    title: "The Bleaching of the Great Barrier Reef",
+    byline: "An environmental science article on ocean ecosystems",
+    body: `<p>Beneath the surface of the Coral Sea off northeastern Australia lies one of Earth's most extraordinary ecosystems: the Great Barrier Reef. Stretching more than 1,400 miles and containing over 2,900 individual reefs and 900 islands, it is the largest living structure on the planet — so large it can be seen from outer space. It is also one of the most threatened.</p>
+<h4>What Is Coral, Really?</h4>
+<p>Many people assume coral is a plant or a rock, but coral is actually an animal — specifically, a colony of tiny creatures called polyps. Each polyp builds a hard calcium carbonate skeleton around its soft body. Over hundreds or thousands of years, these skeletons accumulate into the massive, complex structures we call reefs. Living inside the polyp tissue are tiny algae called zooxanthellae, which photosynthesize sunlight and provide the coral with up to 90 percent of its energy. The brilliant colors of healthy coral come from these algae.</p>
+<h4>The Bleaching Process</h4>
+<p>When ocean temperatures rise — even by just one or two degrees Celsius — coral polyps become stressed. They expel the zooxanthellae from their tissue. Without the algae, the coral loses both its color and its main food source, turning a ghostly white. This is called coral bleaching. A bleached coral is not yet dead, but it is severely weakened. If temperatures return to normal quickly, the coral can recover. If the stress continues, the coral dies.</p>
+<p>Between 2016 and 2017, a severe marine heat wave struck the Great Barrier Reef. Scientists recorded mass bleaching events that killed approximately 50 percent of the shallow-water corals in the northern section of the reef. It was the most widespread bleaching event ever recorded.</p>
+<h4>Why It Matters</h4>
+<p>Coral reefs cover less than one percent of the ocean floor, but they support approximately 25 percent of all marine species. They are sometimes called the "rainforests of the sea" because of their extraordinary biodiversity. When reefs die, the thousands of fish, invertebrates, and other creatures that depend on them lose their habitat. Human communities also suffer: reefs protect coastlines from wave damage, support fishing industries that feed millions of people, and draw tourists whose spending supports local economies.</p>
+<p>Scientists are working to understand how some coral populations show more resistance to heat stress than others. They hope to use this knowledge to help reefs survive as ocean temperatures continue to rise. But researchers warn that without significant reductions in greenhouse gas emissions, the Great Barrier Reef and similar ecosystems around the world face a grim future.</p>`
+  },
+  questions: [
+    { q: "According to the passage, what ARE coral polyps?", skill: "Key Ideas (RI.6.1)", opts: ["A type of underwater plant.","Small creatures that form coral colonies.","A species of algae found in warm water.","Fish that live inside coral reefs."], correct: 1 },
+    { q: "What CAUSES coral bleaching?", skill: "Cause & Effect (RI.6.3)", opts: ["Pollution from plastic waste.","A rise in ocean temperatures that stresses coral polyps.","Deep-sea earthquakes that disturb the reef.","Overfishing near the reef."], correct: 1 },
+    { q: "What does 'biodiversity' MOST LIKELY mean based on context?", skill: "Vocabulary (L.6.4a)", opts: ["The number of coral polyps in a reef.","A variety of different living things in an ecosystem.","The chemical composition of seawater.","The process by which corals reproduce."], correct: 1 },
+    { q: "Why does the author compare coral reefs to 'rainforests of the sea'?", skill: "Figurative Language (RL.6.4)", opts: ["Because both are found in tropical regions.","Because both feature extraordinary variety of living things.","Because coral reefs grow as tall as trees.","Because both receive a great deal of rainfall."], correct: 1 },
+    { q: "A bleached coral is described as 'not yet dead, but severely weakened.' What is the SIGNIFICANCE of this distinction?", skill: "Inference (RI.6.1)", opts: ["It means bleaching has no real effect on the reef.","It means there is still a possibility of recovery if conditions improve.","It means coral bleaching is not related to temperature.","It means scientists cannot help the reef."], correct: 1 },
+    { q: "What is the author's MAIN PURPOSE in writing this article?", skill: "Author's Purpose (RI.6.6)", opts: ["To persuade people to visit the Great Barrier Reef before it disappears.","To inform readers about coral reef ecosystems and the threat of bleaching.","To compare the Great Barrier Reef to Amazon rainforests.","To explain the history of Australia's coastline."], correct: 1 },
+    { q: "How is the section 'What Is Coral, Really?' IMPORTANT to the passage?", skill: "Text Structure (RI.6.5)", opts: ["It argues that coral should be protected from tourists.","It provides background knowledge needed to understand why bleaching is harmful.","It describes the history of the Great Barrier Reef.","It summarizes the solution to coral reef damage."], correct: 1 },
+    { q: "What conclusion can you draw from the FINAL paragraph?", skill: "Inference & Conclusion (RI.6.1)", opts: ["Scientists have already solved the coral bleaching problem.","The situation is serious but scientists are working on solutions while calling for broader action.","The Great Barrier Reef has already completely died.","No one is concerned about the future of coral reefs."], correct: 1 }
+  ]
+},
+{
+  id: 6,
+  title: "The Gift of the Magi (Fiction)",
+  type: "Classic Short Fiction",
+  tags: ["Irony","Theme","Character","Literary Fiction"],
+  article: {
+    title: "A Gift More Precious Than Gold",
+    byline: "Adapted from the classic story by O. Henry",
+    body: `<p>Della had been counting her savings for three months, and the total came to one dollar and eighty-seven cents. Tomorrow was Christmas, and she had nothing to give Jim.</p>
+<p>Jim was her husband, and they were poor — not in the grinding, desperate way that breaks people, but in the everyday way that makes a person count coins carefully and do without things that don't matter much. Della did not mind being poor, except at Christmas.</p>
+<p>She stood before the mirror and unpinned her hair. It fell to her knees in brilliant brown waves. It was the most beautiful thing she owned. The other most beautiful thing the couple owned was Jim's gold watch — an heirloom passed down from his grandfather, then his father, then to him.</p>
+<p>Della made her decision. She pinned her hair back up, put on her old coat, and went out into the winter street. She walked to a sign that read: "Mme. Sofronie — Hair Goods of All Kinds." She sold her hair for twenty dollars.</p>
+<p>With the money, she searched every shop until she found the perfect gift: a platinum watch chain for Jim's treasured watch. It cost twenty-one dollars. She paid without hesitation.</p>
+<p>When Jim came home that evening, he stopped in the doorway. He stared at Della — at her short, shorn hair — with an expression she could not read. He was not angry. He was not surprised. He simply reached into his coat pocket and handed her a package.</p>
+<p>Inside were beautiful tortoiseshell combs — the set she had admired in a Broadway window for years, combs meant for long, flowing hair.</p>
+<p>Della looked up at him, laughing and crying at once. "My hair grows so fast," she said.</p>
+<p>Jim sat down and smiled slowly. "Dell," he said, "let's put our Christmas presents away and keep them a while. They're too nice to use right now. I sold the watch to buy your combs."</p>
+<p>The magi, the story says, were wise men who brought gifts to the Christ child. They invented the art of giving Christmas presents. Of all who give and receive gifts, they are wisest. Wherever they are now — they are wisest. They are the magi.</p>`
+  },
+  questions: [
+    { q: "What is the IRONY at the heart of this story?", skill: "Irony & Theme (RL.6.4)", opts: ["Della's hair was not as beautiful as she thought.","Each character sold their most precious possession to buy a gift for the other that the other could no longer use.","Jim did not want a new watch chain.","They could have simply bought each other food for Christmas."], correct: 1 },
+    { q: "What does the story suggest about the kind of love Della and Jim have?", skill: "Theme / Inference (RL.6.2)", opts: ["Their love is based on wealth and gifts.","Their love is careless and thoughtless.","Their love is selfless — each sacrifices their most valued possession for the other.","Their love is strained by their poverty."], correct: 2 },
+    { q: "What is the THEME of this story?", skill: "Theme (RL.6.2)", opts: ["It is better to save money than to spend it on gifts.","True love involves self-sacrifice and putting another person's happiness above your own.","Christmas is the most important holiday of the year.","Rich people give better gifts than poor people."], correct: 1 },
+    { q: "What does the word 'heirloom' mean in paragraph three?", skill: "Vocabulary (L.6.4a)", opts: ["An expensive item bought at a jewelry store.","Something passed down through a family across generations.","A very old and broken object.","A gift given at Christmas."], correct: 1 },
+    { q: "Why did Della feel she 'could not read' Jim's expression when he saw her short hair?", skill: "Character & Inference (RL.6.3)", opts: ["Jim was angry and trying to hide it.","Jim's expression was unusual because he had also made a sacrifice — he knew they had made the same choice.","Jim did not notice her hair was different.","Jim was disappointed with Della."], correct: 1 },
+    { q: "What is the PURPOSE of the final paragraph about the magi?", skill: "Author's Craft (RL.6.5)", opts: ["To prove that the story is based on the Bible.","To suggest that Della and Jim, in their selfless giving, showed true wisdom.","To explain what happened to Della and Jim after Christmas.","To argue that religious holidays are important."], correct: 1 },
+    { q: "How does the SETTING (poverty, Christmas) contribute to the story?", skill: "Setting (RL.6.5)", opts: ["It makes the story sad and hopeless.","It creates the circumstances that force both characters to make their sacrifices meaningful.","It shows that Christmas is only for wealthy people.","It explains why Jim had a gold watch."], correct: 1 },
+    { q: "Based on context, what does 'shorn' mean in paragraph six?", skill: "Vocabulary (L.6.4a)", opts: ["Beautifully styled","Cut short","Colored differently","Tied back tightly"], correct: 1 }
+  ]
+},
+{
+  id: 7,
+  title: "The Right to Vote: A History",
+  type: "Political / Historical Article",
+  tags: ["Historical Text","Point of View","Argument","Political Article"],
+  article: {
+    title: "The Long Fight for Voting Rights in America",
+    byline: "An article on political history and civil rights",
+    body: `<p>When the United States declared independence in 1776, its founders wrote that "all men are created equal" and have the right to "life, liberty, and the pursuit of happiness." Yet for most of American history, the right to vote — a cornerstone of self-government — was denied to the majority of Americans. The history of voting rights in the United States is the history of a country gradually and often painfully living up to its founding promises.</p>
+<h4>Who Could Vote at the Beginning?</h4>
+<p>In the early years of the republic, most states allowed only white men who owned property to vote. Women of all races, men without property, Native Americans, and enslaved Black people could not vote. Even many working-class white men were excluded. The idea was that only those who owned land had a "stake" in the society's decisions.</p>
+<h4>Amendments That Expanded the Vote</h4>
+<p>After the Civil War, the 15th Amendment (1870) gave Black men the right to vote. In practice, however, states in the South used poll taxes, literacy tests, and outright violence to prevent Black voters from exercising this right for nearly another century. It took the Voting Rights Act of 1965, after years of organized civil rights protests and brutal crackdowns, to substantially enforce Black voting rights.</p>
+<p>Women won the right to vote with the 19th Amendment in 1920, after more than 70 years of suffrage campaigning. Native Americans were granted full citizenship — including voting rights — in 1924. The 26th Amendment in 1971 lowered the voting age from 21 to 18, largely because young men were being drafted to fight in the Vietnam War but could not vote for the government that sent them.</p>
+<h4>Voting Rights Today</h4>
+<p>Today, the United States has broader voting rights than at any point in its history, yet debates about access to the ballot continue. Some argue that requirements like voter ID laws protect election integrity; others argue these laws create barriers that disproportionately affect poor and minority voters. The question of who should be able to vote — and how easy or difficult it should be — remains one of the most contested in American democracy.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["The United States has always had fair voting rights.","Voting rights in America have expanded gradually over time, often through great struggle.","The 15th Amendment solved all voting rights issues in America.","Women were the first group to gain the right to vote after the founders."], correct: 1 },
+    { q: "What CONTRAST does the author establish in the opening paragraph?", skill: "Author's Craft (RI.6.6)", opts: ["The contrast between rich and poor founders.","The contrast between the founding ideals of equality and the reality that most Americans could not vote.","The contrast between the American and French revolutions.","The contrast between the 18th and 19th centuries."], correct: 1 },
+    { q: "According to the article, WHY were poll taxes and literacy tests used after the 15th Amendment?", skill: "Cause & Effect (RI.6.3)", opts: ["To make sure all voters were educated.","To prevent Black voters from actually exercising their constitutional right to vote.","To raise money for state governments.","To limit the number of voters for practical reasons."], correct: 1 },
+    { q: "What does the word 'suffrage' mean based on context?", skill: "Vocabulary (L.6.4a)", opts: ["The experience of suffering for a cause.","The right to vote in elections.","A type of political protest.","A legal document granting rights."], correct: 1 },
+    { q: "Why was the 26th Amendment passed in 1971?", skill: "Key Ideas (RI.6.1)", opts: ["Young people had been fighting for voting rights since the Civil War.","It was seen as unfair that men could be drafted to fight but not vote.","There was a shortage of older voters in that election.","The government wanted more young people to pay taxes."], correct: 1 },
+    { q: "How does the author present the CURRENT debate about voting rights?", skill: "Point of View (RI.6.6)", opts: ["The author clearly sides with those who support voter ID laws.","The author clearly opposes all restrictions on voting.","The author presents both sides of the current debate fairly.","The author ignores the current debate entirely."], correct: 2 },
+    { q: "Which sentence from the article is an OPINION rather than a fact?", skill: "Fact vs. Opinion (RI.6.8)", opts: ["The 19th Amendment was ratified in 1920.","Some argue that voter ID laws create barriers for poor and minority voters.","The 26th Amendment lowered the voting age to 18.","The Voting Rights Act was passed in 1965."], correct: 1 },
+    { q: "What is the PURPOSE of the section 'Who Could Vote at the Beginning?'", skill: "Text Structure (RI.6.5)", opts: ["To argue that the founders were wrong about voting.","To establish the historical starting point from which voting rights have expanded.","To compare American voting rights to those in other countries.","To explain the property rights of early Americans."], correct: 1 }
+  ]
+},
+{
+  id: 8,
+  title: "The Outsiders (Fiction Excerpt)",
+  type: "Literary Fiction / Social Novel",
+  tags: ["Character","Conflict","Theme","Point of View"],
+  article: {
+    title: "Two Worlds Apart: A Story of Belonging",
+    byline: "An original story exploring social division in an American city",
+    body: `<p>Danny Rivera had lived on the east side of Millbrook his whole life. He knew every cracked sidewalk, every corner store, every shortcut through the back alleys. The east side was his world. He understood its rhythms — the early morning sound of his father's delivery truck starting, the smell of the tamale cart on Friday afternoons, the way the neighbors looked out for each other even when things were hard.</p>
+<p>The west side was a different country. That's what the east-side kids said, anyway. The west-side kids had newer backpacks and different haircuts. They lived in houses with lawns. They talked about ski trips over winter break and summer camps Danny had never heard of. When he passed them in the halls at Millbrook Middle School, they looked through him like he was made of glass.</p>
+<p>Danny had not chosen any of this. He had not chosen which side of the city to be born on. But every day at school reminded him that these invisible lines existed and that crossing them was complicated.</p>
+<h4>The Science Project</h4>
+<p>Then Mr. Okafor assigned the science project: a two-month investigation, completed with a randomly assigned partner. Danny looked at his slip of paper. His partner's name was Ethan Whitmore. He knew that name. Ethan Whitmore was west side, through and through.</p>
+<p>Ethan looked equally unhappy. They met in the school library, sat at opposite ends of the table, and said as little as possible. They agreed on a topic — water quality in the Millbrook River — almost by accident, because neither could think of anything else.</p>
+<p>It was during their second meeting, when Ethan mentioned that his grandfather fished in that river every Sunday, that something shifted. "Is it even safe?" Ethan asked, and there was genuine worry in his voice.</p>
+<p>"My cousin swam in it last summer," Danny said. "He got sick."</p>
+<p>They looked at each other across the table — really looked at each other — for the first time. Two boys worried about the same river. Two boys who had never thought they had anything in common.</p>`
+  },
+  questions: [
+    { q: "What does Danny mean when he says the west side is 'a different country'?", skill: "Figurative Language (RL.6.4)", opts: ["The west side is across the national border.","The west side feels so different from his world that it might as well be foreign.","The west side has different laws and government.","The west side kids speak a different language."], correct: 1 },
+    { q: "What CONFLICT drives the story?", skill: "Conflict (RL.6.3)", opts: ["Danny and Ethan disagree about their science topic.","Danny struggles with the invisible social divisions between students from different parts of the city.","Mr. Okafor assigns the science project without students' input.","Danny's cousin becomes ill from swimming in the river."], correct: 1 },
+    { q: "What does the phrase 'looked through him like he was made of glass' reveal about the west-side kids?", skill: "Figurative Language & Inference (RL.6.4)", opts: ["They admired Danny from a distance.","They did not acknowledge or notice Danny, making him feel invisible.","They were afraid of Danny.","They thought Danny's clothes were unusual."], correct: 1 },
+    { q: "What is the TURNING POINT in the story?", skill: "Plot Development (RL.6.5)", opts: ["Danny is assigned Ethan as a science partner.","Both boys reveal a genuine shared concern about the river's safety.","The boys sit at opposite ends of the table.","Danny learns that Ethan lives on the west side."], correct: 1 },
+    { q: "What THEME is developing in this story?", skill: "Theme (RL.6.2)", opts: ["Science projects are the best way to make friends.","Social divisions based on wealth and neighborhood can be bridged by shared human concerns.","People should stay within their own social groups.","Rivers are the most important natural resource in a city."], correct: 1 },
+    { q: "What does the author want the reader to notice about the statement 'Danny had not chosen any of this'?", skill: "Author's Craft (RL.6.6)", opts: ["Danny is a careless decision-maker.","The social divisions Danny faces are not a result of his own choices.","Danny should have tried harder to make friends.","Danny is angry at his parents."], correct: 1 },
+    { q: "What is the POINT OF VIEW of this story?", skill: "Point of View (RL.6.6)", opts: ["First person — told by Danny using 'I'.","Second person — told using 'you'.","Third person limited — following Danny's thoughts and perceptions.","Third person omniscient — knowing all characters' thoughts."], correct: 2 },
+    { q: "Which word BEST describes the tone of the passage?", skill: "Tone (RL.6.4)", opts: ["Humorous and light","Hopeful but thoughtful about difficult realities","Angry and bitter","Frightening and tense"], correct: 1 }
+  ]
+},
+{
+  id: 9,
+  title: "Book Review: Wonder by R.J. Palacio",
+  type: "Book Review / Literary Criticism",
+  tags: ["Book Review","Author's Purpose","Evidence","Literary Analysis"],
+  article: {
+    title: "Seeing with New Eyes: A Review of Wonder by R.J. Palacio",
+    byline: "A literary book review for middle-grade readers",
+    body: `<p>R.J. Palacio's novel Wonder is one of those rare books that manages to be both deeply honest and deeply hopeful about the human experience. Published in 2012 and aimed at middle-grade readers, it tells the story of August "Auggie" Pullman, a ten-year-old boy born with a severe craniofacial condition who is attending school for the first time after being homeschooled his entire life. In fewer than four hundred pages, Palacio creates a world that feels painfully real — and finds, at its center, something extraordinary.</p>
+<h4>What the Book Does Well</h4>
+<p>The novel's greatest strength is its structure. Palacio tells Auggie's story not just through Auggie's own first-person narration, but through the alternating perspectives of his sister Via, his new friends Jack and Summer, and others. This structure allows readers to see Auggie through multiple pairs of eyes — to witness how different people perceive the same person, and how their perceptions reveal more about themselves than about him.</p>
+<p>The emotional honesty of the book is also remarkable. Palacio does not flinch from the cruelty Auggie faces, nor does she sentimentalize his experience. Auggie is allowed to be funny, grumpy, complicated, and deeply human — not merely a symbol of courage or an object of pity. The supporting characters, particularly Via and Jack, are given equal emotional complexity.</p>
+<h4>A Few Reservations</h4>
+<p>The novel occasionally tips toward a somewhat idealized resolution — the final sections feel tidier than the complex problems Palacio sets up might warrant. Some readers may also find that the multiple-narrator structure, while innovative, makes some sections feel less urgent than Auggie's own voice.</p>
+<h4>The Verdict</h4>
+<p>These are minor concerns in a novel that earns its reputation. Wonder is essential reading for anyone in middle school — not because it offers easy answers, but because it asks the right questions: What does it mean to see someone clearly? What do we owe one another as members of a community? What does ordinary kindness cost — and what is it worth?</p>`
+  },
+  questions: [
+    { q: "What is the reviewer's OVERALL opinion of Wonder?", skill: "Central Idea / Point of View (RI.6.6)", opts: ["The reviewer thinks it is an overrated book that people overpraised.","The reviewer believes it is a genuinely excellent novel despite some minor flaws.","The reviewer strongly dislikes the multiple-narrator structure.","The reviewer thinks the book is too sad for middle school readers."], correct: 1 },
+    { q: "According to the reviewer, what is the GREATEST STRENGTH of Wonder?", skill: "Key Ideas (RI.6.1)", opts: ["The exciting plot full of action and adventure.","The novel's structure, which shows Auggie through multiple characters' perspectives.","The way it avoids difficult or upsetting topics.","Palacio's beautiful descriptions of setting."], correct: 1 },
+    { q: "What does the word 'sentimentalize' mean based on context in paragraph three?", skill: "Vocabulary (L.6.4a)", opts: ["To make something seem more painful than it is.","To make something seem too sweet, simple, or emotionally idealized.","To write about something in technical language.","To exaggerate the negative aspects of something."], correct: 1 },
+    { q: "What is the reviewer's CRITICISM of the novel's ending?", skill: "Key Ideas & Evidence (RI.6.1)", opts: ["The ending is too confusing for young readers.","The ending feels too neatly resolved compared to the complexity of the problems raised.","There is no ending — the book leaves everything unresolved.","The ending is violent and inappropriate."], correct: 1 },
+    { q: "What does the reviewer mean by saying the characters are 'given emotional complexity'?", skill: "Inference (RI.6.1)", opts: ["The characters have many different emotions that confuse the reader.","The characters are portrayed as fully human, with multiple dimensions — not just simple good or bad traits.","The emotions in the book are too difficult to understand.","The characters all feel the same emotion: sadness."], correct: 1 },
+    { q: "What EVIDENCE does the reviewer use to support the claim that Wonder is 'essential reading'?", skill: "Argument & Evidence (RI.6.8)", opts: ["The fact that it has won many awards.","The reviewer's own emotional reaction to the book.","The powerful questions it asks about kindness, community, and seeing others clearly.","The fact that many students are required to read it."], correct: 2 },
+    { q: "What is the PURPOSE of the section 'A Few Reservations'?", skill: "Text Structure (RI.6.5)", opts: ["To warn readers away from the book.","To present a balanced view by acknowledging the book's weaknesses alongside its strengths.","To prove that R.J. Palacio is not a good writer.","To compare Wonder to other better books."], correct: 1 },
+    { q: "Based on the review, what makes Wonder different from many books about characters with disabilities?", skill: "Inference (RI.6.1)", opts: ["Auggie is shown as a superhero figure who overcomes all challenges.","Auggie is portrayed as a fully human, complicated person rather than just a symbol or object of pity.","The book never shows any negative treatment of Auggie.","The book focuses more on the adults than the children."], correct: 1 }
+  ]
+},
+{
+  id: 10,
+  title: "The Water Cycle and Climate",
+  type: "Science / Informational Text",
+  tags: ["Science","Cause-Effect","Vocabulary","Text Structure"],
+  article: {
+    title: "Earth's Endless Water Journey: Understanding the Water Cycle",
+    byline: "A science article on Earth's most vital natural system",
+    body: `<p>Water is the most essential substance on Earth for life as we know it. Every living thing depends on it. Remarkably, the total amount of water on Earth has remained roughly constant for billions of years — the same water that dinosaurs drank, that ancient civilizations built their cities along, that glaciers have stored and released over millennia. This is possible because of the water cycle, also called the hydrological cycle, which continuously moves water through Earth's atmosphere, oceans, land, and living organisms.</p>
+<h4>Evaporation and Condensation</h4>
+<p>The water cycle begins with evaporation. When the sun heats the surface of oceans, lakes, and rivers, liquid water turns into water vapor and rises into the atmosphere. This process also occurs from the surfaces of plants — a process called transpiration. Together, these two processes are sometimes combined as "evapotranspiration."</p>
+<p>As water vapor rises, it cools. Cooler air cannot hold as much moisture as warmer air, so the vapor condenses around tiny particles of dust or sea salt, forming droplets. Billions of droplets clustering together form clouds. When enough water collects, it falls as precipitation — rain, snow, sleet, or hail — depending on temperature and altitude.</p>
+<h4>Collection and Groundwater</h4>
+<p>Precipitation that falls to Earth's surface follows several paths. Some flows over land as runoff, collecting in streams and rivers that eventually reach the ocean. Some is absorbed into the soil, replenishing underground reservoirs called aquifers, which supply much of the world's drinking water. Some precipitation falls as snow and is stored in glaciers — enormous reservoirs that release water slowly as they melt.</p>
+<h4>Climate and the Water Cycle</h4>
+<p>The water cycle is deeply connected to Earth's climate. Warmer temperatures accelerate evaporation, putting more moisture into the atmosphere and potentially intensifying storms. Changing precipitation patterns can cause some regions to experience more flooding while others face more severe drought. As scientists study climate change, understanding the water cycle has become increasingly urgent — it is both a product of the climate and a driver of it.</p>`
+  },
+  questions: [
+    { q: "What is 'evapotranspiration' as described in the passage?", skill: "Vocabulary & Key Ideas (RI.6.4)", opts: ["The process by which water travels underground.","The combination of evaporation from water surfaces and transpiration from plants.","The process by which glaciers melt.","The condensation of water vapor into clouds."], correct: 1 },
+    { q: "Why has the total amount of water on Earth remained constant for billions of years?", skill: "Key Ideas & Evidence (RI.6.1)", opts: ["Water is constantly being created by living things.","The water cycle continuously moves and recycles the same water.","New water falls from space as comets hit Earth.","Oceans are producing more water every year."], correct: 1 },
+    { q: "What causes water vapor to condense into clouds?", skill: "Cause & Effect (RI.6.3)", opts: ["Water vapor falls due to gravity.","As water vapor rises and cools, it condenses around particles and forms droplets.","Sunlight causes water vapor to turn into ice.","Wind forces water vapor together."], correct: 1 },
+    { q: "What are AQUIFERS?", skill: "Vocabulary (L.6.4a)", opts: ["Large rivers that flow underground.","Underground reservoirs that store groundwater.","The process of water flowing over land.","Glaciers at the poles."], correct: 1 },
+    { q: "According to the article, how might climate change AFFECT the water cycle?", skill: "Cause & Effect (RI.6.3)", opts: ["Climate change will slow down evaporation.","Warmer temperatures may intensify evaporation and storms and alter precipitation patterns.","Climate change will stop precipitation in all regions.","Climate change will cause all glaciers to grow larger."], correct: 1 },
+    { q: "What is the AUTHOR's PURPOSE in beginning the article with the history of water on Earth?", skill: "Author's Craft (RI.6.6)", opts: ["To show that ancient civilizations were better than modern ones.","To establish the significance of water and the water cycle before explaining how it works.","To prove that dinosaurs are connected to modern climate change.","To argue that humans should protect the oceans."], correct: 1 },
+    { q: "What organizational structure does the section 'Climate and the Water Cycle' use?", skill: "Text Structure (RI.6.5)", opts: ["Chronological order","Problem and solution","Cause and effect","Compare and contrast"], correct: 2 },
+    { q: "What conclusion is supported by the FINAL paragraph?", skill: "Inference (RI.6.1)", opts: ["The water cycle is a simple system that humans fully understand.","Understanding the water cycle is crucial for addressing climate change.","Climate change is not related to the water cycle.","Scientists have already solved the problems caused by altered precipitation."], correct: 1 }
+  ]
+},
+{
+  id: 11,
+  title: "Harriet Tubman: Freedom's Conductor",
+  type: "Biography / Historical Article",
+  tags: ["Biography","Central Idea","Inference","Historical"],
+  article: {
+    title: "Harriet Tubman: The Moses of Her People",
+    byline: "A historical biography of America's most famous freedom fighter",
+    body: `<p>Harriet Tubman was born into slavery in Maryland around 1822. As a child, she was forced to work for various slaveholders, and she suffered brutal violence — including a blow to the head from a heavy metal weight that caused lifelong sleeping spells and headaches. Yet from these painful beginnings, Tubman became one of the most remarkable individuals in American history: a freedom fighter, spy, suffragist, and humanitarian whose courage transformed the lives of hundreds.</p>
+<h4>The Escape</h4>
+<p>In 1849, fearing she would be sold further south, Tubman escaped slavery by following the North Star on foot to Philadelphia, Pennsylvania — a journey of more than 90 miles through darkness, swamps, and dangerous terrain. She later said: "When I found I had crossed that line, I looked at my hands to see if I was the same person. There was such a glory over everything." She was free. But she could not rest — her family was still enslaved.</p>
+<h4>The Underground Railroad</h4>
+<p>Tubman made approximately thirteen missions back into slave territory over the next decade, guiding around 70 enslaved people to freedom through the network known as the Underground Railroad. The "railroad" was not an actual train system but a secret network of people and safe houses who helped freedom-seekers travel north. Tubman was so skilled and so careful that she never lost a single person under her guidance — and slaveholders offered rewards of up to $40,000 for her capture.</p>
+<h4>The Civil War and Beyond</h4>
+<p>During the Civil War, Tubman served the Union Army as a spy and scout, using her knowledge of the terrain and her network of contacts to gather intelligence. She led a daring river raid that freed more than 700 enslaved people in a single night — the largest liberation in American history up to that point. After the war, she fought for women's right to vote until her death in 1913. She is now honored on the American twenty-dollar bill.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this biography?", skill: "Central Idea (RI.6.2)", opts: ["Harriet Tubman suffered greatly during slavery.","Harriet Tubman was an exceptional person whose courage transformed many lives.","The Underground Railroad used actual trains.","The Civil War ended slavery in the United States."], correct: 1 },
+    { q: "What do Tubman's words — 'I looked at my hands to see if I was the same person' — suggest about her experience of freedom?", skill: "Inference (RI.6.1)", opts: ["She was confused about her identity.","The experience of freedom was so overwhelming it felt unreal.","She was checking if she had been injured on the journey.","She was looking for something she had dropped."], correct: 1 },
+    { q: "According to the article, what was the Underground Railroad?", skill: "Key Ideas (RI.6.1)", opts: ["A series of actual underground tunnels used to travel north.","A secret network of people and safe houses that helped enslaved people escape to freedom.","A system of coded messages sent by telegraph.","A network of boats along the Mississippi River."], correct: 1 },
+    { q: "What does 'suffragist' mean based on context?", skill: "Vocabulary (L.6.4)", opts: ["Someone who suffers from a serious illness.","A person who campaigns for the right to vote.","A military leader who fights for freedom.","A person who helps the poor and sick."], correct: 1 },
+    { q: "What is most remarkable about Tubman's thirteen missions?", skill: "Key Ideas (RI.6.1)", opts: ["She completed them without the help of anyone else.","She never lost a single person, even with a bounty of up to $40,000 on her capture.","She used an actual railroad to transport freedom-seekers.","She was never discovered by slaveholders."], correct: 1 },
+    { q: "The article says the head injury Tubman suffered caused 'lifelong sleeping spells and headaches.' Why is this detail significant?", skill: "Inference (RI.6.3)", opts: ["It explains why Tubman needed many helpers on her missions.","It emphasizes what Tubman overcame — her achievements are even more remarkable given her physical challenges.","It proves that slaveholders were careless.","It shows that Tubman was not always a reliable leader."], correct: 1 },
+    { q: "How does the author ORGANIZE the information in this biography?", skill: "Text Structure (RI.6.5)", opts: ["By comparing Tubman to other historical figures.","By presenting events in chronological order with section headings.","By describing a single dramatic event in great detail.","By alternating between Tubman's perspective and slaveholders' perspectives."], correct: 1 },
+    { q: "What is the author's purpose in mentioning that Tubman will appear on the twenty-dollar bill?", skill: "Author's Craft (RI.6.6)", opts: ["To argue that money is the most important form of recognition.","To show that Tubman's legacy continues to be honored in America today.","To contrast her poverty during slavery with her later recognition.","To suggest that the government did not honor her until recently."], correct: 1 }
+  ]
+},
+{
+  id: 12,
+  title: "The Dragon Keeper (Fantasy Fiction)",
+  type: "Fantasy / Adventure Fiction",
+  tags: ["Fantasy","Character","Conflict","Setting"],
+  article: {
+    title: "The Last Egg",
+    byline: "An original fantasy short story",
+    body: `<p>The dragon's egg was the size of a watermelon, deep crimson with veins of gold that pulsed faintly in the cold mountain air. Kira had found it nestled in the ruins of the ancient hatchery — the only egg left after the hunters came. The great dragons were gone now. All of them. That was what everyone said.</p>
+<p>Kira was twelve years old and had grown up listening to her grandmother's stories about the dragons — their enormous wings blocking out the sun, the way they sang to each other across mountain peaks in a language that sounded like distant thunder. She had thought they were just stories. Now she knelt in the frozen rubble with a dragon egg warming against her chest and reconsidered.</p>
+<p>The problem was simple: she had no idea how to raise a dragon.</p>
+<p>The problem was also enormous: if the hunters found out she had the egg, they would take it. The hunters did not want to raise dragons. They wanted to sell them — to wealthy collectors who kept them in iron cages. Kira had seen one of those cages in a merchant's catalog once. The drawing showed a dragon the size of a cat, wings clipped, eyes dull. The caption read: "Rare! A conversation piece." It had made her stomach turn.</p>
+<h4>A Decision</h4>
+<p>She could leave the egg in the ruins. Let nature take its course. If it hatched, it would hatch alone. If it didn't, that was the way of things.</p>
+<p>But as she held the egg, she felt the faint pulse of warmth beneath the shell — not heat, exactly, but something alive and uncertain. She thought of her grandmother's stories. She thought of the last dragon songs fading from the mountains. She thought of the catalog image, the clipped wings, the dull eyes.</p>
+<p>"All right," she said quietly, to the egg or to herself or to no one in particular. "Let's figure this out."</p>
+<p>She tucked the egg more firmly inside her coat and began walking down the mountain.</p>`
+  },
+  questions: [
+    { q: "What is the MAIN conflict Kira faces in the story?", skill: "Conflict (RL.6.3)", opts: ["She cannot figure out how to get off the cold mountain.","She must decide whether to protect a dragon egg knowing the dangers this involves.","She has lost her way in the ruins of the hatchery.","Her grandmother did not believe dragons were real."], correct: 1 },
+    { q: "What is the SIGNIFICANCE of the catalog image of the captive dragon?", skill: "Author's Craft (RL.6.5)", opts: ["It shows that wealthy collectors treat dragons well.","It provides crucial evidence that helps Kira choose to protect the egg.","It proves that small dragons are more common than large ones.","It shows that the hunters were also collectors."], correct: 1 },
+    { q: "How does the author build SUSPENSE in this story?", skill: "Author's Craft (RL.6.5)", opts: ["By describing the weather in great detail.","By showing Kira's dangerous situation and the difficult decision she must make.","By listing all the different types of dragons that once existed.","By having Kira speak to many other characters."], correct: 1 },
+    { q: "What does 'pulsed faintly' suggest about the egg in paragraph one?", skill: "Inference (RL.6.1)", opts: ["The egg is damaged and cracked.","Something alive is inside the egg.","The egg is glowing from a chemical reaction.","The egg is very cold."], correct: 1 },
+    { q: "Based on the story, what kind of person is Kira?", skill: "Character (RL.6.3)", opts: ["Selfish and motivated by money.","Compassionate and courageous in the face of risk.","Careless and unaware of the danger.","Fearful and easily frightened."], correct: 1 },
+    { q: "What does Kira's decision at the end of the story tell us about her CHARACTER?", skill: "Character Development (RL.6.3)", opts: ["She is willing to follow rules even when they seem unfair.","She will take responsibility even when it is difficult and dangerous.","She is motivated by the chance to own a rare pet.","She does not take the hunters seriously as a threat."], correct: 1 },
+    { q: "What is the MOOD of this story?", skill: "Mood & Tone (RL.6.4)", opts: ["Light and humorous","Serious, tinged with sadness and quiet determination","Angry and confrontational","Cheerful and optimistic"], correct: 1 },
+    { q: "What is the THEME developing in this story?", skill: "Theme (RL.6.2)", opts: ["Dragons are more valuable alive than sold.","One person willing to take responsibility can make a difference for something precious.","Children should always consult adults before making big decisions.","Mountain terrain is dangerous and should be avoided."], correct: 1 }
+  ]
+},
+{
+  id: 13,
+  title: "Social Media and Mental Health",
+  type: "Informational / Social Article",
+  tags: ["Argument","Evidence","Author's Purpose","Social Issues"],
+  article: {
+    title: "Scrolling and Struggling: What Research Says About Social Media and Teen Mental Health",
+    byline: "An informational article on social science research",
+    body: `<p>Teenagers in the United States now spend an average of nearly five hours per day on social media platforms. As this number has climbed over the past decade, so has the rate of reported anxiety, depression, and loneliness among adolescents. Researchers, parents, and educators are asking a pressing question: Is social media making young people less mentally healthy — and if so, why?</p>
+<h4>What the Research Shows</h4>
+<p>Several large studies have found a correlation between heavy social media use and poor mental health outcomes. A 2023 analysis published in a leading medical journal found that adolescents who spent more than three hours per day on social media were significantly more likely to report symptoms of depression and anxiety than those who used social media for less than an hour per day. Girls appeared to be more affected than boys, with one study finding that girls who used social media heavily showed a 66 percent increase in depressive symptoms.</p>
+<p>Researchers have proposed several explanations. Social comparison — seeing others' carefully curated lives and measuring yourself against them — may cause feelings of inadequacy. Cyberbullying and online conflict are experienced differently from in-person conflict; they can follow a person home and interrupt sleep. And the very design of social media platforms, with their variable-reward notification systems, may make them psychologically difficult to stop using.</p>
+<h4>The Other Side</h4>
+<p>However, the relationship is not simple. Some researchers point out that correlation does not prove causation — unhappy teens may use social media more because they are already lonely, not the other way around. Others note that for some adolescents, particularly LGBTQ+ youth in isolated communities, online connections provide crucial support. The American Psychological Association has concluded that social media is neither universally harmful nor universally beneficial, and that individual experience varies significantly.</p>
+<h4>What Can Be Done?</h4>
+<p>Most experts recommend moderate, intentional use rather than a complete ban. Encouraging teenagers to follow accounts that make them feel better rather than worse, to take regular breaks, and to prioritize in-person connection can make a meaningful difference. Researchers also emphasize that platforms themselves have a responsibility to design products that support rather than undermine users' wellbeing.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL CLAIM of this article?", skill: "Central Idea / Argument (RI.6.8)", opts: ["Social media should be banned for anyone under eighteen.","Research suggests a link between heavy social media use and poorer teen mental health, though the relationship is complex.","All teenagers who use social media will develop depression.","Social media is universally harmful and has no benefits."], correct: 1 },
+    { q: "What does the word 'correlation' mean as used in paragraph two?", skill: "Vocabulary (L.6.4a)", opts: ["Proof that one thing causes another.","A relationship between two things that tend to occur together.","A scientific experiment with controlled variables.","A disagreement between two research studies."], correct: 1 },
+    { q: "Why do researchers say 'correlation does not prove causation' in this context?", skill: "Argument & Evidence (RI.6.8)", opts: ["Because the studies used unreliable methods.","Because unhappy teens may use more social media because they are already lonely — not the reverse.","Because all correlations are meaningless.","Because the studies only looked at adults."], correct: 1 },
+    { q: "According to the article, what is one BENEFIT of social media for some teens?", skill: "Key Ideas (RI.6.1)", opts: ["It helps them sleep better.","It provides crucial support and connection for LGBTQ+ youth in isolated communities.","It makes them more physically active.","It helps them do better in school."], correct: 1 },
+    { q: "What does 'curated' mean in the context of 'carefully curated lives' in paragraph three?", skill: "Vocabulary (L.6.4a)", opts: ["Messy and disorganized.","Selectively chosen and arranged to appear a certain way.","Completely honest and unfiltered.","Dangerous and harmful."], correct: 1 },
+    { q: "What expert recommendation does the article provide for teens?", skill: "Key Ideas (RI.6.1)", opts: ["Delete all social media accounts immediately.","Use social media moderately and intentionally, follow positive accounts, take breaks, and prioritize in-person connection.","Only use social media for educational purposes.","Let parents monitor all social media activity."], correct: 1 },
+    { q: "How does including 'The Other Side' section STRENGTHEN the article's credibility?", skill: "Text Structure / Argument (RI.6.8)", opts: ["It confuses readers by presenting contradictory evidence.","It shows the author is presenting a balanced, honest view of complex research.","It proves that social media is actually not harmful at all.","It shows that researchers disagree and the topic is unimportant."], correct: 1 },
+    { q: "What is the AUTHOR'S PURPOSE in writing this article?", skill: "Author's Purpose (RI.6.6)", opts: ["To persuade teens to quit social media.","To inform readers about research on social media and mental health while presenting multiple perspectives.","To argue that parents should take phones away.","To review specific social media platforms."], correct: 1 }
+  ]
+},
+{
+  id: 14,
+  title: "The Odyssey: A Hero's Journey",
+  type: "Mythology / Classic Literature",
+  tags: ["Mythology","Theme","Character","Epic Structure"],
+  article: {
+    title: "Ten Years Lost at Sea: Homer's Odyssey",
+    byline: "An introduction to one of the world's oldest and greatest stories",
+    body: `<p>More than 2,700 years ago, the Greek poet Homer composed The Odyssey — an epic poem about a Greek hero named Odysseus and his ten-year journey home after the fall of Troy. It is one of the oldest stories in the Western literary tradition, and its influence can be felt in almost every adventure story written since. More than a travel tale, The Odyssey is a meditation on what it means to be human — to want, to suffer, to persist, and ultimately to return to where and whom we love.</p>
+<h4>The Hero and His Trials</h4>
+<p>Odysseus is a king from the island of Ithaca. After spending ten years fighting in the Trojan War, he sets sail for home — only to be blown off course and face a series of extraordinary obstacles. He encounters the Cyclops Polyphemus, a one-eyed giant who traps him in a cave; the enchantress Circe, who transforms his men into pigs; the sirens, whose beautiful singing lures sailors to their deaths; and the sea monster Scylla, who devours six of his men. Each obstacle tests a different aspect of Odysseus's character — his cleverness, his self-control, his leadership, and his endurance.</p>
+<h4>What Makes a Hero?</h4>
+<p>Odysseus is not a perfect hero. He makes serious mistakes, and his pride sometimes causes problems for himself and his crew. What makes him heroic is not that he is invincible, but that he persists. He survives. He finds solutions. He eventually returns to Ithaca, reclaims his home, and reunites with his wife Penelope and son Telemachus, who have been waiting for him for twenty years.</p>
+<h4>Why It Endures</h4>
+<p>The Odyssey has survived for millennia because its themes are timeless. Almost every human being knows what it means to face an obstacle that seems impossible, to be far from home, to miss the people you love. Odysseus's journey is also a metaphor for the journey of life itself: full of unexpected challenges, requiring both skill and patience, and ultimately measured by whether we remain true to who we are.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["The Odyssey is a simple adventure story about a Greek sailor.","The Odyssey is an ancient, enduring epic whose themes about perseverance and identity remain relevant.","Odysseus is the most perfect hero in all of literature.","Homer was the greatest writer in all of history."], correct: 1 },
+    { q: "According to the article, what is The Odyssey ABOUT beyond just being a travel story?", skill: "Key Ideas (RI.6.1)", opts: ["The history of the Trojan War.","The geography of the ancient Mediterranean.","What it means to be human — to struggle, persist, and love.","How the Greek gods punished human pride."], correct: 2 },
+    { q: "What does the word 'endures' mean in the section heading 'Why It Endures'?", skill: "Vocabulary (L.6.4a)", opts: ["Causes suffering.","Continues to exist and remain important over time.","Becomes more difficult to understand.","Requires great physical strength."], correct: 1 },
+    { q: "How does the author describe the OBSTACLES Odysseus faces?", skill: "Key Ideas (RI.6.3)", opts: ["As purely physical challenges requiring strength.","As tests of different aspects of his character.","As punishments sent by the gods.","As accidents caused by bad weather."], correct: 1 },
+    { q: "What does the article say makes Odysseus HEROIC?", skill: "Inference (RI.6.1)", opts: ["His physical strength and invincibility.","The fact that he never makes mistakes.","His persistence — he keeps going and finding solutions despite setbacks.","His wealth and his kingdom in Ithaca."], correct: 2 },
+    { q: "What is a METAPHOR according to the final paragraph of this article?", skill: "Figurative Language (RL.6.4)", opts: ["A story set in ancient times.","The idea that Odysseus's journey represents life itself, full of challenges requiring persistence and self-knowledge.","A type of Greek poem.","A comparison using 'like' or 'as'."], correct: 1 },
+    { q: "Why does the author say The Odyssey's themes are 'timeless'?", skill: "Author's Craft (RI.6.6)", opts: ["Because the story has no specific setting or characters.","Because almost all humans can relate to facing obstacles, being far from home, and missing loved ones.","Because the Greek gods are still worshipped today.","Because Homer wrote the poem outside of any specific time period."], correct: 1 },
+    { q: "Which THEME is MOST evident in this article's description of The Odyssey?", skill: "Theme (RL.6.2)", opts: ["Strength and power are the most important qualities in a leader.","Persistence and remaining true to oneself are at the heart of heroism.","Adventure is more valuable than staying home.","The gods control human fate and cannot be overcome."], correct: 1 }
+  ]
+},
+{
+  id: 15,
+  title: "Food Deserts in America",
+  type: "Social / Economics Article",
+  tags: ["Central Idea","Evidence","Social Issues","Argument"],
+  article: {
+    title: "When the Grocery Store Is Miles Away: America's Food Deserts",
+    byline: "An article on food access, equity, and community health",
+    body: `<p>Imagine living in a neighborhood where the nearest full-service grocery store is ten miles away and you do not own a car. The closest places to buy food are gas stations and convenience stores stocked with chips, soda, and processed snacks. Fresh fruit and vegetables are either unavailable or prohibitively expensive. This is the reality for millions of Americans living in what researchers call "food deserts."</p>
+<h4>What Is a Food Desert?</h4>
+<p>The United States Department of Agriculture defines a food desert as an area where a significant portion of the population lives more than one mile from a grocery store in an urban area, or more than ten miles from a grocery store in a rural area, and lacks access to a vehicle. Food deserts exist in inner-city neighborhoods, rural towns, and tribal communities. They tend to be concentrated in areas with high rates of poverty and where residents are disproportionately people of color.</p>
+<h4>Health Consequences</h4>
+<p>Lack of access to fresh, nutritious food has real consequences. Research consistently shows that people in food deserts have higher rates of obesity, diabetes, and heart disease than those who live near grocery stores. When affordable healthy food is unavailable, people often turn to processed, calorie-dense options that are cheap, convenient, and nutritionally poor. This is not a matter of bad choices — it is a matter of limited options.</p>
+<h4>Solutions Being Tried</h4>
+<p>Communities across the country are experimenting with solutions. Some cities have opened mobile grocery stores — trucks that bring fresh produce to underserved neighborhoods on regular schedules. Community gardens have transformed vacant lots into sources of fresh vegetables grown and shared by neighborhood residents. Some states have passed legislation offering tax incentives to grocery chains that open stores in food deserts. The challenge is scale: the problem affects tens of millions of Americans and requires sustained, coordinated effort across government, business, and community organizations.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["People in food deserts make unhealthy food choices.","Food deserts are a significant social problem with serious health consequences and require community solutions.","Grocery stores should be required by law to open in all neighborhoods.","Rural communities have fewer food access problems than urban ones."], correct: 1 },
+    { q: "According to the USDA definition, what makes an area a 'food desert'?", skill: "Key Ideas (RI.6.1)", opts: ["An area where all fast food restaurants have closed.","An area where people live far from a grocery store and lack vehicle access.","Any area with a high poverty rate.","Any rural area with fewer than 5,000 residents."], correct: 1 },
+    { q: "What does the word 'prohibitively' mean in paragraph one?", skill: "Vocabulary (L.6.4a)", opts: ["Very cheaply and affordably.","At a price so high it prevents people from buying.","Illegally high.","Moderately expensive."], correct: 1 },
+    { q: "Why does the author write 'This is not a matter of bad choices — it is a matter of limited options'?", skill: "Author's Craft / Argument (RI.6.8)", opts: ["To argue that people in food deserts need nutrition education.","To counter a common assumption that poor health in food deserts results from individuals' decisions rather than circumstances.","To prove that grocery stores are too expensive.","To suggest that the government should tell people what to eat."], correct: 1 },
+    { q: "What is a 'mobile grocery store' as described in the article?", skill: "Key Ideas (RI.6.1)", opts: ["An app that delivers groceries to your home.","A truck that regularly brings fresh produce to underserved neighborhoods.","A popup store that travels between cities.","An online grocery ordering system."], correct: 1 },
+    { q: "What is the author's conclusion about solving the food desert problem?", skill: "Inference (RI.6.1)", opts: ["The problem is too large to solve and should be abandoned.","The problem requires sustained, coordinated effort from government, business, and community organizations.","Individual communities can easily solve this problem on their own.","Mobile grocery stores are the only effective solution."], correct: 1 },
+    { q: "What EVIDENCE does the author use to show that food deserts harm health?", skill: "Argument & Evidence (RI.6.8)", opts: ["Personal stories from people who live in food deserts.","Research showing higher rates of obesity, diabetes, and heart disease in food deserts.","Photographs of gas station food options.","Interviews with grocery store executives."], correct: 1 },
+    { q: "Which organizational structure does the author use in this article?", skill: "Text Structure (RI.6.5)", opts: ["Chronological order","Compare and contrast","Problem, definition, consequences, and solutions","Biography followed by history"], correct: 2 }
+  ]
+},
+{
+  id: 16,
+  title: "Anne Frank: The Diary",
+  type: "Memoir / Historical Literature",
+  tags: ["Memoir","Theme","Inference","Historical"],
+  article: {
+    title: "A Voice from Hiding: Anne Frank's Diary",
+    byline: "An introduction to one of the most widely read books in history",
+    body: `<p>On June 12, 1942, a thirteen-year-old Jewish girl living in Amsterdam, the Netherlands, received a red-and-white checkered diary as a birthday gift. She began writing in it the next day. Her name was Anne Frank, and the diary she started on that summer morning — chronicling her family's two years in hiding from the Nazi regime during World War II — would eventually become one of the most widely read books in the world, translated into more than 70 languages.</p>
+<h4>Life in the Secret Annex</h4>
+<p>In July 1942, when the Nazi deportations of Jews began in Amsterdam, Anne's family went into hiding in a concealed set of rooms at the back of her father's business, which they called the Secret Annex. They lived there for twenty-five months — eight people in cramped quarters, unable to make noise during the day for fear of discovery, dependent on a small circle of courageous friends who brought them food and supplies at great personal risk.</p>
+<p>Anne wrote continuously throughout this time. She wrote about the tensions of life in close quarters, about her complicated relationship with her mother, about her first romance with a boy named Peter, about her dreams of becoming a journalist. She addressed her diary as "Kitty," treating it as a confidante. In one famous entry, she wrote: "Despite everything, I still believe that people are truly good at heart."</p>
+<h4>Discovery and Legacy</h4>
+<p>In August 1944, the Annex was discovered by the Gestapo. Anne and her family were deported to concentration camps. Anne Frank died in the Bergen-Belsen concentration camp in February 1945, just a few months before the end of the war. She was fifteen years old. After the war, her father Otto — the only family member to survive — published her diary. It stands today as both a historical document and a testament to the human capacity for hope.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["Anne Frank was an extraordinary writer who lived during World War II.","Anne Frank's diary, written during years of hiding from the Nazis, became one of history's most important documents.","The Nazi regime was one of the most evil in history.","Anne Frank hoped to become a journalist."], correct: 1 },
+    { q: "What does Anne's quote — 'Despite everything, I still believe that people are truly good at heart' — reveal about her character?", skill: "Inference (RI.6.1)", opts: ["She was naive and did not understand the danger she was in.","She maintained hope and belief in human goodness despite living through extreme cruelty.","She had not experienced enough hardship to be realistic.","She was writing to make her diary sound better."], correct: 1 },
+    { q: "Why did the people helping the Franks take 'great personal risk'?", skill: "Inference (RI.6.1)", opts: ["Bringing food to eight people was physically difficult.","Helping Jewish people hide from the Nazis was illegal and could result in severe punishment.","They were paid very little for their help.","The Secret Annex was in a dangerous part of Amsterdam."], correct: 1 },
+    { q: "What does 'confidante' mean based on context?", skill: "Vocabulary (L.6.4a)", opts: ["A published diary.","A trusted friend one shares private thoughts with.","An imaginary character.","A writing teacher."], correct: 1 },
+    { q: "Why is the publication of the diary by Otto Frank significant?", skill: "Key Ideas (RI.6.3)", opts: ["It showed that fathers are more responsible than mothers.","It meant that Anne's witness and voice survived even though she did not.","It proved that Anne was a professional writer.","It showed that the Nazi regime was eventually defeated."], correct: 1 },
+    { q: "What THEME is MOST strongly conveyed in this article?", skill: "Theme (RL.6.2)", opts: ["War destroys everything and leaves no hope.","The human spirit can maintain hope and meaning even in the darkest circumstances.","Writing is more important than any other art form.","Children should be protected from dangerous situations."], correct: 1 },
+    { q: "Why does the article mention that the diary has been translated into more than 70 languages?", skill: "Author's Craft (RI.6.6)", opts: ["To show how expensive the book is to translate.","To demonstrate the global significance and reach of Anne's story.","To prove that the Dutch language is difficult.","To suggest that people prefer reading diaries."], correct: 1 },
+    { q: "What can the reader INFER about Anne Frank from the detail that she treated her diary as 'Kitty'?", skill: "Inference (RI.6.1)", opts: ["She did not have enough real people to talk to and used her diary as a companion.","She was named after a character in a book called Kitty.","She planned to publish her diary as a novel.","She was not a serious writer."], correct: 0 }
+  ]
+},
+{
+  id: 17,
+  title: "The Invention of the Internet",
+  type: "Technology / History Article",
+  tags: ["Historical Text","Cause-Effect","Vocabulary","Technology"],
+  article: {
+    title: "How the Internet Changed Everything: A Brief History",
+    byline: "A technology and history article on the world's most transformative invention",
+    body: `<p>It is nearly impossible to imagine modern life without the Internet. But the Internet as we know it did not spring into existence fully formed. It was the result of decades of research, international collaboration, and a few brilliant ideas that arrived at exactly the right moment. Its development changed not just how people communicate, but how they think, learn, work, shop, and understand the world.</p>
+<h4>The Origins: ARPANET</h4>
+<p>The Internet's roots trace to the late 1960s, when the United States Department of Defense funded a project called ARPANET (Advanced Research Projects Agency Network). ARPANET's goal was to create a communication network that could survive a nuclear attack — unlike telephone systems, which could be disabled if central switching stations were destroyed, ARPANET's design allowed data to travel through multiple routes, so that if one path was blocked, information could find another way through.</p>
+<p>In 1969, the first message was sent over ARPANET between computers at UCLA and the Stanford Research Institute. The message was supposed to be "LOGIN" but the system crashed after the first two letters — the very first message sent over what would become the Internet was simply: "LO."</p>
+<h4>The World Wide Web</h4>
+<p>For its first two decades, the Internet was used mainly by researchers and military personnel. It was text-based and required significant technical knowledge. The transformation came in 1991 when British scientist Tim Berners-Lee invented the World Wide Web — a system of interlinked documents accessible through a browser. For the first time, ordinary people could navigate the Internet visually and easily.</p>
+<p>The Web sparked explosive growth. By 2000, there were nearly 400 million Internet users worldwide. By 2025, that number had grown to more than five billion — well over half the world's population.</p>
+<h4>The Double-Edged Innovation</h4>
+<p>The Internet has been one of the greatest tools for education, communication, economic development, and democratic participation in human history. It has also created new challenges: the rapid spread of misinformation, threats to privacy, cybercrime, and the concentration of enormous power in a handful of technology companies. Like all transformative technologies, it is a tool — and like all tools, its effects depend entirely on how it is used.</p>`
+  },
+  questions: [
+    { q: "What was ARPANET designed to accomplish?", skill: "Key Ideas (RI.6.1)", opts: ["To allow universities to share research papers.","To create a communication network that could survive a nuclear attack.","To replace the telephone system with digital communication.","To connect computers in the military to those in universities."], correct: 1 },
+    { q: "Why was the first ARPANET message just 'LO'?", skill: "Key Ideas & Inference (RI.6.1)", opts: ["The scientists decided to send a short greeting.","The system crashed before the full message 'LOGIN' could be sent.","'LO' was a code word used by the military.","The scientists were testing whether two letters could be sent."], correct: 1 },
+    { q: "What did Tim Berners-Lee's invention of the World Wide Web DO for the Internet?", skill: "Cause & Effect (RI.6.3)", opts: ["It restricted the Internet to scientists and military use.","It made the Internet visually navigable and accessible to ordinary people.","It increased the speed of data transmission.","It created the first email system."], correct: 1 },
+    { q: "What does the phrase 'double-edged' suggest in the heading 'The Double-Edged Innovation'?", skill: "Figurative Language (L.6.5a)", opts: ["The Internet was invented by two different scientists.","The Internet has both great benefits and significant drawbacks.","The Internet is more useful than any previous technology.","The Internet was once classified as a dangerous weapon."], correct: 1 },
+    { q: "According to the article, what are NEGATIVE effects of the Internet?", skill: "Key Ideas (RI.6.1)", opts: ["It has made education too expensive.","It has spread misinformation, threatened privacy, enabled cybercrime, and concentrated power in tech companies.","It has made libraries obsolete.","It has increased the cost of telephone service."], correct: 1 },
+    { q: "What is the AUTHOR'S PURPOSE in ending with 'its effects depend entirely on how it is used'?", skill: "Author's Craft (RI.6.6)", opts: ["To warn readers that the Internet is dangerous.","To encourage readers to think critically about how they and society use technology.","To argue that the Internet should be regulated.","To suggest that the Internet is neither good nor bad."], correct: 1 },
+    { q: "How is information organized in this article?", skill: "Text Structure (RI.6.5)", opts: ["Compare and contrast of different technologies.","Chronological history of the Internet's development.","Problem and solution.","Order of importance — most to least important ideas."], correct: 1 },
+    { q: "What does 'interlinked' mean in paragraph three?", skill: "Vocabulary (L.6.4a)", opts: ["Stored in the same computer.","Connected together so that clicking one leads to another.","Printed in alphabetical order.","Translated into multiple languages."], correct: 1 }
+  ]
+},
+{
+  id: 18,
+  title: "The Giver (Novel Excerpt)",
+  type: "Dystopian Fiction",
+  tags: ["Dystopia","Theme","Inference","Point of View"],
+  article: {
+    title: "A World Without Color",
+    byline: "An original story inspired by dystopian fiction",
+    body: `<p>In the Community, everything was the same. The houses were the same. The uniforms were the same. The meals, delivered in identical portion sizes at identical times, were the same. The Committee of Elders had determined long ago that sameness was the source of peace. When everyone had the same, no one could want more than their neighbors. When everyone was the same, there was no conflict.</p>
+<p>Twelve-year-old Mira had grown up believing this was good. It was what everyone believed, because it was what everyone was taught. She had never experienced anything different. She had never seen a sunset — not really seen one — because in the Community, even colors had been regulated to shades of gray so that no one would feel envy for another's brighter coat or more vibrant home.</p>
+<p>Then she broke a rule. It was a small rule, and she broke it by accident: she stayed in the garden past the appointed hour and watched the last light die over the hills. And the hills were not gray. They were orange and pink and gold, a cascade of colors she had no words for because she had never needed them before.</p>
+<p>She stood very still and felt something enormous and wordless happen inside her.</p>
+<p>At dinner, she said nothing about it. She ate her identical portion. She wore her identical uniform. She answered her family's questions in the expected way. But inside, something had shifted. She knew, without being able to explain it, that a world without color was not a world at peace. It was a world that had forgotten how to feel.</p>
+<p>She thought about this for a long time. She thought about it the next morning when she put on her gray uniform. She thought about it at school, where the approved books described a history of conflict caused by difference, and a future made safe by sameness. She thought about it when she looked at her neighbors' faces — all calm, all identical in their calmness.</p>
+<p>For the first time in her life, Mira was not sure that calm was the same as happiness.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL CONFLICT in this story?", skill: "Conflict (RL.6.3)", opts: ["Mira stays in the garden past the appointed hour.","Mira begins to question whether the sameness and calm of her society is truly good.","The Committee of Elders punishes Mira for breaking a rule.","Mira wants to leave the Community."], correct: 1 },
+    { q: "What does it mean that Mira 'had no words for' the colors she saw?", skill: "Inference (RL.6.1)", opts: ["She was not smart enough to describe them.","The colors were too complex for any language.","Her society had eliminated colors and thus the vocabulary for them.","She was speaking a different language."], correct: 2 },
+    { q: "What is the THEME of this story?", skill: "Theme (RL.6.2)", opts: ["Rules are made to be broken.","A society that eliminates difference may also eliminate the richness of human experience and emotion.","Colors are the most important things in the world.","Children should always obey their elders."], correct: 1 },
+    { q: "What does the phrase 'something enormous and wordless happen inside her' mean?", skill: "Figurative Language (RL.6.4)", opts: ["Mira became physically ill from the colors.","Mira experienced a profound emotional awakening she could not yet put into words.","Mira lost her ability to speak temporarily.","Mira felt afraid of the dark."], correct: 1 },
+    { q: "What does the contrast between Mira's OUTWARD behavior and INNER thoughts at dinner suggest?", skill: "Character & Inference (RL.6.3)", opts: ["Mira is a good actor.","Mira is afraid of punishment but her thinking has already begun to change.","Mira has decided to keep her secret forever.","Mira does not fully believe what she saw."], correct: 1 },
+    { q: "What is the IRONY in the phrase 'a history of conflict caused by difference, and a future made safe by sameness'?", skill: "Irony (RL.6.4)", opts: ["The books are lying about history.","The Community's solution to conflict has eliminated not just conflict but also beauty, feeling, and authentic life.","The Committee of Elders is honest and fair.","Sameness has actually created conflict."], correct: 1 },
+    { q: "How does the SETTING of the gray Community contribute to the story's theme?", skill: "Setting (RL.6.5)", opts: ["It shows that gray is a beautiful color.","It makes the story easier to illustrate.","It creates a physical representation of what happens when a society eliminates all difference.","It explains why Mira has never seen color before."], correct: 2 },
+    { q: "What does Mira's final thought — 'calm was not the same as happiness' — reveal?", skill: "Inference (RL.6.1)", opts: ["She has decided to escape the Community.","She has begun to distinguish between surface peace and genuine wellbeing.","She is angry at the Committee of Elders.","She misses the colors she saw."], correct: 1 }
+  ]
+},
+{
+  id: 19,
+  title: "Photosynthesis: Plants vs. Sun",
+  type: "Science / Informational",
+  tags: ["Science","Vocabulary","Key Ideas","Cause-Effect"],
+  article: {
+    title: "How Plants Make Food: The Secret of Photosynthesis",
+    byline: "A science article on one of life's most important processes",
+    body: `<p>Every time you eat an apple, a bowl of oatmeal, or a salad, you are consuming the captured energy of sunlight. This may sound strange, but it is the literal truth: plants and other photosynthetic organisms transform light energy from the sun into chemical energy stored in the form of sugar. This process — photosynthesis — is the foundation of almost all life on Earth.</p>
+<h4>The Basic Equation</h4>
+<p>Photosynthesis can be summarized in a simple equation: carbon dioxide + water + light energy → glucose + oxygen. In other words, plants take in carbon dioxide from the air through tiny pores in their leaves called stomata, absorb water through their roots, and use the energy of sunlight to combine these ingredients into glucose — a sugar the plant uses for energy and growth. Oxygen is released as a byproduct. The oxygen you are breathing right now is the byproduct of millions of years of photosynthesis.</p>
+<h4>Chlorophyll: The Green Molecule</h4>
+<p>The process happens inside organelles called chloroplasts, which are found mainly in leaf cells. Inside chloroplasts is a green pigment called chlorophyll. Chlorophyll absorbs primarily red and blue light from sunlight and reflects green light — which is why most plants appear green to our eyes. The absorbed light energy is used to split water molecules and power the chemical reactions that produce glucose.</p>
+<h4>Why It Matters for Everything</h4>
+<p>Photosynthesis is important far beyond plants. It is the primary source of oxygen in Earth's atmosphere — before photosynthetic life evolved, Earth's air contained almost no oxygen. It is also the entry point for energy into almost all food chains: plants capture the sun's energy, herbivores eat the plants, and carnivores eat the herbivores. Remove photosynthesis, and almost all life on Earth collapses.</p>
+<p>Scientists today are studying how to use artificial photosynthesis — mimicking the process in machines — to create clean fuels and reduce reliance on fossil fuels. Understanding how plants perform this remarkable chemical trick may be one of the keys to a sustainable energy future.</p>`
+  },
+  questions: [
+    { q: "What is photosynthesis?", skill: "Key Ideas (RI.6.2)", opts: ["The process by which animals digest food.","The process by which plants convert light energy into chemical energy stored as sugar.","The process by which roots absorb water.","The process by which leaves release oxygen."], correct: 1 },
+    { q: "What are the THREE inputs for photosynthesis?", skill: "Key Ideas (RI.6.1)", opts: ["Glucose, oxygen, and water.","Carbon dioxide, water, and light energy.","Chlorophyll, stomata, and glucose.","Carbon dioxide, oxygen, and sunlight."], correct: 1 },
+    { q: "Why do most plants appear GREEN?", skill: "Key Ideas (RI.6.1)", opts: ["Chlorophyll absorbs green light and the plant stores it.","Chlorophyll reflects green light while absorbing other colors.","Green is the only color of light that can reach leaves.","Plants produce a green pigment to protect from too much sunlight."], correct: 1 },
+    { q: "What does 'byproduct' mean in the context of the article?", skill: "Vocabulary (L.6.4a)", opts: ["The main purpose of a process.","Something produced incidentally as a result of another process.","A chemical that powers the process.","A poisonous waste produced by plants."], correct: 1 },
+    { q: "Why is photosynthesis the 'entry point for energy into almost all food chains'?", skill: "Cause & Effect (RI.6.3)", opts: ["Because the sun provides unlimited energy directly to animals.","Because plants capture the sun's energy, and all animals ultimately get their energy by eating plants or eating animals that ate plants.","Because chlorophyll is found in both plants and animals.","Because animals can also perform photosynthesis."], correct: 1 },
+    { q: "What would MOST LIKELY happen if all photosynthesis on Earth stopped?", skill: "Inference (RI.6.1)", opts: ["Plants would survive but animals would not.","Almost all life on Earth would collapse due to lack of oxygen and energy in food chains.","The Earth would become cooler.","Oxygen levels would increase without plants using it."], correct: 1 },
+    { q: "What is 'artificial photosynthesis' and why are scientists studying it?", skill: "Key Ideas (RI.6.1)", opts: ["Growing plants in laboratories to produce more oxygen.","Mimicking the photosynthesis process in machines to create clean fuels and reduce fossil fuel use.","A type of solar panel that works like plant leaves.","A process for synthesizing chlorophyll in a laboratory."], correct: 1 },
+    { q: "What is the MAIN PURPOSE of this article?", skill: "Author's Purpose (RI.6.6)", opts: ["To argue that plants are more important than animals.","To inform readers about photosynthesis and its vital role in sustaining life on Earth.","To describe the history of scientific research on plant biology.","To persuade readers to eat more plants."], correct: 1 }
+  ]
+},
+{
+  id: 20,
+  title: "Letters from the Trail (Historical Fiction)",
+  type: "Historical Fiction / Epistolary",
+  tags: ["Historical Fiction","Point of View","Inference","Theme"],
+  article: {
+    title: "Letters Home: The Oregon Trail, 1848",
+    byline: "An original historical fiction told through letters",
+    body: `<p><em>The following are letters written by twelve-year-old Clara Brennan to her cousin Eliza during the Brennan family's journey west on the Oregon Trail in 1848.</em></p>
+
+<p><strong>May 3, 1848</strong><br>
+Dear Eliza,<br>
+We left Independence, Missouri yesterday with a wagon train of thirty families. Mama says it is only 2,000 miles. Papa says that is like saying it is "only" a climb to the moon. I think Papa is right. I watched our house until it disappeared over the hill and then I sat in the back of the wagon and did not speak for a long time. Our dog Biscuit sat with me. He seemed to understand.</p>
+
+<p><strong>June 14, 1848</strong><br>
+Dear Eliza,<br>
+We crossed the Platte River yesterday. The crossing was supposed to be easy. It was not. Mrs. Halverson's wagon tipped in the current, and we spent three hours getting everything out. Her china dishes — the ones she brought all the way from Ohio — were smashed to pieces on the riverbed. She stood on the bank and said nothing. That silence was worse than crying.</p>
+
+<p><strong>July 28, 1848</strong><br>
+Dear Eliza,<br>
+We buried Thomas Okafor today at the side of the trail. He was six years old. His mother wrapped him in the quilt she had made for him when he was born. I helped carry wildflowers for his grave. There are no words for this, Eliza. There are simply no words.</p>
+
+<p><strong>September 2, 1848</strong><br>
+Dear Eliza,<br>
+We can see the Blue Mountains now, in the distance. They are nothing like the hills back home. They are enormous and cold and covered in forest. Everyone is tired. Two of our oxen have died. But there is something in the air here — a sharpness, like cold water — that makes me feel awake in a way I have not felt since Missouri. We are almost there, I think. I do not know what 'there' will look like. But I think I am ready.</p>`
+  },
+  questions: [
+    { q: "What is the POINT OF VIEW of these letters?", skill: "Point of View (RL.6.6)", opts: ["Third person omniscient — the author knows everything.","First person — Clara tells her own story in her own words.","Second person — the letters address the reader directly.","Third person limited — following Clara but not in her voice."], correct: 1 },
+    { q: "What does Clara's father mean when he compares the journey to 'a climb to the moon'?", skill: "Figurative Language (RL.6.4)", opts: ["He thinks the journey is scientifically impossible.","He means the 2,000 miles sound manageable but feel impossibly far.","He thinks they are going in the wrong direction.","He is excited about the journey."], correct: 1 },
+    { q: "In the June 14 letter, what does 'that silence was worse than crying' reveal?", skill: "Inference (RL.6.1)", opts: ["Mrs. Halverson was unable to make any sound.","The loss of the china was so great it left Mrs. Halverson beyond words — her silence showed the depth of her grief.","Clara did not like Mrs. Halverson.","Mrs. Halverson was a very quiet person."], correct: 1 },
+    { q: "Why does Clara say 'there are simply no words' in the July 28 letter?", skill: "Inference (RL.6.1)", opts: ["She has run out of paper to write on.","The grief of losing a child is too profound for language to capture.","She is angry and does not want to write.","She does not know enough words to describe the landscape."], correct: 1 },
+    { q: "How does Clara's TONE change between the first letter and the final letter?", skill: "Character Development / Tone (RL.6.4)", opts: ["From excited to terrified.","From grieving to determined.","From fearful and sad to exhausted but quietly hopeful.","From hopeful to completely hopeless."], correct: 2 },
+    { q: "What THEME is most powerfully developed in these letters?", skill: "Theme (RL.6.2)", opts: ["The Oregon Trail was an enjoyable adventure.","The westward journey required enormous resilience in the face of loss and hardship.","Children should not travel long distances.","The prairie landscape is the most beautiful in America."], correct: 1 },
+    { q: "What literary form do these letters represent?", skill: "Text Structure / Genre (RL.6.5)", opts: ["A diary written for publication.","An epistolary — a story told through letters.","A drama script.","A historical newspaper article."], correct: 1 },
+    { q: "What does the detail of the wildflowers Clara carries to Thomas's grave reveal about her character?", skill: "Character (RL.6.3)", opts: ["She loves gardening and flowers.","She is compassionate and responds to loss with care and dignity.","She did not know Thomas well.","She is following a frontier tradition she was told to follow."], correct: 1 }
+  ]
+},
+{
+  id: 21,
+  title: "Space Exploration Today",
+  type: "Science / Current Events Article",
+  tags: ["Scientific Text","Argument","Evidence","Current Events"],
+  article: {
+    title: "Back to the Moon and Beyond: The New Era of Space Exploration",
+    byline: "A science and technology article on the future of space exploration",
+    body: `<p>For more than fifty years, human beings have not set foot on the Moon. The last Apollo mission landed in December 1972, and since then, human space exploration has been largely confined to low Earth orbit aboard the International Space Station. But a new space age is beginning. NASA's Artemis program aims to land humans on the Moon again, with the long-term goal of establishing a permanent lunar presence. Private companies like SpaceX are developing spacecraft capable of reaching Mars. And countries that were not players in the original space race — India, China, the United Arab Emirates — have sent successful missions to the Moon and Mars.</p>
+<h4>Why Go Back to the Moon?</h4>
+<p>Scientists have several compelling reasons to return. NASA discovered water ice in the Moon's permanently shadowed craters, which could be used to produce drinking water and rocket fuel for deep-space missions. The Moon also contains deposits of helium-3 — a rare substance on Earth that could theoretically fuel nuclear fusion reactors and provide clean energy. And studying the Moon's geology gives scientists a window into the early solar system, since the Moon has no atmosphere or geological activity to erase the evidence of ancient impacts.</p>
+<h4>The Case for Mars</h4>
+<p>Mars represents an even larger challenge — and an even larger prize. Scientists believe Mars once had liquid water on its surface and may have hosted microbial life. Understanding Mars's history could help answer one of humanity's deepest questions: Are we alone in the universe? Mars also holds potential as a future home for humanity if Earth were to face a catastrophic threat. SpaceX's founder Elon Musk has said his personal goal is to make humans a "multi-planetary species."</p>
+<h4>The Cost and the Debate</h4>
+<p>Not everyone agrees that space exploration should be a priority. Critics argue that the billions of dollars spent on space missions could address urgent problems on Earth — poverty, disease, climate change. Supporters counter that space exploration drives technological innovation that benefits everyone: the Internet, GPS, medical imaging, and weather forecasting all grew from space-age technology. The debate over how humanity should invest its resources is as old as exploration itself.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["NASA should not waste money going back to the Moon.","A new era of space exploration is beginning, with goals including the Moon, Mars, and potential long-term human presence in space.","SpaceX is more advanced than NASA in space exploration.","Mars has been proven to have life."], correct: 1 },
+    { q: "What is ONE specific reason scientists want to return to the Moon?", skill: "Key Ideas (RI.6.1)", opts: ["To find alien life forms.","The Moon's craters contain water ice that could be used for drinking water and rocket fuel.","To build the first permanent human colony.","To test new types of space suits."], correct: 1 },
+    { q: "According to the article, why is Mars scientifically interesting?", skill: "Key Ideas (RI.6.1)", opts: ["It is close to Earth and easy to reach.","It may have once had water and microbial life, potentially answering whether we are alone in the universe.","It has valuable minerals that could be mined.","It has a breathable atmosphere."], correct: 1 },
+    { q: "What does 'multi-planetary species' mean as Elon Musk uses it?", skill: "Vocabulary (RI.6.4)", opts: ["A species that has evolved differently on different planets.","Humans living on more than one planet.","Multiple alien species discovered on Mars.","Humans who are genetically modified for space travel."], correct: 1 },
+    { q: "What ARGUMENT do CRITICS of space exploration make?", skill: "Argument (RI.6.8)", opts: ["Space exploration is too dangerous for humans.","Billions spent on space should instead address urgent problems like poverty and climate change.","Private companies should not be involved in space exploration.","The Moon missions of the 1960s were faked."], correct: 1 },
+    { q: "What EVIDENCE do SUPPORTERS use to counter the critics?", skill: "Argument & Evidence (RI.6.8)", opts: ["They argue that space is important for national pride.","They point out that space technology has produced earthly benefits including GPS, the Internet, and medical imaging.","They argue that space exploration creates more jobs than other spending.","They claim that space resources will solve climate change."], correct: 1 },
+    { q: "What does 'geological activity' mean in paragraph two?", skill: "Vocabulary (RI.6.4)", opts: ["The study of rocks on Earth.","Natural processes like volcanoes, earthquakes, and erosion that change a planet's surface over time.","The measurement of a planet's gravity.","The process of taking photographs from space."], correct: 1 },
+    { q: "How does the author structure the debate in the final section?", skill: "Text Structure (RI.6.5)", opts: ["The author clearly sides with space exploration supporters.","The author presents both critics' and supporters' arguments fairly.","The author argues that the debate is pointless.","The author only presents critics' views."], correct: 1 }
+  ]
+},
+{
+  id: 22,
+  title: "The Narrative of Frederick Douglass",
+  type: "Memoir / Historical Literature",
+  tags: ["Memoir","Theme","Author's Craft","Historical"],
+  article: {
+    title: "Learning to Read: Frederick Douglass's Path to Freedom",
+    byline: "Adapted from the Narrative of the Life of Frederick Douglass",
+    body: `<p>Frederick Douglass was born into slavery in Maryland around 1818. He would become one of the most powerful voices in American history — an abolitionist, orator, writer, and statesman. The key to his transformation, he wrote, was learning to read. In his 1845 autobiography, he described this process — and what it cost him.</p>
+<h4>The Discovery</h4>
+<p>When Douglass was about eight, his mistress, Sophia Auld, began teaching him the alphabet. Her husband, Hugh Auld, discovered this and was furious. He told her that education was incompatible with slavery: "If you give a n***** an inch, he will take an ell. A n***** should know nothing but to obey his master... Learning would spoil the best n***** in the world." He commanded her to stop immediately.</p>
+<p>Douglass overheard these words — and they changed his life. He wrote: "I now understood what had been to me a most perplexing difficulty — to wit, the white man's power to enslave the black man. From that moment, I understood the pathway from slavery to freedom."</p>
+<h4>Teaching Himself</h4>
+<p>From that point on, Douglass pursued literacy in secret. He befriended white boys in the neighborhood, using them as inadvertent teachers, trading bread for lessons. He found discarded newspapers and copied letters from construction lumber. He studied a book called The Columbian Orator, which contained speeches about freedom and human rights. Each word he learned was, in his description, "a new and special revelation."</p>
+<h4>The Burden of Knowledge</h4>
+<p>But literacy brought pain alongside power. "As I read and contemplated the subject, behold! that very discontentment which Master Hugh had predicted would follow my learning to read had come to torment and sting my soul to unutterable anguish." He could now read about liberty and freedom. He could now fully understand what had been taken from him. Knowledge, he found, was both liberation and torment — at least until it led him to actually escape slavery in 1838 and eventually to freedom.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this passage?", skill: "Central Idea (RI.6.2)", opts: ["Frederick Douglass had a kind mistress who taught him to read.","Learning to read was the transformative act that set Douglass on the path from slavery to freedom.","Slave owners were afraid of educated Black people.","Douglass escaped slavery immediately after learning to read."], correct: 1 },
+    { q: "Why did Hugh Auld FORBID his wife from teaching Douglass to read?", skill: "Key Ideas (RI.6.1)", opts: ["He was jealous of his wife's time and attention.","He believed education would make Douglass harder to control and more likely to seek freedom.","He thought Douglass was too young to learn.","He wanted Douglass to learn from a professional teacher instead."], correct: 1 },
+    { q: "What does Douglass mean when he says he now understood 'the pathway from slavery to freedom'?", skill: "Inference (RI.6.1)", opts: ["He had found an actual road that led to free states.","He realized that knowledge and education were the keys to freedom.","He decided to escape that very night.","He understood that his master would free him if he was obedient."], correct: 1 },
+    { q: "What does the phrase 'inadvertent teachers' mean in paragraph three?", skill: "Vocabulary (L.6.4a)", opts: ["Teachers who were paid for their lessons.","People who taught him without realizing they were doing so.","White boys who reported him to his master.","Teachers at a secret school."], correct: 1 },
+    { q: "What is the PARADOX (seeming contradiction) the author describes in 'The Burden of Knowledge'?", skill: "Inference / Theme (RL.6.4)", opts: ["Douglass regretted learning to read because it was too difficult.","Literacy brought both greater understanding of freedom AND greater pain from understanding what had been taken from him.","Douglass could not afford to buy books.","Master Hugh was correct that education made Douglass more difficult to manage."], correct: 1 },
+    { q: "What THEME is most strongly developed in this passage?", skill: "Theme (RL.6.2)", opts: ["Education is only valuable if it leads to a career.","Knowledge is a form of power that those in power often work to deny the powerless.","Children learn best when taught by kind teachers.","Reading books about freedom was enough to free Douglass."], correct: 1 },
+    { q: "What does 'anguish' mean in the final paragraph?", skill: "Vocabulary (L.6.4a)", opts: ["Anger directed at another person.","Intense mental or physical pain and suffering.","A feeling of quiet sadness.","Confusion and uncertainty."], correct: 1 },
+    { q: "What makes Douglass's account particularly POWERFUL as evidence about slavery?", skill: "Author's Craft (RI.6.6)", opts: ["He was a professional writer before he escaped.","It is a firsthand account — Douglass witnessed and experienced what he describes.","The account was verified by government documents.","He used flowery, exaggerated language to make his points."], correct: 1 }
+  ]
+},
+{
+  id: 23,
+  title: "Music and the Brain",
+  type: "Science / Psychology Article",
+  tags: ["Scientific Text","Central Idea","Evidence","Vocabulary"],
+  article: {
+    title: "Why Music Moves Us: What Neuroscience Has Discovered",
+    byline: "A psychology and neuroscience article on music and the human brain",
+    body: `<p>Music is one of the few activities that engages virtually every part of the brain simultaneously. When you listen to a song you love, your auditory cortex processes the sound, your motor cortex responds to the rhythm, your limbic system generates the emotional response, and your prefrontal cortex connects the music to memories and meaning. Learning to play an instrument amplifies all of these effects — musicians' brains actually look different from non-musicians' brains under a brain scan.</p>
+<h4>The Emotional Power of Music</h4>
+<p>Researchers have found that music can trigger the brain's dopamine system — the same reward circuitry that responds to food and other pleasures. When people describe a piece of music as giving them "chills," they are experiencing a measurable neurological event: a release of dopamine in the brain. A 2011 study found that people who are most susceptible to music-induced chills also tend to score higher on measures of openness to experience and emotional depth.</p>
+<h4>Music and Memory</h4>
+<p>Music is one of the most powerful triggers for autobiographical memory — the memories we have of our own lives. This is partly because music is processed in the hippocampus, the same region associated with long-term memory formation. It is also because music is deeply associated with emotional contexts: the song playing at a meaningful moment becomes linked to that memory. This is why music from adolescence tends to feel especially vivid and emotionally resonant decades later.</p>
+<h4>Music and Learning</h4>
+<p>Research consistently shows that music education benefits children's academic development. Students who receive music instruction show advantages in language processing, reading skills, and mathematical reasoning. The proposed explanation is that learning music involves the same neural circuits as language — training one strengthens the other. Schools facing budget pressures often cut music programs first, but neuroscientists argue this is counterproductive given the evidence of music's broad cognitive benefits.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["Music is enjoyable for most people.","Neuroscience research shows that music deeply affects the brain in ways that support memory, emotion, and learning.","All children should be required to learn an instrument.","The limbic system is the most important part of the brain."], correct: 1 },
+    { q: "What happens in the brain when someone experiences 'chills' from music?", skill: "Key Ideas (RI.6.1)", opts: ["The auditory cortex becomes overloaded.","The brain releases dopamine — the same chemical involved in other pleasurable experiences.","The prefrontal cortex shuts down temporarily.","The listener's body temperature drops slightly."], correct: 1 },
+    { q: "Why is music particularly powerful at triggering MEMORIES?", skill: "Cause & Effect (RI.6.3)", opts: ["Music is processed by all parts of the brain equally.","Music is processed in the hippocampus, the same region that forms long-term memories, and is associated with emotional contexts.","Memories are stored as sounds in the brain.","Music slows down the brain so memories are easier to access."], correct: 1 },
+    { q: "What does 'resonant' mean in the context of 'emotionally resonant'?", skill: "Vocabulary (L.6.4a)", opts: ["Loud and difficult to ignore.","Having a strong, lasting emotional impact.","Scientifically measurable.","Unpleasant and disturbing."], correct: 1 },
+    { q: "What is the ARGUMENT about cutting school music programs?", skill: "Argument (RI.6.8)", opts: ["Cutting music programs is financially necessary and has no academic consequences.","Neuroscientists argue cutting music is counterproductive because music training broadly benefits cognitive and academic development.","Music programs should only be offered to students who want to be professional musicians.","Music programs are too expensive for any school to afford."], correct: 1 },
+    { q: "Why do musicians' brains look DIFFERENT from non-musicians' brains?", skill: "Inference (RI.6.1)", opts: ["Musicians are born with different brains.","Playing an instrument regularly changes and strengthens brain structure and connections.","Musicians listen to more music and their hearing improves.","Brain scans are not accurate enough to show real differences."], correct: 1 },
+    { q: "What does the word 'neurological' mean based on context?", skill: "Vocabulary (L.6.4a)", opts: ["Related to music and sound.","Related to the nervous system and brain.","Related to emotional experiences.","Related to memory formation."], correct: 1 },
+    { q: "What CONCLUSION does the final paragraph support?", skill: "Inference (RI.6.1)", opts: ["Music education is a luxury that schools cannot afford.","Investing in music education is justified by strong evidence of its cognitive and academic benefits.","Music training only benefits students who want music careers.","The research on music and learning is inconclusive."], correct: 1 }
+  ]
+},
+{
+  id: 24,
+  title: "Earthquake Science",
+  type: "Scientific Article",
+  tags: ["Science","Cause-Effect","Vocabulary","Technical Text"],
+  article: {
+    title: "When the Ground Shakes: Understanding Earthquakes",
+    byline: "A geology article on one of Earth's most powerful forces",
+    body: `<p>Beneath our feet, the Earth is not the still, solid object it appears to be. It is divided into massive sections called tectonic plates — enormous slabs of rock that float on the molten mantle beneath them. These plates are constantly moving, pushed by the heat of Earth's interior. Usually this movement is too slow to notice — just a few centimeters per year. But when plates lock together and then suddenly slip, the energy released can shake entire cities and trigger tsunamis that travel across entire oceans.</p>
+<h4>How Earthquakes Happen</h4>
+<p>Earthquakes occur at fault lines — places where tectonic plates meet or slide against each other. The San Andreas Fault in California is one of the most famous: it runs approximately 800 miles through the state and marks the boundary between the North American plate and the Pacific plate. When the two sides of a fault become locked by friction and pressure builds up, eventually the rock breaks and the plates lurch forward. The point underground where this break occurs is called the focus. The point directly above on Earth's surface is called the epicenter — the location you hear about when an earthquake is reported in the news.</p>
+<h4>Measuring Earthquakes</h4>
+<p>Earthquake strength is measured on the moment magnitude scale (formerly called the Richter scale). The scale is logarithmic — each step up represents approximately 31.6 times more energy released. A magnitude 6 earthquake releases about 31.6 times more energy than a magnitude 5, and about 1,000 times more energy than a magnitude 4. The 1906 San Francisco earthquake, which destroyed much of the city, is estimated at magnitude 7.9. The 2011 earthquake that triggered the devastating Japanese tsunami measured magnitude 9.0.</p>
+<h4>Prediction and Preparedness</h4>
+<p>Scientists cannot yet predict exactly when an earthquake will strike, though they can identify high-risk zones. Earthquake preparedness — building codes that require flexible, reinforced structures; early warning systems; and public education — can significantly reduce the number of lives lost when earthquakes inevitably occur in populated areas.</p>`
+  },
+  questions: [
+    { q: "What causes earthquakes according to the article?", skill: "Cause & Effect (RI.6.3)", opts: ["Underground volcanic explosions.","The sudden release of energy when tectonic plates that have locked together suddenly slip.","Heavy rainfall that destabilizes the ground.","Underground rivers eroding rock over time."], correct: 1 },
+    { q: "What is the DIFFERENCE between a focus and an epicenter?", skill: "Key Ideas (RI.6.1)", opts: ["The focus is stronger; the epicenter is weaker.","The focus is the underground point where the break occurs; the epicenter is the point on the surface directly above it.","The focus measures the earthquake; the epicenter marks the damage zone.","The epicenter is underground; the focus is on the surface."], correct: 1 },
+    { q: "What does 'logarithmic' mean in the context of earthquake measurement?", skill: "Vocabulary (L.6.4a)", opts: ["A scale that increases by equal amounts at each step.","A scale where each step represents a multiplied increase in energy.","A measurement taken using special equipment.","A scale designed to measure only the strongest earthquakes."], correct: 1 },
+    { q: "Based on the article, how many times MORE ENERGY does a magnitude 6 earthquake release than a magnitude 4?", skill: "Inference & Math in Text (RI.6.1)", opts: ["2 times more","31.6 times more","About 1,000 times more","6 times more"], correct: 2 },
+    { q: "What does 'tectonic' most likely mean based on context?", skill: "Vocabulary (L.6.4a)", opts: ["Underground.","Relating to the massive rock plates that make up Earth's crust.","Related to measuring earthquake strength.","Very slow-moving."], correct: 1 },
+    { q: "Why can scientists identify high-risk earthquake zones but NOT predict exact earthquakes?", skill: "Inference (RI.6.1)", opts: ["They do not have the right equipment.","They can study plate boundaries and fault lines but cannot predict exactly when built-up pressure will release.","Their predictions are censored by governments.","Earthquakes are completely random and have no pattern."], correct: 1 },
+    { q: "What is the PURPOSE of the 'Prediction and Preparedness' section?", skill: "Text Structure (RI.6.5)", opts: ["To argue that scientists should focus more on earthquake prediction.","To explain what can be done to reduce earthquake deaths despite the inability to predict them.","To describe specific earthquakes and their damage.","To compare earthquake preparedness in different countries."], correct: 1 },
+    { q: "What organizational structure does the article primarily use?", skill: "Text Structure (RI.6.5)", opts: ["Chronological order","Definition followed by explanation of mechanism, measurement, and response","Compare and contrast","Problem and solution only"], correct: 1 }
+  ]
+},
+{
+  id: 25,
+  title: "Maya Angelou: Still I Rise",
+  type: "Poetry / Literary Analysis",
+  tags: ["Poetry","Theme","Figurative Language","Literary Analysis"],
+  article: {
+    title: "A Voice That Rises: Understanding Maya Angelou's Poetry",
+    byline: "A literary article on the life and work of Maya Angelou",
+    body: `<p>Maya Angelou was one of the most celebrated American poets of the twentieth century. Born in 1928 in St. Louis, Missouri, she faced profound hardship in her early life — including trauma, poverty, and racial discrimination in the Jim Crow South — and transformed those experiences into poetry, memoir, and speeches that touched millions of lives. Her most famous poem, "Still I Rise," has become an anthem of resilience for people around the world.</p>
+<h4>The Power of "Still I Rise"</h4>
+<p>"Still I Rise" is written in the second person — addressing a "you" that represents the forces of oppression and cruelty that have tried to break the speaker down. The poem's structure builds rhythmically through a series of challenges: "You may write me down in history / With your bitter, twisted lies." In each stanza, the speaker acknowledges what has been done to her and then refuses to be destroyed by it. The poem's emotional power lies in its refrain: the repeated affirmation that despite everything, the speaker rises.</p>
+<p>Angelou uses a variety of figurative language throughout the poem. She compares herself to "dust" — kicked up by her oppressors only to rise and settle elsewhere. She describes herself like "moons and suns" — natural forces that rise without permission and cannot be stopped. The imagery moves from humble (dust, dirt) to enormous (moons, suns, oceans), mirroring the poem's emotional arc from defiance to triumph.</p>
+<h4>Context and Meaning</h4>
+<p>Angelou wrote "Still I Rise" in 1978, during an era when Black Americans were still fighting for equal rights and full inclusion in American life. The poem speaks to the experience of Black women specifically, though its theme of refusing to be defeated has resonated with survivors of all kinds of injustice. What makes the poem endure is that it does not simply express anger — it insists on joy. "Bringing the gifts that my ancestors gave," she writes, "I am the dream and the hope of the slave." The poem transforms suffering into triumph and claims that triumph not just for one person, but for all those who came before.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this literary article?", skill: "Central Idea (RI.6.2)", opts: ["Maya Angelou had a difficult childhood.","Angelou's poem 'Still I Rise' is a powerful anthem of resilience that transforms suffering into triumph.","Poems written in the 1970s are the most important in American history.","The second person point of view is unusual in poetry."], correct: 1 },
+    { q: "To whom does the 'you' in 'Still I Rise' refer?", skill: "Key Ideas (RI.6.1)", opts: ["The poem's readers.","The forces of oppression and cruelty that have tried to defeat the speaker.","Maya Angelou's friends and supporters.","The American government."], correct: 1 },
+    { q: "How does the IMAGERY in the poem shift over its course?", skill: "Author's Craft (RL.6.4)", opts: ["From joyful to angry.","From humble images (dust, dirt) to enormous natural forces (moons, suns, oceans), mirroring the poem's emotional arc.","From specific to general.","From past to future."], correct: 1 },
+    { q: "What does comparing herself to 'dust' suggest about the speaker?", skill: "Figurative Language (RL.6.4)", opts: ["She feels small and unimportant.","Even when kicked down and treated as insignificant, she rises and cannot be permanently suppressed.","She is dry and needs water.","She is everywhere and cannot be seen."], correct: 1 },
+    { q: "What is the THEME of 'Still I Rise' as described in the article?", skill: "Theme (RL.6.2)", opts: ["Anger at injustice is the most powerful human emotion.","Resilience — the refusal to be defeated — and the transformation of suffering into triumph and joy.","Individual success is more important than collective history.","Poetry is the most effective form of protest."], correct: 1 },
+    { q: "What does the article say makes the poem DIFFERENT from simply expressing anger?", skill: "Key Ideas (RI.6.1)", opts: ["It uses beautiful, formal language.","It insists on joy — it claims triumph rather than only expressing pain.","It does not mention historical events.","It is addressed to specific political leaders."], correct: 1 },
+    { q: "What is the MEANING of 'I am the dream and the hope of the slave'?", skill: "Inference / Figurative Language (RL.6.4)", opts: ["Angelou was descended from enslaved people who dreamed of freedom.","The speaker's survival and triumph fulfill and honor the hopes of those who suffered before her.","Slavery is only a historical memory.","Angelou is claiming that she is superior to others."], correct: 1 },
+    { q: "What does 'resilience' mean as used in the article?", skill: "Vocabulary (L.6.4a)", opts: ["The ability to bounce back from hardship and keep going.","Physical strength and endurance.","The ability to remain calm under pressure.","Stubbornness and refusal to listen to others."], correct: 0 }
+  ]
+},
+{
+  id: 26,
+  title: "The Silk Road: Ancient Trade Networks",
+  type: "Historical / Social Studies Article",
+  tags: ["Historical Text","Central Idea","Cause-Effect","Social Studies"],
+  article: {
+    title: "More Than Silk: The Silk Road and the World It Created",
+    byline: "A world history article on ancient trade and cultural exchange",
+    body: `<p>The Silk Road was not a single road. It was a vast network of trade routes — overland and maritime — that connected China, Central Asia, the Middle East, and Europe for more than a thousand years. At its height, from roughly 100 BCE to 1500 CE, goods, ideas, religions, technologies, and diseases traveled along these routes, connecting civilizations that might otherwise have had no knowledge of each other's existence. Its impact on world history is difficult to overstate.</p>
+<h4>What Traveled the Routes</h4>
+<p>Despite its name, the Silk Road carried far more than silk. Chinese silk, porcelain, and paper traveled west. Glassware, wool, gold, and silver moved east. From Central Asia came horses — enormously valuable to Chinese emperors for their cavalry. From India came spices, cotton, and the concept of zero (a mathematical innovation that would transform the world). From the Middle East came citrus fruits, new farming techniques, and the Islamic astronomical knowledge that would fuel the European Renaissance.</p>
+<h4>Ideas as Cargo</h4>
+<p>Perhaps the Silk Road's most consequential cargo was invisible: ideas. Buddhism spread from India through Central Asia to China, Japan, and Korea along these routes. Islam followed the same paths centuries later. Christianity reached China via Silk Road missionaries. The Black Death — the devastating plague that killed perhaps a third of Europe's population in the 14th century — also traveled the Silk Road, carried by fleas on rats in merchant caravans.</p>
+<h4>The Modern Silk Road</h4>
+<p>China's modern "Belt and Road Initiative" — a massive infrastructure investment program linking Asia, Africa, and Europe — is sometimes called the "new Silk Road." Whether this comparison flatters or obscures the initiative is debated, but there is no question that the original Silk Road reshaped the world in ways still felt today.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["The Silk Road was mainly about trading silk between China and Europe.","The Silk Road was a network of trade routes that exchanged goods, ideas, and cultural influence between civilizations for over a thousand years.","The Silk Road caused the Black Death in Europe.","The Silk Road is being rebuilt today by China."], correct: 1 },
+    { q: "What goods traveled FROM China TO the west?", skill: "Key Ideas (RI.6.1)", opts: ["Glassware, wool, and gold.","Horses, spices, and cotton.","Silk, porcelain, and paper.","The concept of zero and Islamic astronomy."], correct: 2 },
+    { q: "What does the phrase 'most consequential cargo was invisible' mean?", skill: "Figurative Language / Inference (RI.6.4)", opts: ["Merchants hid goods to avoid paying taxes.","The most important things the Silk Road spread were ideas — which cannot be seen or held.","Silk was transparent and hard to see.","Some goods were too small to notice."], correct: 1 },
+    { q: "How did the Silk Road contribute to the BLACK DEATH in Europe?", skill: "Cause & Effect (RI.6.3)", opts: ["European merchants carried the plague back from China in their bags.","The plague traveled via fleas on rats in merchant caravans along the Silk Road.","People who used Silk Road goods became infected.","The Silk Road carried contaminated water from Central Asia."], correct: 1 },
+    { q: "What does 'maritime' mean based on context?", skill: "Vocabulary (L.6.4a)", opts: ["Military.","Related to the sea.","Ancient and historical.","Very long-distance."], correct: 1 },
+    { q: "What is significant about the 'concept of zero' traveling the Silk Road from India?", skill: "Key Ideas & Inference (RI.6.3)", opts: ["It made counting easier for merchants on the road.","It was a mathematical innovation that would eventually transform the entire world of mathematics and science.","It proved that Indian mathematicians were superior.","It helped European artists create better art."], correct: 1 },
+    { q: "What does the author mean by saying the Silk Road's impact is 'difficult to overstate'?", skill: "Figurative Language / Inference (RI.6.4)", opts: ["The author is not sure how important the Silk Road was.","The impact was so great that it is nearly impossible to exaggerate its importance.","The author believes historians have said too much about the Silk Road.","The Silk Road's impact cannot be measured at all."], correct: 1 },
+    { q: "How does the FINAL SECTION connect the ancient Silk Road to the present?", skill: "Text Structure (RI.6.5)", opts: ["It argues that China should rebuild the exact ancient routes.","It draws a parallel between the ancient trade network and China's modern Belt and Road infrastructure program.","It proves that ancient trade routes are still being used today.","It compares the impact of the ancient and modern programs."], correct: 1 }
+  ]
+},
+{
+  id: 27,
+  title: "To Kill a Mockingbird: Justice and Courage",
+  type: "Literary Analysis / Classic Fiction",
+  tags: ["Literary Analysis","Theme","Character","Classic Fiction"],
+  article: {
+    title: "What Atticus Finch Teaches Us About Courage",
+    byline: "A literary analysis article on Harper Lee's To Kill a Mockingbird",
+    body: `<p>Harper Lee's To Kill a Mockingbird, published in 1960, is one of the most important American novels ever written. Set in the fictional town of Maycomb, Alabama during the 1930s, it is narrated by a young girl named Scout Finch, who watches her father — lawyer Atticus Finch — defend a Black man named Tom Robinson, who has been falsely accused of a crime in a deeply racist society. The novel raises enduring questions about justice, courage, and the ability of one person to stand against a community's prejudice.</p>
+<h4>Atticus's Definition of Courage</h4>
+<p>Atticus Finch offers one of literature's most memorable definitions of courage. He tells his son Jem: "I wanted you to see what real courage is, instead of getting the idea that courage is a man with a gun in his hand. It's when you know you're licked before you begin, but you begin anyway and you see it through no matter what." He is talking about an old woman facing death while fighting an addiction — but the words equally describe his own decision to defend Tom Robinson, knowing the town has already decided the verdict.</p>
+<h4>Moral Courage</h4>
+<p>Atticus's courage is not physical — it is moral. He takes a case he knows he cannot win because he believes in Tom Robinson's innocence and in the principle that every person deserves a fair defense. He does not expect to change the verdict; he hopes to plant a seed of doubt, to show that justice is possible even in an unjust system. The novel suggests that this kind of courage — persisting in doing what is right when the outcome seems hopeless — is rarer and more valuable than physical bravery.</p>
+<h4>Scout's Education</h4>
+<p>The novel is ultimately about Scout's moral education. Through watching her father, she learns that the world contains injustice — but that injustice is not inevitable or natural. She learns that courage means doing what is right even when it is difficult or unpopular. And she learns to "climb into someone else's skin and walk around in it" — her father's phrase for empathy — as the foundation of moral understanding. These lessons, delivered through the voice of a child observing adults, make the novel as powerful today as when it was published.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this literary analysis?", skill: "Central Idea (RI.6.2)", opts: ["To Kill a Mockingbird is about a famous court case.","The novel explores moral courage through Atticus Finch's example and Scout's education.","Atticus Finch wins the case against Tom Robinson.","Harper Lee wrote the best American novel ever."], correct: 1 },
+    { q: "According to Atticus, what is 'real courage'?", skill: "Key Ideas (RI.6.1)", opts: ["Physical bravery in the face of danger.","Knowing you will likely fail but beginning anyway and seeing it through.","Winning a legal case against overwhelming odds.","Standing up to people who are physically threatening you."], correct: 1 },
+    { q: "Why does Atticus defend Tom Robinson knowing he will likely lose?", skill: "Inference (RI.6.1)", opts: ["He is required by law to take the case.","He believes in Tom's innocence and in the principle that everyone deserves a fair defense.","He thinks he can convince the jury because of his skill.","He wants to become famous for the case."], correct: 1 },
+    { q: "What does the phrase 'climb into someone else's skin and walk around in it' mean?", skill: "Figurative Language (RL.6.4)", opts: ["A disturbing metaphor about physical transformation.","Empathy — understanding the world from another person's perspective.","A description of Scout's imagination.","A legal technique for proving innocence."], correct: 1 },
+    { q: "What is the DIFFERENCE between physical courage and moral courage as described in the article?", skill: "Compare & Contrast (RI.6.3)", opts: ["Physical courage is more common; moral courage is rarer.","Physical courage involves action; moral courage involves doing what is right even when it is unpopular or seems hopeless.","Moral courage is easier because it doesn't involve physical danger.","There is no real difference; both require bravery."], correct: 1 },
+    { q: "What is the THEME of To Kill a Mockingbird as described in this article?", skill: "Theme (RL.6.2)", opts: ["Racism is wrong and will be defeated.","Doing what is right requires moral courage, empathy, and persistence even in unjust circumstances.","Children always learn more from experience than from school.","The legal system is always fair if good lawyers are involved."], correct: 1 },
+    { q: "How does using SCOUT'S POINT OF VIEW affect the novel?", skill: "Point of View (RL.6.6)", opts: ["It limits the story to what a child would understand.","It shows adult injustice through innocent eyes, making the moral lessons more powerful.","It makes the novel more humorous than serious.","It prevents readers from understanding Atticus's perspective."], correct: 1 },
+    { q: "What does 'inevitable' mean in the final paragraph?", skill: "Vocabulary (L.6.4a)", opts: ["Acceptable and fair.","Certain to happen — unable to be prevented.","Slowly developing over time.","Visible to everyone."], correct: 1 }
+  ]
+},
+{
+  id: 28,
+  title: "The American Revolution: Causes",
+  type: "Historical / Political Article",
+  tags: ["Historical Text","Cause-Effect","Argument","Social Studies"],
+  article: {
+    title: "Why the Colonists Rebelled: The Causes of the American Revolution",
+    byline: "A history article on the origins of American independence",
+    body: `<p>The American Revolution did not begin on the battlefield. It began with ideas — ideas about rights, representation, and the proper relationship between government and the governed. By the time the first shots were fired at Lexington and Concord in April 1775, the thirteen colonies had been on a path toward rebellion for more than a decade, driven by a series of British policies that the colonists believed violated their fundamental rights as English citizens.</p>
+<h4>Taxation Without Representation</h4>
+<p>At the heart of the colonial grievances was the question of taxation. After the Seven Years' War (1756–1763), Britain was deeply in debt, having spent enormous sums defending its colonies. Parliament believed it was reasonable to require the colonies to help pay these debts through taxes. The colonies disagreed — not necessarily that they should pay taxes, but that Parliament, in which they had no elected representatives, had the right to impose those taxes on them. "No taxation without representation" became the rallying cry.</p>
+<p>A series of acts inflamed colonial opinion: the Stamp Act (1765), which taxed newspapers and legal documents; the Townshend Acts (1767), which taxed imported goods like glass, paper, and tea; and finally the Tea Act (1773), which led to the Boston Tea Party — colonists dumping 342 chests of British tea into Boston Harbor in protest.</p>
+<h4>The Role of Enlightenment Ideas</h4>
+<p>Colonial leaders were deeply influenced by Enlightenment philosophers, particularly John Locke, who argued that governments derive their just power from the consent of the governed, and that when a government violates its citizens' natural rights, those citizens have the right to change or overthrow it. These ideas provided the intellectual framework for the Declaration of Independence, written primarily by Thomas Jefferson in 1776.</p>
+<h4>From Protest to Revolution</h4>
+<p>The British responded to colonial protests with increasing force, including the Coercive Acts of 1774, which closed Boston Harbor and restricted colonial self-government. These measures, which the colonists called the "Intolerable Acts," pushed moderates toward the revolutionary cause. When British troops marched to seize colonial weapons at Concord, Massachusetts, the rebellion that had been building for years finally exploded into open war.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this article?", skill: "Central Idea (RI.6.2)", opts: ["The American Revolution was caused mainly by military conflict.","The American Revolution grew from a decade of disputes over taxation, representation, and colonial rights.","The Stamp Act was the only cause of the American Revolution.","John Locke started the American Revolution."], correct: 1 },
+    { q: "What did 'No taxation without representation' mean to the colonists?", skill: "Key Ideas (RI.6.1)", opts: ["They refused to pay any taxes to any government.","Parliament could not justly tax them when they had no elected representatives in Parliament.","They wanted to create their own form of taxation.","They believed only wealthy colonists should pay taxes."], correct: 1 },
+    { q: "What CAUSED the Boston Tea Party?", skill: "Cause & Effect (RI.6.3)", opts: ["British soldiers attacked colonial merchants in Boston.","The Tea Act of 1773 led colonists to dump British tea into Boston Harbor in protest.","The colonial government ran out of money to buy tea.","Britain banned all tea imports to the colonies."], correct: 1 },
+    { q: "What is John Locke's argument about government and natural rights?", skill: "Key Ideas (RI.6.1)", opts: ["Governments have unlimited power over their citizens.","When a government violates citizens' natural rights, those citizens have the right to change or overthrow it.","Citizens should always obey the law even when they disagree with it.","Natural rights apply only to wealthy property owners."], correct: 1 },
+    { q: "What does 'consent of the governed' mean?", skill: "Vocabulary (L.6.4a)", opts: ["The king's approval of colonial policies.","The agreement of the people being governed to be governed in that way.","The requirement that all citizens vote.","A legal document signed by colonial leaders."], correct: 1 },
+    { q: "Why did the 'Intolerable Acts' push moderate colonists toward revolution?", skill: "Cause & Effect (RI.6.3)", opts: ["They raised taxes to extremely high levels.","They restricted colonial self-government and punished Boston so severely that even moderates felt their rights were violated.","They banned all trade with Europe.","They forced colonists to house British soldiers."], correct: 1 },
+    { q: "How did ENLIGHTENMENT IDEAS contribute to the Revolution?", skill: "Cause & Effect / Key Ideas (RI.6.3)", opts: ["They gave colonists new military strategies.","They provided the intellectual framework for arguing that revolution against an unjust government was justified.","They were introduced to colonists by British officers.","They convinced colonists that democracy was impossible."], correct: 1 },
+    { q: "What organizational structure does the article use?", skill: "Text Structure (RI.6.5)", opts: ["Chronological order only.","Cause and effect — each section explains factors that caused the Revolution.","Compare and contrast of British and colonial perspectives.","Problem and solution."], correct: 1 }
+  ]
+},
+{
+  id: 29,
+  title: "Kindness Is a Superpower (Personal Essay)",
+  type: "Personal Essay / Narrative Nonfiction",
+  tags: ["Essay","Theme","Author's Voice","Narrative Nonfiction"],
+  article: {
+    title: "The Day Marcus Changed My Mind About Being Seen",
+    byline: "A personal narrative essay",
+    body: `<p>I used to think kindness was something you did when it was convenient — when you had energy to spare, when you already felt good, when there was no cost to being kind. I was twelve when Marcus Chen taught me I was completely wrong.</p>
+<p>Marcus sat two rows ahead of me in sixth grade science. He was one of those kids that everyone noticed without meaning to — not because he was particularly loud or funny or talented at any one obvious thing, but because he had this way of looking at you when you talked that made you feel like what you were saying genuinely mattered. Teachers liked him because he paid attention. Kids liked him because he remembered things — not just names, but details. He would remember that you had a soccer tournament and ask about it three weeks later.</p>
+<p>The year I sat behind Marcus was the worst year of my life up to that point. My parents had separated in August, and I had started sixth grade carrying something heavy and unnamed that I didn't know how to talk about. I was not a person who made friends easily to begin with, and that year I made fewer than ever. I ate lunch alone so often that I started choosing a different table every day so it wouldn't look like a pattern.</p>
+<p>One morning in November, Marcus stopped in the hallway between classes — just stopped, in the middle of the flow of kids — and said, "Hey, are you doing okay? Like, actually okay?"</p>
+<p>I didn't know what to say. No one had asked me that in months. I said, "Yeah, fine," which was not true. He looked at me for another moment and said, "Okay. I just wanted to check." And then he went to class.</p>
+<p>It sounds like nothing. It was not nothing.</p>
+<p>I thought about that moment for years. What made it powerful was not that Marcus solved anything or said anything particularly wise. It was that he noticed. In a year when I felt completely invisible, one person saw me for three seconds and asked if I was all right — and something in me that had been very quietly shutting down didn't shut down all the way.</p>
+<p>I don't know if Marcus remembers that morning. I do. I think about it every time I almost don't ask someone how they're really doing, and then ask anyway.</p>`
+  },
+  questions: [
+    { q: "What is the CENTRAL IDEA of this personal essay?", skill: "Central Idea (RL.6.2)", opts: ["Marcus Chen was the most popular student in sixth grade.","A small act of genuine kindness — being seen and asked about — can have a profound impact on a person.","Middle school is the most difficult time in life.","You should make friends easily and not eat lunch alone."], correct: 1 },
+    { q: "What does the narrator mean by 'something heavy and unnamed'?", skill: "Figurative Language / Inference (RL.6.4)", opts: ["A heavy backpack that the narrator was carrying.","A difficult emotional burden from the narrator's parents' separation that was hard to put into words.","Anger at Marcus and the other students.","A feeling of excitement about starting middle school."], correct: 1 },
+    { q: "What did the narrator ADMIRE about Marcus?", skill: "Key Ideas (RL.6.1)", opts: ["His athletic ability.","His way of making people feel seen and remembered.","His good grades in science.","His popularity with teachers."], correct: 1 },
+    { q: "Why did the narrator choose a different lunch table every day?", skill: "Inference (RL.6.1)", opts: ["To meet new people.","To avoid looking like eating alone was a regular pattern.","The cafeteria was rearranging the tables.","The narrator did not like the food at one table."], correct: 1 },
+    { q: "What made Marcus's question 'are you doing okay?' so powerful?", skill: "Inference (RL.6.1)", opts: ["He said it very loudly so everyone could hear.","He had been watching the narrator for months.","In a period of feeling invisible, the narrator was genuinely seen and asked about by someone who noticed.","He offered to help the narrator with homework."], correct: 2 },
+    { q: "What is the THEME of this essay?", skill: "Theme (RL.6.2)", opts: ["Middle school friendships are more important than family.","Small acts of genuine attention and kindness can make a meaningful difference in someone's life.","It is important to ask everyone how they are doing every day.","Being popular makes you a kind person."], correct: 1 },
+    { q: "What does the narrator's FINAL PARAGRAPH reveal about the essay's purpose?", skill: "Author's Purpose / Theme (RL.6.6)", opts: ["It reveals that the narrator and Marcus became close friends.","It shows the lasting impact of the moment and suggests the narrator now tries to pay forward that kind of attention.","It argues that Marcus should have done more to help.","It reveals that the narrator went back to ask Marcus about the moment."], correct: 1 },
+    { q: "What TONE does the narrator use in this essay?", skill: "Tone (RL.6.4)", opts: ["Angry and bitter","Reflective and quietly grateful","Humorous and lighthearted","Sad and hopeless"], correct: 1 }
+  ]
+}
+];
+
+// ═══════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════
+function getGrade(pct) {
+  if (pct >= 90) return 'A+';
+  if (pct >= 80) return 'A';
+  if (pct >= 70) return 'B';
+  if (pct >= 60) return 'C';
+  if (pct >= 50) return 'D';
+  return 'F';
+}
+
+function getPctColor(pct) {
+  if (pct >= 70) return 'high';
+  if (pct >= 50) return 'mid';
+  return 'low';
+}
+
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent = 'Score saved to Google Sheets!';
+  } else {
+    icon.textContent = '❌';
+    msg.textContent = 'Could not save — check your Apps Script URL.';
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  VIEWS
+// ═══════════════════════════════════════════════
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(name + '-view').classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (name === 'home') document.querySelectorAll('.nav-btn')[0].classList.add('active');
+  if (name === 'scores') { document.querySelectorAll('.nav-btn')[1].classList.add('active'); renderScores(); }
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════
+//  STUDENT NAME
+// ═══════════════════════════════════════════════
+function updateStudentPill() {
+  document.getElementById('student-pill').textContent = _studentName ? '👤 ' + _studentName : '👤 Set your name';
+}
+
+document.getElementById('student-pill').addEventListener('click', () => {
+  _studentName = '';
+  localStorage.removeItem('math7plus_studentName');
+  showNameModal(null);
+});
+
+function showNameModal(pending) {
+  const modal = document.getElementById('name-modal');
+  modal._pending = pending;
+  modal.style.display = 'flex';
+  document.getElementById('name-input').value = '';
+  document.getElementById('name-input').focus();
+}
+
+document.getElementById('name-submit').addEventListener('click', submitName);
+document.getElementById('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+
+function submitName() {
+  const name = document.getElementById('name-input').value.trim();
+  if (!name) return;
+  _studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  document.getElementById('name-modal').style.display = 'none';
+  updateStudentPill();
+  const pending = document.getElementById('name-modal')._pending;
+  if (pending !== null && pending !== undefined) launchTest(pending);
+}
+
+// ═══════════════════════════════════════════════
+//  HOME
+// ═══════════════════════════════════════════════
+function renderHome() {
+  const grid = document.getElementById('test-grid');
+  grid.innerHTML = TESTS.map((t, i) => {
+    const saved = testScores[i];
+    let badge = '';
+    if (saved !== undefined) {
+      const pct = saved;
+      const cls = pct >= 70 ? 'high' : pct >= 50 ? 'mid' : 'low';
+      const colors = { high: '#2d6a4f', mid: '#ca6702', low: '#9b2226' };
+      const bgs = { high: '#e8f5e9', mid: '#fff8e1', low: '#fce4e4' };
+      badge = `<div class="card-score-badge" style="background:${bgs[cls]};color:${colors[cls]};border:1px solid ${colors[cls]}44;">${pct}%</div>`;
+    }
+    return `<div class="test-card" onclick="openTest(${i})">
+      <div class="card-number">Test ${i + 1} of ${TESTS.length}</div>
+      ${badge}
+      <div class="card-title">${t.title}</div>
+      <div class="card-type">${t.type}</div>
+      <div class="card-tags">${t.tags.map(tg => `<span class="card-tag">${tg}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function openTest(idx) {
+  if (!_studentName) { showNameModal(idx); return; }
+  launchTest(idx);
+}
+
+// ═══════════════════════════════════════════════
+//  TEST
+// ═══════════════════════════════════════════════
+function launchTest(idx) {
+  currentTestIdx = idx;
+  userAnswers = {};
+  const t = TESTS[idx];
+  document.getElementById('tv-title').textContent = t.title;
+  document.getElementById('tv-subtitle').textContent = `${t.type} · ${t.questions.length} Questions · Wake County Grade 6 ELA`;
+  document.getElementById('tv-article-title').textContent = t.article.title;
+  document.getElementById('tv-byline').textContent = t.article.byline;
+  document.getElementById('tv-article-body').innerHTML = t.article.body;
+  renderQuestions(t);
+  showView('test');
+}
+
+function renderQuestions(t) {
+  const container = document.getElementById('tv-questions');
+  container.innerHTML = t.questions.map((q, qi) => `
+    <div class="question-card" id="qcard-${qi}">
+      <div class="question-num">Question ${qi + 1}</div>
+      <div class="skill-label">${q.skill}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((opt, oi) => `
+          <button class="option-btn" id="opt-${qi}-${oi}" onclick="selectAnswer(${qi}, ${oi})">
+            <span class="opt-letter">${String.fromCharCode(65 + oi)}.</span>
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function selectAnswer(qi, oi) {
+  const t = TESTS[currentTestIdx];
+  // deselect all
+  t.questions[qi].opts.forEach((_, i) => {
+    document.getElementById(`opt-${qi}-${i}`).classList.remove('selected');
+  });
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  userAnswers[qi] = oi;
+  document.getElementById(`qcard-${qi}`).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const t = TESTS[currentTestIdx];
+  const answered = Object.keys(userAnswers).length;
+  document.getElementById('tv-progress').textContent = `${answered} / ${t.questions.length} answered`;
+}
+
+function submitTest() {
+  const t = TESTS[currentTestIdx];
+  const unanswered = t.questions.filter((_, i) => userAnswers[i] === undefined).length;
+  if (unanswered > 0) {
+    if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  }
+  showResults();
+}
+
+// ═══════════════════════════════════════════════
+//  RESULTS
+// ═══════════════════════════════════════════════
+function showResults() {
+  const t = TESTS[currentTestIdx];
+  let correct = 0;
+  t.questions.forEach((q, i) => { if (userAnswers[i] === q.correct) correct++; });
+  const total = t.questions.length;
+  const pct = Math.round(correct / total * 100);
+  const grade = getGrade(pct);
+
+  // Save to local
+  testScores[currentTestIdx] = pct;
+  localStorage.setItem('ela6_scores', JSON.stringify(testScores));
+
+  // Skill breakdown
+  const skillMap = {};
+  t.questions.forEach((q, i) => {
+    const cat = q.skill.split('(')[0].trim();
+    if (!skillMap[cat]) skillMap[cat] = { correct: 0, total: 0 };
+    skillMap[cat].total++;
+    if (userAnswers[i] === q.correct) skillMap[cat].correct++;
+  });
+  const topicBreakdown = Object.entries(skillMap).map(([k, v]) => `${k}: ${v.correct}/${v.total}`).join(' | ');
+
+  // Weaknesses
+  const weakSkills = Object.entries(skillMap).filter(([k, v]) => v.correct / v.total < 0.6).map(([k]) => k);
+
+  // Hero
+  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '📖' : '💪';
+  document.getElementById('rv-hero').innerHTML = `
+    <div class="score-big">${pct}%</div>
+    <h2>${emoji} ${grade} — ${correct} of ${total} correct</h2>
+    <p>${t.title} · ${_studentName}</p>
+  `;
+
+  // Sheets status
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+        ⚠️ <strong>Google Sheets configured.</strong> Scores will be saved automatically.
+       </div>`;
+  document.getElementById('rv-sheets-status').innerHTML = sheetsNote;
+
+  // Skills
+  document.getElementById('rv-skills').innerHTML = `<h3>Skills Breakdown</h3>` +
+    Object.entries(skillMap).map(([k, v]) => {
+      const p = Math.round(v.correct / v.total * 100);
+      const color = p >= 70 ? '#2d6a4f' : p >= 50 ? '#ca6702' : '#9b2226';
+      return `<div class="skill-row">
+        <span class="skill-name">${k}</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:${p}%;background:${color};"></div></div>
+        <span class="skill-pct">${p}%</span>
+      </div>`;
+    }).join('');
+
+  // Review
+  document.getElementById('rv-review').innerHTML = t.questions.map((q, i) => {
+    const chosen = userAnswers[i];
+    const isRight = chosen === q.correct;
+    return `<div class="qr-row">
+      <div class="qr-icon">${isRight ? '✅' : '❌'}</div>
+      <div class="qr-text">
+        <strong>Q${i + 1}: ${q.q.substring(0, 60)}${q.q.length > 60 ? '...' : ''}</strong>
+        ${!isRight ? `<span class="chosen">Your answer: ${chosen !== undefined ? String.fromCharCode(65 + chosen) + '. ' + q.opts[chosen] : 'Not answered'}</span>` : ''}
+        ${!isRight ? `<span class="right">Correct: ${String.fromCharCode(65 + q.correct)}. ${q.opts[q.correct]}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Weakness
+  if (weakSkills.length > 0) {
+    document.getElementById('rv-weakness').style.display = 'block';
+    document.getElementById('rv-weakness').innerHTML = `
+      <h3>⚡ Areas to Review</h3>
+      <p style="font-size:.85rem;color:#92400e;margin-bottom:8px;">You scored below 60% in these skills. Focus on these to improve:</p>
+      <ul>${weakSkills.map(s => `<li><strong>${s}</strong></li>`).join('')}</ul>
+    `;
+  } else {
+    document.getElementById('rv-weakness').style.display = 'none';
+  }
+
+  // Session
+  const entry = {
+    title: t.title,
+    correct, total, pct: pct + '%',
+    grade, date: new Date().toLocaleDateString(),
+    student: _studentName,
+    timeTaken: 'N/A',
+    quizTitle: t.title,
+    topicBreakdown
+  };
+  sessionScores.push(entry);
+  saveToSheets(entry);
+
+  showView('results');
+  renderHome(); // refresh cards
+}
+
+function retryTest() {
+  launchTest(currentTestIdx);
+}
+
+// ═══════════════════════════════════════════════
+//  SCORES
+// ═══════════════════════════════════════════════
+function renderScores() {
+  // Status banner
+  const bannerEl = document.getElementById('sheets-status-banner');
+  bannerEl.innerHTML = SHEETS_CONFIG.enabled
+    ? `<div style="padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;font-size:.82rem;color:#166534;">✅ <strong>Google Sheets connected.</strong> All scores save automatically to your spreadsheet.</div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;font-size:.78rem;color:#854d0e;">⚠️ <strong>Google Sheets configured</strong> with your Apps Script URL. Scores will be saved.</div>`;
+
+  // Student card
+  const sc = document.getElementById('scores-content');
+  let html = '';
+  if (_studentName) {
+    const totalDone = Object.keys(testScores).length;
+    const avg = totalDone > 0 ? Math.round(Object.values(testScores).reduce((a, b) => a + b, 0) / totalDone) : 0;
+    html += `<div class="student-card">
+      <div>
+        <strong>${_studentName}</strong>
+        <p>${totalDone} test${totalDone !== 1 ? 's' : ''} completed · Average score: ${avg}%</p>
+      </div>
+      <button class="change-btn" onclick="document.getElementById('student-pill').click()">Change Name</button>
+    </div>`;
+  }
+
+  if (Object.keys(testScores).length === 0) {
+    html += `<div class="no-scores"><p>📚 No tests completed yet.</p><p>Complete a practice test to see your scores here.</p></div>`;
+  } else {
+    // By test
+    html += `<div class="section-heading">Test Results</div>`;
+    html += Object.entries(testScores).sort((a, b) => b[0] - a[0]).map(([idx, pct]) => {
+      const t = TESTS[parseInt(idx)];
+      const cls = getPctColor(pct);
+      return `<div class="score-entry">
+        <div>
+          <div class="score-entry-title">${t.title}</div>
+          <div class="score-entry-meta">${t.type} · Test ${parseInt(idx) + 1}</div>
+        </div>
+        <div>
+          <div class="score-pct ${cls}">${pct}%</div>
+          <div class="score-breakdown">${getGrade(pct)}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    // Skills summary across all tests
+    const allSkills = {};
+    Object.keys(testScores).forEach(idx => {
+      const t = TESTS[parseInt(idx)];
+      // Approximate from test score (full breakdown only in session)
+    });
+
+    // Session scores detail
+    if (sessionScores.length > 0) {
+      html += `<div class="section-heading" style="margin-top:28px;">This Session</div>`;
+      html += sessionScores.map(e => `<div class="score-entry">
+        <div>
+          <div class="score-entry-title">${e.title}</div>
+          <div class="score-entry-meta">${e.date} · ${e.correct}/${e.total} correct</div>
+          <div class="score-breakdown" style="margin-top:4px;">${e.topicBreakdown}</div>
+        </div>
+        <div>
+          <div class="score-pct ${getPctColor(parseInt(e.pct))}">${e.pct}</div>
+        </div>
+      </div>`).join('');
+    }
+  }
+  sc.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+function init() {
+  updateStudentPill();
+  renderHome();
+  if (!_studentName) {
+    setTimeout(() => showNameModal(null), 500);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
