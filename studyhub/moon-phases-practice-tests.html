@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6th Grade Science: Moon Phases & Eclipses Practice Tests</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --space: #050c1a;
+    --deep: #0a1628;
+    --card: #0f1e35;
+    --card2: #13243f;
+    --moon: #c8d8e8;
+    --moon2: #e8f0f8;
+    --accent: #4fc3f7;
+    --accent2: #81d4fa;
+    --gold: #ffd54f;
+    --green: #69f0ae;
+    --red: #ff6b6b;
+    --purple: #b39ddb;
+    --border: rgba(79,195,247,0.2);
+    --glow: 0 0 20px rgba(79,195,247,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--space);
+    color: var(--moon);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Starfield */
+  body::before {
+    content:'';
+    position:fixed; inset:0; z-index:0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 5%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 8%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 50%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 65%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 20% 25%, rgba(200,216,232,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 85% 55%, rgba(200,216,232,0.3) 0%, transparent 100%);
+    pointer-events:none;
+  }
+  #app { position: relative; z-index:1; max-width:860px; margin:0 auto; padding:24px 16px 60px; }
+
+  /* HEADER */
+  .site-header { text-align:center; padding: 40px 0 32px; }
+  .site-header h1 {
+    font-family:'Orbitron', monospace;
+    font-size: clamp(1.4rem,4vw,2.2rem);
+    font-weight:900;
+    color: var(--moon2);
+    letter-spacing:0.04em;
+    text-shadow: 0 0 30px rgba(79,195,247,0.4);
+    line-height:1.2;
+  }
+  .site-header p { color: var(--accent); font-size:.9rem; margin-top:8px; letter-spacing:0.05em; }
+  .moon-icon { font-size:3rem; display:block; margin-bottom:12px; filter: drop-shadow(0 0 12px rgba(200,216,232,0.5)); }
+
+  /* MODAL */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(5,12,26,0.92); z-index:100;
+    display:flex; align-items:center; justify-content:center; padding:16px;
+  }
+  .modal-box {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:16px; padding:32px 28px; max-width:420px; width:100%;
+    box-shadow: var(--glow), 0 4px 40px rgba(0,0,0,0.6);
+    animation: modalIn .3s ease;
+  }
+  @keyframes modalIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+  .modal-box h2 { font-family:'Orbitron',monospace; font-size:1.1rem; color:var(--accent); margin-bottom:8px; }
+  .modal-box p { font-size:.88rem; color:var(--moon); opacity:.8; margin-bottom:20px; line-height:1.6; }
+  .modal-box input {
+    width:100%; padding:12px 16px; background:var(--deep);
+    border:1px solid var(--border); border-radius:8px;
+    color:var(--moon2); font-size:1rem; font-family:'DM Sans',sans-serif;
+    outline:none; margin-bottom:16px;
+    transition: border-color .2s;
+  }
+  .modal-box input:focus { border-color:var(--accent); }
+  .btn {
+    display:inline-block; padding:11px 24px; border-radius:8px; border:none;
+    font-family:'Orbitron',monospace; font-size:.8rem; font-weight:700;
+    letter-spacing:0.06em; cursor:pointer; transition: all .2s; text-align:center;
+  }
+  .btn-primary { background:var(--accent); color:var(--space); width:100%; }
+  .btn-primary:hover { background:var(--accent2); transform:translateY(-1px); box-shadow:0 4px 16px rgba(79,195,247,0.3); }
+  .btn-outline { background:transparent; color:var(--accent); border:1px solid var(--border); }
+  .btn-outline:hover { border-color:var(--accent); background:rgba(79,195,247,0.07); }
+
+  /* HOME / TEST SELECTION */
+  #screen-home .student-bar {
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:10px; padding:12px 18px; margin-bottom:28px; gap:12px;
+  }
+  #screen-home .student-bar span { font-size:.88rem; color:var(--accent2); }
+  #screen-home .student-bar strong { color:var(--moon2); }
+  .tests-grid { display:grid; gap:16px; }
+  .test-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:24px 22px; cursor:pointer;
+    transition: all .25s; position:relative; overflow:hidden;
+  }
+  .test-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    transform: scaleX(0); transform-origin:left;
+    transition: transform .3s ease;
+  }
+  .test-card:hover::before { transform: scaleX(1); }
+  .test-card:hover { border-color: rgba(79,195,247,0.4); transform:translateY(-2px); box-shadow:var(--glow); }
+  .test-card h3 { font-family:'Orbitron',monospace; font-size:.95rem; color:var(--accent); margin-bottom:6px; }
+  .test-card p { font-size:.83rem; color:var(--moon); opacity:.75; line-height:1.5; }
+  .test-meta { display:flex; gap:16px; margin-top:14px; }
+  .test-meta span {
+    font-size:.75rem; background:rgba(79,195,247,0.1);
+    border:1px solid var(--border); border-radius:20px;
+    padding:3px 10px; color:var(--accent2);
+  }
+  .test-num { font-family:'Orbitron',monospace; font-size:2rem; font-weight:900; color:rgba(79,195,247,0.15); position:absolute; top:16px; right:20px; }
+
+  /* SCORES SECTION */
+  #screen-home .scores-section { margin-top:36px; }
+  #screen-home .scores-section h2 { font-family:'Orbitron',monospace; font-size:.85rem; color:var(--accent); letter-spacing:0.08em; margin-bottom:16px; }
+  #sheets-status-banner { margin-bottom:12px; font-size:.78rem; }
+  .score-row {
+    display:flex; align-items:center; gap:12px;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:10px; padding:12px 16px; margin-bottom:10px;
+  }
+  .score-row .score-pct {
+    font-family:'Orbitron',monospace; font-size:1.2rem; font-weight:700;
+    min-width:60px;
+  }
+  .score-row .score-detail { flex:1; font-size:.82rem; }
+  .score-row .score-detail .title { color:var(--moon2); font-weight:500; }
+  .score-row .score-detail .breakdown { color:var(--moon); opacity:.65; margin-top:2px; font-size:.75rem; line-height:1.5; }
+
+  /* QUIZ SCREEN */
+  #screen-quiz { display:none; }
+  .quiz-header {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:24px; gap:12px; flex-wrap:wrap;
+  }
+  .quiz-header h2 { font-family:'Orbitron',monospace; font-size:.9rem; color:var(--accent2); }
+  .progress-wrap { flex:1; min-width:120px; }
+  .progress-bar-bg { height:6px; background:rgba(79,195,247,0.15); border-radius:3px; margin-top:6px; }
+  .progress-bar-fill { height:6px; background: linear-gradient(90deg,var(--accent),var(--purple)); border-radius:3px; transition:width .4s ease; }
+  .q-counter { font-size:.82rem; color:var(--moon); opacity:.7; }
+
+  .question-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:16px; padding:28px 24px; margin-bottom:16px;
+    animation: qIn .35s ease;
+  }
+  @keyframes qIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .q-topic-tag {
+    display:inline-block; font-size:.72rem; background:rgba(179,157,219,0.15);
+    border:1px solid rgba(179,157,219,0.3); color:var(--purple);
+    padding:3px 10px; border-radius:20px; margin-bottom:14px;
+    letter-spacing:0.04em;
+  }
+  .q-text { font-size:1.02rem; line-height:1.65; color:var(--moon2); margin-bottom:20px; font-weight:500; }
+  .options { display:grid; gap:10px; }
+  .option-btn {
+    display:block; width:100%; text-align:left;
+    padding:13px 18px; border-radius:10px;
+    background:var(--card2); border:1px solid var(--border);
+    color:var(--moon); font-family:'DM Sans',sans-serif; font-size:.9rem;
+    cursor:pointer; transition: all .2s; line-height:1.5;
+  }
+  .option-btn:hover:not(:disabled) { border-color:var(--accent); background:rgba(79,195,247,0.07); color:var(--moon2); }
+  .option-btn.selected { border-color:var(--accent); background:rgba(79,195,247,0.12); color:var(--moon2); }
+  .option-btn.correct { border-color:var(--green); background:rgba(105,240,174,0.12); color:var(--green); }
+  .option-btn.wrong { border-color:var(--red); background:rgba(255,107,107,0.12); color:var(--red); }
+  .option-btn:disabled { cursor:default; }
+  .feedback-box {
+    display:none; margin-top:16px; padding:14px 16px;
+    border-radius:10px; font-size:.86rem; line-height:1.6;
+  }
+  .feedback-box.show { display:block; animation: fadeIn .3s ease; }
+  .feedback-box.correct-fb { background:rgba(105,240,174,0.08); border:1px solid rgba(105,240,174,0.3); color:var(--green); }
+  .feedback-box.wrong-fb { background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.3); color:var(--red); }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .nav-row { display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
+
+  /* RESULTS */
+  #screen-results { display:none; }
+  .results-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:16px; padding:32px 24px; text-align:center;
+    margin-bottom:20px;
+  }
+  .result-score { font-family:'Orbitron',monospace; font-size:3.5rem; font-weight:900; }
+  .result-grade { font-family:'Orbitron',monospace; font-size:1.5rem; margin-top:4px; }
+  .result-label { font-size:.88rem; color:var(--moon); opacity:.7; margin-top:8px; }
+  .topic-breakdown { margin-top:24px; text-align:left; }
+  .topic-breakdown h3 { font-family:'Orbitron',monospace; font-size:.82rem; color:var(--accent); letter-spacing:0.07em; margin-bottom:14px; }
+  .topic-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .topic-name { font-size:.82rem; min-width:160px; color:var(--moon); }
+  .topic-bar-bg { flex:1; height:8px; background:rgba(79,195,247,0.1); border-radius:4px; }
+  .topic-bar-fill { height:8px; border-radius:4px; transition: width 1s ease; }
+  .topic-score-txt { font-size:.8rem; font-family:'Orbitron',monospace; min-width:40px; text-align:right; }
+  .answers-review { margin-top:24px; }
+  .answers-review h3 { font-family:'Orbitron',monospace; font-size:.82rem; color:var(--accent); letter-spacing:0.07em; margin-bottom:14px; }
+  .review-item {
+    background:var(--card2); border-radius:10px; padding:14px 16px; margin-bottom:10px;
+    border-left:3px solid;
+  }
+  .review-item.r-correct { border-color:var(--green); }
+  .review-item.r-wrong { border-color:var(--red); }
+  .review-item .r-q { font-size:.85rem; color:var(--moon2); margin-bottom:6px; line-height:1.5; }
+  .review-item .r-a { font-size:.8rem; opacity:.8; }
+  .review-item .r-a span { font-weight:500; }
+
+  /* SHEET STATUS */
+  #sheets-save-status { font-size:.82rem; }
+  .hidden { display:none!important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="site-header">
+    <span class="moon-icon">🌕</span>
+    <h1>Moon Phases &amp; Eclipses<br>Practice Tests</h1>
+    <p>Wake County Public Schools — Grade 6 Science · ESS.6.1.1</p>
+  </header>
+
+  <!-- NAME MODAL -->
+  <div class="modal-overlay" id="name-modal">
+    <div class="modal-box">
+      <h2>🚀 Welcome, Explorer!</h2>
+      <p>Enter your name to track your progress and save your scores to Google Sheets.</p>
+      <input type="text" id="name-input" placeholder="Your first and last name" maxlength="60" autocomplete="name">
+      <button class="btn btn-primary" id="name-submit-btn">Start Exploring →</button>
+    </div>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div id="screen-home">
+    <div class="student-bar">
+      <div><span>Student: </span><strong id="student-display"></strong></div>
+      <button class="btn btn-outline" id="change-name-btn" style="font-size:.72rem;padding:7px 14px;">Change Name</button>
+    </div>
+
+    <div class="tests-grid">
+      <div class="test-card" data-test="0">
+        <div class="test-num">01</div>
+        <h3>Moon Phases &amp; Earth's Moon</h3>
+        <p>Rotation, revolution, moon phases, tides, waxing &amp; waning patterns, and the lunar cycle.</p>
+        <div class="test-meta">
+          <span>10 Questions</span>
+          <span>Moon Phases</span>
+          <span>Tides</span>
+        </div>
+      </div>
+      <div class="test-card" data-test="1">
+        <div class="test-num">02</div>
+        <h3>Lunar &amp; Solar Eclipses</h3>
+        <p>What causes eclipses, umbra vs. penumbra, eclipse types, alignment of Sun/Earth/Moon.</p>
+        <div class="test-meta">
+          <span>10 Questions</span>
+          <span>Solar Eclipse</span>
+          <span>Lunar Eclipse</span>
+        </div>
+      </div>
+      <div class="test-card" data-test="2">
+        <div class="test-num">03</div>
+        <h3>Mixed Review — Earth/Moon/Sun System</h3>
+        <p>Comprehensive review covering all topics: phases, eclipses, tides, seasons, and gravitational effects.</p>
+        <div class="test-meta">
+          <span>10 Questions</span>
+          <span>Mixed Topics</span>
+          <span>Challenge</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scores-section">
+      <h2>⭐ Your Recent Scores</h2>
+      <div id="sheets-status-banner"></div>
+      <div id="scores-content"><p style="font-size:.82rem;color:var(--moon);opacity:.5;">Complete a test to see your scores here.</p></div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz">
+    <div class="quiz-header">
+      <div>
+        <h2 id="quiz-title-display"></h2>
+        <div class="q-counter" id="q-counter"></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <button class="btn btn-outline" id="quit-btn" style="font-size:.72rem;padding:7px 14px;">Quit</button>
+    </div>
+    <div id="question-area"></div>
+    <div class="nav-row">
+      <button class="btn btn-primary" id="next-btn" style="display:none">Next Question →</button>
+      <button class="btn btn-primary" id="finish-btn" style="display:none">See Results ✓</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="screen-results">
+    <div class="results-card">
+      <div class="result-score" id="result-score-display"></div>
+      <div class="result-grade" id="result-grade-display"></div>
+      <div class="result-label" id="result-label"></div>
+      <div id="sheets-save-status" style="margin-top:16px;"></div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px;">
+      <div class="topic-breakdown">
+        <h3>📊 Topic Breakdown</h3>
+        <div id="topic-breakdown-display"></div>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;">
+      <div class="answers-review">
+        <h3>📋 Answer Review</h3>
+        <div id="answers-review-display"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="retry-btn" style="flex:1">Retry This Test</button>
+      <button class="btn btn-outline" id="home-btn" style="flex:1">Back to Tests</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+let _currentTestIndex = -1;
+let _questions = [];
+let _qIndex = 0;
+let _answers = [];
+let _startTime = null;
+
+// ============================================================
+// QUESTION BANKS
+// ============================================================
+const TESTS = [
+  {
+    title: "Test 1: Moon Phases & Earth's Moon",
+    quizTitle: "Moon Phases & Earths Moon — Test 1",
+    questions: [
+      {
+        topic: "Earth's Moon Basics",
+        text: "The Moon does NOT create its own light. Instead, how does it produce the light we see from Earth?",
+        options: ["It burns hydrogen like the Sun","It reflects light from the Sun","It absorbs heat from Earth and glows","It collects light from distant stars"],
+        answer: 1,
+        explanation: "The Moon reflects sunlight. It has no internal energy source — the half facing the Sun is always illuminated, and we see that reflected light from Earth."
+      },
+      {
+        topic: "Moon Rotation & Revolution",
+        text: "We always see the same side of the Moon from Earth. What is the reason for this?",
+        options: ["The Moon does not rotate at all","The Moon rotates faster than it revolves","The Moon's rotation and revolution around Earth take the same amount of time","Earth's gravity locks the Moon in place permanently"],
+        answer: 2,
+        explanation: "The Moon's rotation period equals its revolution period (both ~29.5 days). This synchronous rotation means the same face always points toward Earth."
+      },
+      {
+        topic: "Moon Phases — Definition",
+        text: "What causes Moon phases as seen from Earth?",
+        options: ["Earth's shadow falling on the Moon","Clouds blocking different amounts of moonlight","The changing relative positions of the Earth, Moon, and Sun","The Moon rotating at different speeds each month"],
+        answer: 2,
+        explanation: "Moon phases result from the changing positions of Earth, Moon, and Sun. As the Moon orbits Earth, we see different amounts of its sunlit half."
+      },
+      {
+        topic: "Moon Phases — Cycle",
+        text: "Approximately how long does it take the Moon to complete one full cycle of phases?",
+        options: ["7 days","14 days","29.5 days","365 days"],
+        answer: 2,
+        explanation: "The lunar cycle is approximately 29.5 days — the time for the Moon to complete one revolution around Earth and go through all eight phases."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "When the Moon is WAXING, which side of the Moon appears to be growing (getting more illuminated) each evening?",
+        options: ["The left side","The right side","Both sides equally","Neither — it stays the same"],
+        answer: 1,
+        explanation: "During waxing phases, the illuminated portion increases and appears on the RIGHT side of the Moon each evening (as viewed from the Northern Hemisphere)."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "During a WANING Moon, the visible light appears to be decreasing on which side of the Moon?",
+        options: ["The right side","The left side","The top","The bottom"],
+        answer: 1,
+        explanation: "During waning phases, the illuminated area decreases and disappears from the LEFT side of the Moon each evening."
+      },
+      {
+        topic: "Phase Names",
+        text: "A moon that appears as a thin sliver — less than half illuminated — is called a:",
+        options: ["Gibbous moon","Quarter moon","Full moon","Crescent moon"],
+        answer: 3,
+        explanation: "A crescent moon is less than half illuminated. It appears as a thin, curved sliver of light. A gibbous moon is MORE than half illuminated."
+      },
+      {
+        topic: "Phase Names",
+        text: "Which moon phase occurs when the Moon is exactly half illuminated?",
+        options: ["Full Moon","Crescent Moon","Quarter Moon","Gibbous Moon"],
+        answer: 2,
+        explanation: "The Quarter Moon (First or Third Quarter) is exactly half illuminated. Despite the name 'quarter,' we see half the Moon lit — a quarter of the way through the cycle."
+      },
+      {
+        topic: "Tides",
+        text: "During which two moon phases are tides most EXTREME (highest high tides, lowest low tides)?",
+        options: ["First Quarter and Third Quarter","Waxing Crescent and Waning Crescent","Full Moon and New Moon","Waxing Gibbous and Waning Gibbous"],
+        answer: 2,
+        explanation: "During Full Moon and New Moon, the Sun, Earth, and Moon are aligned. This alignment creates the strongest combined gravitational pull, causing extreme (spring) tides."
+      },
+      {
+        topic: "Phase Order",
+        text: "What is the correct order of moon phases in the lunar cycle, starting from New Moon?",
+        options: [
+          "New Moon → Full Moon → Waxing Gibbous → First Quarter → Waning Crescent",
+          "New Moon → Waxing Crescent → First Quarter → Waxing Gibbous → Full Moon → Waning Gibbous → Last Quarter → Waning Crescent",
+          "New Moon → Last Quarter → Waning Gibbous → Full Moon → Waxing Crescent",
+          "New Moon → First Quarter → Waning Gibbous → Full Moon → Last Quarter"
+        ],
+        answer: 1,
+        explanation: "The correct 8-phase order is: New Moon → Waxing Crescent → First Quarter → Waxing Gibbous → Full Moon → Waning Gibbous → Last (3rd) Quarter → Waning Crescent → back to New Moon."
+      }
+    ]
+  },
+
+  {
+    title: "Test 2: Lunar & Solar Eclipses",
+    quizTitle: "Lunar & Solar Eclipses — Test 2",
+    questions: [
+      {
+        topic: "Eclipse Basics",
+        text: "A SOLAR eclipse occurs when:",
+        options: ["Earth passes between the Sun and Moon","The Moon passes between Earth and the Sun","The Sun passes between Earth and Moon","Earth's shadow falls on the Moon"],
+        answer: 1,
+        explanation: "A solar eclipse happens when the Moon comes between Earth and the Sun, blocking sunlight from reaching part of Earth's surface."
+      },
+      {
+        topic: "Eclipse Basics",
+        text: "A LUNAR eclipse occurs when:",
+        options: ["The Moon passes between Earth and the Sun","The Sun passes behind the Moon","Earth passes between the Sun and the Moon","The Moon moves into Earth's shadow"],
+        answer: 3,
+        explanation: "A lunar eclipse occurs when Earth comes between the Sun and the Moon, causing Earth's shadow to fall on the Moon. The Moon appears darkened or reddish."
+      },
+      {
+        topic: "Eclipse Conditions",
+        text: "During which moon phase can a SOLAR eclipse occur?",
+        options: ["Full Moon only","Third Quarter only","New Moon only","First Quarter only"],
+        answer: 2,
+        explanation: "A solar eclipse can only occur during a New Moon, when the Moon is positioned between Earth and the Sun — the alignment required to block sunlight."
+      },
+      {
+        topic: "Eclipse Conditions",
+        text: "During which moon phase can a LUNAR eclipse occur?",
+        options: ["New Moon","Full Moon","Waxing Crescent","First Quarter"],
+        answer: 1,
+        explanation: "A lunar eclipse can only occur during a Full Moon, when Earth is between the Sun and Moon — allowing Earth's shadow to fall on the Moon."
+      },
+      {
+        topic: "Eclipse Types",
+        text: "A TOTAL solar eclipse means that the Moon completely covers the Sun's disk. Where on Earth would you need to be to witness a total solar eclipse?",
+        options: ["Anywhere on Earth's daylight side","Only in the Moon's penumbra","Only in the Moon's umbra (the small shadow region)","Only at the north or south poles"],
+        answer: 2,
+        explanation: "A total solar eclipse is only visible from within the Moon's umbra — a small, dark shadow on Earth's surface. Outside this narrow path, observers see a partial eclipse."
+      },
+      {
+        topic: "Umbra & Penumbra",
+        text: "What is the UMBRA of a shadow during an eclipse?",
+        options: ["The light outer region of a shadow","The thin atmosphere around the Moon","The darkest inner part of a shadow where light is completely blocked","The bright halo seen around the Sun"],
+        answer: 2,
+        explanation: "The umbra is the darkest, innermost part of a shadow. During a solar eclipse, an observer in the umbra sees a total eclipse because all direct sunlight is blocked."
+      },
+      {
+        topic: "Umbra & Penumbra",
+        text: "What is the PENUMBRA of a shadow during an eclipse?",
+        options: ["The region of complete darkness","The outer region of partial shadow where some light still reaches","The bright center of the Sun","The area behind the Moon with no shadow"],
+        answer: 1,
+        explanation: "The penumbra is the lighter, outer portion of the shadow where only part of the Sun's light is blocked. Observers in the penumbra see a partial eclipse."
+      },
+      {
+        topic: "Why Not Every Month?",
+        text: "Why do eclipses NOT occur every month, even though the Moon orbits Earth about every 29.5 days?",
+        options: ["Earth orbits the Sun too quickly","The Moon's orbit is tilted about 5° relative to Earth's orbit around the Sun, so perfect alignment is rare","The Moon is too small to cast a shadow on Earth","Eclipses only occur in specific seasons of the year"],
+        answer: 1,
+        explanation: "The Moon's orbit is tilted ~5° relative to Earth's path around the Sun. Most months, the Moon passes above or below the Sun/Earth plane, preventing the precise alignment needed for an eclipse."
+      },
+      {
+        topic: "Eclipse Appearance",
+        text: "During a TOTAL LUNAR eclipse, the Moon often appears reddish-orange. What causes this 'Blood Moon' color?",
+        options: ["The Moon heats up in Earth's shadow and glows red","Sunlight from all of Earth's sunrises and sunsets bends through Earth's atmosphere and reaches the Moon","The Moon reflects Earth's red ocean waters","Solar winds strip the Moon's surface causing it to glow"],
+        answer: 1,
+        explanation: "Earth's atmosphere bends (refracts) red wavelengths of sunlight — the light from all sunrises and sunsets around Earth — into the shadow, giving the Moon an orange-red hue."
+      },
+      {
+        topic: "Annular Solar Eclipse",
+        text: "An ANNULAR solar eclipse occurs when the Moon is farther from Earth in its elliptical orbit, appearing slightly smaller. What is seen from Earth?",
+        options: ["Total darkness for several minutes","A ring of sunlight ('ring of fire') visible around the Moon","Only a partial blocking of the Sun","The Moon disappearing completely behind the Sun"],
+        answer: 1,
+        explanation: "During an annular eclipse, the Moon is too far away to completely cover the Sun, leaving a bright ring of sunlight — called the 'ring of fire' or annulus — visible around the Moon's dark disk."
+      }
+    ]
+  },
+
+  {
+    title: "Test 3: Mixed Review — Earth/Moon/Sun System",
+    quizTitle: "Mixed Review Earth/Moon/Sun System — Test 3",
+    questions: [
+      {
+        topic: "Gravitational Force",
+        text: "The Moon is partially responsible for ocean tides on Earth. What force causes this effect?",
+        options: ["Magnetic force of the Moon","Gravitational pull of the Moon on Earth's water","Heat radiation from the Moon","Wind currents from the Moon"],
+        answer: 1,
+        explanation: "The Moon's gravitational pull tugs on Earth's oceans, causing water to bulge toward and away from the Moon, creating high and low tides as Earth rotates."
+      },
+      {
+        topic: "Revolution vs Rotation",
+        text: "What is the difference between the Moon's ROTATION and its REVOLUTION?",
+        options: ["Rotation is the Moon moving around Earth; Revolution is the Moon spinning on its axis","Rotation is the Moon spinning on its own axis; Revolution is the Moon's orbit around Earth","Rotation is how the Moon reflects sunlight; Revolution is how the Moon creates phases","They are the same thing — both describe the Moon's orbit"],
+        answer: 1,
+        explanation: "Rotation = spinning on its own axis. Revolution = orbiting around another body (Earth). The Moon does both, and at the same rate, which is why we always see the same side."
+      },
+      {
+        topic: "New Moon",
+        text: "Why does the New Moon appear dark (invisible) from Earth?",
+        options: ["Earth is between the Sun and Moon, blocking sunlight","The Moon is between Earth and the Sun, and its unlit side faces Earth","The Moon is on the opposite side of Earth from the Sun","The Sun stops shining during the New Moon phase"],
+        answer: 1,
+        explanation: "During a New Moon, the Moon is between Earth and the Sun. The sunlit side faces away from Earth, so we see only the dark side — making the Moon invisible."
+      },
+      {
+        topic: "Full Moon",
+        text: "Why is the FULL MOON fully illuminated as seen from Earth?",
+        options: ["The Moon generates its own light during this phase","Earth is between the Sun and the Moon, so the fully lit side faces us","The Moon is closest to the Sun","The Sun's gravity pulls the Moon flat"],
+        answer: 1,
+        explanation: "During a Full Moon, Earth is roughly between the Sun and the Moon. The fully sunlit half of the Moon faces Earth, so we see it completely illuminated."
+      },
+      {
+        topic: "Eclipse vs Phase",
+        text: "A LUNAR eclipse is different from the Full Moon phase because:",
+        options: ["They occur at the same time every month","During a lunar eclipse, Earth's shadow actually falls ON the Moon, darkening it — this only happens when alignment is precise","A lunar eclipse occurs when the Moon is between the Sun and Earth","Full Moons are brighter than eclipses"],
+        answer: 1,
+        explanation: "Both a lunar eclipse and Full Moon require Earth to be between the Sun and Moon, but a lunar eclipse only occurs when all three are precisely aligned so Earth's shadow actually darkens the Moon."
+      },
+      {
+        topic: "Seasons & Tilt",
+        text: "What causes Earth's seasons?",
+        options: ["Earth moving closer to the Sun in summer and farther away in winter","The tilt of Earth's axis relative to its orbit around the Sun","The Moon blocking sunlight in winter","The length of the lunar cycle"],
+        answer: 1,
+        explanation: "Earth's seasons are caused by the 23.5° tilt of its axis. This tilt means different hemispheres receive more direct sunlight at different times of the year — not Earth's distance from the Sun."
+      },
+      {
+        topic: "Gibbous Moon",
+        text: "A GIBBOUS moon is:",
+        options: ["Exactly half illuminated","Less than half illuminated","More than half but not fully illuminated","Fully illuminated on both sides"],
+        answer: 2,
+        explanation: "Gibbous means 'humped' — a gibbous moon appears more than half but not completely illuminated. There are two gibbous phases: Waxing Gibbous and Waning Gibbous."
+      },
+      {
+        topic: "Spring Tides",
+        text: "SPRING tides (the most extreme tides) happen when:",
+        options: ["Spring season arrives in March","The Moon is at its closest point to Earth","The Sun, Earth, and Moon are aligned (during Full and New Moon phases)","Earth is closest to the Sun in its elliptical orbit"],
+        answer: 2,
+        explanation: "Spring tides occur during Full and New Moon when the Sun, Earth, and Moon are aligned. The combined gravitational pulls of Sun and Moon create the highest high tides and lowest low tides."
+      },
+      {
+        topic: "Eclipse Safety",
+        text: "Why is it dangerous to look directly at the Sun during a SOLAR eclipse without special protection?",
+        options: ["The Moon reflects extra radiation toward Earth during eclipses","The Sun emits more UV radiation during an eclipse","The Sun's rays are always dangerous to look at directly, and looking at a partial eclipse gives a false sense of safety since it is still bright enough to damage eyes","Solar eclipses only last a few seconds so it is actually safe"],
+        answer: 2,
+        explanation: "The Sun's UV and IR rays cause permanent eye damage regardless of phase. During a partial eclipse, the Sun appears dimmer, which causes pupils to dilate — actually increasing risk. Only proper solar filters or viewing the total phase is safe."
+      },
+      {
+        topic: "Moon Phase Prediction",
+        text: "If tonight's Moon is a Waxing Crescent, what phase would you most likely expect to see about 7 days later?",
+        options: ["Waning Crescent","New Moon","Full Moon","First Quarter"],
+        answer: 3,
+        explanation: "The lunar cycle is about 29.5 days. Waxing Crescent → First Quarter is roughly 7 days into the cycle. The First Quarter (half moon) follows the Waxing Crescent phase."
+      }
+    ]
+  }
+];
+
+// ============================================================
+// STUDENT NAME LOGIC
+// ============================================================
+function initNameModal() {
+  if (_studentName) { removeModal(); return; }
+  document.getElementById('name-modal').style.display = 'flex';
+  document.getElementById('name-input').focus();
+}
+
+function removeModal() {
+  const m = document.getElementById('name-modal');
+  if (m) m.style.display = 'none';
+  document.getElementById('student-display').textContent = _studentName;
+  renderScores();
+}
+
+document.getElementById('name-submit-btn').addEventListener('click', submitName);
+document.getElementById('name-input').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') submitName();
+});
+
+function submitName() {
+  const val = document.getElementById('name-input').value.trim();
+  if (!val) { document.getElementById('name-input').style.borderColor='var(--red)'; return; }
+  _studentName = val;
+  localStorage.setItem('math7plus_studentName', _studentName);
+  removeModal();
+}
+
+document.getElementById('change-name-btn').addEventListener('click', function(){
+  _studentName = '';
+  localStorage.removeItem('math7plus_studentName');
+  document.getElementById('name-input').value = '';
+  document.getElementById('name-modal').style.display = 'flex';
+  document.getElementById('name-input').focus();
+});
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(id) {
+  ['screen-home','screen-quiz','screen-results'].forEach(s => {
+    document.getElementById(s).style.display = s === id ? 'block' : 'none';
+  });
+}
+
+// Test card click
+document.querySelectorAll('.test-card').forEach(card => {
+  card.addEventListener('click', function(){
+    if (!_studentName) { document.getElementById('name-modal').style.display='flex'; return; }
+    startTest(parseInt(this.dataset.test));
+  });
+});
+
+document.getElementById('quit-btn').addEventListener('click', function(){
+  if(confirm('Quit this test? Your progress will be lost.')) { showScreen('screen-home'); }
+});
+document.getElementById('home-btn').addEventListener('click', function(){ showScreen('screen-home'); });
+document.getElementById('retry-btn').addEventListener('click', function(){ startTest(_currentTestIndex); });
+
+// ============================================================
+// QUIZ LOGIC
+// ============================================================
+function startTest(index) {
+  _currentTestIndex = index;
+  _questions = TESTS[index].questions;
+  _qIndex = 0;
+  _answers = new Array(_questions.length).fill(null);
+  _startTime = Date.now();
+  showScreen('screen-quiz');
+  document.getElementById('quiz-title-display').textContent = TESTS[index].title;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = _questions[_qIndex];
+  const total = _questions.length;
+  document.getElementById('q-counter').textContent = `Question ${_qIndex+1} of ${total}`;
+  document.getElementById('progress-fill').style.width = `${((_qIndex)/total)*100}%`;
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('finish-btn').style.display = 'none';
+
+  const html = `
+    <div class="question-card">
+      <span class="q-topic-tag">${q.topic}</span>
+      <div class="q-text">${q.text}</div>
+      <div class="options">
+        ${q.options.map((opt,i) => `<button class="option-btn" data-idx="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+      </div>
+      <div class="feedback-box" id="feedback-box"></div>
+    </div>
+  `;
+  document.getElementById('question-area').innerHTML = html;
+
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+      selectAnswer(parseInt(this.dataset.idx));
+    });
+  });
+}
+
+function selectAnswer(chosenIdx) {
+  if (_answers[_qIndex] !== null) return; // already answered
+  _answers[_qIndex] = chosenIdx;
+  const q = _questions[_qIndex];
+  const correct = q.answer;
+  const fb = document.getElementById('feedback-box');
+
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('wrong');
+    if (i === chosenIdx) btn.classList.add('selected');
+  });
+
+  fb.className = `feedback-box show ${chosenIdx === correct ? 'correct-fb' : 'wrong-fb'}`;
+  fb.innerHTML = `<strong>${chosenIdx === correct ? '✓ Correct!' : '✗ Incorrect.'}</strong> ${q.explanation}`;
+
+  if (_qIndex < _questions.length - 1) {
+    document.getElementById('next-btn').style.display = 'inline-block';
+  } else {
+    document.getElementById('finish-btn').style.display = 'inline-block';
+  }
+}
+
+document.getElementById('next-btn').addEventListener('click', function(){
+  _qIndex++;
+  renderQuestion();
+});
+
+document.getElementById('finish-btn').addEventListener('click', function(){
+  showResults();
+});
+
+// ============================================================
+// RESULTS
+// ============================================================
+function showResults() {
+  const test = TESTS[_currentTestIndex];
+  const qs = _questions;
+  const total = qs.length;
+  let correct = 0;
+
+  // Topic breakdown
+  const topicMap = {};
+  qs.forEach((q, i) => {
+    if (!topicMap[q.topic]) topicMap[q.topic] = { correct: 0, total: 0 };
+    topicMap[q.topic].total++;
+    if (_answers[i] === q.answer) { correct++; topicMap[q.topic].correct++; }
+  });
+
+  const pct = Math.round((correct/total)*100);
+  let grade = 'F';
+  if (pct >= 90) grade = 'A+';
+  else if (pct >= 85) grade = 'A';
+  else if (pct >= 80) grade = 'B+';
+  else if (pct >= 70) grade = 'B';
+  else if (pct >= 60) grade = 'C';
+  else if (pct >= 50) grade = 'D';
+
+  const gradeColor = pct>=85?'var(--green)':pct>=70?'var(--gold)':'var(--red)';
+
+  // Time
+  const elapsed = Math.round((Date.now()-_startTime)/1000);
+  const mins = Math.floor(elapsed/60);
+  const secs = elapsed%60;
+  const timeTaken = `${mins}:${secs.toString().padStart(2,'0')}`;
+
+  // Topic breakdown string for Sheets
+  const topicBreakdown = Object.entries(topicMap)
+    .map(([t,v]) => `${t}: ${v.correct}/${v.total}`)
+    .join(' | ');
+
+  document.getElementById('result-score-display').textContent = `${pct}%`;
+  document.getElementById('result-score-display').style.color = gradeColor;
+  document.getElementById('result-grade-display').textContent = grade;
+  document.getElementById('result-grade-display').style.color = gradeColor;
+  document.getElementById('result-label').textContent = `${correct} of ${total} correct · Time: ${timeTaken}`;
+
+  // Build topic bars
+  let tbHtml = '';
+  Object.entries(topicMap).forEach(([t,v]) => {
+    const p = Math.round((v.correct/v.total)*100);
+    const color = p>=80?'var(--green)':p>=60?'var(--gold)':'var(--red)';
+    tbHtml += `
+      <div class="topic-row">
+        <div class="topic-name">${t}</div>
+        <div class="topic-bar-bg"><div class="topic-bar-fill" style="width:${p}%;background:${color}"></div></div>
+        <div class="topic-score-txt" style="color:${color}">${v.correct}/${v.total}</div>
+      </div>`;
+  });
+  document.getElementById('topic-breakdown-display').innerHTML = tbHtml;
+
+  // Answer review
+  let arHtml = '';
+  qs.forEach((q, i) => {
+    const isRight = _answers[i] === q.answer;
+    const chosen = _answers[i] !== null ? q.options[_answers[i]] : 'No answer';
+    const right = q.options[q.answer];
+    arHtml += `
+      <div class="review-item ${isRight?'r-correct':'r-wrong'}">
+        <div class="r-q"><strong>Q${i+1}.</strong> ${q.text}</div>
+        <div class="r-a">
+          ${isRight
+            ? `<span style="color:var(--green)">✓ Your answer: ${chosen}</span>`
+            : `<span style="color:var(--red)">✗ Your answer: ${chosen}</span><br><span style="color:var(--green)">✓ Correct: ${right}</span>`
+          }
+        </div>
+      </div>`;
+  });
+  document.getElementById('answers-review-display').innerHTML = arHtml;
+
+  showScreen('screen-results');
+
+  // Save to sheets
+  const entry = {
+    student: _studentName,
+    quizTitle: test.quizTitle,
+    correct,
+    total,
+    pct: `${pct}%`,
+    grade,
+    date: new Date().toLocaleDateString(),
+    timeTaken,
+    topicBreakdown
+  };
+  sessionScores.push({ ...entry, title: test.quizTitle, pct: pct });
+
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(105,240,174,0.05);border:1.5px solid rgba(105,240,174,0.3);border-radius:8px;font-size:.82rem;">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div style="padding:10px 14px;background:rgba(253,224,71,0.08);border:1.5px solid rgba(253,224,71,0.3);border-radius:8px;font-size:.78rem;color:var(--gold);">
+        ⚠️ <strong>Google Sheets not configured.</strong> Check your Apps Script URL.
+       </div>`;
+  document.getElementById('sheets-save-status').innerHTML = sheetsNote;
+
+  saveToSheets(entry);
+  renderScores();
+}
+
+// ============================================================
+// GOOGLE SHEETS
+// ============================================================
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent = 'Score saved to Google Sheets!';
+  } else {
+    icon.textContent = '❌';
+    msg.textContent = 'Could not save — check your Apps Script URL.';
+  }
+}
+
+// ============================================================
+// SCORES DISPLAY
+// ============================================================
+function renderScores() {
+  const banner = document.getElementById('sheets-status-banner');
+  const content = document.getElementById('scores-content');
+  if (!banner || !content) return;
+
+  banner.innerHTML = SHEETS_CONFIG.enabled
+    ? `<div style="padding:8px 14px;background:rgba(105,240,174,0.05);border:1.5px solid rgba(105,240,174,0.25);border-radius:8px;font-size:.78rem;color:var(--green);">✅ Google Sheets connected — scores are being saved automatically.</div>`
+    : `<div style="padding:8px 14px;background:rgba(253,224,71,0.06);border:1.5px solid rgba(253,224,71,0.25);border-radius:8px;font-size:.78rem;color:var(--gold);">⚠️ Google Sheets URL configured — scores will save when you complete a test.</div>`;
+
+  if (sessionScores.length === 0) {
+    content.innerHTML = `<p style="font-size:.82rem;color:var(--moon);opacity:.45;padding:8px 0;">Complete a test to see your score history here.</p>`;
+    return;
+  }
+
+  content.innerHTML = sessionScores.slice().reverse().map(s => {
+    const color = s.pct>=85?'var(--green)':s.pct>=70?'var(--gold)':'var(--red)';
+    return `
+      <div class="score-row">
+        <div class="score-pct" style="color:${color}">${s.pct}%</div>
+        <div class="score-detail">
+          <div class="title">${s.title}</div>
+          <div class="breakdown">${s.correct}/${s.total} correct · ${s.grade} · ${s.date} · ⏱ ${s.timeTaken}</div>
+          <div class="breakdown" style="margin-top:4px">${s.topicBreakdown}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+(function init() {
+  initNameModal();
+  showScreen('screen-home');
+  renderScores();
+})();
+</script>
+</body>
+</html>
