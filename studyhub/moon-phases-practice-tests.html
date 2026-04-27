@@ -124,6 +124,8 @@
   }
   .test-card:hover::before { transform: scaleX(1); }
   .test-card:hover { border-color: rgba(79,195,247,0.4); transform:translateY(-2px); box-shadow:var(--glow); }
+  .test-card[data-test="3"]:hover { border-color:rgba(255,213,79,0.5); box-shadow:0 0 20px rgba(255,213,79,0.12); }
+  .test-card[data-test="3"]::before { background:linear-gradient(90deg,var(--gold),#ffb300); }
   .test-card h3 { font-family:'Orbitron',monospace; font-size:.95rem; color:var(--accent); margin-bottom:6px; }
   .test-card p { font-size:.83rem; color:var(--moon); opacity:.75; line-height:1.5; }
   .test-meta { display:flex; gap:16px; margin-top:14px; }
@@ -287,6 +289,17 @@
           <span>10 Questions</span>
           <span>Mixed Topics</span>
           <span>Challenge</span>
+        </div>
+      </div>
+      <div class="test-card" data-test="3" style="border-color:rgba(255,213,79,0.3);">
+        <div class="test-num" style="color:rgba(255,213,79,0.2);">04</div>
+        <h3 style="color:var(--gold);">⭐ Ultimate Challenge — 50 Questions</h3>
+        <p>Deep-dive master test covering all topics in detail. Extra focus on waxing &amp; waning phases and eclipse types. Best for final exam prep!</p>
+        <div class="test-meta">
+          <span>50 Questions</span>
+          <span>Eclipses ×12</span>
+          <span>Waxing/Waning ×10</span>
+          <span>All Topics</span>
         </div>
       </div>
     </div>
@@ -600,6 +613,570 @@ const TESTS = [
         options: ["Waning Crescent","New Moon","Full Moon","First Quarter"],
         answer: 3,
         explanation: "The lunar cycle is about 29.5 days. Waxing Crescent → First Quarter is roughly 7 days into the cycle. The First Quarter (half moon) follows the Waxing Crescent phase."
+      }
+    ]
+  },
+
+  // ============================================================
+  // TEST 4 — ULTIMATE CHALLENGE (50 QUESTIONS)
+  // Distribution: Moon Basics ×6, Rotation/Rev ×4,
+  // Waxing & Waning ×10, Phase Names/Order ×8,
+  // Tides ×4, Solar Eclipse ×6, Lunar Eclipse ×6,
+  // Eclipse Mechanics ×6
+  // ============================================================
+  {
+    title: "Test 4: Ultimate Challenge — 50 Questions",
+    quizTitle: "Ultimate Challenge 50Q — Test 4",
+    questions: [
+      // ── MOON BASICS (6) ──────────────────────────────────────
+      {
+        topic: "Moon Basics",
+        text: "The Moon is Earth's only natural satellite. Which statement about the Moon's light is TRUE?",
+        options: [
+          "The Moon produces its own light through nuclear fusion like the Sun",
+          "The Moon produces a small amount of light by absorbing heat from Earth",
+          "The Moon reflects sunlight — it has no light of its own",
+          "The Moon glows because it is covered in bioluminescent minerals"
+        ],
+        answer: 2,
+        explanation: "The Moon has no internal energy source. The light we see is reflected sunlight. The half of the Moon facing the Sun is always lit; we see varying amounts of that lit half as it orbits Earth."
+      },
+      {
+        topic: "Moon Basics",
+        text: "Earth has exactly how many natural moons?",
+        options: ["None — Earth has no moons","One","Two","Four"],
+        answer: 1,
+        explanation: "Earth has exactly one natural moon, simply called 'the Moon' or Luna. Many other planets have multiple moons — Jupiter has dozens — but Earth has only one."
+      },
+      {
+        topic: "Moon Basics",
+        text: "Which half of the Moon is ALWAYS reflecting light from the Sun?",
+        options: [
+          "The side facing Earth",
+          "The side facing away from Earth",
+          "The half of the Moon facing the Sun",
+          "The side closest to the Moon's south pole"
+        ],
+        answer: 2,
+        explanation: "The half of the Moon facing the Sun is always illuminated by reflected sunlight, regardless of where the Moon is in its orbit. What changes is how much of that lit half we can see from Earth."
+      },
+      {
+        topic: "Moon Basics",
+        text: "Why do we only see a FULLY lighted Moon about once per month?",
+        options: [
+          "The Moon only generates light once per month",
+          "Because of the changing positions of Earth, Moon, and Sun during the Moon's monthly orbit",
+          "Earth's atmosphere blocks moonlight most of the time",
+          "The Moon moves too quickly to appear fully lit"
+        ],
+        answer: 1,
+        explanation: "As the Moon orbits Earth (~29.5 days), the angle between the Sun, Moon, and Earth constantly changes. Only when Earth is roughly between the Sun and Moon (Full Moon) do we see the entire sunlit half."
+      },
+      {
+        topic: "Moon Basics",
+        text: "What is the gravitational relationship between Earth and the Moon?",
+        options: [
+          "The Moon has stronger gravity than Earth and pulls Earth toward it",
+          "Earth's gravity keeps the Moon in orbit; the Moon's gravity influences Earth's tides",
+          "Gravity does not affect the Moon because it is in space",
+          "The Moon and Earth repel each other through magnetic force"
+        ],
+        answer: 1,
+        explanation: "Earth's gravity keeps the Moon locked in orbit. The Moon's gravity, in turn, pulls on Earth's oceans, creating tidal bulges. Both bodies exert gravitational force on each other."
+      },
+      {
+        topic: "Rotation & Revolution",
+        text: "The Moon ROTATES on its axis. How long does one full rotation take?",
+        options: ["24 hours — the same as Earth","About 7 days","About 29.5 days — the same as its revolution period","About 365 days"],
+        answer: 2,
+        explanation: "The Moon's rotation period is approximately 29.5 days — the same as its revolution period around Earth. This is called synchronous rotation and is why we always see the same side of the Moon."
+      },
+      {
+        topic: "Rotation & Revolution",
+        text: "What does it mean for the Moon to REVOLVE around Earth?",
+        options: [
+          "The Moon spins on its own axis",
+          "The Moon orbits (travels around) Earth in a path",
+          "The Moon reflects sunlight back to Earth",
+          "The Moon moves away from Earth each year"
+        ],
+        answer: 1,
+        explanation: "Revolution describes orbital motion — the Moon traveling in its path around Earth. Rotation is spinning on an axis. These are two different movements the Moon performs simultaneously."
+      },
+      {
+        topic: "Rotation & Revolution",
+        text: "Because the Moon's rotation and revolution rates are equal, what is the result as seen from Earth?",
+        options: [
+          "We see all sides of the Moon equally over the course of a year",
+          "The Moon appears to move across the sky faster than the Sun",
+          "We always see the same side (face) of the Moon",
+          "The Moon appears stationary — it never seems to move"
+        ],
+        answer: 2,
+        explanation: "Synchronous rotation means the Moon always keeps the same face pointed toward Earth. The 'far side' of the Moon was never seen by humans until spacecraft orbited it."
+      },
+      {
+        topic: "Rotation & Revolution",
+        text: "The time it takes the Moon to complete one revolution around Earth is approximately equal to:",
+        options: [
+          "One Earth day (24 hours)",
+          "One Earth year (365 days)",
+          "One lunar cycle — about 29.5 days",
+          "One Earth week (7 days)"
+        ],
+        answer: 2,
+        explanation: "The Moon completes one orbit (revolution) around Earth in approximately 29.5 days. This is also the length of one complete lunar cycle from New Moon back to New Moon."
+      },
+
+      // ── WAXING & WANING (10) ─────────────────────────────────
+      {
+        topic: "Waxing & Waning",
+        text: "What does the word 'WAXING' mean in the context of moon phases?",
+        options: [
+          "The Moon is getting smaller (less illuminated) each night",
+          "The Moon is getting larger (more illuminated) each night",
+          "The Moon is moving away from Earth",
+          "The Moon is rotating faster than usual"
+        ],
+        answer: 1,
+        explanation: "Waxing means 'growing' or 'increasing.' A waxing Moon is one where the illuminated portion visible from Earth is increasing each night, moving toward a Full Moon."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "What does the word 'WANING' mean in the context of moon phases?",
+        options: [
+          "The Moon is getting brighter each night",
+          "The Moon is getting dimmer (less illuminated) each night",
+          "The Moon is moving closer to Earth",
+          "The Moon is completing a full rotation"
+        ],
+        answer: 1,
+        explanation: "Waning means 'shrinking' or 'decreasing.' A waning Moon is one where the illuminated portion visible from Earth is decreasing each night, moving toward a New Moon."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "Which phases are considered WAXING phases? (Moving from New Moon toward Full Moon)",
+        options: [
+          "Waning Gibbous, Last Quarter, Waning Crescent",
+          "Waxing Crescent, First Quarter, Waxing Gibbous",
+          "Full Moon, Waning Gibbous, Last Quarter",
+          "New Moon, Full Moon, Last Quarter"
+        ],
+        answer: 1,
+        explanation: "The waxing phases in order are: Waxing Crescent → First Quarter → Waxing Gibbous. These all occur as the Moon moves from New Moon toward Full Moon, with its illuminated area increasing each night."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "Which phases are considered WANING phases? (Moving from Full Moon toward New Moon)",
+        options: [
+          "Waxing Crescent, First Quarter, Waxing Gibbous",
+          "New Moon, Waxing Crescent, First Quarter",
+          "Waning Gibbous, Last Quarter, Waning Crescent",
+          "Full Moon, First Quarter, New Moon"
+        ],
+        answer: 2,
+        explanation: "The waning phases in order are: Waning Gibbous → Last Quarter → Waning Crescent. These occur as the Moon moves from Full Moon toward New Moon, with its illuminated area decreasing each night."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "During a WAXING CRESCENT moon (viewed from the Northern Hemisphere), which side of the Moon shows the thin sliver of light?",
+        options: ["The left side","The right side","The top","The bottom"],
+        answer: 1,
+        explanation: "During waxing phases, light appears on the RIGHT side of the Moon as seen from the Northern Hemisphere. The waxing crescent is a thin sliver on the right edge."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "During a WANING CRESCENT moon (viewed from the Northern Hemisphere), the thin sliver of remaining light appears on which side?",
+        options: ["The right side","The left side","Both sides equally","Neither side — it glows from the center"],
+        answer: 1,
+        explanation: "During waning phases, the remaining illuminated portion appears on the LEFT side of the Moon as seen from the Northern Hemisphere. The waning crescent is a thin sliver on the left edge."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "A student observes the Moon and notices it looks like a letter 'D' shape — more than half lit on the right side. Which phase is this MOST LIKELY?",
+        options: ["Waning Gibbous","Waxing Crescent","Waxing Gibbous","Last Quarter"],
+        answer: 2,
+        explanation: "Waxing Gibbous means more than half illuminated and still growing. With light on the right side (waxing) and more than half lit (gibbous), this is a Waxing Gibbous moon — between First Quarter and Full Moon."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "A student observes the Moon and notices it looks like a backwards 'D' — more than half lit but on the LEFT side. Which phase is this?",
+        options: ["Waxing Gibbous","Waning Crescent","First Quarter","Waning Gibbous"],
+        answer: 3,
+        explanation: "Waning Gibbous means more than half illuminated but decreasing. Light on the left side = waning; more than half lit = gibbous. This phase occurs between Full Moon and Last Quarter."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "After the LAST QUARTER phase, which phase comes next in the lunar cycle?",
+        options: ["Waxing Crescent","Full Moon","First Quarter","Waning Crescent"],
+        answer: 3,
+        explanation: "The lunar cycle order after Last Quarter is: Last Quarter → Waning Crescent → New Moon → Waxing Crescent. Waning Crescent immediately follows Last Quarter as the illuminated portion continues to shrink."
+      },
+      {
+        topic: "Waxing & Waning",
+        text: "The First Quarter moon and the Last Quarter moon both appear as a half-lit circle. How can you tell them apart?",
+        options: [
+          "The First Quarter is brighter than the Last Quarter",
+          "The First Quarter has light on the RIGHT side; the Last Quarter has light on the LEFT side (Northern Hemisphere)",
+          "The First Quarter is larger in the sky than the Last Quarter",
+          "They cannot be told apart — they look exactly the same"
+        ],
+        answer: 1,
+        explanation: "Both are half-lit, but they differ by which side is illuminated. First Quarter (waxing) = right side lit. Last (Third) Quarter (waning) = left side lit. Knowing this lets you determine whether the Moon is heading toward or away from Full Moon."
+      },
+
+      // ── PHASE NAMES & ORDER (8) ──────────────────────────────
+      {
+        topic: "Phase Names & Order",
+        text: "How many distinct named phases are there in a complete lunar cycle?",
+        options: ["4","6","8","12"],
+        answer: 2,
+        explanation: "There are 8 named lunar phases: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last (Third) Quarter, and Waning Crescent."
+      },
+      {
+        topic: "Phase Names & Order",
+        text: "What phase immediately FOLLOWS the Full Moon?",
+        options: ["Waxing Gibbous","Waning Crescent","Waning Gibbous","Last Quarter"],
+        answer: 2,
+        explanation: "After the Full Moon, the illuminated area begins to decrease (wane). The first waning phase is Waning Gibbous — still more than half lit, but shrinking."
+      },
+      {
+        topic: "Phase Names & Order",
+        text: "What phase immediately PRECEDES the Full Moon?",
+        options: ["Waning Gibbous","Waxing Crescent","First Quarter","Waxing Gibbous"],
+        answer: 3,
+        explanation: "Waxing Gibbous immediately precedes Full Moon. The Moon is more than half illuminated and still growing, just before reaching full illumination."
+      },
+      {
+        topic: "Phase Names & Order",
+        text: "The name 'QUARTER moon' can be confusing. Even though we see HALF the Moon lit, why is it called a 'quarter'?",
+        options: [
+          "Because only a quarter of the Moon's surface reflects light",
+          "Because the Moon is a quarter of its normal size",
+          "Because the Moon has completed (or is at) one-quarter of its orbit around Earth",
+          "Because quarters are named after the four seasons"
+        ],
+        answer: 2,
+        explanation: "The name 'quarter' refers to position in the orbital cycle, not how much we see lit. At First Quarter, the Moon is 1/4 of the way around its orbit. At Third Quarter, it is 3/4 of the way around."
+      },
+      {
+        topic: "Phase Names & Order",
+        text: "Which moon phase has ZERO visible illumination from Earth?",
+        options: ["Last Quarter","Waning Crescent","New Moon","Solar Eclipse"],
+        answer: 2,
+        explanation: "During a New Moon, the Moon's dark (unlit) side faces Earth. The Moon is essentially invisible in the night sky. This is when the Moon is positioned between Earth and the Sun."
+      },
+      {
+        topic: "Phase Names & Order",
+        text: "Which statement correctly describes a CRESCENT moon?",
+        options: [
+          "More than half of the visible face is illuminated",
+          "Exactly half of the visible face is illuminated",
+          "Less than half of the visible face is illuminated",
+          "The Moon is not visible at all"
+        ],
+        answer: 2,
+        explanation: "A crescent moon shows less than half of its visible face illuminated. Both Waxing Crescent and Waning Crescent phases show this thin curved sliver shape."
+      },
+      {
+        topic: "Phase Names & Order",
+        text: "About how many days pass between the New Moon and the First Quarter?",
+        options: ["About 3 days","About 7 days","About 14 days","About 21 days"],
+        answer: 1,
+        explanation: "The lunar cycle is about 29.5 days long. From New Moon to First Quarter is roughly one-quarter of that cycle — approximately 7 days. Each quarter of the cycle is about a week."
+      },
+
+      // ── TIDES (4) ────────────────────────────────────────────
+      {
+        topic: "Tides",
+        text: "What are NEAP TIDES, and when do they occur?",
+        options: [
+          "The most extreme tides, occurring during New and Full Moon",
+          "Moderate tides with the least difference between high and low, occurring during Quarter Moons",
+          "Tides caused by storms and wind, not by the Moon",
+          "Tides that only occur in spring and autumn"
+        ],
+        answer: 1,
+        explanation: "Neap tides occur during Quarter Moon phases, when the Sun, Earth, and Moon form a right angle. The Sun and Moon's gravitational pulls partially cancel each other, producing tides with the smallest range — the least extreme."
+      },
+      {
+        topic: "Tides",
+        text: "During a Full Moon, where are Earth's tidal bulges located?",
+        options: [
+          "On the side of Earth facing the Moon only",
+          "On both the side of Earth facing the Moon AND the opposite side",
+          "Evenly distributed across Earth's entire ocean",
+          "Only at Earth's north and south poles"
+        ],
+        answer: 1,
+        explanation: "Earth experiences two tidal bulges simultaneously — one on the side nearest the Moon (pulled toward it) and one on the opposite side (due to inertia/centrifugal effect). This is why most coastal areas have two high tides per day."
+      },
+      {
+        topic: "Tides",
+        text: "What force causes the Moon to influence Earth's ocean tides?",
+        options: ["Magnetic force","Centripetal force","Gravitational force","Electromagnetic force"],
+        answer: 2,
+        explanation: "The Moon's gravitational force pulls on Earth's oceans. Because gravity decreases with distance, the pull is stronger on the near side and weaker on the far side, creating the tidal bulges."
+      },
+      {
+        topic: "Tides",
+        text: "SPRING TIDES are named for their extreme range. Which statement about spring tides is TRUE?",
+        options: [
+          "Spring tides only happen during the spring season (March–May)",
+          "Spring tides occur at New Moon and Full Moon when the Sun, Earth, and Moon align",
+          "Spring tides occur only when the Moon is closest to Earth",
+          "Spring tides are caused by warm spring temperatures melting polar ice"
+        ],
+        answer: 1,
+        explanation: "Spring tides happen during New and Full Moon when the Sun, Earth, and Moon are aligned. The combined gravitational pull of Sun and Moon creates maximum tidal range. 'Spring' here means 'to leap up,' not the season."
+      },
+
+      // ── SOLAR ECLIPSES (6) ───────────────────────────────────
+      {
+        topic: "Solar Eclipses",
+        text: "Which alignment causes a SOLAR eclipse?",
+        options: [
+          "Sun — Earth — Moon (Earth between Sun and Moon)",
+          "Sun — Moon — Earth (Moon between Sun and Earth)",
+          "Moon — Sun — Earth (Sun between Moon and Earth)",
+          "Earth — Sun — Moon (Sun between Earth and Moon)"
+        ],
+        answer: 1,
+        explanation: "A solar eclipse occurs when the Moon moves directly between the Sun and Earth (Sun–Moon–Earth alignment), blocking sunlight from reaching part of Earth's surface."
+      },
+      {
+        topic: "Solar Eclipses",
+        text: "During a TOTAL SOLAR eclipse, the sky can become dark enough to see stars in the daytime. What causes this sudden darkness?",
+        options: [
+          "The Sun temporarily stops shining",
+          "Earth's atmosphere absorbs all sunlight",
+          "The Moon completely blocks the Sun's disk, removing direct sunlight from a narrow path on Earth",
+          "A solar storm shuts off the Sun's surface temporarily"
+        ],
+        answer: 2,
+        explanation: "In a total solar eclipse, the Moon's disk perfectly covers the Sun's disk from the perspective of observers in the umbra. This path of totality is typically only 100–160 miles wide. Within it, it becomes dark enough to see stars."
+      },
+      {
+        topic: "Solar Eclipses",
+        text: "What is a PARTIAL solar eclipse?",
+        options: [
+          "When the Moon only partially orbits the Earth",
+          "When only part of the Sun's disk is covered by the Moon",
+          "When only half of Earth experiences nighttime",
+          "When the Moon is partially between Mars and Earth"
+        ],
+        answer: 1,
+        explanation: "A partial solar eclipse occurs when observers are in the Moon's penumbra (partial shadow). Only part of the Sun's disk is covered by the Moon, so the Sun appears as a crescent shape."
+      },
+      {
+        topic: "Solar Eclipses",
+        text: "An ANNULAR eclipse occurs when the Moon appears slightly SMALLER than the Sun. Which of the following explains why the Moon sometimes appears smaller?",
+        options: [
+          "The Moon shrinks during certain moon phases",
+          "The Moon's elliptical orbit means it is sometimes farther from Earth, appearing smaller",
+          "Atmospheric distortion makes the Moon look smaller near the horizon",
+          "The Moon loses mass over time and appears smaller each century"
+        ],
+        answer: 1,
+        explanation: "The Moon's orbit around Earth is elliptical (oval-shaped), not a perfect circle. When the Moon is at apogee (farthest point), it appears slightly smaller and cannot fully cover the Sun, creating the ring-of-fire (annular) eclipse."
+      },
+      {
+        topic: "Solar Eclipses",
+        text: "Why can't every person on Earth see a total solar eclipse when one occurs?",
+        options: [
+          "The Moon's umbra is very small — only about 100–160 miles wide — so totality is only seen in a narrow path across Earth",
+          "The eclipse only lasts a few milliseconds, too short for most people to see",
+          "Clouds always block the view for everyone except people in deserts",
+          "Total solar eclipses are invisible to the human eye without a telescope"
+        ],
+        answer: 0,
+        explanation: "The Moon's umbra (full shadow) is tiny compared to Earth. It creates a narrow 'path of totality' — typically 100–160 miles wide — that sweeps across Earth as the Moon moves. Only observers inside this path see totality; others see a partial eclipse."
+      },
+
+      // ── LUNAR ECLIPSES (6) ───────────────────────────────────
+      {
+        topic: "Lunar Eclipses",
+        text: "Which alignment causes a LUNAR eclipse?",
+        options: [
+          "Sun — Moon — Earth (Moon between Sun and Earth)",
+          "Sun — Earth — Moon (Earth between Sun and Moon)",
+          "Moon — Earth — Sun (Earth between Moon and Sun on opposite sides)",
+          "All three in a triangular formation"
+        ],
+        answer: 1,
+        explanation: "A lunar eclipse requires the alignment Sun–Earth–Moon. Earth comes between the Sun and Moon, and Earth's shadow falls on the Moon's surface. This can only happen during a Full Moon."
+      },
+      {
+        topic: "Lunar Eclipses",
+        text: "What is a PARTIAL lunar eclipse?",
+        options: [
+          "When the entire Moon enters Earth's full shadow",
+          "When part of the Moon enters Earth's full dark shadow (umbra), creating a distinct dark region",
+          "When the Moon is only partially visible due to clouds",
+          "When the lunar eclipse is only visible from part of Earth"
+        ],
+        answer: 1,
+        explanation: "A partial lunar eclipse occurs when part of the Moon passes through Earth's umbra (full shadow). You can clearly see the curved dark bite taken out of the Moon's surface as it passes partly through the deepest shadow."
+      },
+      {
+        topic: "Lunar Eclipses",
+        text: "During a TOTAL LUNAR eclipse, why does the Moon turn reddish-orange (often called a 'Blood Moon')?",
+        options: [
+          "The Moon heats up when it enters Earth's shadow and emits red light",
+          "Red wavelengths of sunlight are bent (refracted) by Earth's atmosphere into the shadow and illuminate the Moon",
+          "The Moon reflects the red glow of Earth's oceans",
+          "The Moon's iron-rich surface glows red when it cools rapidly in shadow"
+        ],
+        answer: 1,
+        explanation: "Earth's atmosphere scatters and refracts sunlight. Blue wavelengths scatter away, but red/orange wavelengths bend around Earth's edge and reach the Moon even in full shadow. The Moon glows red — like seeing all of Earth's sunrises and sunsets at once projected onto the Moon."
+      },
+      {
+        topic: "Lunar Eclipses",
+        text: "How long can a total lunar eclipse last (the period of totality)?",
+        options: [
+          "Only a few seconds",
+          "A few minutes at most",
+          "Up to about 107 minutes",
+          "6–8 hours"
+        ],
+        answer: 2,
+        explanation: "Total lunar eclipses can last up to about 107 minutes of totality. This is much longer than total solar eclipses (max ~7 minutes) because Earth's shadow is much larger than the Moon's shadow."
+      },
+      {
+        topic: "Lunar Eclipses",
+        text: "Unlike solar eclipses, a total lunar eclipse is visible from:",
+        options: [
+          "Only a narrow path about 100 miles wide",
+          "Only the hemisphere of Earth where it is nighttime — but visible from the entire night side",
+          "Only the area directly below the Moon",
+          "Only polar regions"
+        ],
+        answer: 1,
+        explanation: "Since a lunar eclipse involves the Moon being in shadow, it can be seen by anyone on Earth's night side (roughly half of Earth) where the Moon is above the horizon. This is why lunar eclipses are seen by far more people than solar eclipses."
+      },
+
+      // ── ECLIPSE MECHANICS (6) ────────────────────────────────
+      {
+        topic: "Eclipse Mechanics",
+        text: "The Moon's orbit is tilted about 5° relative to Earth's orbit around the Sun. What is the main consequence of this tilt?",
+        options: [
+          "It causes the Moon to move faster during New Moon",
+          "It means eclipses don't happen every month — the Moon usually passes above or below the Sun/Earth plane",
+          "It makes the Moon appear larger during some phases",
+          "It prevents the Moon from ever entering Earth's shadow"
+        ],
+        answer: 1,
+        explanation: "Because the Moon's orbit is tilted ~5°, during most New and Full Moons, the Moon passes above or below the plane needed for an eclipse. Perfect alignment (ecliptic crossing) is rare, which is why eclipses don't happen every month."
+      },
+      {
+        topic: "Eclipse Mechanics",
+        text: "The points where the Moon's orbit crosses Earth's orbital plane are called NODES. Why are these nodes important for eclipses?",
+        options: [
+          "Nodes are the points where the Moon moves fastest in its orbit",
+          "Eclipses can only occur when the Moon is near a node — close to the Sun-Earth plane — during New or Full Moon",
+          "Nodes mark where the Moon is closest to Earth (perigee)",
+          "Nodes cause the Moon to temporarily stop moving in its orbit"
+        ],
+        answer: 1,
+        explanation: "For an eclipse to occur, the Moon must be near a node (where its orbit crosses Earth's orbital plane) AND it must be New Moon (solar eclipse) or Full Moon (lunar eclipse). When both conditions are met, the three bodies align closely enough to create an eclipse."
+      },
+      {
+        topic: "Eclipse Mechanics",
+        text: "What determines whether a solar eclipse will be TOTAL or ANNULAR?",
+        options: [
+          "The time of day when the eclipse occurs",
+          "Whether the Moon is at perigee (closer, appears larger) or apogee (farther, appears smaller) relative to Earth",
+          "The season in which the eclipse occurs",
+          "How fast Earth is rotating at the time"
+        ],
+        answer: 1,
+        explanation: "When the Moon is near perigee (closest point in its orbit), it appears larger than the Sun and can fully cover it → total eclipse. When near apogee (farthest point), it appears slightly smaller and can't fully cover the Sun → annular eclipse with the ring of fire."
+      },
+      {
+        topic: "Eclipse Mechanics",
+        text: "Can a solar eclipse and a lunar eclipse occur in the SAME month?",
+        options: [
+          "No — eclipses can only occur once per lunar cycle",
+          "Yes — a solar eclipse occurs at New Moon and a lunar eclipse at Full Moon; both can occur in the same month about 2 weeks apart",
+          "Yes, but only if the Moon is at its closest point to Earth",
+          "No — solar and lunar eclipses alternate every other month"
+        ],
+        answer: 1,
+        explanation: "It is possible to have both a solar eclipse and a lunar eclipse in the same calendar month, approximately two weeks apart (New Moon → Full Moon). This happens when the Moon is near a node at both Full and New Moon phases."
+      },
+      {
+        topic: "Eclipse Mechanics",
+        text: "What is the difference between the UMBRA and the PENUMBRA in eclipse shadows?",
+        options: [
+          "The umbra is the outer, partial shadow; the penumbra is the full, dark inner shadow",
+          "The umbra is the full, dark inner shadow where no sunlight reaches; the penumbra is the outer, partial shadow where some sunlight still reaches",
+          "They are the same — two different names for the same shadow region",
+          "The umbra is caused by the Moon; the penumbra is caused by Earth"
+        ],
+        answer: 1,
+        explanation: "The umbra is the darkest central shadow where all sunlight is blocked (full shadow). The penumbra surrounds it — a partial shadow where only some of the Sun's light is blocked. During solar eclipses: umbra → total eclipse, penumbra → partial eclipse."
+      },
+
+      // ── EARTH/MOON/SUN SYSTEM — MIXED (6) ───────────────────
+      {
+        topic: "Earth/Moon/Sun System",
+        text: "A student claims: 'A solar eclipse and a New Moon are the same thing.' Is this statement correct?",
+        options: [
+          "Yes — every New Moon is a solar eclipse",
+          "No — a solar eclipse requires a New Moon, but not every New Moon causes a solar eclipse; precise orbital alignment is also needed",
+          "Yes — during every New Moon, Earth enters the Moon's shadow",
+          "No — solar eclipses can happen during any moon phase"
+        ],
+        answer: 1,
+        explanation: "A solar eclipse requires a New Moon, but also requires the Moon to be near a node so the alignment is precise enough to cause a shadow. Most New Moons pass above or below the Sun-Earth line due to the Moon's orbital tilt, causing no eclipse."
+      },
+      {
+        topic: "Earth/Moon/Sun System",
+        text: "As the Moon orbits Earth, it also orbits the Sun along with Earth. Which best describes the Moon's overall path through space?",
+        options: [
+          "A perfect circle around Earth only",
+          "A wavy path that spirals around the Sun, following Earth in its orbit",
+          "The Moon stays fixed in space while Earth moves around it",
+          "A straight line stretching away from Earth"
+        ],
+        answer: 1,
+        explanation: "While the Moon orbits Earth in a roughly circular/elliptical path, both Earth and Moon are simultaneously orbiting the Sun. So the Moon's actual path through space is a wavy, spiraling curve as it traces around the Sun with Earth."
+      },
+      {
+        topic: "Earth/Moon/Sun System",
+        text: "If the Moon suddenly disappeared, which of the following would be a direct consequence?",
+        options: [
+          "Earth would stop rotating",
+          "Tides would become much smaller or nearly disappear, and lunar eclipses would be impossible",
+          "The Sun would become brighter",
+          "Earth's seasons would reverse"
+        ],
+        answer: 1,
+        explanation: "Without the Moon, its gravitational tidal effect would disappear, drastically reducing ocean tides (the Sun still causes some tidal effect). Lunar and solar eclipses involving the Moon would be impossible. Earth's rotation and seasons come from other factors and wouldn't immediately change."
+      },
+      {
+        topic: "Earth/Moon/Sun System",
+        text: "What is meant by the Moon being in 'SYNCHRONOUS ROTATION' with Earth?",
+        options: [
+          "The Moon and Earth rotate at the same speed around the Sun",
+          "The Moon's rotation period on its axis equals its orbital period around Earth, so the same side always faces Earth",
+          "The Moon synchronizes its phases with Earth's seasons",
+          "The Moon and Earth both spin in the same direction at the same rate per hour"
+        ],
+        answer: 1,
+        explanation: "Synchronous rotation means the Moon's spin rate on its axis matches its orbital period around Earth — both about 29.5 days. The result: the Moon's near side always faces Earth, and its far side was unknown until spacecraft visited it."
+      },
+      {
+        topic: "Earth/Moon/Sun System",
+        text: "During which two phases could you NEVER have a solar eclipse or lunar eclipse respectively?",
+        options: [
+          "Solar eclipses can't happen at Full Moon; lunar eclipses can't happen at New Moon",
+          "Solar eclipses can't happen at Last Quarter; lunar eclipses can't happen at First Quarter",
+          "Both types of eclipses can happen at any moon phase",
+          "Solar eclipses can't happen at New Moon; lunar eclipses can't happen at Full Moon"
+        ],
+        answer: 0,
+        explanation: "Solar eclipses require New Moon (Moon between Sun and Earth). A solar eclipse at Full Moon is impossible. Lunar eclipses require Full Moon (Earth between Sun and Moon). A lunar eclipse at New Moon is impossible. The geometric alignment is the key constraint."
       }
     ]
   }
