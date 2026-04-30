@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ELA Grade 6 — Comprehension Practice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2B4B;--ink:#2C3A52;--sky:#4A90D9;--sky-lt:#EAF3FB;
+  --purple:#6B5FD0;--purple-lt:#EEEDFE;--green:#3E8A45;--green-lt:#EAF3DE;
+  --amber:#B06A10;--amber-lt:#FAEEDA;--red:#C0392B;--red-lt:#FDECEC;
+  --rose:#993556;--rose-lt:#FBEAF0;--border:#D8DDE6;--bg:#F4F6F9;
+  --card:#FFFFFF;--text:#1B2B4B;--muted:#6B7A94;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* HEADER */
+.site-header{background:var(--navy);color:#fff;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.site-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 0%,rgba(74,144,217,.35) 0%,transparent 60%),radial-gradient(ellipse at 10% 100%,rgba(107,95,208,.3) 0%,transparent 55%);pointer-events:none}
+.header-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+.header-title{font-family:'Lora',serif;font-size:clamp(20px,5vw,30px);font-weight:600;line-height:1.3;margin-bottom:.5rem}
+.header-sub{font-size:14px;color:rgba(255,255,255,.65)}
+
+/* SCORE BAR */
+.score-sticky{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);padding:.65rem 1.5rem;display:flex;align-items:center;gap:14px}
+.score-label{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap}
+.score-val{font-size:15px;font-weight:600;color:#fff;white-space:nowrap}
+.prog-outer{flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.prog-inner{height:100%;background:linear-gradient(90deg,#4A90D9,#3E8A45);border-radius:99px;transition:width .4s ease;width:0%}
+.pct-label{font-size:12px;color:rgba(255,255,255,.55);white-space:nowrap}
+
+/* MAIN */
+.main{max-width:780px;margin:0 auto;padding:2rem 1.25rem 4rem}
+
+/* PASSAGE TOGGLE BAR */
+.ptoggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.8rem 1.1rem;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;user-select:none;transition:filter .15s;margin-bottom:0}
+.ptoggle:hover{filter:brightness(.96)}
+.ptoggle .left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p1-tog{background:var(--sky-lt);color:#1A5A9A;border:1.5px solid #BCD9F3}
+.p2-tog{background:var(--purple-lt);color:#3C3489;border:1.5px solid #C8C4F5}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;font-weight:700}
+.p1-tog .badge{background:var(--sky);color:#fff}
+.p2-tog .badge{background:var(--purple);color:#fff}
+.read-btn{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 13px;border-radius:99px;border:1.5px solid currentColor;background:transparent;cursor:pointer;color:inherit;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0}
+.read-btn:hover{background:rgba(0,0,0,.06)}
+.chev{display:inline-block;font-size:11px;transition:transform .35s ease}
+.chev.up{transform:rotate(180deg)}
+
+/* PASSAGE BODY */
+.pbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease,opacity .35s ease,margin .3s ease;opacity:0;margin-top:0}
+.pbody.open{grid-template-rows:1fr;opacity:1;margin-top:10px}
+.pbody-inner{overflow:hidden}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.6rem 1.75rem;margin-bottom:4px}
+.pcard-title{font-family:'Lora',serif;font-size:17px;font-weight:600;color:var(--navy);margin-bottom:1.2rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.para-block{display:flex;gap:14px;margin-bottom:1.2rem}
+.para-block:last-of-type{margin-bottom:0}
+.para-lbl{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;color:var(--muted);min-width:20px;padding-top:6px;flex-shrink:0;letter-spacing:.03em}
+.para-text{font-family:'Lora',serif;font-size:15px;line-height:1.9;color:var(--ink)}
+.ptip{margin-top:1.1rem;padding-top:.85rem;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);font-style:italic}
+
+/* DIVIDER */
+.divider{border:none;border-top:1.5px dashed var(--border);margin:2.5rem 0}
+
+/* QUESTION CARD */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.35rem;margin-bottom:14px;transition:box-shadow .2s}
+.q-card:hover{box-shadow:0 2px 12px rgba(27,43,75,.07)}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.q-num{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.q-tag{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px}
+.tag-gist{background:var(--green-lt);color:var(--green)}
+.tag-vocab{background:var(--amber-lt);color:var(--amber)}
+.tag-evidence{background:var(--red-lt);color:var(--red)}
+.tag-pov{background:var(--rose-lt);color:var(--rose)}
+.q-text{font-family:'Lora',serif;font-size:15px;line-height:1.7;color:var(--ink);margin-bottom:1rem}
+
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:10px 13px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;font-size:13.5px;line-height:1.55;color:var(--ink);transition:border-color .15s,background .15s;background:#fff}
+.opt:hover:not(.locked){border-color:var(--sky);background:var(--sky-lt)}
+.opt.locked{cursor:default}
+.opt.correct{border-color:var(--green);background:var(--green-lt)}
+.opt.wrong{border-color:var(--red);background:var(--red-lt)}
+.opt.show-correct{border-color:var(--green);background:var(--green-lt)}
+.opt-ltr{font-weight:700;font-size:12px;color:var(--muted);min-width:18px;padding-top:2px;flex-shrink:0}
+.opt.correct .opt-ltr{color:var(--green)}
+.opt.wrong .opt-ltr{color:var(--red)}
+.opt.show-correct .opt-ltr{color:var(--green)}
+
+/* FEEDBACK */
+.feedback{display:none;margin-top:10px;padding:10px 13px;border-radius:9px;font-size:13px;line-height:1.6}
+.feedback.show{display:block}
+.feedback.fb-ok{background:var(--green-lt);color:#2A5E2F;border-left:3px solid var(--green)}
+.feedback.fb-err{background:var(--red-lt);color:#8A1E1E;border-left:3px solid var(--red)}
+
+/* RESULTS */
+#results-banner{display:none;background:var(--navy);color:#fff;border-radius:16px;padding:2rem;text-align:center;margin-bottom:2rem}
+#results-banner.show{display:block}
+.res-big{font-family:'Lora',serif;font-size:48px;font-weight:600}
+.res-sub{font-size:15px;color:rgba(255,255,255,.7);margin-top:.4rem}
+.res-grade{display:inline-block;margin-top:1rem;padding:.4rem 1.4rem;border-radius:99px;font-size:14px;font-weight:600}
+
+@media(max-width:520px){
+  .q-text{font-size:14px}.opt{font-size:13px}.para-text{font-size:14px}.pcard{padding:1.2rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <p class="header-eyebrow">Reading Informational Text · RI 6.1 · RI 6.4 · RI 6.6 · RI 6.10</p>
+  <h1 class="header-title">ELA Grade 6 — Comprehension Practice Test</h1>
+  <p class="header-sub">Two Passages &nbsp;·&nbsp; 20 Questions &nbsp;·&nbsp; GIST · Vocabulary · Evidence · Point of View</p>
+</header>
+
+<div class="score-sticky">
+  <span class="score-label">Score</span>
+  <span class="score-val" id="score-val">0 / 20</span>
+  <div class="prog-outer"><div class="prog-inner" id="prog-inner"></div></div>
+  <span class="pct-label" id="pct-label">0%</span>
+</div>
+
+<main class="main">
+
+  <div id="results-banner">
+    <div class="res-big" id="res-fraction"></div>
+    <div class="res-sub" id="res-msg"></div>
+    <div class="res-grade" id="res-grade"></div>
+  </div>
+
+  <!-- ══ PASSAGE 1 ══ -->
+  <section style="margin-bottom:2rem">
+    <div class="ptoggle p1-tog" id="bar1" onclick="toggleP(1)">
+      <div class="left">
+        <span class="badge">Passage 1</span>
+        "An Argument Against the Moon Mission"
+      </div>
+      <button class="read-btn" id="btn1" tabindex="-1">
+        <span class="chev" id="chev1">▼</span>&nbsp;Read Passage
+      </button>
+    </div>
+
+    <div class="pbody" id="pbody1">
+      <div class="pbody-inner">
+        <div class="pcard">
+          <div class="pcard-title">An Argument Against the Moon Mission</div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶1</div>
+            <div class="para-text">On July 20, 1969, Neil Armstrong and Buzz Aldrin took humankind's first steps on the moon. Across the world, people huddled around radios and TVs, listening to fuzzy recordings of the lunar broadcast. The United States had done it! It seemed like celebration was in order. After all, the Apollo 11 mission had ended the Space Race. The United States had been elevated as the world's leader in space exploration. A new frontier had been uncovered, and science had prevailed.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶2</div>
+            <div class="para-text">Meanwhile, almost a quarter of a million miles away and back on Earth, black men and women were fighting for their lives in the American Civil Rights movement. Peaceful protests for human rights were being met with fire hoses, dogs, and police batons. Poverty, hunger, and lack of opportunity were hurting black communities. Neil Armstrong famously declared the moon landing as a "giant leap for mankind," but at the moment it happened, mankind was suffering on Earth. The Apollo 11 mission was not a victory for humankind; instead, it was an expensive and painful reminder of the limits of humans' empathy and imagination.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶3</div>
+            <div class="para-text">The moon landing required an incredible investment of money and manpower. Overall, the Apollo program cost about $25 billion. That amount today would be more like $175 billion! The Apollo program also required the ideas and hard work of some of the most brilliant minds on Earth — 400,000 minds, to be exact. Nearly half a million engineers, scientists, and technicians contributed their time to the program. That money and thinking could have instead gone toward solving social problems. Imagine if 400,000 brilliant minds — teachers, activists, and lawmakers — had collaborated to address issues of inequality. The United Nations, for example, estimated in 2008 that it would cost $30 billion in today's money to solve world hunger. That's a fraction of what it cost to go to the moon! By investing so much in the moon, and so little in the Earth, the United States sent a clear message that people matter less than competition.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶4</div>
+            <div class="para-text">That message suggests a profound lack of empathy. When John F. Kennedy delivered a speech in 1961, urging the United States to support his plan to send humans to the moon, national attention moved away from issues on the ground. Also in 1961, black people still did not have the right to vote in America. Schools in the south still separated their black and white students. The Civil Rights Act, which made discrimination based on gender or race illegal, was still three years away. There were problems that required immediate attention and resources. Essentially, the United States chose intergalactic success over basic care for its people.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶5</div>
+            <div class="para-text">Although a trip to the moon might be seen as a symbol of humans' imagination and pioneering spirit, the Apollo 11 mission is actually evidence of the opposite. As Civil Rights leader Ralph Abernathy put it, there was "more between the races of man than between the moon and the earth." Instead of supporting America's twinkly-eyed obsession with space travel, Abernathy asked, "Why is it less exciting to the human spirit to enlarge man by making him brother to his fellow man?" If America wanted an exciting challenge, solving inequality would have been challenging enough. Solving inequality and eliminating discrimination would have been, in many ways, a more ambitious aim than space travel. A true pioneer would have seen the fight for equality, with all its complexity and impact, as the true goal.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶6</div>
+            <div class="para-text">The most famous images of the 1969 moonwalk depict two astronauts in puffy space suits. They are surrounded by their own lined footprints: the first footprints the moon had ever seen. An American flag planted in the moon's soil stands tall and proud. But pride is not what Americans should feel toward the moon landing. We only deserve the glory of the moon if we first take care of the people on Earth.</div>
+          </div>
+
+          <div class="ptip">📝 Tip: Underline key ideas, circle unfamiliar words, and jot the GIST of each paragraph as you read.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.4rem" id="p1-questions"></div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ══ PASSAGE 2 ══ -->
+  <section style="margin-bottom:2rem">
+    <div class="ptoggle p2-tog" id="bar2" onclick="toggleP(2)">
+      <div class="left">
+        <span class="badge">Passage 2</span>
+        "Paine and Abernathy at Cape Canaveral"
+      </div>
+      <button class="read-btn" id="btn2" tabindex="-1">
+        <span class="chev" id="chev2">▼</span>&nbsp;Read Passage
+      </button>
+    </div>
+
+    <div class="pbody" id="pbody2">
+      <div class="pbody-inner">
+        <div class="pcard">
+          <div class="pcard-title">Paine and Abernathy at Cape Canaveral</div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶1</div>
+            <div class="para-text">On an afternoon in July 1969, while the Apollo 11 mission stood poised for a flight to the moon, Tom Paine found himself confronted by a group of civil rights demonstrators. Their leader was Reverend Ralph Abernathy, president of the Southern Christian Leadership Conference. Abernathy had succeeded Martin Luther King in that post, following the death of King a year earlier. Abernathy now came to Cape Canaveral on the eve of NASA's triumph.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶2</div>
+            <div class="para-text">A light mist of rain fell intermittently, as thunder rumbled in the distance. Paine stood coatless under a cloudy sky, accompanied only by NASA's press officer, as Abernathy approached with his party, marching slowly and singing "We Shall Overcome." Several mules were in the lead, as symbols of rural poverty. Abernathy then gave a short speech. He deplored the condition of the nation's poor, declaring that one-fifth of the nation lacked adequate food, clothing, shelter, and medical care. In the face of such suffering, he asserted that space flight represented an inhuman priority. He urged that its funds be spent to feed the hungry, clothe the naked, tend the sick, and house the homeless.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶3</div>
+            <div class="para-text">Paine replied that "if we could solve the problems of poverty by not pushing the button to launch men to the moon tomorrow, then we would not push that button." He added that NASA's technical advances were "child's play" compared to "the tremendously difficult human problems" that concerned the SCLC. He offered the hope that NASA indeed might contribute to addressing these problems, and then asked Abernathy, a minister, to pray for the safety of the astronauts. Abernathy answered with emotion that he would certainly do this, and they ended this impromptu meeting by shaking hands all around.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶4</div>
+            <div class="para-text">Their brief conversation brought no lasting consequence. Yet it was heavy with history, for Paine and Abernathy stood as representatives of two deep themes that had marked the nation's experience before America even existed.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶5</div>
+            <div class="para-text">Paine was the technologist, heir to a record of splendid accomplishment. His forebears had built ships, constructed transcontinental railroads, dug the Panama Canal, captured water to allow cities to grow in the arid West, and flung power and telephone lines from coast to coast. They had built highways and factories, had put the nation on wheels, and had mastered the art of flight. At that very moment, others were winning achievements in the realm of computers.</div>
+          </div>
+
+          <div class="para-block">
+            <div class="para-lbl">¶6</div>
+            <div class="para-text">There was, however, another and far more somber side to America's history, for the nation had been conceived in the original sin of slavery. Abraham Lincoln had proposed that "every drop of blood drawn with the lash shall be paid by another drawn with the sword"; yet the stain ran so deep that not even the Civil War could expunge it. Like Lincoln, Martin Luther King had grappled with this sin, had sought the moral authority to sway a deeply divided people; and like Lincoln, he had paid with his life, with his goal only partly won . . .</div>
+          </div>
+
+          <div class="ptip">📝 Tip: Notice how the author contrasts Paine and Abernathy — what does each of them represent in American history?</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.4rem" id="p2-questions"></div>
+  </section>
+
+</main>
+
+<script>
+/* ── PASSAGE TOGGLE ── */
+function toggleP(n){
+  const body=document.getElementById('pbody'+n);
+  const chev=document.getElementById('chev'+n);
+  const btn =document.getElementById('btn'+n);
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  chev.classList.toggle('up',!isOpen);
+  btn.innerHTML='<span class="chev'+((!isOpen)?' up':'')+'" id="chev'+n+'">▼</span>&nbsp;'+(isOpen?'Read Passage':'Hide Passage');
+}
+
+/* ── QUESTION DATA ── */
+/* Each question: text, correct answer text, wrong answers (3), tag, tagLabel, feedback */
+/* Correct position is randomized at render time */
+const RAW = [
+  // ── PASSAGE 1 ──
+  {
+    p:1, num:1, tag:"gist", tagLabel:"GIST — Paragraph 1",
+    text:"What is the main idea of the first paragraph of Passage 1?",
+    correct:"The moon landing was a celebrated moment for the U.S., but the author immediately points out that racial injustice and suffering were happening back on Earth at the same time.",
+    wrong:[
+      "The Apollo 11 astronauts trained for years in secret before their mission was announced to the American public.",
+      "The Space Race between the U.S. and the Soviet Union ended when both countries agreed to share space technology.",
+      "Radio and television technology made it possible for the first time to broadcast live events to audiences worldwide."
+    ],
+    feedback:"Paragraph 1 celebrates Apollo 11 but immediately contrasts it with the Civil Rights struggle — that tension between triumph in space and suffering on Earth is the paragraph's GIST."
+  },
+  {
+    p:1, num:2, tag:"gist", tagLabel:"GIST — Paragraph 2",
+    text:"Which statement best captures the GIST of the second paragraph of Passage 1?",
+    correct:"While the moon landing was celebrated as a victory, Black Americans were facing violent resistance, poverty, and inequality — making the triumph feel hollow and misplaced.",
+    wrong:[
+      "Astronauts communicated with Earth using advanced radio technology that had been developed during the Civil Rights era.",
+      "The U.S. government increased funding for civil rights programs in the same year as the Apollo 11 mission.",
+      "Neil Armstrong's famous words were meant to honor the sacrifices of civil rights activists across America."
+    ],
+    feedback:"Paragraph 2 places the moon landing side by side with the reality of the Civil Rights struggle — fire hoses, poverty, and injustice — arguing the 'victory' ignored deep human suffering."
+  },
+  {
+    p:1, num:3, tag:"gist", tagLabel:"GIST — Paragraph 3",
+    text:"What is the GIST of the third paragraph of Passage 1?",
+    correct:"The enormous cost of the Apollo program — both in money and human talent — could have been used to solve serious problems like inequality and world hunger instead.",
+    wrong:[
+      "The United Nations partnered with NASA to help fund the Apollo program in exchange for shared scientific data.",
+      "American engineers who worked on Apollo later went on to develop technologies that helped reduce global poverty.",
+      "The $25 billion budget for the moon landing was approved by Congress after years of debate about national priorities."
+    ],
+    feedback:"Paragraph 3 focuses on cost: $25 billion and 400,000 people. The author argues that money and brainpower could have addressed hunger and inequality instead of going to space."
+  },
+  {
+    p:1, num:4, tag:"gist", tagLabel:"GIST — Paragraph 4",
+    text:"What is the GIST of the fourth paragraph of Passage 1?",
+    correct:"By choosing space exploration in 1961, the U.S. showed a lack of empathy — Black Americans still couldn't vote, schools were segregated, and urgent civil rights problems were left unaddressed.",
+    wrong:[
+      "President Kennedy's 1961 speech convinced most Americans that space exploration was worth delaying civil rights progress.",
+      "The Civil Rights Act was passed in 1961, the same year Kennedy announced his plan to send humans to the moon.",
+      "Civil rights leaders in 1961 met privately with NASA officials to negotiate funding for community programs."
+    ],
+    feedback:"Paragraph 4 argues that Kennedy's 1961 space speech shifted attention away from a moment when Black Americans still lacked basic rights — showing the U.S. chose space over its own people."
+  },
+  {
+    p:1, num:5, tag:"vocab", tagLabel:"Vocabulary",
+    text:"In Passage 1, the author writes the moon landing was 'a painful reminder of the limits of humans' empathy.' What does the word empathy mean as used in this sentence?",
+    correct:"The ability to understand and share the feelings of others, especially those who are suffering.",
+    wrong:[
+      "The scientific study of how humans adapt to extreme environments like space or deep ocean.",
+      "A government's commitment to spending money on programs that benefit all of its citizens equally.",
+      "The sense of pride and unity a nation feels after achieving a major technological goal."
+    ],
+    feedback:"Empathy is the ability to care about and feel what others feel. The author argues the U.S. lacked empathy by celebrating space travel while ignoring the suffering of Black Americans at home."
+  },
+  {
+    p:1, num:6, tag:"vocab", tagLabel:"Vocabulary",
+    text:"The author says the U.S. showed a 'profound lack of empathy.' What does the word profound mean in this context?",
+    correct:"Very deep, serious, or extreme — going far beyond what is ordinary or superficial.",
+    wrong:[
+      "Sudden and unexpected, catching people off guard before they had time to react.",
+      "Well-known and widely discussed, so that most people are already aware of the issue.",
+      "Difficult to measure or prove, since it depends on personal opinions rather than facts."
+    ],
+    feedback:"Profound means deeply serious or extreme. The author uses it to stress that the U.S.'s failure to care for its own people was not a minor oversight — it was a fundamental moral failure."
+  },
+  {
+    p:1, num:7, tag:"vocab", tagLabel:"Vocabulary",
+    text:"The author says 'We only deserve the glory of the moon if we first take care of the people on Earth.' What does glory mean as used here?",
+    correct:"The honor, pride, and recognition that comes from a great achievement.",
+    wrong:[
+      "The financial profits earned by a country after completing a costly government project.",
+      "The scientific knowledge gained from exploring environments that humans have never visited before.",
+      "The sense of relief felt by a nation after surviving a long and difficult international conflict."
+    ],
+    feedback:"Glory here means earned pride and honor. The author argues the U.S. cannot claim that pride while it has failed to care for people suffering at home."
+  },
+  {
+    p:1, num:8, tag:"evidence", tagLabel:"Textual Evidence",
+    text:"Which piece of evidence from Passage 1 most directly supports the author's claim that the Apollo mission money was misspent?",
+    correct:"The United Nations estimated in 2008 that solving world hunger would cost $30 billion in today's money — far less than what the moon program consumed.",
+    wrong:[
+      "Neil Armstrong declared the moon landing a 'giant leap for mankind,' suggesting the world saw it as a universal achievement.",
+      "The Apollo program required 400,000 engineers and scientists, showing how many people were proud to contribute.",
+      "People across the world gathered around their radios and televisions, proving the mission inspired a global audience."
+    ],
+    feedback:"The UN hunger cost comparison is the strongest evidence because it gives a concrete dollar figure showing the mission's money could have solved world hunger — directly proving the author's point."
+  },
+  {
+    p:1, num:9, tag:"evidence", tagLabel:"Textual Evidence",
+    text:"The author closes Passage 1 with: 'We only deserve the glory of the moon if we first take care of the people on Earth.' Why does the author end the article with this sentence?",
+    correct:"To leave readers with a clear moral argument — that national achievement means nothing when the people at home are still suffering and in need.",
+    wrong:[
+      "To admit that the moon landing was eventually justified because NASA went on to develop technologies that helped the poor.",
+      "To suggest that future space missions should include civil rights leaders as crew members on the spacecraft.",
+      "To remind readers that the flag planted on the moon remains a symbol of American pride that all citizens share equally."
+    ],
+    feedback:"The closing sentence is the author's central moral claim — it summarizes the whole argument: glory and achievement are meaningless if the people at home are left behind."
+  },
+  {
+    p:1, num:10, tag:"pov", tagLabel:"Point of View & Purpose",
+    text:"Which statement best describes the author's point of view in Passage 1?",
+    correct:"The U.S. made a serious moral error by spending billions on space exploration while ignoring poverty, racism, and civil rights struggles happening on Earth.",
+    wrong:[
+      "Space exploration and civil rights are both important goals, and the U.S. should have found a way to pursue both at the same time.",
+      "The moon landing was the right decision for its time, even if society was not yet ready to address its deeper racial divisions.",
+      "NASA should have delayed the Apollo mission until the Civil Rights Act was fully enforced across all American states."
+    ],
+    feedback:"The author's consistent point of view is that space over people was a moral mistake. Every paragraph returns to this same argument, making it clearly one-sided and persuasive."
+  },
+
+  // ── PASSAGE 2 ──
+  {
+    p:2, num:11, tag:"gist", tagLabel:"GIST — Paragraph 1",
+    text:"What is the GIST of paragraph 1 of Passage 2?",
+    correct:"On the eve of the Apollo 11 launch, civil rights leader Ralph Abernathy arrived at Cape Canaveral to confront NASA director Tom Paine and protest the spending of space funds while Americans lived in poverty.",
+    wrong:[
+      "Tom Paine welcomed civil rights groups to Cape Canaveral as a gesture of goodwill before the Apollo 11 launch.",
+      "Ralph Abernathy traveled to Florida to watch the moon launch as a special guest invited by NASA officials.",
+      "The Southern Christian Leadership Conference released a public statement supporting the Apollo 11 mission on its launch day."
+    ],
+    feedback:"Paragraph 1 establishes who, what, and where: Abernathy — the new SCLC leader after King's assassination — marched to Cape Canaveral to challenge NASA's priorities the day before launch."
+  },
+  {
+    p:2, num:12, tag:"gist", tagLabel:"GIST — Paragraph 2",
+    text:"Which statement best captures the GIST of paragraph 2 of Passage 2?",
+    correct:"Abernathy led a protest march and gave a speech arguing that sending funds to space was cruel when millions of Americans lacked food, shelter, clothing, and basic medical care.",
+    wrong:[
+      "A sudden rainstorm interrupted Abernathy's march, forcing his group to seek shelter near the launch site.",
+      "NASA's press officer organized a meeting between Abernathy's group and the astronauts to discuss civil rights concerns.",
+      "Abernathy brought farm animals to Cape Canaveral as part of a science demonstration about rural agricultural poverty."
+    ],
+    feedback:"Paragraph 2 describes Abernathy's march, his mules as symbols of poverty, and his speech calling space flight 'inhuman' when one-fifth of Americans lacked basic necessities."
+  },
+  {
+    p:2, num:13, tag:"gist", tagLabel:"GIST — Paragraph 3",
+    text:"What is the GIST of paragraph 3 of Passage 2?",
+    correct:"Paine acknowledged that solving human problems was far harder than space travel, stated the launch would proceed, then asked Abernathy to pray for the astronauts — and Abernathy agreed, ending the meeting respectfully.",
+    wrong:[
+      "Paine promised Abernathy that NASA would redirect half of its budget toward anti-poverty programs before the next mission.",
+      "Abernathy refused to shake Paine's hand and left Cape Canaveral before the two men could reach any agreement.",
+      "Paine argued that the moon mission would directly improve living conditions for poor Americans within five years."
+    ],
+    feedback:"Paragraph 3 shows an honest, respectful exchange: Paine admitted human problems are harder than space, didn't cancel the launch, but reached out by asking for prayer — and Abernathy responded warmly."
+  },
+  {
+    p:2, num:14, tag:"gist", tagLabel:"GIST — Paragraph 4",
+    text:"What is the GIST of paragraph 4 of Passage 2?",
+    correct:"Though short and inconclusive, the conversation between Paine and Abernathy was symbolically powerful — each man represented one of two opposing but deeply rooted American traditions.",
+    wrong:[
+      "The brief meeting between Paine and Abernathy was quickly forgotten because neither man followed through on his promises.",
+      "After their conversation, Paine and Abernathy jointly issued a statement calling for greater cooperation between NASA and civil rights groups.",
+      "Historians later concluded that the Paine-Abernathy meeting directly influenced NASA's decision to include minority scientists on future missions."
+    ],
+    feedback:"Paragraph 4 reflects on meaning: the meeting 'brought no lasting consequence' but was 'heavy with history' — representing two great American themes in a single brief encounter."
+  },
+  {
+    p:2, num:15, tag:"gist", tagLabel:"GIST — Paragraph 5",
+    text:"What is the GIST of paragraph 5 of Passage 2?",
+    correct:"Paine represented America's proud tradition of technological achievement — a legacy of builders who created railroads, canals, power lines, highways, and eventually computers and space travel.",
+    wrong:[
+      "Paine personally designed several of NASA's rockets and satellites before being promoted to director of the space agency.",
+      "America's technological achievements came at the cost of destroying the natural environment and displacing rural communities.",
+      "Paine believed that future technological progress depended on solving social inequality before returning to space exploration."
+    ],
+    feedback:"Paragraph 5 establishes Paine as 'the technologist' — heir to a long tradition of American engineering greatness. This sets up the contrast with Abernathy, who represents a very different tradition."
+  },
+  {
+    p:2, num:16, tag:"gist", tagLabel:"GIST — Paragraph 6",
+    text:"What is the GIST of paragraph 6 of Passage 2?",
+    correct:"America also has a darker legacy — slavery — a sin so deep that even the Civil War could not erase it, and both Lincoln and King paid with their lives trying to overcome it, each leaving the goal unfinished.",
+    wrong:[
+      "Abraham Lincoln and Martin Luther King worked together to pass legislation that permanently ended racial discrimination in America.",
+      "The Civil War successfully resolved the nation's racial divisions, allowing later leaders like King to focus on economic inequality instead.",
+      "Paragraph 6 argues that slavery was not America's fault because it was inherited from earlier European colonial practices."
+    ],
+    feedback:"Paragraph 6 presents the somber counterpart to paragraph 5: America's 'original sin' of slavery, with Lincoln and King as parallel figures who both fought it, both died for it, and both left it unfinished."
+  },
+  {
+    p:2, num:17, tag:"vocab", tagLabel:"Vocabulary",
+    text:"In paragraph 6, the author writes that America 'had been conceived in the original sin of slavery.' What does the word conceived most likely mean here?",
+    correct:"Founded or brought into existence — the author is saying slavery was part of America from its very beginning.",
+    wrong:[
+      "Discovered by explorers who were unaware that the land was already occupied by indigenous peoples.",
+      "Celebrated through ceremonies and traditions that honored the nation's early struggles for independence.",
+      "Misunderstood by its founders, who believed slavery would eventually disappear without any government action."
+    ],
+    feedback:"Conceived means brought into being or founded. The author argues that America, from the moment of its creation, was shaped by slavery — it wasn't added later, it was baked in from the start."
+  },
+  {
+    p:2, num:18, tag:"vocab", tagLabel:"Vocabulary",
+    text:"Paragraph 6 states that 'not even the Civil War could expunge' the stain of slavery. What does expunge most likely mean?",
+    correct:"To completely wipe out or erase something so that no trace of it remains.",
+    wrong:[
+      "To publicly discuss and debate an issue until society reaches a shared agreement about how to solve it.",
+      "To officially recognize and memorialize a historical event so future generations do not forget it happened.",
+      "To reduce the impact of something gradually over time through education and community programs."
+    ],
+    feedback:"Expunge means to erase completely. The author's point is that slavery's damage was so profound that even a war that ended it could not remove its lasting effects from American society and culture."
+  },
+  {
+    p:2, num:19, tag:"evidence", tagLabel:"Textual Evidence",
+    text:"Which detail from Passage 2 best supports the idea that the conflict between space ambition and human suffering was not easily resolved?",
+    correct:"Paine told Abernathy the launch would proceed regardless, yet acknowledged that solving human problems was far harder than space travel — and the two men simply shook hands and parted ways.",
+    wrong:[
+      "Abernathy's group sang 'We Shall Overcome' as they marched, showing they believed their protest would eventually succeed.",
+      "Paine stood coatless in the rain, which showed he was willing to listen to Abernathy's concerns with an open mind.",
+      "The mules in Abernathy's march were a symbol that resonated with Paine, inspiring him to rethink NASA's budget priorities."
+    ],
+    feedback:"The handshake ending — with no promises made, no launch cancelled, and no resolution — is the clearest evidence that the tension between these two American traditions remained unresolved."
+  },
+  {
+    p:2, num:20, tag:"pov", tagLabel:"Point of View — Both Passages",
+    text:"How does the author's approach in Passage 2 differ from the author's approach in Passage 1 when addressing the same conflict between space exploration and social justice?",
+    correct:"Passage 1 argues one side forcefully, urging readers to see the moon mission as a moral failure. Passage 2 presents both sides through the voices of Paine and Abernathy, letting the tension stand without declaring a winner.",
+    wrong:[
+      "Passage 2 agrees with Passage 1 that the moon mission was wrong, but focuses on NASA's response rather than the cost of the mission.",
+      "Passage 1 uses more scientific evidence than Passage 2, which relies only on personal stories to make its argument.",
+      "Both passages present equally balanced arguments, giving equal weight to the benefits of space exploration and the need for civil rights."
+    ],
+    feedback:"Passage 1 is persuasive writing with a single clear argument. Passage 2 is more journalistic — it shows both men's views honestly, including Paine's defense of NASA, without telling readers what to think."
+  }
+];
+
+/* ── SHUFFLE HELPER ── */
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* ── RENDER ── */
+const TOTAL=RAW.length;
+let answered=new Set(), correctCount=0;
+const TAG_CLS={gist:'tag-gist',vocab:'tag-vocab',evidence:'tag-evidence',pov:'tag-pov'};
+const LETTERS=['A','B','C','D'];
+
+/* Build questions with randomized answer order */
+const QUESTIONS = RAW.map(q=>{
+  const choices=[{text:q.correct,isCorrect:true},...q.wrong.map(w=>({text:w,isCorrect:false}))];
+  shuffle(choices);
+  return {...q, choices};
+});
+
+function render(){
+  const p1=document.getElementById('p1-questions');
+  const p2=document.getElementById('p2-questions');
+
+  QUESTIONS.forEach((q,idx)=>{
+    const card=document.createElement('div');
+    card.className='q-card';
+    card.id='qc-'+idx;
+
+    const opts=q.choices.map((ch,oi)=>`
+      <div class="opt" id="opt-${idx}-${oi}" onclick="pick(${idx},${oi})">
+        <span class="opt-ltr">${LETTERS[oi]}.</span>
+        <span>${ch.text}</span>
+      </div>`).join('');
+
+    card.innerHTML=`
+      <div class="q-meta">
+        <span class="q-num">Q${q.num}</span>
+        <span class="q-tag ${TAG_CLS[q.tag]}">${q.tagLabel}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options">${opts}</div>
+      <div class="feedback" id="fb-${idx}"></div>`;
+
+    (q.p===1?p1:p2).appendChild(card);
+  });
+}
+
+function pick(qIdx,chosenIdx){
+  if(answered.has(qIdx))return;
+  answered.add(qIdx);
+
+  const q=QUESTIONS[qIdx];
+  const isCorrect=q.choices[chosenIdx].isCorrect;
+
+  for(let i=0;i<q.choices.length;i++){
+    const el=document.getElementById(`opt-${qIdx}-${i}`);
+    el.classList.add('locked');
+    if(q.choices[i].isCorrect) el.classList.add(isCorrect&&i===chosenIdx?'correct':'show-correct');
+    if(i===chosenIdx&&!isCorrect) el.classList.add('wrong');
+  }
+
+  const fb=document.getElementById('fb-'+qIdx);
+  if(isCorrect){
+    correctCount++;
+    fb.className='feedback show fb-ok';
+    fb.innerHTML='✓ Correct! '+q.feedback;
+  } else {
+    fb.className='feedback show fb-err';
+    fb.innerHTML='✗ Not quite. '+q.feedback;
+  }
+
+  updateScore();
+  if(answered.size===TOTAL) showResults();
+}
+
+function updateScore(){
+  const pct=Math.round((correctCount/TOTAL)*100);
+  document.getElementById('score-val').textContent=correctCount+' / '+TOTAL;
+  document.getElementById('prog-inner').style.width=pct+'%';
+  document.getElementById('pct-label').textContent=pct+'%';
+}
+
+function showResults(){
+  const pct=Math.round((correctCount/TOTAL)*100);
+  let msg,grade,bg;
+  if(pct>=90){msg="Outstanding! You've mastered both passages.";grade="A";bg="#EAF3DE;color:#2A6030"}
+  else if(pct>=80){msg="Great job! Strong understanding of both passages.";grade="B";bg="#EAF3FB;color:#1A5A9A"}
+  else if(pct>=70){msg="Good effort! Review the questions you missed.";grade="C";bg="#FAEEDA;color:#854F0B"}
+  else if(pct>=60){msg="Keep practicing — re-read the passages and try again.";grade="D";bg="#FDECEC;color:#8A1E1E"}
+  else{msg="Don't give up! Review your annotations and re-read carefully.";grade="F";bg="#F0F0F0;color:#555"}
+
+  document.getElementById('res-fraction').textContent=correctCount+' / '+TOTAL;
+  document.getElementById('res-msg').textContent=msg;
+  const g=document.getElementById('res-grade');
+  g.textContent=grade+' · '+pct+'%';
+  g.style.cssText='background:'+bg+';';
+  const banner=document.getElementById('results-banner');
+  banner.classList.add('show');
+  banner.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+render();
+updateScore();
+</script>
+</body>
+</html>
