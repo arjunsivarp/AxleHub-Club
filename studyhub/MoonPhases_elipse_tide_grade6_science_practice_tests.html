@@ -1,0 +1,463 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.app{max-width:680px;margin:0 auto;padding:1rem 0}
+.screen{display:none}
+.screen.active{display:block}
+
+.hero{text-align:center;padding:2rem 1rem}
+.hero h1{font-size:22px;font-weight:500;margin-bottom:.5rem}
+.hero p{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.test-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.test-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;cursor:pointer;transition:border-color .2s;text-align:left}
+.test-card:hover{border-color:var(--color-border-primary)}
+.test-card .tag{font-size:11px;background:var(--color-background-info);color:var(--color-text-info);border-radius:4px;padding:2px 8px;display:inline-block;margin-bottom:.5rem}
+.test-card h3{font-size:15px;font-weight:500;margin-bottom:.25rem}
+.test-card p{font-size:12px;color:var(--color-text-secondary)}
+.scores-btn{font-size:13px;color:var(--color-text-secondary);background:none;border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:6px 14px;cursor:pointer}
+.scores-btn:hover{background:var(--color-background-secondary)}
+
+.name-modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:999}
+.name-modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:1.5rem;width:320px;max-width:90vw}
+.name-modal h3{font-size:16px;font-weight:500;margin-bottom:.5rem}
+.name-modal p{font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+.name-modal input{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:14px;background:var(--color-background-primary);color:var(--color-text-primary);margin-bottom:.75rem}
+.name-modal button{width:100%;padding:9px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.name-modal button:hover{background:var(--color-background-secondary)}
+
+.quiz-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem;padding:0 .25rem}
+.quiz-header h2{font-size:16px;font-weight:500;flex:1}
+.quiz-header .meta{font-size:12px;color:var(--color-text-secondary)}
+.progress-bar{height:4px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:1.25rem}
+.progress-fill{height:100%;background:#378ADD;border-radius:2px;transition:width .3s}
+.topic-badge{font-size:11px;background:var(--color-background-secondary);color:var(--color-text-secondary);border-radius:4px;padding:2px 8px;display:inline-block;margin-bottom:.75rem}
+.question-text{font-size:15px;font-weight:500;line-height:1.5;margin-bottom:1rem}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.opt-btn{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;text-align:left;cursor:pointer;font-size:13px;color:var(--color-text-primary);line-height:1.4;transition:all .15s}
+.opt-btn:hover:not(:disabled){background:var(--color-background-secondary);border-color:var(--color-border-primary)}
+.opt-btn.correct{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt-btn.wrong{background:#FCEBEB;border-color:#A32D2D;color:#501313}
+.opt-btn.reveal-correct{background:#EAF3DE;border-color:#639922;color:#27500A}
+.feedback{font-size:13px;padding:8px 12px;border-radius:6px;margin-bottom:1rem;line-height:1.5}
+.feedback.correct{background:#EAF3DE;color:#27500A}
+.feedback.wrong{background:#FCEBEB;color:#501313}
+.nav-row{display:flex;justify-content:flex-end;gap:8px}
+.nav-btn{padding:8px 18px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.nav-btn:hover{background:var(--color-background-secondary)}
+.nav-btn.primary{background:#378ADD;color:#fff;border-color:#378ADD}
+.nav-btn.primary:hover{background:#185FA5}
+
+.results-wrap{padding:.5rem .25rem}
+.results-wrap h2{font-size:20px;font-weight:500;margin-bottom:.25rem}
+.results-wrap .subtitle{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem}
+.score-big{font-size:48px;font-weight:500;color:#378ADD;line-height:1}
+.grade-badge{font-size:18px;font-weight:500;margin-left:.5rem;vertical-align:middle}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.25rem 0}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.stat-card .val{font-size:20px;font-weight:500}
+.stat-card .lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.topic-breakdown{margin:1rem 0}
+.topic-breakdown h3{font-size:14px;font-weight:500;margin-bottom:.75rem}
+.topic-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.topic-name{font-size:12px;color:var(--color-text-secondary);width:140px;flex-shrink:0}
+.topic-bar-bg{flex:1;height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.topic-bar-fill{height:100%;border-radius:3px;transition:width .4s}
+.topic-pct{font-size:12px;font-weight:500;width:36px;text-align:right;flex-shrink:0}
+.needs-work{font-size:12px;background:#FAEEDA;color:#633806;border-radius:6px;padding:8px 12px;margin-bottom:1rem}
+.save-status{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f0fdf4;border:0.5px solid #86efac;border-radius:6px;margin-bottom:1rem;font-size:12px}
+.save-status.error{background:#fef2f2;border-color:#fca5a5}
+.res-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+.scores-screen{padding:.5rem .25rem}
+.scores-screen h2{font-size:18px;font-weight:500;margin-bottom:1rem}
+.score-entry{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:8px}
+.score-entry .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.score-entry .title{font-size:13px;font-weight:500}
+.score-entry .pct{font-size:16px;font-weight:500}
+.score-entry .detail{font-size:11px;color:var(--color-text-secondary)}
+.empty-state{font-size:13px;color:var(--color-text-secondary);text-align:center;padding:2rem}
+</style>
+
+<div class="app">
+  <div id="home-screen" class="screen active">
+    <div class="hero">
+      <h1>6th Grade Science Practice Tests</h1>
+      <p>Moon Phases, Eclipses &amp; Tides — Mills Park MS, Wake County</p>
+      <div class="test-cards">
+        <div class="test-card" onclick="startTest(1)">
+          <span class="tag">Practice Test 1</span>
+          <h3>Moon &amp; Eclipses</h3>
+          <p>30 questions on moon phases and eclipse types</p>
+        </div>
+        <div class="test-card" onclick="startTest(2)">
+          <span class="tag">Practice Test 2</span>
+          <h3>Tides &amp; Review</h3>
+          <p>30 questions on tides and comprehensive review</p>
+        </div>
+      </div>
+      <button class="scores-btn" onclick="showScores()">View past scores</button>
+    </div>
+  </div>
+
+  <div id="quiz-screen" class="screen">
+    <div class="quiz-header">
+      <h2 id="quiz-title"></h2>
+      <span class="meta" id="q-counter"></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="topic-badge" id="topic-badge"></div>
+    <div class="question-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" style="display:none"></div>
+    <div class="nav-row">
+      <button class="nav-btn" id="check-btn" onclick="checkAnswer()">Check answer</button>
+      <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()" style="display:none">Next</button>
+    </div>
+  </div>
+
+  <div id="results-screen" class="screen">
+    <div class="results-wrap">
+      <h2>Test Complete!</h2>
+      <p class="subtitle" id="res-student"></p>
+      <div style="margin-bottom:1rem">
+        <span class="score-big" id="res-pct"></span>
+        <span class="grade-badge" id="res-grade"></span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="val" id="res-correct"></div><div class="lbl">Correct</div></div>
+        <div class="stat-card"><div class="val" id="res-total"></div><div class="lbl">Total</div></div>
+        <div class="stat-card"><div class="val" id="res-time"></div><div class="lbl">Time</div></div>
+      </div>
+      <div id="save-status-wrap"></div>
+      <div class="topic-breakdown" id="topic-breakdown"></div>
+      <div class="needs-work" id="needs-work" style="display:none"></div>
+      <div class="res-btns">
+        <button class="nav-btn" onclick="goHome()">Home</button>
+        <button class="nav-btn" onclick="showScores()">See all scores</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scores-screen" class="screen">
+    <div class="scores-screen">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
+        <h2 style="margin:0">Score History</h2>
+        <button class="scores-btn" onclick="goHome()">Back</button>
+      </div>
+      <div id="sheets-status-banner" style="margin-bottom:1rem"></div>
+      <div id="student-card" style="margin-bottom:1rem"></div>
+      <div id="scores-content"></div>
+    </div>
+  </div>
+</div>
+
+<div id="name-modal-bg" class="name-modal-bg" style="display:none">
+  <div class="name-modal">
+    <h3>Enter your name</h3>
+    <p>Your scores will be saved to Google Sheets.</p>
+    <input type="text" id="name-input" placeholder="First name Last name" />
+    <button onclick="submitName()">Start test</button>
+  </div>
+</div>
+
+<script>
+const SHEETS_CONFIG = {webAppUrl:'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',enabled:false};
+if(SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl!=='YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') SHEETS_CONFIG.enabled=true;
+
+let _studentName = localStorage.getItem('math7plus_studentName')||'';
+let sessionScores = [];
+let _pendingTest = null;
+let currentTest = [];
+let currentQ = 0;
+let selected = null;
+let answered = false;
+let correct = 0;
+let startTime = null;
+let topicScores = {};
+
+const T1 = [
+  {topic:"Moon Basics",q:"Where does the Moon get its light?",opts:["It creates its own light","It reflects light from the Sun","It absorbs light from stars","It reflects light from Earth"],a:1,exp:"The Moon does not produce its own light. It reflects sunlight."},
+  {topic:"Moon Basics",q:"How many moons does Earth have?",opts:["Two","Three","One","None"],a:2,exp:"Earth has exactly one natural moon."},
+  {topic:"Moon Basics",q:"Why do we always see the same side of the Moon from Earth?",opts:["The Moon does not rotate","The Moon rotates faster than it revolves","The Moon rotates and revolves at the same speed","Earth rotates slower than the Moon revolves"],a:2,exp:"Because the Moon rotates and revolves at the same speed, we always see the same face."},
+  {topic:"Moon Phases",q:"How long does one complete cycle of Moon phases take?",opts:["7 days","14 days","29.5 days","365 days"],a:2,exp:"One lunar cycle (all 8 phases) takes about 29.5 days."},
+  {topic:"Moon Phases",q:"When is the illuminated side of the Moon fully visible from Earth?",opts:["New Moon","Full Moon","First Quarter","Last Quarter"],a:1,exp:"During a Full Moon the entire lit half faces Earth."},
+  {topic:"Moon Phases",q:"During which phase is the Moon completely dark as seen from Earth?",opts:["Full Moon","First Quarter","New Moon","Waxing Gibbous"],a:2,exp:"The New Moon phase is when no sunlit surface faces Earth."},
+  {topic:"Moon Phases",q:"A moon phase is called 'waxing' when the visible light is:",opts:["Decreasing each night","Increasing each night","Staying the same","On the left side"],a:1,exp:"Waxing means the lit portion appears to grow (increase) each night."},
+  {topic:"Moon Phases",q:"When light appears to decrease each night, the moon is said to be:",opts:["Waxing","Gibbous","New","Waning"],a:3,exp:"Waning means the lit portion appears to shrink (decrease) each night."},
+  {topic:"Moon Phases",q:"Which best describes a Crescent Moon?",opts:["Fully illuminated","Exactly half illuminated","More than half illuminated","Less than half illuminated"],a:3,exp:"A crescent moon is less than half illuminated."},
+  {topic:"Moon Phases",q:"Which best describes a Gibbous Moon?",opts:["Fully dark","Exactly half illuminated","More than half illuminated","Less than half illuminated"],a:2,exp:"Gibbous means more than half of the Moon's face is lit."},
+  {topic:"Moon Phases",q:"A Quarter Moon is best described as:",opts:["Fully illuminated","Exactly half illuminated","Less than half illuminated","Completely dark"],a:1,exp:"A Quarter Moon is exactly half illuminated."},
+  {topic:"Moon Phases",q:"During a waxing phase, on which side does the illuminated portion appear?",opts:["Left side","Top side","Right side","Bottom side"],a:2,exp:"During waxing phases, the lit portion is on the RIGHT side of the Moon."},
+  {topic:"Moon Phases",q:"During a waning phase, on which side does the illuminated portion appear?",opts:["Right side","Top side","Bottom side","Left side"],a:3,exp:"During waning phases, the lit portion shifts to the LEFT side of the Moon."},
+  {topic:"Moon Phases",q:"What creates the different phases of the Moon?",opts:["The Moon changing physical shape","Earth's shadow on the Moon","Changes in how much sunlit surface we can see","The Moon rotating faster"],a:2,exp:"Phases are caused by changes in the amount of the Moon's sunlit surface visible from Earth."},
+  {topic:"Moon Phases",q:"Which phase comes right after a Full Moon?",opts:["Waxing Gibbous","Waning Gibbous","Last Quarter","New Moon"],a:1,exp:"After Full Moon comes Waning Gibbous as the lit portion begins to shrink."},
+  {topic:"Eclipses Basics",q:"What is an eclipse?",opts:["A storm on the Sun","When a celestial body moves into the shadow of another","A lunar crater","A type of tide"],a:1,exp:"An eclipse happens when one celestial object moves into the path or shadow of another."},
+  {topic:"Eclipses Basics",q:"The darkest part of a shadow cast during an eclipse is called the:",opts:["Corona","Penumbra","Umbra","Halo"],a:2,exp:"The umbra is the darkest part of the shadow where all light is blocked."},
+  {topic:"Eclipses Basics",q:"The lightest part of a shadow where light is only partially blocked is the:",opts:["Umbra","Penumbra","Corona","Twilight"],a:1,exp:"The penumbra is where light is partially blocked — the outer, lighter part of the shadow."},
+  {topic:"Solar Eclipse",q:"During a solar eclipse, which object passes between the Sun and Earth?",opts:["Earth passes between Moon and Sun","Moon passes between Sun and Earth","Sun passes between Moon and Earth","Earth passes between Sun and Moon"],a:1,exp:"In a solar eclipse, the Moon passes directly between the Sun and Earth."},
+  {topic:"Solar Eclipse",q:"A solar eclipse can only occur during which Moon phase?",opts:["Full Moon","First Quarter","Last Quarter","New Moon"],a:3,exp:"Solar eclipses only happen during a New Moon, when the Moon is between Earth and Sun."},
+  {topic:"Solar Eclipse",q:"During a total solar eclipse, what blocks the Sun's light?",opts:["Earth's shadow","The Moon","Clouds","Earth's atmosphere"],a:1,exp:"The Moon completely covers the Sun during a total solar eclipse."},
+  {topic:"Solar Eclipse",q:"A partial solar eclipse occurs when the Moon only partially blocks the Sun. Which part of the Moon's shadow falls on Earth?",opts:["Umbra","Corona","Penumbra","Terminator"],a:2,exp:"A partial solar eclipse is caused by the penumbra — the partial shadow."},
+  {topic:"Solar Eclipse",q:"How often does a total solar eclipse occur on Earth?",opts:["Every month","Every year","About every 1.5 years","Every 18 years"],a:2,exp:"Total solar eclipses occur about every 1.5 years, but are rarely visible from the same spot."},
+  {topic:"Lunar Eclipse",q:"During a lunar eclipse, which object is between the Sun and Moon?",opts:["The Moon","Another planet","Earth","A comet"],a:2,exp:"In a lunar eclipse, Earth passes between the Sun and the Moon."},
+  {topic:"Lunar Eclipse",q:"A lunar eclipse can only occur during which Moon phase?",opts:["New Moon","First Quarter","Full Moon","Last Quarter"],a:2,exp:"Lunar eclipses only happen during a Full Moon."},
+  {topic:"Lunar Eclipse",q:"Why does the Moon appear reddish-orange during a total lunar eclipse?",opts:["The Moon is on fire","Sunlight bends through Earth's atmosphere onto the Moon","The Moon reflects Mars","Earth's shadow is red"],a:1,exp:"Red/orange wavelengths of sunlight pass through Earth's atmosphere and refract onto the Moon's surface."},
+  {topic:"Lunar Eclipse",q:"A total lunar eclipse occurs when the Moon passes completely into the:",opts:["Penumbra of Earth","Umbra of Earth","Shadow of the Sun","Atmosphere of Earth"],a:1,exp:"A total lunar eclipse happens when the Moon is fully within Earth's darkest shadow — the umbra."},
+  {topic:"Lunar Eclipse",q:"A partial lunar eclipse occurs when the Moon passes into the _____ of Earth's shadow.",opts:["Umbra","Corona","Penumbra","Nucleus"],a:2,exp:"A partial lunar eclipse is caused by the Moon entering Earth's penumbra (partial shadow)."},
+  {topic:"Eclipses Basics",q:"Why don't we have a solar or lunar eclipse every month?",opts:["The Moon moves too fast","The Moon's orbit is tilted relative to Earth's orbit around the Sun","The Sun is too far away","Earth blocks all the light"],a:1,exp:"The Moon's orbital path is tilted, so it doesn't always align perfectly with the Sun and Earth."},
+  {topic:"Eclipses Basics",q:"In a solar eclipse, the NAME tells you what gets darker. Which gets darker?",opts:["The Moon","Earth","The Sun","Stars"],a:2,exp:"'Solar' = Sun. In a solar eclipse the Sun appears to go dark from Earth's perspective."}
+];
+
+const T2 = [
+  {topic:"Tides Basics",q:"What are tides?",opts:["Ocean waves caused by wind","The rise and fall of ocean water","Underwater earthquakes","Ocean currents"],a:1,exp:"Tides are the rhythmic rise and fall of ocean water levels."},
+  {topic:"Tides Basics",q:"The rise of water during a tidal cycle is called:",opts:["Low tide","Ebb tide","High tide","Neap tide"],a:2,exp:"High tide is the rise of water; low tide is the fall."},
+  {topic:"Tides Basics",q:"Approximately how often do tides change?",opts:["Every 2 hours","Every 6 hours","Every 12 hours","Every 24 hours"],a:1,exp:"Tides change roughly every 6 hours in a 24-hour cycle."},
+  {topic:"Tides Basics",q:"In a 24-hour cycle, how many high tides and low tides does an area typically experience?",opts:["1 high, 1 low","2 high, 2 low","3 high, 3 low","4 high, 4 low"],a:1,exp:"In a full 24-hour cycle each area typically has 2 high tides and 2 low tides."},
+  {topic:"Tides Basics",q:"What is the primary cause of ocean tides on Earth?",opts:["Wind","Ocean currents","The gravitational pull of the Moon","Earth's rotation alone"],a:2,exp:"The Moon's gravitational pull is the main driver of tidal patterns on Earth."},
+  {topic:"Tides Basics",q:"How does the Sun affect tides compared to the Moon?",opts:["The Sun has a greater effect","The Sun has no effect","The Sun affects tides but less than the Moon because the Moon is closer","Both affect tides equally"],a:2,exp:"The Sun's gravity also affects tides but less so than the Moon, because the Moon is much closer to Earth."},
+  {topic:"Tides Basics",q:"The part of Earth directly facing the Moon experiences:",opts:["Low tide","High tide","No tide","Neap tide"],a:1,exp:"The side of Earth closest to the Moon is pulled toward it, creating a high tide."},
+  {topic:"Tides Basics",q:"The side of Earth directly OPPOSITE the Moon also experiences:",opts:["Low tide","No tide","High tide","Neap tide"],a:2,exp:"There is also a high tide on the side opposite the Moon due to inertia and gravitational balance."},
+  {topic:"Spring Tides",q:"A spring tide occurs when the Sun, Earth, and Moon are:",opts:["At right angles to each other","In a straight line (aligned)","On opposite sides of the solar system","Randomly positioned"],a:1,exp:"Spring tides happen when the Sun, Earth, and Moon are aligned, combining gravitational pulls."},
+  {topic:"Spring Tides",q:"During which TWO Moon phases do spring tides occur?",opts:["First Quarter and Last Quarter","New Moon and Full Moon","Waxing Crescent and Waning Crescent","Waxing Gibbous and Waning Gibbous"],a:1,exp:"Spring tides occur during New Moon and Full Moon when all three bodies align."},
+  {topic:"Spring Tides",q:"How do spring tides compare to regular tides?",opts:["They have smaller differences between high and low tide","They have greater differences — higher highs and lower lows","They only happen in spring season","They are exactly the same"],a:1,exp:"Spring tides produce the most extreme tides — higher high tides and lower low tides."},
+  {topic:"Spring Tides",q:"The word 'spring' in spring tide refers to:",opts:["The season spring","Water springing up","The tides springing from alignment of Earth, Sun, and Moon","Jumping fish"],a:2,exp:"'Spring' refers to the tides springing/jumping due to the combined gravitational alignment — not the season."},
+  {topic:"Neap Tides",q:"A neap tide occurs when the Sun, Earth, and Moon are:",opts:["In a straight line","At right angles to each other","On the same side of Earth","Randomly positioned"],a:1,exp:"Neap tides happen when the Sun, Earth, and Moon form a 90° (right) angle, with Earth in the middle."},
+  {topic:"Neap Tides",q:"During which two Moon phases do neap tides occur?",opts:["New Moon and Full Moon","Waxing Crescent and Waning Crescent","First Quarter and Last Quarter","Waxing Gibbous and Waning Gibbous"],a:2,exp:"Neap tides occur during First Quarter and Last Quarter Moon phases."},
+  {topic:"Neap Tides",q:"How do neap tides compare to regular tides?",opts:["Neap tides have the greatest difference between high and low","Neap tides have the least difference between high and low","Neap tides only happen at night","Neap tides are the same as spring tides"],a:1,exp:"Neap tides are the most moderate — smallest difference between high and low tide."},
+  {topic:"Neap Tides",q:"During a neap tide, the gravitational pulls of the Sun and Moon are:",opts:["Combined in the same direction","Pulling at right angles — partially canceling each other","Perfectly aligned","Both pointing toward Earth's poles"],a:1,exp:"During neap tides, the Sun and Moon pull at right angles, reducing the overall tidal effect."},
+  {topic:"Eclipses Review",q:"What type of eclipse is shown when Earth is between the Sun and Moon?",opts:["Solar eclipse","Annular eclipse","Lunar eclipse","Penumbral eclipse"],a:2,exp:"When Earth is between the Sun and Moon, it blocks sunlight from the Moon — a lunar eclipse."},
+  {topic:"Eclipses Review",q:"What type of eclipse is shown when the Moon is between Earth and the Sun?",opts:["Lunar eclipse","Partial lunar eclipse","Solar eclipse","Penumbral eclipse"],a:2,exp:"When the Moon is between Earth and the Sun, it blocks sunlight from Earth — a solar eclipse."},
+  {topic:"Moon Phases Review",q:"If you see a sliver of light on the RIGHT side of the Moon and it is growing, this is a:",opts:["Waning Crescent","Waxing Crescent","Waning Gibbous","Full Moon"],a:1,exp:"A growing (waxing) sliver on the right is a Waxing Crescent."},
+  {topic:"Moon Phases Review",q:"If you see a mostly-lit Moon and the lit portion is shrinking from the right, this is a:",opts:["Waxing Gibbous","Full Moon","Waning Gibbous","Waxing Crescent"],a:2,exp:"A mostly-lit Moon with shrinking light is a Waning Gibbous."},
+  {topic:"Moon Phases Review",q:"A student says 'the Moon is making its own light at night.' What is wrong with this statement?",opts:["Nothing — the Moon does make its own light","The Moon reflects sunlight, it does not produce its own light","The Moon only shines during full moon","Stars make the Moon glow"],a:1,exp:"The Moon has no light source — it only reflects sunlight from the Sun."},
+  {topic:"Tides & Moon",q:"During which Moon phase(s) are tides the MOST extreme?",opts:["First Quarter and Last Quarter","New Moon and Full Moon","Waxing Crescent only","Waning Gibbous only"],a:1,exp:"Tides are most extreme during Full Moon and New Moon — the same phases as spring tides."},
+  {topic:"Tides & Moon",q:"Why does the Moon have a stronger tidal effect on Earth than the Sun?",opts:["The Moon is bigger","The Moon is much closer to Earth than the Sun","The Moon moves faster","The Sun has no gravity"],a:1,exp:"Despite being smaller, the Moon is so much closer to Earth that its gravitational pull is stronger for tides."},
+  {topic:"Misconceptions",q:"Which of the following is NOT a high tide?",opts:["Ocean water rising at the shore","Spring tide","A tsunami","Water at its highest point in a tidal cycle"],a:2,exp:"A tsunami is caused by underwater earthquakes or disturbances — NOT by tidal forces. It is not a high tide."},
+  {topic:"Misconceptions",q:"Which of the following is NOT caused by the Moon's gravity?",opts:["Spring tides","Neap tides","Tsunamis","High tides"],a:2,exp:"Tsunamis are caused by underwater geological events like earthquakes — not the Moon's gravity."},
+  {topic:"Eclipses Review",q:"The period of totality during a total solar eclipse (when the Moon fully covers the Sun) lasts about:",opts:["30 seconds","7.5 minutes","1 hour","24 hours"],a:1,exp:"Totality during a total solar eclipse lasts about 7.5 minutes."},
+  {topic:"Eclipses Review",q:"Why does the Moon appear red during a total lunar eclipse?",opts:["The Moon is covered in red dust","Sunlight with long wavelengths passes through Earth's atmosphere and reaches the Moon","Mars reflects onto the Moon","Earth's shadow is red"],a:1,exp:"Long-wavelength red/orange light passes through Earth's atmosphere and bends onto the Moon's surface."},
+  {topic:"Tides Basics",q:"While tides are predictable in timing, what changes daily?",opts:["The number of tides","The type of tide","Their exact timing and intensity","Whether they are spring or neap"],a:2,exp:"Although tides follow regular patterns, their exact timing and height vary daily."},
+  {topic:"Comprehensive",q:"Which statement correctly pairs a Moon phase with an event?",opts:["Full Moon → Solar eclipse possible","New Moon → Spring tide possible","First Quarter → Spring tide","Full Moon → Neap tide"],a:1,exp:"New Moon is when the Sun, Earth, and Moon can align — producing spring tides and possibly a solar eclipse."},
+  {topic:"Comprehensive",q:"A student gets these quiz results: Moon Phases 9/10, Eclipses 4/10, Tides 5/10. Which topic should she study most?",opts:["Moon Phases","Eclipses","Tides","All equally"],a:1,exp:"Eclipses (4/10 = 40%) is the lowest score — that topic needs the most review."},
+  {topic:"Comprehensive",q:"The alignment Sun → Earth → Moon would produce which event?",opts:["Solar eclipse","Spring tide and possible lunar eclipse","Neap tide","Waxing Crescent Moon"],a:1,exp:"Sun → Earth → Moon alignment creates a Full Moon, and if perfectly aligned, a lunar eclipse. It also produces spring tides."}
+];
+
+const tests = [null, T1, T2];
+const testNames = [null,"Practice Test 1: Moon & Eclipses","Practice Test 2: Tides & Review"];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startTest(n){
+  if(!_studentName){
+    _pendingTest = n;
+    document.getElementById('name-input').value='';
+    document.getElementById('name-modal-bg').style.display='flex';
+    return;
+  }
+  launchTest(n);
+}
+
+function submitName(){
+  const val = document.getElementById('name-input').value.trim();
+  if(!val) return;
+  _studentName = val;
+  localStorage.setItem('math7plus_studentName', val);
+  document.getElementById('name-modal-bg').style.display='none';
+  if(_pendingTest) launchTest(_pendingTest);
+}
+
+function launchTest(n){
+  currentTest = tests[n];
+  currentQ = 0; selected = null; answered = false; correct = 0;
+  topicScores = {};
+  currentTest.forEach(q=>{
+    if(!topicScores[q.topic]) topicScores[q.topic]={c:0,t:0};
+    topicScores[q.topic].t++;
+  });
+  document.getElementById('quiz-title').textContent = testNames[n];
+  startTime = Date.now();
+  showScreen('quiz-screen');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = currentTest[currentQ];
+  const total = currentTest.length;
+  document.getElementById('q-counter').textContent = (currentQ+1)+' / '+total;
+  document.getElementById('prog-fill').style.width = (((currentQ)/total)*100)+'%';
+  document.getElementById('topic-badge').textContent = q.topic;
+  document.getElementById('q-text').textContent = q.q;
+  const opts = document.getElementById('options');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn = document.createElement('button');
+    btn.className='opt-btn';
+    btn.textContent = ['A','B','C','D'][i]+'. '+o;
+    btn.onclick = ()=>selectOpt(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('feedback').style.display='none';
+  document.getElementById('check-btn').style.display='inline-block';
+  document.getElementById('next-btn').style.display='none';
+  selected=null; answered=false;
+}
+
+function selectOpt(i){
+  if(answered) return;
+  selected=i;
+  document.querySelectorAll('.opt-btn').forEach((b,idx)=>{
+    b.style.background = idx===i ? 'var(--color-background-secondary)' : '';
+    b.style.borderColor = idx===i ? 'var(--color-border-primary)' : '';
+  });
+}
+
+function checkAnswer(){
+  if(selected===null) return;
+  answered=true;
+  const q=currentTest[currentQ];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  const fb = document.getElementById('feedback');
+  if(selected===q.a){
+    correct++;
+    topicScores[q.topic].c++;
+    btns[selected].className='opt-btn correct';
+    fb.className='feedback correct';
+    fb.textContent='Correct! '+q.exp;
+  } else {
+    btns[selected].className='opt-btn wrong';
+    btns[q.a].className='opt-btn reveal-correct';
+    fb.className='feedback wrong';
+    fb.textContent='Not quite. '+q.exp;
+  }
+  fb.style.display='block';
+  document.getElementById('check-btn').style.display='none';
+  document.getElementById('next-btn').style.display='inline-block';
+  document.getElementById('next-btn').textContent = currentQ+1<currentTest.length ? 'Next' : 'See results';
+}
+
+function nextQuestion(){
+  currentQ++;
+  if(currentQ>=currentTest.length){showResults();return;}
+  renderQuestion();
+}
+
+function getGrade(p){
+  if(p>=93) return 'A+';
+  if(p>=85) return 'A';
+  if(p>=75) return 'B';
+  if(p>=65) return 'C';
+  if(p>=55) return 'D';
+  return 'F';
+}
+
+function getBarColor(p){
+  if(p>=80) return '#639922';
+  if(p>=60) return '#BA7517';
+  return '#A32D2D';
+}
+
+function showResults(){
+  const total = currentTest.length;
+  const pct = Math.round(correct/total*100);
+  const grade = getGrade(pct);
+  const elapsed = Math.round((Date.now()-startTime)/1000);
+  const mm = Math.floor(elapsed/60), ss = elapsed%60;
+  const timeStr = mm+':'+(ss<10?'0':'')+ss;
+
+  document.getElementById('res-student').textContent = 'Great job, '+_studentName+'!';
+  document.getElementById('res-pct').textContent = pct+'%';
+  document.getElementById('res-grade').textContent = grade;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-total').textContent = total;
+  document.getElementById('res-time').textContent = timeStr;
+
+  let breakdown = '<h3>Topic breakdown</h3>';
+  let needsWork = [];
+  Object.entries(topicScores).forEach(([t,v])=>{
+    const tp = v.t>0?Math.round(v.c/v.t*100):0;
+    const color = getBarColor(tp);
+    breakdown+=`<div class="topic-row"><div class="topic-name">${t}</div><div class="topic-bar-bg"><div class="topic-bar-fill" style="width:${tp}%;background:${color}"></div></div><div class="topic-pct" style="color:${color}">${tp}%</div></div>`;
+    if(tp<70) needsWork.push(t+' ('+tp+'%)');
+  });
+  document.getElementById('topic-breakdown').innerHTML=breakdown;
+
+  const nw = document.getElementById('needs-work');
+  if(needsWork.length>0){
+    nw.style.display='block';
+    nw.innerHTML='<strong>Study more:</strong> '+needsWork.join(', ');
+  } else {
+    nw.style.display='none';
+  }
+
+  const topicStr = Object.entries(topicScores).map(([t,v])=>t+': '+v.c+'/'+v.t).join(' | ');
+  const quizTitle = testNames[currentTest===T1?1:2];
+  const payload = {student:_studentName,quizTitle,correct,total,pct:pct+'%',grade,date:new Date().toLocaleDateString(),timeTaken:timeStr,topicBreakdown:topicStr};
+
+  const entry = {title:quizTitle,correct,total,pct,date:new Date().toLocaleDateString(),student:_studentName,topicBreakdown:topicStr,grade};
+  sessionScores.push(entry);
+
+  const wrap = document.getElementById('save-status-wrap');
+  if(SHEETS_CONFIG.enabled){
+    wrap.innerHTML=`<div class="save-status"><span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets...</span></div>`;
+    saveToSheets(payload);
+  } else {
+    wrap.innerHTML='';
+  }
+
+  showScreen('results-screen');
+}
+
+function saveToSheets(payload){
+  if(!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
+    .then(()=>updateSaveStatus('success'))
+    .catch(()=>updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status){
+  const icon=document.getElementById('sheets-save-icon');
+  const msg=document.getElementById('sheets-save-msg');
+  const wrap=icon?icon.closest('.save-status'):null;
+  if(!icon||!msg) return;
+  if(status==='success'){icon.textContent='✅';msg.textContent='Score saved to Google Sheets!';if(wrap)wrap.classList.remove('error');}
+  else{icon.textContent='❌';msg.textContent='Could not save — check your Apps Script URL.';if(wrap)wrap.classList.add('error');}
+}
+
+function showScores(){
+  const banner=document.getElementById('sheets-status-banner');
+  banner.innerHTML=SHEETS_CONFIG.enabled
+    ?'<div class="save-status">Connected to Google Sheets</div>'
+    :'<div style="font-size:12px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:6px">Google Sheets not configured.</div>';
+
+  const sc=document.getElementById('student-card');
+  if(_studentName){
+    sc.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:13px;font-weight:500">${_studentName}</span><button class="scores-btn" onclick="changeName()">Change name</button></div>`;
+  } else {sc.innerHTML='';}
+
+  const cont=document.getElementById('scores-content');
+  if(sessionScores.length===0){
+    cont.innerHTML='<div class="empty-state">No scores yet this session. Take a test!</div>';
+  } else {
+    cont.innerHTML=sessionScores.map(e=>{
+      const color=e.pct>=80?'#639922':e.pct>=65?'#BA7517':'#A32D2D';
+      return `<div class="score-entry"><div class="top"><span class="title">${e.title}</span><span class="pct" style="color:${color}">${e.pct}% ${e.grade}</span></div><div class="detail">${e.correct}/${e.total} correct · ${e.date} · ${e.student}</div><div class="detail" style="margin-top:3px">${e.topicBreakdown}</div></div>`;
+    }).join('');
+  }
+  showScreen('scores-screen');
+}
+
+function changeName(){
+  _studentName='';
+  localStorage.removeItem('math7plus_studentName');
+  goHome();
+}
+
+function goHome(){showScreen('home-screen');}
+
+document.getElementById('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')submitName();});
+</script>
