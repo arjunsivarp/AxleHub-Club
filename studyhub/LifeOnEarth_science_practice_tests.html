@@ -71,7 +71,7 @@
   }
   .logo-area p { color: var(--muted); font-size: 1rem; margin-top: 8px; }
 
-  .test-cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 700px; }
+  .test-cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 1000px; }
 
   .test-card {
     background: var(--card);
@@ -483,6 +483,12 @@
         <p>Goldilocks Zone, water, atmosphere, gases, temperature & life conditions</p>
         <span class="badge">30 QUESTIONS</span>
       </div>
+      <div class="test-card" onclick="startTest(2)" style="border-color:rgba(245,158,11,0.35);">
+        <div class="icon">🚀</div>
+        <h2>Test 3: Combined Challenge</h2>
+        <p>Both topics together — Space & Life on Earth. All new questions, harder challenge!</p>
+        <span class="badge" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.35);color:var(--accent);">40 QUESTIONS · COMBINED</span>
+      </div>
     </div>
     <button class="scores-btn" onclick="showScores()">📊 View My Scores</button>
   </div>
@@ -650,6 +656,55 @@ const TESTS = [
       { topic:"Life Conditions", q:"Which of the following is NOT one of the four conditions for life on Earth?", opts:["Stable Temperature Range","The Importance of Water","The Importance of Gases","The Presence of other planets"], ans:3 },
       { topic:"Life Conditions", q:"Which condition explains why Earth is warm enough for liquid water but not boiling?", opts:["The Importance of Gases","The Goldilocks Zone and greenhouse effect working together","The Role of the Atmosphere alone","Earth's fast rotation"], ans:1 },
       { topic:"Life Conditions", q:"A student says 'If Earth had no magnetic field, oceans, or atmosphere, life as we know it would not exist.' Is this correct?", opts:["No, life would still exist because the Sun provides all conditions","Yes, all three are essential conditions that protect and support life","No, only oceans matter for life","Yes, but only the atmosphere matters"], ans:1 },
+    ]
+  },
+  // TEST 3: Combined — Space & Life on Earth (40 new questions)
+  {
+    title: "Test 3: Space & Life on Earth — Combined",
+    emoji: "🚀",
+    questions: [
+      // ── SPACE (20 new questions) ──
+      { topic:"Universe", q:"Which of the following best describes the scale of the Universe?", opts:["It is about the same size as our solar system","It contains only billions of stars","It is infinitely large and contains everything that exists in space","It is limited to the Milky Way and its neighboring galaxies"], ans:2 },
+      { topic:"Galaxy", q:"How are galaxies held together?", opts:["By the pressure of exploding stars","By gravity","By magnetic fields from black holes","By the heat of their stars"], ans:1 },
+      { topic:"Milky Way", q:"Where is our solar system located within the Milky Way galaxy?", opts:["At the very center","At the outer edge of one of the spiral arms","At the top of the galaxy","Between two satellite galaxies"], ans:1 },
+      { topic:"Milky Way", q:"What is at the center of the Milky Way galaxy?", opts:["Our Sun","A giant planet","A supermassive black hole","A neutron star"], ans:2 },
+      { topic:"Solar System", q:"Which planet is the largest in our solar system?", opts:["Saturn","Neptune","Earth","Jupiter"], ans:3 },
+      { topic:"Solar System", q:"Which planet is known for its spectacular ring system visible from Earth?", opts:["Jupiter","Saturn","Uranus","Neptune"], ans:1 },
+      { topic:"Planet", q:"What is the correct order of the first four planets from the Sun?", opts:["Mercury, Venus, Earth, Mars","Venus, Mercury, Earth, Mars","Mercury, Earth, Venus, Mars","Mars, Earth, Venus, Mercury"], ans:0 },
+      { topic:"Planet", q:"Which planet is sometimes called Earth's twin because of its similar size?", opts:["Mars","Mercury","Venus","Neptune"], ans:2 },
+      { topic:"Inner Planets", q:"Which inner planet has the longest day (slowest rotation)?", opts:["Mercury","Venus","Earth","Mars"], ans:1 },
+      { topic:"Inner Planets", q:"What feature do all four inner planets share?", opts:["They all have rings","They all have at least one moon","They are all solid and rocky","They are all the same size"], ans:2 },
+      { topic:"Outer Planets", q:"Which outer planet rotates on its side with an extreme axial tilt?", opts:["Jupiter","Saturn","Uranus","Neptune"], ans:2 },
+      { topic:"Outer Planets", q:"How many of the outer planets have rings?", opts:["Only Saturn","Only Jupiter and Saturn","All four outer planets","None of them"], ans:2 },
+      { topic:"Asteroid Belt", q:"What is the largest known object in the asteroid belt?", opts:["Halley's Comet","Pluto","Ceres","Eros"], ans:2 },
+      { topic:"Stars", q:"What color are the hottest stars?", opts:["Red","Yellow","Orange","Blue-white"], ans:3 },
+      { topic:"Stars", q:"What is the final stage of a very massive star's life?", opts:["White dwarf","Neutron star or black hole","Red giant","Planetary nebula"], ans:1 },
+      { topic:"Comet", q:"What is the bright tail of a comet made of?", opts:["Molten rock","Gas and dust pushed away by solar wind","Burning ice","Radiation from the Sun"], ans:1 },
+      { topic:"Comet", q:"In which part of its orbit does a comet move the fastest?", opts:["When farthest from the Sun","When closest to the Sun","It moves at the same speed throughout","When it passes through the asteroid belt"], ans:1 },
+      { topic:"Gravity", q:"Which planet has the strongest gravitational pull?", opts:["Saturn","Earth","Jupiter","Neptune"], ans:2 },
+      { topic:"Constellation", q:"Why do constellations appear to shift position in the night sky throughout the year?", opts:["Stars are moving away from Earth","Earth orbits the Sun, changing our viewing angle","The Moon blocks different stars each month","The Sun's gravity pulls stars around"], ans:1 },
+      { topic:"Meteoroids/Meteors", q:"What causes the streak of light we see during a meteor shower?", opts:["Sunlight reflecting off space debris","A meteoroid burning up due to friction with Earth's atmosphere","Lightning in the upper atmosphere","Comets releasing gas near Earth"], ans:1 },
+      // ── LIFE ON EARTH (20 new questions) ──
+      { topic:"Goldilocks Zone", q:"The term 'Goldilocks Zone' refers to the region around a star where:", opts:["Planets are large enough to have moons","Temperatures allow liquid water to exist on a planet's surface","Gravity is strong enough to hold an atmosphere","Stars produce the most light"], ans:1 },
+      { topic:"Goldilocks Zone", q:"Could a planet in the Goldilocks Zone of a very dim star still support life?", opts:["Yes, if it is close enough to that star to receive warmth","No, Goldilocks Zone only applies to stars like our Sun","Yes, all Goldilocks Zones are identical","No, dim stars have no Goldilocks Zone"], ans:0 },
+      { topic:"Earth's Rotation", q:"Earth completes one full rotation on its axis approximately every:", opts:["12 hours","24 hours","365 days","28 days"], ans:1 },
+      { topic:"Earth's Rotation", q:"How does Earth's orbit around the Sun (in addition to its rotation) help distribute energy for life?", opts:["It keeps one side always facing the Sun","It ensures all parts of Earth receive seasonal sunlight over the year","It creates tidal waves that distribute nutrients","It makes the magnetic field stronger"], ans:1 },
+      { topic:"Magnetic Field", q:"Earth's magnetic field is generated by:", opts:["Rotation of the Moon around Earth","Movement of molten iron in Earth's outer core","The Sun's radiation hitting the atmosphere","Volcanic activity at the poles"], ans:1 },
+      { topic:"Magnetic Field", q:"What visible phenomenon is created when charged particles from space interact with Earth's magnetic field?", opts:["Lightning storms","Rainbows","Auroras (Northern/Southern Lights)","Tornadoes"], ans:2 },
+      { topic:"Temperature", q:"Which two factors work TOGETHER to keep Earth's temperature stable enough for life?", opts:["Magnetic field and tectonic plates","The greenhouse effect and Earth's distance from the Sun","Oceans and the Moon's gravity","Volcanic activity and cloud cover"], ans:1 },
+      { topic:"Greenhouse Effect", q:"Which gases are primarily responsible for the greenhouse effect on Earth?", opts:["Nitrogen and oxygen","Oxygen and argon","Carbon dioxide and water vapor","Hydrogen and helium"], ans:2 },
+      { topic:"Greenhouse Effect", q:"What would happen to life on Earth if the greenhouse effect disappeared entirely?", opts:["Earth would become much hotter","Temperatures would be stable and unchanged","Earth would freeze because too much heat would escape into space","Oceans would evaporate"], ans:2 },
+      { topic:"Water", q:"Why is liquid water considered essential for life as we know it?", opts:["It reflects sunlight keeping Earth cool","It dissolves minerals and nutrients that living things need to create energy","It produces oxygen directly","It creates the magnetic field"], ans:1 },
+      { topic:"Water", q:"The water cycle on Earth was originally started by:", opts:["The Moon's gravity pulling water from underground","Volcanic activity releasing water vapor that condensed on the cooling surface","Comets depositing ice on Earth","Rain from space nebulae"], ans:1 },
+      { topic:"Water", q:"Which property of water makes oceans act as a global temperature regulator?", opts:["Water is very light","Water has a high capacity to absorb and hold heat","Water is transparent","Water boils easily"], ans:1 },
+      { topic:"Gases", q:"Why is it significant that Earth's atmosphere contains only 0.03% carbon dioxide?", opts:["It means there is not enough CO₂ for photosynthesis","It is the perfect balance — enough for the greenhouse effect without overheating","It means Earth is slowly losing its atmosphere","It proves life has never existed on Earth"], ans:1 },
+      { topic:"Gases", q:"Before plants evolved on Earth, the atmosphere had much more carbon dioxide. What changed it?", opts:["Oceans absorbed all of it","Volcanic eruptions replaced it with oxygen","Plants removed CO₂ through photosynthesis and released oxygen","The Sun's radiation broke it down"], ans:2 },
+      { topic:"Atmosphere", q:"Which layer of the atmosphere contains most of the weather we experience?", opts:["Stratosphere","Mesosphere","Troposphere","Thermosphere"], ans:2 },
+      { topic:"Atmosphere", q:"What would happen to living things on Earth's surface if the atmosphere disappeared?", opts:["Nothing — the Sun provides all necessary protection","They would be exposed to deadly radiation, extreme temperatures, and have no air to breathe","They would just need to adapt to breathing space","They would survive using water as an oxygen source"], ans:1 },
+      { topic:"Life Conditions", q:"Which statement BEST explains why Mars cannot support life as Earth does?", opts:["Mars is too far from the Sun","Mars lacks a strong magnetic field, has almost no oxygen, very thin atmosphere, and no liquid water","Mars has too many moons","Mars rotates too fast"], ans:1 },
+      { topic:"Life Conditions", q:"Scientists searching for life on other planets primarily look for evidence of:", opts:["The same gases as Jupiter","Liquid water and the right temperature range","Large magnetic fields only","A planet the same size as Earth"], ans:1 },
+      { topic:"Life Conditions", q:"Which combination of Earth's features BEST explains why it supports complex life?", opts:["Large size and fast orbit","Goldilocks Zone position + magnetic field + liquid water + balanced atmosphere","Distance from other planets + number of moons","Volcanic activity + number of craters"], ans:1 },
+      { topic:"Life Conditions", q:"If scientists discovered a planet with liquid water, a nitrogen-oxygen atmosphere, and a stable temperature range, what would they conclude?", opts:["The planet is definitely uninhabited","The planet has conditions similar to Earth that could potentially support life","The planet is too similar to Earth to be interesting","The planet must have the same magnetic field as Earth"], ans:1 },
     ]
   }
 ];
