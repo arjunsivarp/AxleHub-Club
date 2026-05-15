@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6th Grade Science Practice Tests</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --sky: #0ea5e9;
+    --deep: #0c4a6e;
+    --space: #0f172a;
+    --star: #f0f9ff;
+    --accent: #f59e0b;
+    --green: #22c55e;
+    --red: #ef4444;
+    --card: #1e293b;
+    --muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--space);
+    color: var(--star);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(14,165,233,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(245,158,11,0.05) 0%, transparent 60%);
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 15% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 10%, rgba(255,255,255,0.7) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app { position: relative; z-index: 1; }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; padding: 24px 16px; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+  /* ── HOME ── */
+  #home-screen { justify-content: center; text-align: center; gap: 32px; }
+
+  .logo-area h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--sky), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  .logo-area p { color: var(--muted); font-size: 1rem; margin-top: 8px; }
+
+  .test-cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 700px; }
+
+  .test-card {
+    background: var(--card);
+    border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 20px;
+    padding: 28px 32px;
+    flex: 1;
+    min-width: 260px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .test-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .test-card:hover { border-color: var(--sky); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(14,165,233,0.15); }
+  .test-card:hover::before { opacity: 1; }
+
+  .test-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .test-card h2 { font-size: 1.25rem; font-weight: 800; color: var(--star); }
+  .test-card p { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+  .test-card .badge {
+    display: inline-block;
+    background: rgba(14,165,233,0.15);
+    border: 1px solid rgba(14,165,233,0.3);
+    color: var(--sky);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-top: 10px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .scores-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    padding: 10px 24px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .scores-btn:hover { border-color: var(--muted); color: var(--star); }
+
+  /* ── QUIZ SCREEN ── */
+  #quiz-screen { padding: 20px 16px; gap: 20px; }
+
+  .quiz-header {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { color: var(--star); border-color: var(--muted); }
+
+  .quiz-meta { flex: 1; }
+  .quiz-meta h2 { font-size: 1rem; font-weight: 700; color: var(--star); }
+  .quiz-meta .sub { color: var(--muted); font-size: 0.75rem; font-family: 'Space Mono', monospace; }
+
+  .timer {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.2);
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+
+  /* Progress */
+  .progress-bar-wrap {
+    width: 100%;
+    max-width: 780px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sky), var(--accent));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .q-counter {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--card);
+    border: 1px solid rgba(14,165,233,0.15);
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 780px;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+    background: rgba(14,165,233,0.1);
+    border: 1px solid rgba(14,165,233,0.25);
+    color: var(--sky);
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--star);
+    margin-bottom: 22px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: left;
+    color: var(--star);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn .opt-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--sky); background: rgba(14,165,233,0.06); }
+  .option-btn:hover:not(:disabled) .opt-letter { background: var(--sky); color: var(--space); border-color: var(--sky); }
+
+  .option-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.1); }
+  .option-btn.correct .opt-letter { background: var(--green); color: white; border-color: var(--green); }
+  .option-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.1); }
+  .option-btn.wrong .opt-letter { background: var(--red); color: white; border-color: var(--red); }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-bar {
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback-bar.show { display: block; }
+  .feedback-bar.correct { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
+  .feedback-bar.wrong { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+
+  .next-btn {
+    background: linear-gradient(135deg, var(--sky), #38bdf8);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 32px;
+    color: var(--space);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    max-width: 780px;
+    transition: all 0.2s;
+    display: none;
+    margin-top: 4px;
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14,165,233,0.3); }
+  .next-btn.show { display: block; }
+
+  /* ── RESULTS ── */
+  #results-screen { gap: 20px; }
+
+  .results-card {
+    background: var(--card);
+    border: 1px solid rgba(14,165,233,0.15);
+    border-radius: 24px;
+    padding: 32px;
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+  }
+  .results-card h2 { font-size: 1.6rem; font-weight: 900; color: var(--star); margin-bottom: 6px; }
+  .results-card .student-name { color: var(--sky); font-size: 0.9rem; margin-bottom: 24px; }
+
+  .score-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 4px solid;
+    font-weight: 900;
+  }
+  .score-circle .pct { font-size: 2rem; line-height: 1; }
+  .score-circle .grade { font-size: 1rem; }
+
+  .score-circle.A { border-color: var(--green); color: var(--green); }
+  .score-circle.B { border-color: #84cc16; color: #84cc16; }
+  .score-circle.C { border-color: var(--accent); color: var(--accent); }
+  .score-circle.D, .score-circle.F { border-color: var(--red); color: var(--red); }
+
+  .stats-row {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+  .stat strong { display: block; font-size: 1.2rem; font-weight: 800; color: var(--sky); }
+
+  /* Topic breakdown */
+  .breakdown {
+    background: rgba(255,255,255,0.03);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .breakdown h3 { font-size: 0.8rem; color: var(--muted); font-family: 'Space Mono', monospace; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .topic-row { margin-bottom: 12px; }
+  .topic-row-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+  .topic-row-label span:first-child { font-weight: 700; color: var(--star); }
+  .topic-row-label span:last-child { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 0.75rem; }
+  .topic-mini-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.06); }
+  .topic-mini-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+
+  .action-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .action-btn {
+    flex: 1; min-width: 120px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1.5px solid;
+    transition: all 0.2s;
+  }
+  .action-btn.primary { background: linear-gradient(135deg, var(--sky), #38bdf8); border-color: transparent; color: var(--space); }
+  .action-btn.secondary { background: transparent; border-color: rgba(255,255,255,0.15); color: var(--muted); }
+  .action-btn:hover { transform: translateY(-2px); }
+
+  /* Sheets status */
+  #sheets-save-status {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* ── SCORES SCREEN ── */
+  #scores-screen { gap: 20px; }
+  #sheets-status-banner { width: 100%; max-width: 680px; }
+  #scores-content { width: 100%; max-width: 680px; }
+
+  .scores-header { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 680px; }
+  .scores-header h2 { font-size: 1.4rem; font-weight: 900; }
+
+  .score-history-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .score-history-item .sh-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .score-history-item .sh-title { font-weight: 700; font-size: 0.9rem; }
+  .score-history-item .sh-pct { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; }
+  .score-history-item .sh-breakdown { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── NAME MODAL ── */
+  #name-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  #name-modal.hidden { display: none; }
+  .modal-box {
+    background: var(--card);
+    border: 1px solid rgba(14,165,233,0.3);
+    border-radius: 24px;
+    padding: 36px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  .modal-box h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 8px; }
+  .modal-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+  #name-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--star);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #name-input:focus { border-color: var(--sky); }
+  .modal-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--sky), #38bdf8);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    color: var(--space);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .modal-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14,165,233,0.3); }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .test-card { min-width: 100%; }
+    .question-card { padding: 20px; }
+    .results-card { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <div id="home-screen" class="screen active">
+    <div class="logo-area">
+      <div style="font-size:3rem">🔭🌍</div>
+      <h1>6th Grade Science<br>Practice Tests</h1>
+      <p>Wake County Public Schools — NC Science Curriculum</p>
+    </div>
+    <div class="test-cards">
+      <div class="test-card" onclick="startTest(0)">
+        <div class="icon">🌌</div>
+        <h2>Test 1: Components of Space</h2>
+        <p>Universe, galaxies, solar system, planets, moons, stars, gravity & more</p>
+        <span class="badge">30 QUESTIONS</span>
+      </div>
+      <div class="test-card" onclick="startTest(1)">
+        <div class="icon">🌍</div>
+        <h2>Test 2: Life on Earth</h2>
+        <p>Goldilocks Zone, water, atmosphere, gases, temperature & life conditions</p>
+        <span class="badge">30 QUESTIONS</span>
+      </div>
+    </div>
+    <button class="scores-btn" onclick="showScores()">📊 View My Scores</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-screen" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div class="quiz-meta">
+        <h2 id="quiz-title"></h2>
+        <div class="sub" id="quiz-sub"></div>
+      </div>
+      <div class="timer" id="timer">00:00</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="q-counter">
+      <span id="q-num">Question 1 of 30</span>
+      <span id="score-tally">✅ 0 correct</span>
+    </div>
+    <div class="question-card" id="question-card">
+      <div class="topic-tag" id="topic-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback-bar" id="feedback-bar"></div>
+    </div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-screen" class="screen">
+    <div id="sheets-save-status"></div>
+    <div class="results-card">
+      <h2 id="result-title">🎉 Test Complete!</h2>
+      <div class="student-name" id="result-student"></div>
+      <div class="score-circle" id="score-circle">
+        <div class="pct" id="result-pct"></div>
+        <div class="grade" id="result-grade"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><strong id="stat-correct"></strong>Correct</div>
+        <div class="stat"><strong id="stat-wrong"></strong>Wrong</div>
+        <div class="stat"><strong id="stat-time"></strong>Time</div>
+      </div>
+      <div class="breakdown">
+        <h3>📚 Topic Breakdown — Study These More!</h3>
+        <div id="topic-breakdown"></div>
+      </div>
+      <div class="action-btns">
+        <button class="action-btn primary" id="retry-btn">🔄 Try Again</button>
+        <button class="action-btn secondary" onclick="goHome()">🏠 Home</button>
+        <button class="action-btn secondary" onclick="showScores()">📊 Scores</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORES -->
+  <div id="scores-screen" class="screen">
+    <div class="scores-header">
+      <h2>📊 My Scores</h2>
+      <button class="back-btn" onclick="goHome()" style="width:auto;padding:8px 16px;border-radius:99px;font-size:0.8rem;">← Home</button>
+    </div>
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </div>
+
+  <!-- NAME MODAL -->
+  <div id="name-modal" class="hidden">
+    <div class="modal-box">
+      <div style="font-size:2.5rem;margin-bottom:12px">👋</div>
+      <h2>What's your name?</h2>
+      <p>Your name will be saved with your score so your teacher can track your progress.</p>
+      <input type="text" id="name-input" placeholder="Enter your first name..." maxlength="40" />
+      <button class="modal-submit" onclick="submitName()">Let's Start! 🚀</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+
+
+// ─── QUESTIONS ────────────────────────────────────────────────────
+const TESTS = [
+  // TEST 1: Components of Space (30 questions)
+  {
+    title: "Test 1: Components of Space",
+    emoji: "🌌",
+    questions: [
+      { topic:"Universe", q:"What does the Universe include?", opts:["Only our solar system","Only stars and planets","All of space including galaxies, planets, stars, comets, asteroids and more","Just the Milky Way galaxy"], ans:2 },
+      { topic:"Galaxy", q:"What is a galaxy?", opts:["A single large planet","A system of stars mixed with gas and dust","A group of comets orbiting a black hole","The area between planets"], ans:1 },
+      { topic:"Milky Way", q:"What type of galaxy is the Milky Way?", opts:["Elliptical galaxy","Irregular galaxy","Spiral galaxy","Ring galaxy"], ans:2 },
+      { topic:"Milky Way", q:"Approximately how many stars are in our galaxy?", opts:["200 million","200 billion","2 trillion","20 billion"], ans:1 },
+      { topic:"Milky Way", q:"What is the name of the galaxy closest to ours?", opts:["Triangulum","Andromeda","Whirlpool","Centaurus A"], ans:1 },
+      { topic:"Solar System", q:"What is at the center of our solar system?", opts:["Earth","Jupiter","The Moon","The Sun"], ans:3 },
+      { topic:"Solar System", q:"The Sun is described as the only _____ in our solar system.", opts:["planet","moon","star","asteroid"], ans:2 },
+      { topic:"Solar System", q:"How does most natural light we see from the solar system reach us?", opts:["Planets produce their own light","Light reflects off objects from the sun","Comets generate light","Stars other than the Sun illuminate planets"], ans:1 },
+      { topic:"Planet", q:"Which of the following best defines a planet?", opts:["Any object that orbits a star","A massive spherical body that orbits the Sun and has its own gravity","A large rock smaller than a star","Any moon orbiting a gas giant"], ans:1 },
+      { topic:"Inner Planets", q:"What are the inner planets also called?", opts:["Gas giants","Ice giants","Terrestrial planets","Rocky dwarfs"], ans:2 },
+      { topic:"Inner Planets", q:"Why are the inner planets called terrestrial?", opts:["They have large rings","They are dense and rocky","They are mostly made of gas","They have many moons"], ans:1 },
+      { topic:"Inner Planets", q:"Which of the following is NOT an inner planet?", opts:["Mercury","Venus","Mars","Jupiter"], ans:3 },
+      { topic:"Outer Planets", q:"Which group of planets is known as gas giants?", opts:["Mercury, Venus, Earth, Mars","Jupiter, Saturn, Uranus, Neptune","Saturn, Uranus, Neptune, Pluto","Venus, Mars, Jupiter, Saturn"], ans:1 },
+      { topic:"Outer Planets", q:"What makes the outer planets different from the inner planets?", opts:["They are smaller and denser","They are very large and mostly made of gas","They are closer to the Sun","They have no moons"], ans:1 },
+      { topic:"Asteroid Belt", q:"Where is the asteroid belt located in our solar system?", opts:["Between Earth and Mars","Between Mars and Jupiter","Between Jupiter and Saturn","Between Saturn and Uranus"], ans:1 },
+      { topic:"Asteroid Belt", q:"What is an asteroid?", opts:["A ball of ice with a long oval orbit","A moon of a planet","A large rock smaller than a planet that orbits the Sun","A chunk of rock that enters Earth's atmosphere"], ans:2 },
+      { topic:"Moon", q:"What is a moon?", opts:["A star that orbits a planet","A naturally occurring satellite orbiting around a planet","A small planet","An asteroid caught by Earth's gravity"], ans:1 },
+      { topic:"Moon", q:"Which statement about moons is TRUE?", opts:["Only Earth has a moon","Every planet has exactly one moon","Some planets have more than one moon","The Sun also has a moon"], ans:2 },
+      { topic:"Stars", q:"What is a star made of?", opts:["Rock and ice","Liquid metal","Luminous gas held together by gravity","Solid iron"], ans:2 },
+      { topic:"Stars", q:"What determines the life cycle of a star?", opts:["Its distance from Earth","Its color","Its temperature","Its mass"], ans:3 },
+      { topic:"Stars", q:"A star creates its own ______.", opts:["gravity only","light","orbit","atmosphere"], ans:1 },
+      { topic:"Constellation", q:"What is a constellation?", opts:["A group of planets in alignment","A cluster of asteroids","A group of stars forming a pattern in the sky","A type of galaxy"], ans:2 },
+      { topic:"Comet", q:"Which best describes a comet?", opts:["A large rocky body orbiting the Sun","An icy body that releases gas or dust with a long oval orbit","A moon that has escaped a planet's gravity","A cluster of meteoroids"], ans:1 },
+      { topic:"Meteoroids/Meteors", q:"What is a meteoroid?", opts:["A chunk of rock or dust from comets or asteroids","An icy body orbiting the Sun","A star that has run out of fuel","A moon of Jupiter"], ans:0 },
+      { topic:"Meteoroids/Meteors", q:"What happens when a meteoroid enters Earth's atmosphere and completely burns up?", opts:["It becomes a comet","It becomes a meteor","It becomes a meteorite","It becomes an asteroid"], ans:1 },
+      { topic:"Meteoroids/Meteors", q:"What is a meteorite?", opts:["A meteoroid that burns up completely","A small rock that lands on Earth from space","A chunk of ice from a comet","A piece of a shattered moon"], ans:1 },
+      { topic:"Gravity", q:"What role does gravity play in our solar system?", opts:["It creates light for planets","It holds planets in orbit around the Sun","It makes stars burn","It creates moons from asteroids"], ans:1 },
+      { topic:"Gravity", q:"How does the force of gravity relate to the mass of an object?", opts:["Larger mass means weaker gravity","Larger mass means stronger gravity","Mass has no effect on gravity","Only planets have gravity"], ans:1 },
+      { topic:"Gravity", q:"How does gravity change with distance?", opts:["Gravity stays the same regardless of distance","Gravity is stronger when two objects are farther apart","Gravity is stronger when two objects are closer","Distance has no effect on gravity"], ans:2 },
+      { topic:"Solar System", q:"Which mnemonic helps remember the planet order from the Sun?", opts:["My Very Excellent Mother Just Served Us Nachos","My Very Enthusiastic Mother Just Served Us Noodles","Many Vehicles Eventually Make Journey Slowly Under Night","Mars Venus Earth Mercury Jupiter Saturn Uranus Neptune"], ans:1 },
+    ]
+  },
+  // TEST 2: Life on Earth (30 questions)
+  {
+    title: "Test 2: Life on Earth",
+    emoji: "🌍",
+    questions: [
+      { topic:"Goldilocks Zone", q:"Why is Earth's position in the solar system important for life?", opts:["Earth is the largest planet","Earth is not too hot and not too cold to support life","Earth has the most moons","Earth rotates the fastest"], ans:1 },
+      { topic:"Goldilocks Zone", q:"What would happen if Earth was much closer to the Sun?", opts:["Earth would freeze","Earth would be too hot to support life","Earth would have more water","Nothing would change"], ans:1 },
+      { topic:"Goldilocks Zone", q:"What would happen if Earth was much farther from the Sun?", opts:["Earth would become a gas giant","Earth would get more radiation","It would be too cold to support life","Earth would gain more moons"], ans:2 },
+      { topic:"Earth's Rotation", q:"How does Earth's rotation on its axis help support life?", opts:["It creates gravity","It helps distribute heat evenly around the planet","It protects us from radiation","It creates the water cycle"], ans:1 },
+      { topic:"Magnetic Field", q:"What does Earth's magnetic field protect us from?", opts:["Asteroids and comets","Deadly radiation and particles from space","Too much sunlight","Greenhouse gases"], ans:1 },
+      { topic:"Gravitational Field", q:"What does Earth's gravitational field do for our atmosphere?", opts:["It warms the atmosphere","It holds the atmosphere in place so gases don't escape into space","It produces oxygen","It creates rain"], ans:1 },
+      { topic:"Gravitational Field", q:"Which gases would escape into space if Earth had no gravitational field?", opts:["Oxygen, nitrogen, and carbon dioxide","Hydrogen and helium only","Water vapor only","Neon and argon"], ans:0 },
+      { topic:"Temperature", q:"What stable temperature range allows life to thrive on Earth?", opts:["-100°C to 100°C","-50°C to +50°C","0°C to 100°C","-10°C to +30°C"], ans:1 },
+      { topic:"Temperature", q:"For approximately how long has Earth's average temperature been between 10–20°C?", opts:["1 billion years","2.5 billion years","3.5 billion years","5 billion years"], ans:2 },
+      { topic:"Greenhouse Effect", q:"What does the greenhouse effect do for Earth?", opts:["It cools the planet","It allows heat and gases to be re-radiated back to Earth, keeping it warm","It removes carbon dioxide from the atmosphere","It blocks sunlight from reaching the surface"], ans:1 },
+      { topic:"Greenhouse Effect", q:"What would Earth's temperature be without water and carbon in the atmosphere?", opts:["0°C","−25°C","−73°C","−100°C"], ans:2 },
+      { topic:"Water", q:"Where did Earth's first water most likely come from?", opts:["Comets from the asteroid belt","Volcanic activity","The Moon","Melting ice caps"], ans:1 },
+      { topic:"Water", q:"How did water first collect on Earth?", opts:["It rained from the Sun","It collected on the cooling surface and as vapor in the atmosphere, creating the water cycle","It was brought by asteroids","It formed from reacting nitrogen and oxygen"], ans:1 },
+      { topic:"Water", q:"Where do biologists believe life first began on Earth?", opts:["In caves","On mountain tops","In the oceans as blue-green algae","In deserts"], ans:2 },
+      { topic:"Water", q:"What fraction of Earth is covered by oceans?", opts:["1/4","1/3","1/2","2/3"], ans:3 },
+      { topic:"Water", q:"How do oceans help regulate Earth's climate?", opts:["By producing oxygen","By absorbing heat and distributing it around the world, controlling weather patterns","By reflecting sunlight back into space","By removing carbon dioxide"], ans:1 },
+      { topic:"Water", q:"What percentage of water does every living thing contain at minimum?", opts:["25%","50%","75%","90%"], ans:1 },
+      { topic:"Water", q:"What is water's role as a metabolizing agent?", opts:["It creates sunlight for plants","It allows plants and animals to dissolve minerals and nutrients to create energy","It produces oxygen through photosynthesis","It removes waste gases from organisms"], ans:1 },
+      { topic:"Gases", q:"What percentage of Earth's atmosphere is nitrogen?", opts:["21%","50%","78%","0.03%"], ans:2 },
+      { topic:"Gases", q:"What percentage of Earth's atmosphere is oxygen?", opts:["78%","21%","50%","0.03%"], ans:1 },
+      { topic:"Gases", q:"What percentage of Earth's atmosphere is carbon dioxide?", opts:["21%","1%","0.03%","5%"], ans:2 },
+      { topic:"Gases", q:"How have plants changed Earth's atmosphere over billions of years?", opts:["Plants increased carbon dioxide and removed oxygen","Plants removed most carbon dioxide and produced lots of oxygen","Plants added nitrogen to the atmosphere","Plants had no effect on atmospheric composition"], ans:1 },
+      { topic:"Gases", q:"What would happen to carbon dioxide levels without life on Earth?", opts:["Carbon dioxide would decrease","Carbon dioxide would stay the same","Carbon dioxide would increase","Carbon dioxide would turn into oxygen"], ans:2 },
+      { topic:"Atmosphere", q:"Approximately how thick is Earth's atmosphere?", opts:["10–20 km","80–100 km","200–300 km","500 km"], ans:1 },
+      { topic:"Atmosphere", q:"How does the atmosphere help Earth's temperature?", opts:["It keeps Earth extremely cold","It helps maintain a consistent temperature","It makes Earth hotter every year","It has no effect on temperature"], ans:1 },
+      { topic:"Atmosphere", q:"How does the atmosphere protect Earth from space?", opts:["It filters all sunlight","It shields Earth from collisions with cosmic particles (meteors)","It repels all asteroids with magnetic force","It absorbs all radiation"], ans:1 },
+      { topic:"Atmosphere", q:"Compared to the size of Earth, the atmosphere is described as:", opts:["Extremely thick","About the same size","Very thin","Larger than the planet"], ans:2 },
+      { topic:"Life Conditions", q:"Which of the following is NOT one of the four conditions for life on Earth?", opts:["Stable Temperature Range","The Importance of Water","The Importance of Gases","The Presence of other planets"], ans:3 },
+      { topic:"Life Conditions", q:"Which condition explains why Earth is warm enough for liquid water but not boiling?", opts:["The Importance of Gases","The Goldilocks Zone and greenhouse effect working together","The Role of the Atmosphere alone","Earth's fast rotation"], ans:1 },
+      { topic:"Life Conditions", q:"A student says 'If Earth had no magnetic field, oceans, or atmosphere, life as we know it would not exist.' Is this correct?", opts:["No, life would still exist because the Sun provides all conditions","Yes, all three are essential conditions that protect and support life","No, only oceans matter for life","Yes, but only the atmosphere matters"], ans:1 },
+    ]
+  }
+];
+
+// ─── STATE ────────────────────────────────────────────────────────
+let currentTestIdx = 0;
+let currentQIdx = 0;
+let correctCount = 0;
+let answered = false;
+let timerInterval = null;
+let timerSeconds = 0;
+let topicScores = {};
+let modal = { _pendingLaunch: null };
+let currentAnswers = []; // per-question detail for the active attempt
+
+// ─── LOCALSTORAGE PERSISTENCE ─────────────────────────────────────
+const LS_HISTORY_KEY = 'science6_test_history';
+
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(LS_HISTORY_KEY) || '[]'); }
+  catch { return []; }
+}
+
+function saveHistory(history) {
+  try { localStorage.setItem(LS_HISTORY_KEY, JSON.stringify(history)); }
+  catch(e) { console.warn('localStorage save failed', e); }
+}
+
+function appendToHistory(entry) {
+  const history = loadHistory();
+  history.push(entry);
+  saveHistory(history);
+}
+
+// ─── SCREENS ──────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  showScreen('home-screen');
+}
+
+// ─── NAME MODAL ───────────────────────────────────────────────────
+function ensureName(onReady) {
+  if (_studentName) { onReady(); return; }
+  modal._pendingLaunch = onReady;
+  document.getElementById('name-modal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('name-input').focus(), 100);
+}
+
+function submitName() {
+  const val = document.getElementById('name-input').value.trim();
+  if (!val) { document.getElementById('name-input').style.borderColor = 'var(--red)'; return; }
+  _studentName = val;
+  localStorage.setItem('math7plus_studentName', val);
+  document.getElementById('name-modal').classList.add('hidden');
+  if (modal._pendingLaunch) { modal._pendingLaunch(); modal._pendingLaunch = null; }
+}
+document.getElementById('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+
+// ─── TIMER ────────────────────────────────────────────────────────
+function startTimer() {
+  timerSeconds = 0;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function formatTime(secs) {
+  const m = String(Math.floor(secs / 60)).padStart(2, '0');
+  const s = String(secs % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+// ─── START TEST ───────────────────────────────────────────────────
+function startTest(idx) {
+  ensureName(() => _doLaunch(idx));
+}
+
+function _doLaunch(idx) {
+  currentTestIdx = idx;
+  currentQIdx = 0;
+  correctCount = 0;
+  topicScores = {};
+  currentAnswers = [];
+  answered = false;
+  const test = TESTS[idx];
+  document.getElementById('quiz-title').textContent = test.title;
+  showScreen('quiz-screen');
+  startTimer();
+  renderQuestion();
+}
+
+// ─── RENDER QUESTION ──────────────────────────────────────────────
+function renderQuestion() {
+  const test = TESTS[currentTestIdx];
+  const total = test.questions.length;
+  const q = test.questions[currentQIdx];
+  answered = false;
+
+  // Progress
+  const pct = (currentQIdx / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-num').textContent = `Question ${currentQIdx + 1} of ${total}`;
+  document.getElementById('score-tally').textContent = `✅ ${correctCount} correct`;
+  document.getElementById('quiz-sub').textContent = `${_studentName} • ${test.emoji} ${test.title}`;
+
+  document.getElementById('topic-tag').textContent = q.topic;
+  document.getElementById('q-text').textContent = q.q;
+
+  const fb = document.getElementById('feedback-bar');
+  fb.className = 'feedback-bar';
+  fb.textContent = '';
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.className = 'next-btn';
+  nextBtn.textContent = currentQIdx === total - 1 ? 'Finish Test 🏁' : 'Next Question →';
+
+  // Re-animate
+  const card = document.getElementById('question-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = '';
+
+  const optContainer = document.getElementById('options');
+  optContainer.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, q.ans, q.topic);
+    optContainer.appendChild(btn);
+  });
+}
+
+// ─── SELECT ANSWER ────────────────────────────────────────────────
+function selectAnswer(chosen, correct, topic) {
+  if (answered) return;
+  answered = true;
+
+  const q = TESTS[currentTestIdx].questions[currentQIdx];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[chosen].classList.add(chosen === correct ? 'correct' : 'wrong');
+  if (chosen !== correct) btns[correct].classList.add('correct');
+
+  const isCorrect = chosen === correct;
+  if (!topicScores[topic]) topicScores[topic] = { correct: 0, total: 0 };
+  topicScores[topic].total++;
+  if (isCorrect) { correctCount++; topicScores[topic].correct++; }
+
+  // Record full detail for this question
+  currentAnswers.push({
+    qNum: currentQIdx + 1,
+    topic,
+    question: q.q,
+    options: q.opts,
+    chosenIdx: chosen,
+    correctIdx: correct,
+    isCorrect
+  });
+
+  const fb = document.getElementById('feedback-bar');
+  fb.className = 'feedback-bar ' + (isCorrect ? 'correct' : 'wrong') + ' show';
+  fb.textContent = isCorrect
+    ? '✅ Correct! Great job!'
+    : `❌ Not quite. The correct answer was: ${TESTS[currentTestIdx].questions[currentQIdx].opts[correct]}`;
+
+  document.getElementById('next-btn').classList.add('show');
+  document.getElementById('score-tally').textContent = `✅ ${correctCount} correct`;
+}
+
+// ─── NEXT QUESTION ────────────────────────────────────────────────
+function nextQuestion() {
+  const total = TESTS[currentTestIdx].questions.length;
+  if (currentQIdx < total - 1) {
+    currentQIdx++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+}
+
+// ─── FINISH TEST ──────────────────────────────────────────────────
+function finishTest() {
+  clearInterval(timerInterval);
+  const test = TESTS[currentTestIdx];
+  const total = test.questions.length;
+  const pct = Math.round((correctCount / total) * 100);
+  const timeTaken = formatTime(timerSeconds);
+
+  let grade = 'F';
+  if (pct >= 93) grade = 'A+';
+  else if (pct >= 85) grade = 'A';
+  else if (pct >= 75) grade = 'B';
+  else if (pct >= 65) grade = 'C';
+  else if (pct >= 55) grade = 'D';
+
+  // Build topic breakdown string
+  const topicBreakdownStr = Object.entries(topicScores)
+    .map(([t, s]) => `${t}: ${s.correct}/${s.total}`)
+    .join(' | ');
+
+  const entry = {
+    id: Date.now(),
+    title: test.title,
+    testIdx: currentTestIdx,
+    correct: correctCount,
+    total,
+    pct,
+    date: new Date().toLocaleDateString(),
+    timestamp: new Date().toISOString(),
+    student: _studentName,
+    timeTaken,
+    grade,
+    topicBreakdown: topicBreakdownStr,
+    topicScores: JSON.parse(JSON.stringify(topicScores)),
+    answers: currentAnswers.slice()
+  };
+  appendToHistory(entry);
+
+  // Render results
+  document.getElementById('result-title').textContent = pct >= 80 ? '🎉 Great Work!' : pct >= 60 ? '📚 Keep Practicing!' : '💪 Keep Going!';
+  document.getElementById('result-student').textContent = `${_studentName} • ${test.title}`;
+  document.getElementById('result-pct').textContent = pct + '%';
+  document.getElementById('result-grade').textContent = grade;
+
+  const circle = document.getElementById('score-circle');
+  circle.className = 'score-circle ' + grade.replace('+', '');
+
+  document.getElementById('stat-correct').textContent = correctCount + '/' + total;
+  document.getElementById('stat-wrong').textContent = (total - correctCount);
+  document.getElementById('stat-time').textContent = timeTaken;
+
+  // Topic breakdown visual
+  const breakEl = document.getElementById('topic-breakdown');
+  breakEl.innerHTML = '';
+  const sorted = Object.entries(topicScores).sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total));
+  sorted.forEach(([topic, s]) => {
+    const topicPct = Math.round((s.correct / s.total) * 100);
+    const barColor = topicPct >= 80 ? 'var(--green)' : topicPct >= 60 ? 'var(--accent)' : 'var(--red)';
+    const needsWork = topicPct < 70 ? ' ⚠️' : '';
+    breakEl.innerHTML += `
+      <div class="topic-row">
+        <div class="topic-row-label">
+          <span>${topic}${needsWork}</span>
+          <span>${s.correct}/${s.total} (${topicPct}%)</span>
+        </div>
+        <div class="topic-mini-bar">
+          <div class="topic-mini-fill" style="width:${topicPct}%;background:${barColor}"></div>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('retry-btn').onclick = () => startTest(currentTestIdx);
+
+  // Sheets save status
+  const statusEl = document.getElementById('sheets-save-status');
+  if (SHEETS_CONFIG.enabled) {
+    statusEl.style.cssText = 'display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;margin-bottom:4px;font-size:.82rem;color:#166534;';
+    statusEl.innerHTML = '<span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets...</span>';
+    saveToSheets(entry, topicBreakdownStr);
+  } else {
+    statusEl.style.cssText = 'display:flex;padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;margin-bottom:4px;font-size:.78rem;color:#854d0e;';
+    statusEl.innerHTML = '⚠️ <strong style="margin:0 4px">Google Sheets not configured.</strong> Add your Apps Script URL in the config.';
+  }
+
+  showScreen('results-screen');
+}
+
+// ─── SAVE TO SHEETS ───────────────────────────────────────────────
+function saveToSheets(entry, topicBreakdown) {
+  if (!SHEETS_CONFIG.enabled) return;
+  const payload = {
+    student: entry.student,
+    quizTitle: entry.title,
+    correct: entry.correct,
+    total: entry.total,
+    pct: entry.pct + '%',
+    grade: entry.grade,
+    date: entry.date,
+    timeTaken: entry.timeTaken,
+    topicBreakdown: topicBreakdown
+  };
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+  }
+}
+
+// ─── SCORES SCREEN ────────────────────────────────────────────────
+function showScores() {
+  renderScores();
+  showScreen('scores-screen');
+}
+
+function renderScores() {
+  // Status banner
+  const banner = document.getElementById('sheets-status-banner');
+  if (SHEETS_CONFIG.enabled) {
+    banner.innerHTML = `<div style="padding:10px 14px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:10px;font-size:0.8rem;color:var(--green);margin-bottom:12px;">✅ Google Sheets connected — scores are being saved automatically.</div>`;
+  } else {
+    banner.innerHTML = `<div style="padding:10px 14px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;font-size:0.8rem;color:var(--accent);margin-bottom:12px;">⚠️ Google Sheets not configured. Full Q&amp;A history is stored in your browser.</div>`;
+  }
+
+  const content = document.getElementById('scores-content');
+  const history = loadHistory();
+
+  if (!_studentName && history.length === 0) {
+    content.innerHTML = `<div style="text-align:center;color:var(--muted);padding:40px 0;">No tests taken yet. Take a test to see your history here!</div>`;
+    return;
+  }
+
+  // Student card
+  let html = `<div style="background:var(--card);border:1px solid rgba(14,165,233,0.15);border-radius:14px;padding:16px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-family:'Space Mono',monospace;">Student</div><div style="font-weight:800;font-size:1.1rem;">${_studentName || '—'}</div></div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="changeName()" style="background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:0.8rem;font-family:'Nunito',sans-serif;">Change</button>
+      ${history.length > 0 ? `<button onclick="clearHistory()" style="background:transparent;border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:6px 14px;border-radius:99px;cursor:pointer;font-size:0.8rem;font-family:'Nunito',sans-serif;">Clear All</button>` : ''}
+    </div>
+  </div>`;
+
+  if (history.length === 0) {
+    html += `<div style="text-align:center;color:var(--muted);padding:40px 0;background:var(--card);border-radius:14px;">No tests taken yet.<br><br><button onclick="goHome()" style="background:linear-gradient(135deg,var(--sky),#38bdf8);border:none;border-radius:10px;padding:10px 24px;color:var(--space);font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;">Take a Test!</button></div>`;
+  } else {
+    // Summary stats across all attempts
+    const totalAttempts = history.length;
+    const avgPct = Math.round(history.reduce((a, e) => a + e.pct, 0) / totalAttempts);
+    const bestPct = Math.max(...history.map(e => e.pct));
+    html += `
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+      <div style="flex:1;min-width:100px;background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px 16px;text-align:center;">
+        <div style="font-size:1.4rem;font-weight:900;color:var(--sky);">${totalAttempts}</div>
+        <div style="font-size:0.72rem;color:var(--muted);">Tests Taken</div>
+      </div>
+      <div style="flex:1;min-width:100px;background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px 16px;text-align:center;">
+        <div style="font-size:1.4rem;font-weight:900;color:var(--accent);">${avgPct}%</div>
+        <div style="font-size:0.72rem;color:var(--muted);">Avg Score</div>
+      </div>
+      <div style="flex:1;min-width:100px;background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px 16px;text-align:center;">
+        <div style="font-size:1.4rem;font-weight:900;color:var(--green);">${bestPct}%</div>
+        <div style="font-size:0.72rem;color:var(--muted);">Best Score</div>
+      </div>
+    </div>`;
+
+    html += `<div style="font-size:0.75rem;color:var(--muted);font-family:'Space Mono',monospace;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">All Attempts (${totalAttempts}) — Click to expand Q&amp;A review</div>`;
+
+    history.slice().reverse().forEach((entry, revIdx) => {
+      const idx = history.length - 1 - revIdx;
+      const color = entry.pct >= 85 ? 'var(--green)' : entry.pct >= 70 ? 'var(--accent)' : 'var(--red)';
+      const wrongCount = entry.total - entry.correct;
+      const hasAnswers = entry.answers && entry.answers.length > 0;
+      const uid = `attempt-${entry.id || idx}`;
+
+      // Topic breakdown bars (compact)
+      let topicBarsHtml = '';
+      if (entry.topicScores) {
+        const sortedTopics = Object.entries(entry.topicScores).sort((a,b) => (a[1].correct/a[1].total)-(b[1].correct/b[1].total));
+        topicBarsHtml = `<div style="margin-top:10px;">` +
+          sortedTopics.map(([t, s]) => {
+            const tp = Math.round(s.correct/s.total*100);
+            const bc = tp>=80?'#22c55e':tp>=60?'#f59e0b':'#ef4444';
+            const flag = tp<70?' ⚠️':'';
+            return `<div style="margin-bottom:6px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;margin-bottom:2px;">
+                <span style="color:var(--star);font-weight:600;">${t}${flag}</span>
+                <span style="color:var(--muted);font-family:'Space Mono',monospace;">${s.correct}/${s.total} (${tp}%)</span>
+              </div>
+              <div style="height:4px;border-radius:99px;background:rgba(255,255,255,0.06);">
+                <div style="height:100%;border-radius:99px;width:${tp}%;background:${bc};transition:width 0.8s ease;"></div>
+              </div>
+            </div>`;
+          }).join('') + `</div>`;
+      }
+
+      // Q&A detail rows
+      let qaHtml = '';
+      if (hasAnswers) {
+        const letters = ['A','B','C','D'];
+        // Separate wrong from correct for easy scanning
+        const wrongOnes = entry.answers.filter(a => !a.isCorrect);
+        const correctOnes = entry.answers.filter(a => a.isCorrect);
+
+        if (wrongOnes.length > 0) {
+          qaHtml += `<div style="margin-top:14px;padding:10px 14px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:10px;">
+            <div style="font-size:0.7rem;font-weight:700;color:#fca5a5;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;font-family:'Space Mono',monospace;">❌ Needs Review (${wrongOnes.length} wrong)</div>`;
+          wrongOnes.forEach(a => {
+            qaHtml += `<div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.05);">
+              <div style="font-size:0.78rem;font-weight:700;color:var(--star);margin-bottom:6px;">Q${a.qNum}. <span style="color:var(--sky);font-weight:600;font-size:0.68rem;">[${a.topic}]</span> ${a.question}</div>
+              ${a.options.map((opt, i) => {
+                let optStyle = 'font-size:0.74rem;padding:4px 10px;border-radius:6px;margin-bottom:3px;display:flex;align-items:center;gap:6px;';
+                let icon = '';
+                if (i === a.correctIdx) { optStyle += 'background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);color:#86efac;'; icon = '✅ '; }
+                else if (i === a.chosenIdx) { optStyle += 'background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#fca5a5;'; icon = '❌ '; }
+                else { optStyle += 'color:rgba(148,163,184,0.5);'; }
+                return `<div style="${optStyle}"><span style="font-family:'Space Mono',monospace;font-size:0.65rem;opacity:0.7;">${letters[i]}.</span>${icon}${opt}</div>`;
+              }).join('')}
+            </div>`;
+          });
+          qaHtml += `</div>`;
+        }
+
+        if (correctOnes.length > 0) {
+          qaHtml += `<div style="margin-top:10px;">
+            <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;font-family:'Space Mono',monospace;cursor:pointer;" onclick="toggleCorrect('${uid}')">✅ Correct Answers (${correctOnes.length}) <span id="correct-toggle-${uid}" style="float:right;">▼ show</span></div>
+            <div id="correct-list-${uid}" style="display:none;">`;
+          correctOnes.forEach(a => {
+            qaHtml += `<div style="margin-bottom:10px;padding:8px 12px;background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.1);border-radius:8px;">
+              <div style="font-size:0.76rem;font-weight:700;color:var(--star);margin-bottom:4px;">Q${a.qNum}. <span style="color:var(--sky);font-weight:600;font-size:0.67rem;">[${a.topic}]</span> ${a.question}</div>
+              <div style="font-size:0.73rem;color:#86efac;padding:3px 8px;background:rgba(34,197,94,0.1);border-radius:5px;display:inline-block;">${letters[a.correctIdx]}. ${a.options[a.correctIdx]}</div>
+            </div>`;
+          });
+          qaHtml += `</div></div>`;
+        }
+      }
+
+      html += `
+      <div class="score-history-item" style="margin-bottom:12px;cursor:pointer;" onclick="toggleAttempt('${uid}')">
+        <div class="sh-top">
+          <span class="sh-title">${entry.title}</span>
+          <span class="sh-pct" style="color:${color}">${entry.pct}% <span style="font-size:0.75rem;background:${color};color:var(--space);padding:1px 7px;border-radius:99px;font-weight:800;">${entry.grade}</span></span>
+        </div>
+        <div class="sh-breakdown" style="margin-top:4px;">${entry.student || _studentName} • ${entry.correct}/${entry.total} correct • ${wrongCount} wrong • ⏱ ${entry.timeTaken} • ${entry.date}</div>
+        <div style="font-size:0.7rem;color:var(--sky);margin-top:6px;font-family:'Space Mono',monospace;" id="toggle-hint-${uid}">▼ Click to review Q&amp;A</div>
+        <div id="${uid}" style="display:none;margin-top:12px;border-top:1px solid rgba(255,255,255,0.06);padding-top:12px;">
+          ${topicBarsHtml}
+          ${hasAnswers ? qaHtml : '<div style="color:var(--muted);font-size:0.8rem;margin-top:8px;">No Q&A detail available for this attempt.</div>'}
+        </div>
+      </div>`;
+    });
+  }
+  content.innerHTML = html;
+}
+
+function toggleAttempt(uid) {
+  const el = document.getElementById(uid);
+  const hint = document.getElementById('toggle-hint-' + uid);
+  if (!el) return;
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : 'block';
+  if (hint) hint.textContent = open ? '▼ Click to review Q&A' : '▲ Click to collapse';
+}
+
+function toggleCorrect(uid) {
+  const el = document.getElementById('correct-list-' + uid);
+  const tog = document.getElementById('correct-toggle-' + uid);
+  if (!el) return;
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : 'block';
+  if (tog) tog.textContent = open ? '▼ show' : '▲ hide';
+}
+
+function changeName() {
+  _studentName = '';
+  localStorage.removeItem('math7plus_studentName');
+  renderScores();
+}
+
+function clearHistory() {
+  if (!confirm('Clear ALL test history? This cannot be undone.')) return;
+  localStorage.removeItem(LS_HISTORY_KEY);
+  renderScores();
+}
+
+</script>
+</body>
+</html>
