@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6th Grade Science Practice Tests — Wake County</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+
+  :root {
+    --space-dark: #0a0e1a;
+    --space-mid: #111827;
+    --space-card: #161d2e;
+    --accent-blue: #38bdf8;
+    --accent-purple: #a78bfa;
+    --accent-green: #34d399;
+    --accent-red: #f87171;
+    --accent-yellow: #fbbf24;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: rgba(56,189,248,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--space-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(167,139,250,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(56,189,248,0.06) 0%, transparent 50%);
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 25%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 35%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 85%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 55%, white 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  .site-header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+  }
+  .site-header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .site-header p { color: var(--text-muted); font-size: 0.9rem; font-weight: 300; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  .nav-tab {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--space-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .nav-tab.active { background: var(--accent-blue); border-color: var(--accent-blue); color: var(--space-dark); }
+  .nav-tab.scores-tab.active { background: var(--accent-purple); border-color: var(--accent-purple); }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* HOME SCREEN */
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .test-card {
+    background: var(--space-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .test-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  }
+  .test-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56,189,248,0.15); }
+  .test-card h3 { font-family: 'Orbitron', monospace; font-size: 0.85rem; color: var(--accent-blue); margin-bottom: 8px; letter-spacing: 1px; }
+  .test-card .topics { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+  .test-card .meta { display: flex; gap: 12px; font-size: 0.75rem; color: var(--text-muted); }
+  .test-card .meta span { background: rgba(56,189,248,0.1); padding: 3px 8px; border-radius: 20px; color: var(--accent-blue); }
+
+  /* NAME MODAL */
+  #name-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+  }
+  .modal-box {
+    background: var(--space-card);
+    border: 1.5px solid var(--accent-blue);
+    border-radius: 16px;
+    padding: 36px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+  }
+  .modal-box h2 { font-family: 'Orbitron', monospace; color: var(--accent-blue); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .modal-box p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px; }
+  .modal-box input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--space-dark);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-box input:focus { border-color: var(--accent-blue); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: var(--space-dark);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .quiz-title { font-family: 'Orbitron', monospace; font-size: 0.85rem; color: var(--accent-blue); letter-spacing: 1px; }
+  .quiz-progress-info { font-size: 0.82rem; color: var(--text-muted); }
+  .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 28px; }
+  .progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); transition: width 0.4s ease; }
+
+  .question-card {
+    background: var(--space-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .topic-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .q-text { font-size: 1rem; line-height: 1.65; margin-bottom: 22px; color: var(--text-main); font-weight: 400; }
+  .q-num { color: var(--accent-yellow); font-weight: 700; }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn {
+    background: var(--space-dark);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--text-main);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent-blue); background: rgba(56,189,248,0.08); }
+  .choice-btn.selected { border-color: var(--accent-blue); background: rgba(56,189,248,0.12); }
+  .choice-btn.correct { border-color: var(--accent-green); background: rgba(52,211,153,0.12); }
+  .choice-btn.incorrect { border-color: var(--accent-red); background: rgba(248,113,113,0.12); }
+  .choice-btn:disabled { cursor: default; }
+  .choice-label { font-weight: 700; min-width: 22px; color: var(--accent-purple); }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    animation: fadeIn 0.25s ease;
+  }
+  .feedback.correct-fb { background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); color: var(--accent-green); }
+  .feedback.incorrect-fb { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); color: var(--accent-red); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .btn-next, .btn-finish {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: var(--space-dark);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+  }
+  .btn-next:hover, .btn-finish:hover { opacity: 0.85; }
+  .btn-next:disabled, .btn-finish:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* RESULTS SCREEN */
+  .results-card {
+    background: var(--space-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .results-header { text-align: center; margin-bottom: 28px; }
+  .results-header h2 { font-family: 'Orbitron', monospace; color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 8px; }
+  .score-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    border: 4px solid;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.3); } 50% { box-shadow: 0 0 0 12px rgba(56,189,248,0); } }
+  .score-pct { font-family: 'Orbitron', monospace; font-size: 1.8rem; font-weight: 900; }
+  .score-grade { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+  .topic-breakdown h3 { font-family: 'Orbitron', monospace; font-size: 0.8rem; color: var(--accent-purple); margin-bottom: 16px; letter-spacing: 1px; }
+  .topic-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 0.85rem; }
+  .topic-name { min-width: 160px; color: var(--text-muted); }
+  .topic-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; }
+  .topic-bar { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+  .topic-pct { min-width: 46px; text-align: right; font-weight: 600; font-size: 0.8rem; }
+
+  .needs-work { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); border-radius: 10px; padding: 16px; margin-top: 16px; }
+  .needs-work h4 { font-family: 'Orbitron', monospace; font-size: 0.75rem; color: var(--accent-red); margin-bottom: 8px; }
+  .needs-work p { font-size: 0.85rem; color: #fca5a5; line-height: 1.6; }
+
+  .btn-back {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+  /* Q&A REVIEW */
+  .qa-review { margin-top: 24px; }
+  .qa-review h3 { font-family: 'Orbitron', monospace; font-size: 0.78rem; color: var(--accent-blue); margin-bottom: 16px; letter-spacing: 1px; }
+  .qa-item {
+    background: var(--space-dark);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+    font-size: 0.83rem;
+  }
+  .qa-item.qa-correct { border-color: var(--accent-green); }
+  .qa-item.qa-incorrect { border-color: var(--accent-red); }
+  .qa-item .qa-q { color: var(--text-main); margin-bottom: 6px; }
+  .qa-item .qa-chosen { color: var(--text-muted); }
+  .qa-item .qa-correct-ans { color: var(--accent-green); }
+
+  /* SCORES SCREEN */
+  .scores-screen h2 { font-family: 'Orbitron', monospace; color: var(--accent-purple); font-size: 1rem; margin-bottom: 20px; }
+  .student-banner {
+    background: var(--space-card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .student-name { font-weight: 700; color: var(--accent-blue); }
+  .btn-change {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-change:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  #sheets-status-banner { margin-bottom: 16px; }
+  #scores-content { }
+  .score-entry {
+    background: var(--space-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .score-entry .se-title { font-weight: 600; font-size: 0.9rem; }
+  .score-entry .se-pct { font-family: 'Orbitron', monospace; font-size: 1rem; font-weight: 700; }
+  .score-entry .se-breakdown { font-size: 0.78rem; color: var(--text-muted); width: 100%; }
+  .no-scores { color: var(--text-muted); text-align: center; padding: 40px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- NAME MODAL -->
+<div id="name-modal" style="display:none;">
+  <div class="modal-box">
+    <h2>🚀 LAUNCH PAD</h2>
+    <p>Enter your name to begin your science journey and track your scores!</p>
+    <input type="text" id="name-input" placeholder="Your name..." maxlength="40" />
+    <button class="btn-primary" onclick="submitName()">BEGIN MISSION</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="site-header">
+    <h1>🌌 SPACE SCIENCE COMMAND</h1>
+    <p>6th Grade Science Practice Tests • Wake County Public Schools, NC</p>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('home')">HOME BASE</button>
+    <button class="nav-tab" onclick="showTab('quiz')" id="tab-quiz" style="display:none;">ACTIVE TEST</button>
+    <button class="nav-tab scores-tab" onclick="showTab('scores')">MISSION LOG</button>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div class="screen active" id="screen-home">
+    <div class="test-grid">
+      <div class="test-card" onclick="launchTest(0)">
+        <h3>TEST 1: DEEP SPACE</h3>
+        <div class="topics">Components of Space • Universe, Galaxies, Solar System, Planets, Gravity, Asteroids, Stars, Comets</div>
+        <div class="meta"><span>30 Questions</span><span>Multiple Choice</span></div>
+      </div>
+      <div class="test-card" onclick="launchTest(1)">
+        <h3>TEST 2: EARTH'S MOON</h3>
+        <div class="topics">Moon Basics • Rotation & Revolution • Moon Phases • Waxing & Waning • Tides</div>
+        <div class="meta"><span>30 Questions</span><span>Multiple Choice</span></div>
+      </div>
+      <div class="test-card" onclick="launchTest(2)">
+        <h3>TEST 3: ECLIPSES</h3>
+        <div class="topics">Solar & Lunar Eclipses • Umbra & Penumbra • Total vs Partial • Why Eclipses Occur</div>
+        <div class="meta"><span>30 Questions</span><span>Multiple Choice</span></div>
+      </div>
+      <div class="test-card" onclick="launchTest(3)">
+        <h3>TEST 4: LIFE ON EARTH</h3>
+        <div class="topics">Goldilocks Zone • Temperature • Water • Gases • Atmosphere • Life Conditions</div>
+        <div class="meta"><span>30 Questions</span><span>Multiple Choice</span></div>
+      </div>
+      <div class="test-card" onclick="launchTest(4)">
+        <h3>TEST 5: MEGA REVIEW</h3>
+        <div class="topics">All Topics: Space Components • Moon • Eclipses • Tides • Life on Earth • Seasons</div>
+        <div class="meta"><span>30 Questions</span><span>Multiple Choice</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-header">
+      <div class="quiz-title" id="quiz-title-display">TEST 1</div>
+      <div class="quiz-progress-info" id="quiz-progress-info">Question 1 of 30</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div id="question-area"></div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen" id="screen-results">
+    <div class="results-card">
+      <div class="results-header">
+        <div class="score-circle" id="score-circle">
+          <div class="score-pct" id="score-pct-display">0%</div>
+          <div class="score-grade" id="score-grade-display">Grade</div>
+        </div>
+        <h2 id="results-title">TEST COMPLETE</h2>
+        <div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin:16px auto;font-size:.82rem;max-width:340px;">
+          <span id="sheets-save-icon">⏳</span>
+          <span id="sheets-save-msg">Saving to Google Sheets...</span>
+        </div>
+      </div>
+      <div class="topic-breakdown" id="topic-breakdown-display"></div>
+      <div id="needs-work-display"></div>
+    </div>
+    <div class="qa-review" id="qa-review-display"></div>
+    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+      <button class="btn-back" onclick="showTab('home')">← BACK TO HOME</button>
+      <button class="btn-primary" style="flex:1;" onclick="showTab('scores')">VIEW MISSION LOG →</button>
+    </div>
+  </div>
+
+  <!-- SCORES SCREEN -->
+  <div class="screen" id="screen-scores">
+    <h2>📊 MISSION LOG</h2>
+    <div id="sheets-status-banner"></div>
+    <div class="student-banner" id="student-banner" style="display:none;">
+      <span>Student: <span class="student-name" id="student-name-display"></span></span>
+      <button class="btn-change" onclick="changeName()">Change</button>
+    </div>
+    <div id="scores-content"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG & GLOBALS
+// ============================================================
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+let currentTest = null;
+let currentQ = 0;
+let userAnswers = [];
+let answered = false;
+
+// ============================================================
+// ALL QUESTIONS — 5 TESTS × 30 QUESTIONS
+// ============================================================
+const TESTS = [
+
+// ============================================================
+// TEST 1: COMPONENTS OF SPACE (30 questions)
+// ============================================================
+{
+  title: "Test 1: Deep Space — Components of Space",
+  topics: ["Universe & Galaxies","Solar System","Planets","Stars & Comets","Gravity"],
+  questions: [
+    { topic:"Universe & Galaxies", q:"What does the universe contain?", choices:["Only planets and moons","All of space including galaxies, planets, stars, comets, asteroids, dust and more","Only our solar system","Stars and black holes only"], correct:1, explain:"The universe contains all of space — galaxies, planets, stars, comets, asteroids, dust, and much more." },
+    { topic:"Universe & Galaxies", q:"What is a galaxy?", choices:["A single large star","A system of stars mixed with gas and dust","A group of planets around one sun","A type of asteroid"], correct:1, explain:"A galaxy is a system of stars mixed with gas and dust." },
+    { topic:"Universe & Galaxies", q:"Which galaxy do we live in?", choices:["Andromeda","Triangulum","Milky Way","Sombrero"], correct:2, explain:"We live in the Milky Way Galaxy, which is a spiral galaxy." },
+    { topic:"Universe & Galaxies", q:"What type of galaxy is the Milky Way?", choices:["Elliptical","Irregular","Ring","Spiral"], correct:3, explain:"The Milky Way is a spiral galaxy." },
+    { topic:"Universe & Galaxies", q:"Approximately how many stars are in the Milky Way Galaxy?", choices:["200 million","2 billion","200 billion","2 trillion"], correct:2, explain:"There are approximately 200 billion stars in our galaxy." },
+    { topic:"Universe & Galaxies", q:"What is the name of the next closest galaxy to ours?", choices:["Andromeda","Triangulum","Pinwheel","Cartwheel"], correct:0, explain:"The next closest galaxy to the Milky Way is called the Andromeda galaxy." },
+    { topic:"Solar System", q:"What does the solar system include?", choices:["Only planets","The sun and all celestial objects that orbit around it","Only planets and moons","Stars and galaxies only"], correct:1, explain:"The solar system includes the sun and all the celestial objects (planets, moons, asteroids, comets, etc.) that orbit around it." },
+    { topic:"Solar System", q:"How many stars are in our solar system?", choices:["2","3","Many hundreds","1 — the Sun"], correct:3, explain:"The sun is the ONLY star in our solar system." },
+    { topic:"Solar System", q:"The mnemonic 'My Very Enthusiastic Mother Just Served Us Noodles' helps you remember what?", choices:["The phases of the moon","The order of planets from the sun","Types of galaxies","The layers of Earth's atmosphere"], correct:1, explain:"My-Mercury, Very-Venus, Enthusiastic-Earth, Mother-Mars, Just-Jupiter, Served-Saturn, Us-Uranus, Noodles-Neptune." },
+    { topic:"Planets", q:"What is a planet?", choices:["A massive spherical body that orbits around the sun and has its own gravity","Any object in space","A body that creates its own light","A moon that orbits another moon"], correct:0, explain:"A planet is a massive spherical body that orbits around the sun and has its own gravity." },
+    { topic:"Planets", q:"Which group of planets are called 'terrestrial planets'?", choices:["Jupiter, Saturn, Uranus, Neptune","Mercury, Venus, Earth, Mars","Earth, Mars, Jupiter, Saturn","Venus, Earth, Mars, Jupiter"], correct:1, explain:"The inner planets — Mercury, Venus, Earth, and Mars — are called terrestrial planets because they are dense and rocky." },
+    { topic:"Planets", q:"Why are the outer planets called 'gas giants'?", choices:["Because they are small and gassy","Because they are very large and mostly made of gas","Because they are made of solid ice and gas","Because they have the most moons"], correct:1, explain:"The outer planets (Jupiter, Saturn, Uranus, Neptune) are called gas giants because they are very large and mostly made of gas." },
+    { topic:"Planets", q:"Which planet is the first outer planet (gas giant)?", choices:["Mars","Saturn","Jupiter","Uranus"], correct:2, explain:"Jupiter is the first outer planet and a gas giant." },
+    { topic:"Stars & Comets", q:"What is a star?", choices:["A massive ball of luminous gas held together by gravity that creates its own light","A large rock orbiting the sun","A planet that is very bright","A reflected light source"], correct:0, explain:"A star is a massive ball of luminous gas held together by its own gravity, and it creates its own light." },
+    { topic:"Stars & Comets", q:"What determines the life cycle of a star?", choices:["Its distance from Earth","Its temperature","Its mass","Its color"], correct:2, explain:"The life cycle of a star is determined by its mass." },
+    { topic:"Stars & Comets", q:"What is a constellation?", choices:["A single very bright star","A group of stars that form a pattern in the sky","A type of galaxy","A cluster of asteroids"], correct:1, explain:"A constellation is a group of stars that form a pattern in the sky." },
+    { topic:"Stars & Comets", q:"What is a comet?", choices:["A rocky asteroid with no tail","An icy body that releases gas or dust and has a long oval orbit","A meteorite that hits Earth","A moon of an outer planet"], correct:1, explain:"A comet is an icy body that releases gas or dust and has a long oval orbit." },
+    { topic:"Stars & Comets", q:"What is a meteoroid?", choices:["A meteorite that has landed on Earth","A chunk of rock or dust that usually comes from comets or asteroids","A comet near Jupiter","A shooting star visible from Earth"], correct:1, explain:"A meteoroid is a chunk of rock or dust that usually comes from comets or asteroids." },
+    { topic:"Stars & Comets", q:"A meteoroid that enters Earth's atmosphere and completely burns up is called a:", choices:["Meteorite","Asteroid","Meteor","Comet"], correct:2, explain:"When a meteoroid enters Earth's atmosphere and completely burns up, it is called a meteor (shooting star)." },
+    { topic:"Stars & Comets", q:"A small rock that lands on Earth from space is called a:", choices:["Meteor","Meteoroid","Meteorite","Comet"], correct:2, explain:"A meteorite is a small rock that lands on Earth from space." },
+    { topic:"Solar System", q:"What is an asteroid?", choices:["A large rock smaller than a planet that orbits the sun","A moon of Jupiter","A chunk of ice with a tail","A gas giant"], correct:0, explain:"An asteroid is a large rock which is smaller than a planet and orbits the sun." },
+    { topic:"Solar System", q:"Where is the Asteroid Belt located?", choices:["Between Venus and Earth","Between Earth and Mars","Between Mars and Jupiter","Between Jupiter and Saturn"], correct:2, explain:"The Asteroid Belt is located between the inner and outer planets, between the orbits of Mars and Jupiter." },
+    { topic:"Solar System", q:"What is a moon (natural satellite)?", choices:["A naturally occurring satellite orbiting around a planet","A star that orbits another star","A type of asteroid","Any rock in space"], correct:0, explain:"A moon is a naturally occurring satellite that orbits around a planet." },
+    { topic:"Gravity", q:"What is gravity?", choices:["The force that holds the sun together","The force that holds planets in orbit around the sun and the moon in orbit around Earth","The magnetic pull between planets","The energy released by stars"], correct:1, explain:"Gravity is the force that holds planets in orbit around the sun and the moon in orbit around Earth." },
+    { topic:"Gravity", q:"Which objects have gravity?", choices:["Only planets","Only the sun and planets","Everything with matter, but larger objects have more gravity","Only stars"], correct:2, explain:"Everything with matter has gravity, but larger objects (like planets and the sun) have more gravity." },
+    { topic:"Gravity", q:"How does the force of gravity change with distance?", choices:["It gets stronger the farther apart objects are","It stays the same regardless of distance","It gets stronger the closer two objects are","It disappears in space"], correct:2, explain:"The force of gravity is stronger the closer two objects are (like Earth and Moon)." },
+    { topic:"Gravity", q:"What two factors determine the force of gravity?", choices:["Speed and direction","Mass and distance from other objects","Temperature and size","Color and density"], correct:1, explain:"The force of gravity is dependent on the mass of the object and its distance from other objects." },
+    { topic:"Universe & Galaxies", q:"How does most natural light we observe reach us?", choices:["All light comes directly from stars","It comes from the sun shining and reflecting off solar system objects","From our moon only","From distant galaxies"], correct:1, explain:"Most of the natural light we observe is shining from our sun and reflecting off of objects in our solar system." },
+    { topic:"Planets", q:"Can a planet have more than one moon?", choices:["No, each planet can only have one moon","Yes, some planets have more than one moon","Only gas giants can have moons","Only Earth has a moon"], correct:1, explain:"Some planets have more than 1 moon. For example, Jupiter has many moons." },
+    { topic:"Solar System", q:"What is the only star in our solar system?", choices:["Sirius","Polaris","The Sun","Betelgeuse"], correct:2, explain:"The sun is the only star in our solar system." }
+  ]
+},
+
+// ============================================================
+// TEST 2: EARTH'S MOON & TIDES (30 questions)
+// ============================================================
+{
+  title: "Test 2: Earth's Moon & Tides",
+  topics:["Moon Basics","Moon Phases","Tides"],
+  questions: [
+    { topic:"Moon Basics", q:"How many moons does Earth have?", choices:["None","One","Two","Three"], correct:1, explain:"Earth has one moon." },
+    { topic:"Moon Basics", q:"Does the moon create its own light?", choices:["Yes, it glows on its own","No, it reflects light from the sun","Yes, but only during a full moon","No, it gets light from Earth"], correct:1, explain:"The moon does not create its own light. It reflects light from the sun." },
+    { topic:"Moon Basics", q:"How much of the moon is always reflecting sunlight?", choices:["The entire moon","The half of the moon facing the sun","Only the side facing Earth","None, it only reflects during full moon"], correct:1, explain:"The half of the moon facing the sun is ALWAYS reflecting light." },
+    { topic:"Moon Basics", q:"What causes Moon Phases?", choices:["The moon produces different amounts of light","Earth's shadow always covers part of the moon","The relative positions of Earth, Moon, and Sun cause us to see different amounts of the lit side","The moon spins very quickly"], correct:2, explain:"Due to the position of the Earth, Moon, and Sun, the amount of the lighted side of the Moon we can see is always changing — this creates Moon Phases." },
+    { topic:"Moon Basics", q:"What does the moon rotate on?", choices:["Earth's axis","The sun","Its own axis","The ecliptic plane"], correct:2, explain:"The moon rotates on its own axis." },
+    { topic:"Moon Basics", q:"What does the moon revolve around?", choices:["The Sun","Earth","The Milky Way center","Mars"], correct:1, explain:"The moon revolves around Earth." },
+    { topic:"Moon Basics", q:"Why do we always see the same side of the moon from Earth?", choices:["The moon doesn't rotate","The moon's rotation and revolution happen at the same speed","The moon is too far away to see the other side","Earth's gravity prevents the moon from turning"], correct:1, explain:"The moon rotates and revolves at the same speed, so we always see the same side of the moon." },
+    { topic:"Moon Phases", q:"How long does it take the moon to complete one revolution around Earth?", choices:["7 days","14 days","About 29.5 days","365 days"], correct:2, explain:"The moon takes about 29.5 days to complete one revolution around Earth, which is the same as one complete cycle of phases." },
+    { topic:"Moon Phases", q:"When the moon is 'waxing,' what is happening to the visible light?", choices:["The light is decreasing each evening","The light appears to be increasing each evening on the right side","The moon is fully illuminated","The moon goes completely dark"], correct:1, explain:"When waxing, the light appears to be increasing each evening on the RIGHT side of the moon." },
+    { topic:"Moon Phases", q:"During a waning moon, where does the visible light decrease from?", choices:["The right side","The bottom","The left side","The top"], correct:2, explain:"When the moon is waning, the light appears to be decreasing each evening on the LEFT side of the moon." },
+    { topic:"Moon Phases", q:"What is a full moon?", choices:["A moon that is exactly half illuminated","A moon that is fully dark","A moon that is fully illuminated","A moon that is less than half illuminated"], correct:2, explain:"A full moon is fully illuminated — we see the entire lit face." },
+    { topic:"Moon Phases", q:"What is a new moon?", choices:["A partially visible moon","A moon that is fully dark","The first quarter moon","A very small crescent"], correct:1, explain:"The new moon is fully dark — we cannot see any of the lit side." },
+    { topic:"Moon Phases", q:"A crescent moon is:", choices:["More than half illuminated","Exactly half illuminated","Less than half illuminated","Fully illuminated"], correct:2, explain:"A crescent moon is less than half illuminated." },
+    { topic:"Moon Phases", q:"A gibbous moon is:", choices:["Less than half illuminated","Exactly half illuminated","More than half illuminated","Completely dark"], correct:2, explain:"A gibbous moon is more than half illuminated." },
+    { topic:"Moon Phases", q:"A quarter moon is:", choices:["Fully illuminated","Exactly half illuminated","Less than half illuminated","Fully dark"], correct:1, explain:"A quarter moon is exactly half illuminated." },
+    { topic:"Moon Phases", q:"What is the order of moon phases starting from new moon?", choices:["New Moon → Waning Crescent → Full Moon → Waxing Gibbous","New Moon → Waxing Crescent → First Quarter → Waxing Gibbous → Full Moon","Full Moon → New Moon → Crescent → Gibbous","New Moon → Full Moon → Quarter"], correct:1, explain:"The order is: New Moon → Waxing Crescent → First Quarter → Waxing Gibbous → Full Moon → Waning Gibbous → Last Quarter → Waning Crescent → New Moon." },
+    { topic:"Moon Phases", q:"What comes right after the First Quarter moon?", choices:["Waxing Crescent","Full Moon","Waning Gibbous","Waxing Gibbous"], correct:3, explain:"After the First Quarter comes Waxing Gibbous, then Full Moon." },
+    { topic:"Moon Phases", q:"The phases are named for what characteristic?", choices:["The size of the moon","The shape of the light on the moon","The direction the moon faces","The color of the moon"], correct:1, explain:"Moon phases are named for the shape of the light visible on the moon." },
+    { topic:"Tides", q:"What are tides?", choices:["The rotation of Earth","The rise and fall of ocean water","Ocean currents caused by wind","Waves caused by storms"], correct:1, explain:"Tides are the rise and fall of water. High tide is the rise of water; low tide is the fall." },
+    { topic:"Tides", q:"Approximately how often do tides change?", choices:["Every 1 hour","Every 6 hours","Every 12 hours","Every 24 hours"], correct:1, explain:"Tides change about every 6 hours (the water rises for about 6 hours and falls for about 6 hours, making a full 24-hour cycle)." },
+    { topic:"Tides", q:"What primarily causes tides on Earth?", choices:["Wind patterns","The sun's heat","Gravitational pull of the moon (and sun)","Earth's rotation alone"], correct:2, explain:"Tides are mainly caused by the gravitational pull of the moon on Earth's water, with the sun also contributing." },
+    { topic:"Tides", q:"During which moon phases are tides the most extreme?", choices:["First and last quarter moons","Full moon and new moon","Crescent moons only","Gibbous moons only"], correct:1, explain:"During the full moon and new moon phases, tides are the most extreme, due to the gravitational force of the moon pulling on Earth's water." },
+    { topic:"Tides", q:"What is a spring tide?", choices:["A tide that only happens in spring season","An extremely high or low tide caused when the sun, moon, and Earth align","A gentle small tide","A tide caused by earthquakes"], correct:1, explain:"A spring tide is an extreme tide caused by the combined gravitational pull of the sun and moon when they align with Earth." },
+    { topic:"Tides", q:"During which moon phases can a spring tide occur?", choices:["Only full moon","Only new moon","Full moon or new moon","First and third quarter moons"], correct:2, explain:"Spring tides can occur during either a full moon or a new moon." },
+    { topic:"Tides", q:"What is a neap tide?", choices:["The highest possible tide","A tide when there is the least difference between high and low tide","A tide only in the Northern Hemisphere","A tide caused by a storm"], correct:1, explain:"A neap tide occurs when there is the least amount of difference between high tide and low tide." },
+    { topic:"Tides", q:"During which moon phases do neap tides happen?", choices:["New moon and full moon","First quarter and third quarter moons","Waxing crescent and waning crescent","Waxing gibbous and waning gibbous"], correct:1, explain:"Neap tides happen during the first quarter and third quarter moons, when the sun, Earth, and moon form right angles." },
+    { topic:"Tides", q:"Are ocean waves the same as high tides?", choices:["Yes, large waves are high tides","No, waves are caused by wind and are not high tides","Yes, they are caused by the same force","No, waves are caused by lunar gravity"], correct:1, explain:"Waves are NOT high tides. They are caused by wind." },
+    { topic:"Tides", q:"What is a tsunami, and what causes it?", choices:["A high tide caused by the full moon","A giant wave caused by an underwater earthquake or similar event","An ocean current caused by wind","A type of spring tide"], correct:1, explain:"A tsunami is NOT a high tide. It is caused by an underwater event such as an earthquake." },
+    { topic:"Tides", q:"Why is the moon able to greatly affect Earth's tides even though it's much smaller than Earth?", choices:["The moon is the closest large object to Earth","The moon is exactly 1/4 the size of Earth and has no effect","Even though the moon is about 1/4 Earth's size, its proximity means its gravitational pull greatly affects Earth's water","The moon has a stronger magnetic field than Earth"], correct:2, explain:"Even though the moon is about 1/4 the size of Earth, its gravitational pull greatly affects the Earth's water because of its proximity." },
+    { topic:"Tides", q:"In a tidal cycle, what happens to the side of Earth directly opposite the moon?", choices:["It experiences low tide","It experiences high tide, just like the side facing the moon","It experiences no tides","It experiences only neap tides"], correct:1, explain:"The part of Earth directly opposite (away from) the moon ALSO experiences high tide, creating two high tides per day." }
+  ]
+},
+
+// ============================================================
+// TEST 3: ECLIPSES (30 questions)
+// ============================================================
+{
+  title: "Test 3: Eclipses — Solar & Lunar",
+  topics:["Eclipse Basics","Solar Eclipses","Lunar Eclipses","Umbra & Penumbra"],
+  questions: [
+    { topic:"Eclipse Basics", q:"What is an eclipse?", choices:["When a planet disappears from view","When a celestial object moves into the path or shadow of another celestial object","When the moon creates its own shadow","When Earth stops rotating"], correct:1, explain:"An eclipse is when a celestial object moves into the path or shadow of another celestial object." },
+    { topic:"Eclipse Basics", q:"How many types of eclipses are there?", choices:["One","Two — solar and lunar","Three — solar, lunar, and stellar","Four"], correct:1, explain:"There are two types of eclipses: solar and lunar." },
+    { topic:"Umbra & Penumbra", q:"What is the umbra?", choices:["The lightest part of a shadow where light is partially blocked","The darkest part of a shadow where all light has been blocked","The glow around the sun during an eclipse","The area between Earth and moon"], correct:1, explain:"The umbra is the darkest part of a shadow, where all light has been blocked." },
+    { topic:"Umbra & Penumbra", q:"What is the penumbra?", choices:["The darkest part of a shadow","The lightest part of a shadow where light has been partially blocked","The area directly in front of the sun","The outer ring of the moon"], correct:1, explain:"The penumbra is the lightest part of a shadow, where light has been partially blocked." },
+    { topic:"Umbra & Penumbra", q:"During a total solar eclipse, if you are in the umbra, what do you experience?", choices:["Partial darkness","Complete darkness — all sunlight blocked","A reddish glow","Normal daylight"], correct:1, explain:"In the umbra, all light is blocked, so you experience complete darkness." },
+    { topic:"Umbra & Penumbra", q:"During a partial solar eclipse, which shadow region are observers on Earth in?", choices:["The umbra","The penumbra","Outside any shadow","The antumbra"], correct:1, explain:"A partial solar eclipse is when the penumbra is visible — light is partially blocked." },
+    { topic:"Solar Eclipses", q:"What happens during a solar eclipse?", choices:["Earth passes between the sun and moon","The moon passes exactly between the sun and the Earth, blocking sunlight from Earth","The moon moves behind Earth","The sun moves behind the moon's orbit"], correct:1, explain:"A solar eclipse happens when the moon passes exactly between the sun and Earth, blocking sunlight and casting its shadow on Earth." },
+    { topic:"Solar Eclipses", q:"During which moon phase does a solar eclipse occur?", choices:["Full moon","First quarter","New moon","Last quarter"], correct:2, explain:"A solar eclipse happens during the NEW MOON phase." },
+    { topic:"Solar Eclipses", q:"What does a total solar eclipse look like from Earth?", choices:["The sky turns red","It appears as if it is nighttime","Only a small region darkens slightly","The moon turns orange"], correct:1, explain:"During a total solar eclipse, on Earth it looks as if it is nighttime." },
+    { topic:"Solar Eclipses", q:"How often does a total solar eclipse happen?", choices:["Every year","Every 1.5 years","Every 5 years","Every 10 years"], correct:1, explain:"A total solar eclipse happens every 1.5 years." },
+    { topic:"Solar Eclipses", q:"Where are total solar eclipses usually visible from?", choices:["Everywhere on Earth","Only from North America","Usually only from Earth's poles or the middle of the ocean","Only from the equator"], correct:2, explain:"Total solar eclipses are usually only visible from Earth's poles or the middle of the ocean." },
+    { topic:"Solar Eclipses", q:"How long does the period of totality last in a total solar eclipse?", choices:["About 30 seconds","About 7.5 minutes","About 1 hour","About 24 hours"], correct:1, explain:"The period of totality (moon blocking the sun) lasts about 7.5 minutes." },
+    { topic:"Solar Eclipses", q:"What causes a total solar eclipse to appear like nighttime?", choices:["Earth's shadow covers the sun","The moon blocks out all light from the sun","Clouds cover the entire sky","Earth moves away from the sun"], correct:1, explain:"During a total solar eclipse, the moon blocks out all light from the sun, making it appear like nighttime." },
+    { topic:"Solar Eclipses", q:"What is a partial solar eclipse?", choices:["When the moon completely blocks the sun","When the moon partially blocks the light from the sun","When only the moon's shadow falls on the ocean","When Earth partially blocks the sun's light to the moon"], correct:1, explain:"A partial solar eclipse occurs when the moon partially blocks the light from the sun." },
+    { topic:"Solar Eclipses", q:"How often do partial solar eclipses happen?", choices:["Every 1.5 years","Once every 10 years","Twice a year","Once a month"], correct:2, explain:"Partial solar eclipses happen twice a year." },
+    { topic:"Lunar Eclipses", q:"What happens during a lunar eclipse?", choices:["The moon passes between the sun and Earth","Earth passes between the sun and the moon, blocking sunlight from the moon","The moon goes completely dark permanently","The sun moves behind Earth"], correct:1, explain:"A lunar eclipse occurs when Earth passes between the sun and the moon, so Earth blocks the sunlight from reaching the moon." },
+    { topic:"Lunar Eclipses", q:"During which moon phase can a lunar eclipse happen?", choices:["New moon","First quarter","Full moon","Last quarter"], correct:2, explain:"A lunar eclipse can only happen during the FULL MOON phase." },
+    { topic:"Lunar Eclipses", q:"What color does the moon appear during a lunar eclipse?", choices:["Pure white","Blue or green","Red or orange","Black"], correct:2, explain:"The moon appears to have a red or orange color during a lunar eclipse." },
+    { topic:"Lunar Eclipses", q:"Why does the moon appear red or orange during a lunar eclipse?", choices:["The moon heats up and glows red","Sunlight passes through Earth's atmosphere, gets refracted, and longer wavelengths (red/orange) reach the moon","The moon reflects sunsets from Earth","The moon passes through a dust cloud"], correct:1, explain:"When sunlight passes through Earth's atmosphere, it gets refracted. Colors with shortest wavelengths scatter out; colors with longest wavelengths (red/orange) pass through and reach the moon." },
+    { topic:"Lunar Eclipses", q:"During a lunar eclipse, which colors of light are scattered and filtered OUT?", choices:["Colors with the longest wavelengths (red, orange)","Colors with the shortest wavelengths (blue, violet)","All colors equally","Yellow and green light only"], correct:1, explain:"The colors with the shortest wavelengths are scattered and filtered out, which is why we don't see blue light on the moon." },
+    { topic:"Lunar Eclipses", q:"What is a total lunar eclipse?", choices:["When the moon partially enters Earth's penumbra","When the moon completely passes into the darkest part (umbra) of Earth's shadow","When Earth completely blocks the sun for a minute","When the moon passes behind the sun"], correct:1, explain:"A total lunar eclipse occurs when the moon completely passes into the umbra (darkest part) of Earth's shadow." },
+    { topic:"Lunar Eclipses", q:"A total lunar eclipse happens at what time of day?", choices:["During the day","At sunrise","At night","At noon"], correct:2, explain:"A total lunar eclipse happens at night, during the full moon phase." },
+    { topic:"Lunar Eclipses", q:"What is a partial lunar eclipse?", choices:["When the moon passes through the lightest part (penumbra) of Earth's shadow","When the moon passes completely through the umbra","When half of Earth is in shadow","When the sun partially blocks the moon"], correct:0, explain:"A partial lunar eclipse occurs when the moon passes into the penumbra (lightest part) of Earth's shadow." },
+    { topic:"Eclipse Basics", q:"Why don't eclipses happen every month?", choices:["The moon is too small to cause eclipses every month","The moon's path around Earth is tilted compared to Earth's orbit around the sun","Earth moves too fast for eclipses to happen frequently","The sun blocks the moon's movement"], correct:1, explain:"The moon's path around Earth is tilted (5°) compared to Earth's orbit around the sun, so the moon can be behind Earth but still get hit by sunlight." },
+    { topic:"Eclipse Basics", q:"In a solar eclipse, what gets darker?", choices:["The moon","Earth","The sun (as seen from Earth)","Jupiter"], correct:2, explain:"In a SOLAR eclipse, the SUN gets darker (the name tells you what gets darker)." },
+    { topic:"Eclipse Basics", q:"In a lunar eclipse, what gets darker?", choices:["The sun","The stars","The moon","Earth"], correct:2, explain:"In a LUNAR eclipse, the MOON gets darker (the name tells you what gets darker)." },
+    { topic:"Solar Eclipses", q:"In a solar eclipse diagram, which object is in the MIDDLE (between the sun and Earth)?", choices:["Another planet","A comet","The Moon","A star"], correct:2, explain:"In a solar eclipse, the Moon passes exactly between the Sun and Earth — so Moon is in the middle." },
+    { topic:"Lunar Eclipses", q:"In a lunar eclipse diagram, which object is in the MIDDLE (between the sun and moon)?", choices:["The Moon","A comet","Jupiter","Earth"], correct:3, explain:"In a lunar eclipse, EARTH is in the middle — it passes between the sun and the moon." },
+    { topic:"Umbra & Penumbra", q:"If you are standing in the penumbra during a solar eclipse, what would you see?", choices:["Complete darkness — a total eclipse","Slightly darker skies — a partial eclipse","Normal daylight","The moon glowing red"], correct:1, explain:"In the penumbra, light is only partially blocked, so you see a partial eclipse — slightly darker skies." },
+    { topic:"Eclipse Basics", q:"A solar eclipse requires the Sun, Moon, and Earth to be in what arrangement?", choices:["Earth between the Sun and Moon","Moon between the Sun and Earth","Sun between the Earth and Moon","All three in a triangle"], correct:1, explain:"For a solar eclipse, the Moon must pass exactly between the Sun and Earth, blocking sunlight." }
+  ]
+},
+
+// ============================================================
+// TEST 4: LIFE ON EARTH (30 questions)
+// ============================================================
+{
+  title: "Test 4: Life on Earth",
+  topics:["Goldilocks Zone","Temperature","Water","Gases","Atmosphere"],
+  questions: [
+    { topic:"Goldilocks Zone", q:"Why is Earth called the 'Goldilocks Zone'?", choices:["Because it is the largest planet","Because it is not too hot and not too cold — just right to support life","Because it is the brightest planet","Because it was discovered by Goldilocks"], correct:1, explain:"Earth is in the Goldilocks Zone because its position in the solar system means it is not too hot and not too cold — just right to support life." },
+    { topic:"Goldilocks Zone", q:"What determines Earth's life-sustaining conditions?", choices:["Its color and size","Its position in the solar system","The number of moons it has","How fast it spins"], correct:1, explain:"Earth's life-sustaining conditions are possible because of its position in the solar system." },
+    { topic:"Goldilocks Zone", q:"What would happen if Earth were closer to the sun?", choices:["Nothing would change","It would be too cold to support life","It would be too hot to support life","It would have more water"], correct:2, explain:"If Earth were closer to the sun, the planet would be too hot and could not support life." },
+    { topic:"Goldilocks Zone", q:"How does Earth's rotation help support life?", choices:["It keeps Earth from colliding with the moon","It helps distribute heat evenly around the planet","It creates the moon's phases","It protects Earth from the sun's gravity"], correct:1, explain:"Earth's rotation on its axis and orbit around the Sun helps distribute heat evenly around the planet." },
+    { topic:"Goldilocks Zone", q:"What does Earth's magnetic field do?", choices:["Creates tides","Generates electricity for lightning","Protects the planet from deadly radiation and particles","Controls weather patterns"], correct:2, explain:"Earth's magnetic field protects the planet from deadly radiation and particles." },
+    { topic:"Goldilocks Zone", q:"What does Earth's gravitational field do for the atmosphere?", choices:["Creates more oxygen","Holds the atmosphere in place, preventing gases from escaping into space","Causes rain to fall","Creates the aurora borealis"], correct:1, explain:"Earth's gravitational field holds the atmosphere in place, preventing oxygen, nitrogen, and carbon dioxide from escaping into space." },
+    { topic:"Temperature", q:"What stable temperature range allows life to thrive on Earth?", choices:["-50 to +50 °C","-100 to +100 °C","0 to +40 °C","-10 to +30 °C"], correct:0, explain:"A stable temperature range of -50 to about +50 °C allows life to thrive." },
+    { topic:"Temperature", q:"What has been the average temperature on Earth for the past 3.5 billion years?", choices:["0–5 °C","5–10 °C","10–20 °C","30–40 °C"], correct:2, explain:"The average temperature has been between 10–20 °C for 3.5 billion years." },
+    { topic:"Temperature", q:"What is the greenhouse effect?", choices:["Plants growing in a greenhouse","Heat in the atmosphere being re-radiated back to Earth, maintaining warmth","The cooling of Earth's surface at night","The reflection of sunlight off clouds"], correct:1, explain:"The greenhouse effect allows heat in the atmosphere (carbon and water vapor) to be re-radiated back to Earth, keeping the planet warm enough for life." },
+    { topic:"Temperature", q:"Without proper water and carbon, what would Earth's temperature be?", choices:["Exactly 0 °C","About 20 °C","About -73 °C","About +100 °C"], correct:2, explain:"Without proper water and carbon, the Earth would be -73 °C — far too cold for life." },
+    { topic:"Water", q:"Where did Earth's first water likely come from?", choices:["Comets from deep space","Volcanic activity — water collected on the cooling surface and as vapor in the atmosphere","It has always existed in the same amount","From the moon's ice deposits"], correct:1, explain:"Earth's first water likely came from volcanic activity — water collected on the cooling surface and as vapor in the atmosphere, creating the water cycle." },
+    { topic:"Water", q:"Where do biologists believe life first began on Earth?", choices:["On dry land","Underground","In the oceans, as blue-green algae","In the atmosphere"], correct:2, explain:"Biologists believe life first began in the oceans — in the form of blue-green algae." },
+    { topic:"Water", q:"How much of Earth's surface do oceans cover?", choices:["1/4 (25%)","1/3 (33%)","1/2 (50%)","2/3 (about 67%)"], correct:3, explain:"Oceans cover approximately 2/3 of the Earth." },
+    { topic:"Water", q:"What role do Earth's oceans play in climate?", choices:["They only provide drinking water","They absorb heat, distribute it around the world, and control weather patterns and climates","They block harmful radiation from the sun","They produce most of Earth's oxygen"], correct:1, explain:"Oceans absorb heat and distribute it around the world, and control our weather patterns and climates." },
+    { topic:"Water", q:"What percentage of water makes up no living thing?", choices:["Less than 10%","Less than 25%","Less than 40%","Less than 50%"], correct:3, explain:"No living thing consists of less than 50% water — all living things are at least half water." },
+    { topic:"Water", q:"What is water's role in living organisms?", choices:["It only keeps organisms cool","It is the metabolizing agent that allows plants and animals to dissolve minerals and nutrients to create energy","It only provides buoyancy","It reflects sunlight to prevent overheating"], correct:1, explain:"Water is the metabolizing agent that allows plants and animals to dissolve minerals and nutrients to create energy." },
+    { topic:"Gases", q:"What is the approximate composition of Earth's atmosphere?", choices:["100% oxygen","78% nitrogen, 21% oxygen, 0.03% carbon dioxide","50% nitrogen, 50% oxygen","60% oxygen, 40% nitrogen"], correct:1, explain:"Earth's atmosphere is approximately 78% nitrogen, 21% oxygen, and 0.03% carbon dioxide." },
+    { topic:"Gases", q:"How is Earth's atmosphere different from other planets' atmospheres?", choices:["It is the same as Mars","It has much more nitrogen and oxygen and less carbon dioxide than most other planets","It has pure oxygen","It has no carbon dioxide at all"], correct:1, explain:"Earth's atmosphere — 78% nitrogen, 21% oxygen, 0.03% CO₂ — is quite different from other planets in the solar system." },
+    { topic:"Gases", q:"What have plants done to Earth's atmosphere over time?", choices:["Added more carbon dioxide","Removed most of the carbon dioxide and produced lots of oxygen","Added more nitrogen","Removed all oxygen"], correct:1, explain:"Plants have removed most of the carbon dioxide that originally existed in Earth's atmosphere and produced lots of oxygen." },
+    { topic:"Gases", q:"What would happen to carbon dioxide levels if there were no life on Earth?", choices:["CO₂ would decrease","CO₂ levels would stay the same","CO₂ levels would increase","CO₂ would disappear"], correct:2, explain:"Without life on Earth, carbon dioxide levels would increase (no plants to absorb it)." },
+    { topic:"Atmosphere", q:"How thick is Earth's atmosphere?", choices:["About 10 km","About 80–100 km","About 1,000 km","About 10,000 km"], correct:1, explain:"Earth's atmosphere is a layer of gases about 80–100 km thick — very thin compared to the size of Earth." },
+    { topic:"Atmosphere", q:"What does the atmosphere do for temperature?", choices:["It makes temperatures unpredictable","It has no effect on temperature","It helps maintain a consistent temperature","It makes Earth colder"], correct:2, explain:"Earth's atmosphere helps maintain a consistent temperature." },
+    { topic:"Atmosphere", q:"What does the atmosphere protect Earth from?", choices:["The moon's gravity","Collisions with cosmic particles such as meteors","The sun's light entirely","Other planets gravitational pull"], correct:1, explain:"Earth's atmosphere shields the planet from collisions with cosmic particles (meteors)." },
+    { topic:"Water", q:"How does water help plants and other organisms?", choices:["It gives them color","It helps distribute nutrients to plants and other organisms","It protects them from solar radiation","It keeps them warm during winter"], correct:1, explain:"Water helps distribute nutrients to plants and other organisms." },
+    { topic:"Goldilocks Zone", q:"What are the FOUR conditions needed for life on Earth?", choices:["Oxygen, Water, Sunlight, Soil","Stable Temperature Range, Water, Gases, Atmosphere","Gravity, Rotation, Revolution, Magnetism","Heat, Light, Carbon, Nitrogen"], correct:1, explain:"The four conditions for life are: Stable Temperature Range, The Importance of Water, The Importance of Gases, and The Role of the Atmosphere." },
+    { topic:"Temperature", q:"What substances in the atmosphere contribute to the greenhouse effect?", choices:["Oxygen and nitrogen","Carbon (CO₂) and water vapor","Hydrogen and helium","Ozone and argon"], correct:1, explain:"Carbon (CO₂) and water vapor in the atmosphere contribute to the greenhouse effect by re-radiating heat back to Earth." },
+    { topic:"Water", q:"What process was created by water collecting on Earth's surface and as vapor in the atmosphere?", choices:["The rock cycle","Photosynthesis","The water cycle","The nitrogen cycle"], correct:2, explain:"Water collecting on the cooling surface and as vapor in the atmosphere created the water cycle." },
+    { topic:"Atmosphere", q:"Compared to the size of Earth, the atmosphere is:", choices:["Very thick — almost half Earth's radius","About the same depth as Earth's oceans","Very thin — only 80–100 km compared to Earth's large size","Thousands of kilometers thick"], correct:2, explain:"The atmosphere is very thin (80–100 km) compared to the overall size of Earth." },
+    { topic:"Gases", q:"Which gas makes up the largest percentage of Earth's atmosphere?", choices:["Oxygen","Carbon dioxide","Argon","Nitrogen"], correct:3, explain:"Nitrogen makes up 78% of Earth's atmosphere — the largest percentage." },
+    { topic:"Gases", q:"Which gas do we need to breathe that makes up 21% of Earth's atmosphere?", choices:["Nitrogen","Carbon dioxide","Oxygen","Hydrogen"], correct:2, explain:"Oxygen makes up 21% of Earth's atmosphere, and it's what we breathe to survive." }
+  ]
+},
+
+// ============================================================
+// TEST 5: MEGA REVIEW — ALL TOPICS (30 questions)
+// ============================================================
+{
+  title: "Test 5: Mega Review — All Topics",
+  topics:["Components of Space","Moon & Tides","Eclipses","Life on Earth"],
+  questions: [
+    { topic:"Components of Space", q:"What is the difference between a meteor and a meteorite?", choices:["They are the same thing","A meteor burns up in the atmosphere; a meteorite lands on Earth","A meteorite burns up; a meteor lands","A meteor is larger than a meteorite in space"], correct:1, explain:"A meteor burns up completely in Earth's atmosphere; a meteorite is a rock that survives and lands on Earth." },
+    { topic:"Moon & Tides", q:"We always see the same side of the moon because:", choices:["The moon doesn't move","The moon's rotation and revolution are the same speed","Earth's gravity locks the moon in place facing us","The moon's surface is all the same"], correct:1, explain:"Because the moon rotates and revolves at the same speed, we always see the same side." },
+    { topic:"Eclipses", q:"A solar eclipse happens during which moon phase?", choices:["Full moon","First quarter","New moon","Last quarter"], correct:2, explain:"A solar eclipse occurs during the new moon phase." },
+    { topic:"Life on Earth", q:"Earth's magnetic field protects us from:", choices:["Cold temperatures","Deadly radiation and particles from space","Excessive rainfall","Asteroid impacts"], correct:1, explain:"Earth's magnetic field protects the planet from deadly radiation and particles." },
+    { topic:"Components of Space", q:"The Asteroid Belt is located between:", choices:["Venus and Earth","Earth and Mars","Mars and Jupiter","Jupiter and Saturn"], correct:2, explain:"The Asteroid Belt is between Mars and Jupiter." },
+    { topic:"Moon & Tides", q:"What moon phase produces the most extreme tides (spring tides)?", choices:["First and third quarter","Crescent moons","Full moon and new moon","Gibbous moons"], correct:2, explain:"Spring tides occur during full moon and new moon phases when gravitational forces align." },
+    { topic:"Eclipses", q:"Why does the moon appear red-orange during a lunar eclipse?", choices:["The moon heats up from Earth's shadow","Sunlight filtered through Earth's atmosphere refracts, and only long wavelengths (red/orange) reach the moon","The moon reflects color from Earth's oceans","The moon passes through a dust cloud"], correct:1, explain:"Sunlight through Earth's atmosphere filters out short wavelengths; long wavelengths (red/orange) are refracted onto the moon." },
+    { topic:"Life on Earth", q:"Approximately what percentage of Earth is covered by oceans?", choices:["One quarter","One third","One half","Two thirds"], correct:3, explain:"Oceans cover approximately 2/3 of Earth's surface." },
+    { topic:"Components of Space", q:"What makes a star different from a planet?", choices:["A star is smaller than a planet","A star creates its own light; a planet does not","A star has moons; a planet does not","A star orbits a planet"], correct:1, explain:"A star creates its own light (luminous gas), while a planet does not create light — it only reflects." },
+    { topic:"Moon & Tides", q:"A waxing gibbous moon is:", choices:["Less than half lit, and light is growing","More than half lit, and light is growing","Exactly half lit","Fully dark"], correct:1, explain:"Waxing = light growing; gibbous = more than half lit. So waxing gibbous is more than half lit and growing." },
+    { topic:"Eclipses", q:"What is the umbra?", choices:["The lightest part of a shadow","The halo around the sun during totality","The darkest part of a shadow where all light is blocked","The area in space between Earth and Moon"], correct:2, explain:"The umbra is the darkest part of a shadow where all light has been blocked." },
+    { topic:"Life on Earth", q:"The greenhouse effect is important for life because:", choices:["It makes plants grow faster","It allows heat in the atmosphere to be re-radiated back to Earth, keeping it warm","It creates oxygen from CO₂","It protects Earth from meteor impacts"], correct:1, explain:"The greenhouse effect re-radiates heat back to Earth, maintaining the temperature needed for life." },
+    { topic:"Components of Space", q:"Which planets are the gas giants?", choices:["Mercury, Venus, Earth, Mars","Mercury, Mars, Jupiter, Saturn","Jupiter, Saturn, Uranus, Neptune","Saturn, Uranus, Neptune, Pluto"], correct:2, explain:"The gas giants are Jupiter, Saturn, Uranus, and Neptune." },
+    { topic:"Moon & Tides", q:"Why don't we have a solar eclipse every new moon?", choices:["The moon is too small","The moon's orbit is tilted 5° relative to Earth's orbit around the sun","Earth moves too fast","The sun blocks the moon's shadow"], correct:1, explain:"The moon's path is tilted about 5° from Earth's orbit, so the moon is often above or below the line needed for an eclipse." },
+    { topic:"Eclipses", q:"A lunar eclipse can ONLY happen during:", choices:["New moon","First quarter","Full moon","Last quarter"], correct:2, explain:"A lunar eclipse can only happen during a full moon, when Earth is between the sun and moon." },
+    { topic:"Life on Earth", q:"What gas makes up 78% of Earth's atmosphere?", choices:["Oxygen","Carbon dioxide","Hydrogen","Nitrogen"], correct:3, explain:"Nitrogen makes up the largest portion — 78% — of Earth's atmosphere." },
+    { topic:"Components of Space", q:"How does gravity change with distance?", choices:["Gravity increases with distance","Gravity is constant regardless of distance","Gravity is stronger when objects are closer together","Gravity only works within a solar system"], correct:2, explain:"The force of gravity is stronger the closer two objects are." },
+    { topic:"Moon & Tides", q:"A crescent moon is:", choices:["More than half illuminated","Exactly half illuminated","Less than half illuminated","Fully dark"], correct:2, explain:"A crescent moon is less than half illuminated." },
+    { topic:"Eclipses", q:"In a partial solar eclipse, observers on Earth are in the moon's:", choices:["Umbra","Penumbra","Antumbra","Full shadow"], correct:1, explain:"During a partial solar eclipse, observers are in the penumbra, where light is only partially blocked." },
+    { topic:"Life on Earth", q:"No living thing consists of less than what percentage of water?", choices:["10%","25%","50%","75%"], correct:2, explain:"No living thing consists of less than 50% water." },
+    { topic:"Components of Space", q:"What is our galaxy called, and what type is it?", choices:["Andromeda — elliptical","Milky Way — spiral","Triangulum — irregular","Sombrero — ring"], correct:1, explain:"We live in the Milky Way Galaxy, which is a spiral galaxy." },
+    { topic:"Moon & Tides", q:"During which phase does a neap tide occur?", choices:["New moon and full moon","Waxing and waning crescent","First quarter and third quarter moons","Waxing and waning gibbous"], correct:2, explain:"Neap tides occur during the first and third quarter moons when the sun, Earth, and moon form right angles." },
+    { topic:"Eclipses", q:"How often does a partial solar eclipse occur?", choices:["Every 1.5 years","Once a month","Twice a year","Every 5 years"], correct:2, explain:"Partial solar eclipses happen twice a year." },
+    { topic:"Life on Earth", q:"Earth's atmosphere shields us from:", choices:["The moon's gravity","Temperature changes","Cosmic particle collisions (meteors)","Sunlight"], correct:2, explain:"Earth's atmosphere shields Earth from collisions with cosmic particles (meteors)." },
+    { topic:"Components of Space", q:"What mnemonic helps remember the planet order from the sun?", choices:["My Very Enthusiastic Mother Just Served Us Noodles","Many Volcanoes Erupt Making Jupiter Smaller Under Neptune","Most Very Eager Mice Just Snap Until Night","My Velocity Exceeds Most Jets, Surely Unbelievably Nuts"], correct:0, explain:"My Very Enthusiastic Mother Just Served Us Noodles = Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune." },
+    { topic:"Moon & Tides", q:"What is the correct order of the moon phases starting with new moon?", choices:["New → Full → Quarter → Crescent","New → Waxing Crescent → First Quarter → Waxing Gibbous → Full","Full → New → Waxing → Waning","New → Gibbous → Full → Crescent"], correct:1, explain:"New Moon → Waxing Crescent → First Quarter → Waxing Gibbous → Full Moon → Waning Gibbous → Last Quarter → Waning Crescent → New Moon." },
+    { topic:"Eclipses", q:"What is special about the April 8, 2024 eclipse visible from Cary, NC?", choices:["It was a total lunar eclipse","It was a partial solar eclipse visible from North Carolina","It was a total solar eclipse whose path came close to NC","It was the first eclipse ever recorded in NC"], correct:1, explain:"The April 8, 2024 eclipse was a partial solar eclipse observable from Cary, NC (the path of totality passed through other states)." },
+    { topic:"Life on Earth", q:"Why would Earth be -73°C without carbon dioxide and water vapor?", choices:["Because there would be no sunlight reaching Earth","Because the greenhouse effect would not operate to re-radiate heat back to Earth","Because the oceans would freeze and block the sun","Because the atmosphere would disappear"], correct:1, explain:"CO₂ and water vapor create the greenhouse effect. Without them, heat would escape to space and Earth would be -73°C." },
+    { topic:"Components of Space", q:"A comet's orbit is best described as:", choices:["Perfectly circular","Long and oval (elliptical)","Short and straight","Triangular"], correct:1, explain:"A comet has a long oval (elliptical) orbit." },
+    { topic:"Moon & Tides", q:"What force causes tides on Earth?", choices:["Wind and storms","Earth's rotation alone","Gravitational pull of the moon (and sun)","The greenhouse effect"], correct:2, explain:"Tides are caused by the gravitational pull of the moon (and to a lesser extent, the sun) on Earth's oceans." }
+  ]
+}
+
+]; // END TESTS
+
+// ============================================================
+// TOPIC COLORS
+// ============================================================
+const TOPIC_COLORS = {
+  "Universe & Galaxies": {bg:"rgba(167,139,250,0.15)", color:"#a78bfa"},
+  "Solar System": {bg:"rgba(56,189,248,0.15)", color:"#38bdf8"},
+  "Planets": {bg:"rgba(52,211,153,0.15)", color:"#34d399"},
+  "Stars & Comets": {bg:"rgba(251,191,36,0.15)", color:"#fbbf24"},
+  "Gravity": {bg:"rgba(248,113,113,0.15)", color:"#f87171"},
+  "Moon Basics": {bg:"rgba(167,139,250,0.15)", color:"#a78bfa"},
+  "Moon Phases": {bg:"rgba(56,189,248,0.15)", color:"#38bdf8"},
+  "Tides": {bg:"rgba(52,211,153,0.15)", color:"#34d399"},
+  "Eclipse Basics": {bg:"rgba(251,191,36,0.15)", color:"#fbbf24"},
+  "Solar Eclipses": {bg:"rgba(248,113,113,0.15)", color:"#f87171"},
+  "Lunar Eclipses": {bg:"rgba(167,139,250,0.15)", color:"#c4b5fd"},
+  "Umbra & Penumbra": {bg:"rgba(56,189,248,0.15)", color:"#38bdf8"},
+  "Goldilocks Zone": {bg:"rgba(52,211,153,0.15)", color:"#34d399"},
+  "Temperature": {bg:"rgba(248,113,113,0.15)", color:"#f87171"},
+  "Water": {bg:"rgba(56,189,248,0.15)", color:"#38bdf8"},
+  "Gases": {bg:"rgba(167,139,250,0.15)", color:"#a78bfa"},
+  "Atmosphere": {bg:"rgba(251,191,36,0.15)", color:"#fbbf24"},
+  "Components of Space": {bg:"rgba(56,189,248,0.15)", color:"#38bdf8"},
+  "Moon & Tides": {bg:"rgba(167,139,250,0.15)", color:"#a78bfa"},
+  "Eclipses": {bg:"rgba(251,191,36,0.15)", color:"#fbbf24"},
+  "Life on Earth": {bg:"rgba(52,211,153,0.15)", color:"#34d399"},
+};
+
+// ============================================================
+// NAME MODAL
+// ============================================================
+function submitName() {
+  const name = document.getElementById('name-input').value.trim();
+  if (!name) { document.getElementById('name-input').focus(); return; }
+  _studentName = name;
+  localStorage.setItem('math7plus_studentName', name);
+  document.getElementById('name-modal').style.display = 'none';
+  _doLaunch();
+}
+document.getElementById('name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') submitName();
+});
+
+function changeName() {
+  _studentName = '';
+  localStorage.removeItem('math7plus_studentName');
+  showScores();
+}
+
+let _pendingTestIndex = null;
+function launchTest(idx) {
+  _pendingTestIndex = idx;
+  if (!_studentName) {
+    document.getElementById('name-modal').style.display = 'flex';
+    return;
+  }
+  _doLaunch();
+}
+
+function _doLaunch() {
+  if (_pendingTestIndex === null) return;
+  startTest(_pendingTestIndex);
+}
+
+// ============================================================
+// QUIZ LOGIC
+// ============================================================
+function startTest(idx) {
+  currentTest = TESTS[idx];
+  currentQ = 0;
+  userAnswers = new Array(currentTest.questions.length).fill(null);
+  answered = false;
+
+  document.getElementById('quiz-title-display').textContent = currentTest.title;
+  showTab('quiz');
+  document.getElementById('tab-quiz').style.display = 'inline-block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = currentTest.questions[currentQ];
+  const total = currentTest.questions.length;
+  const pct = Math.round((currentQ / total) * 100);
+
+  document.getElementById('quiz-progress-info').textContent = `Question ${currentQ + 1} of ${total}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  const tc = TOPIC_COLORS[q.topic] || {bg:"rgba(56,189,248,0.15)", color:"#38bdf8"};
+  const letters = ['A','B','C','D'];
+
+  let choicesHTML = q.choices.map((c, i) => `
+    <button class="choice-btn" onclick="selectAnswer(${i})" id="choice-${i}">
+      <span class="choice-label">${letters[i]}</span>
+      <span>${c}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('question-area').innerHTML = `
+    <div class="question-card">
+      <div class="topic-badge" style="background:${tc.bg};color:${tc.color};">${q.topic}</div>
+      <div class="q-text"><span class="q-num">Q${currentQ + 1}.</span> ${q.q}</div>
+      <div class="choices">${choicesHTML}</div>
+      <div id="feedback-area"></div>
+    </div>
+    <div class="quiz-nav">
+      <div style="font-size:0.82rem;color:var(--text-muted);">Select an answer to continue</div>
+      ${currentQ === total - 1
+        ? `<button class="btn-finish" id="btn-finish" disabled onclick="finishTest()">FINISH MISSION →</button>`
+        : `<button class="btn-next" id="btn-next" disabled onclick="nextQuestion()">NEXT QUESTION →</button>`}
+    </div>
+  `;
+}
+
+function selectAnswer(choiceIdx) {
+  if (answered) return;
+  answered = true;
+
+  const q = currentTest.questions[currentQ];
+  userAnswers[currentQ] = choiceIdx;
+
+  const letters = ['A','B','C','D'];
+  const isCorrect = choiceIdx === q.correct;
+
+  // Style buttons
+  q.choices.forEach((_, i) => {
+    const btn = document.getElementById(`choice-${i}`);
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    if (i === choiceIdx && !isCorrect) btn.classList.add('incorrect');
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedback-area');
+  if (isCorrect) {
+    fb.innerHTML = `<div class="feedback correct-fb">✅ Correct! ${q.explain}</div>`;
+  } else {
+    fb.innerHTML = `<div class="feedback incorrect-fb">❌ The correct answer was <strong>${letters[q.correct]}. ${q.choices[q.correct]}</strong>. ${q.explain}</div>`;
+  }
+
+  // Enable next button
+  const btn = document.getElementById('btn-next') || document.getElementById('btn-finish');
+  if (btn) btn.disabled = false;
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+function finishTest() {
+  showResults();
+}
+
+// ============================================================
+// RESULTS
+// ============================================================
+function showResults() {
+  const qs = currentTest.questions;
+  let correct = 0;
+  const topicStats = {};
+
+  qs.forEach((q, i) => {
+    const t = q.topic;
+    if (!topicStats[t]) topicStats[t] = {correct:0, total:0};
+    topicStats[t].total++;
+    if (userAnswers[i] === q.correct) {
+      correct++;
+      topicStats[t].correct++;
+    }
+  });
+
+  const total = qs.length;
+  const pct = Math.round((correct / total) * 100);
+  const grade = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+  const gradeColor = pct >= 80 ? 'var(--accent-green)' : pct >= 70 ? 'var(--accent-yellow)' : 'var(--accent-red)';
+
+  // Score circle
+  document.getElementById('score-pct-display').textContent = pct + '%';
+  document.getElementById('score-pct-display').style.color = gradeColor;
+  document.getElementById('score-grade-display').textContent = `Grade: ${grade}`;
+  document.getElementById('score-circle').style.borderColor = gradeColor;
+  document.getElementById('results-title').textContent = `${currentTest.title} — Complete!`;
+
+  // Topic breakdown
+  let breakdownHTML = `<h3>📊 TOPIC BREAKDOWN</h3>`;
+  const topicBreakdownStr = Object.entries(topicStats).map(([t, s]) =>
+    `${t}: ${s.correct}/${s.total}`
+  ).join(' | ');
+
+  const needsWork = [];
+  Object.entries(topicStats).forEach(([topic, s]) => {
+    const tPct = Math.round((s.correct / s.total) * 100);
+    const tc = TOPIC_COLORS[topic] || {color:"#38bdf8"};
+    const barColor = tPct >= 70 ? 'var(--accent-green)' : tPct >= 50 ? 'var(--accent-yellow)' : 'var(--accent-red)';
+    if (tPct < 70) needsWork.push(topic);
+    breakdownHTML += `
+      <div class="topic-row">
+        <div class="topic-name" style="color:${tc.color}">${topic}</div>
+        <div class="topic-bar-wrap">
+          <div class="topic-bar" style="width:${tPct}%;background:${barColor}"></div>
+        </div>
+        <div class="topic-pct" style="color:${barColor}">${s.correct}/${s.total}</div>
+      </div>`;
+  });
+  document.getElementById('topic-breakdown-display').innerHTML = breakdownHTML;
+
+  // Needs work
+  if (needsWork.length > 0) {
+    document.getElementById('needs-work-display').innerHTML = `
+      <div class="needs-work">
+        <h4>⚠️ TOPICS TO STUDY MORE</h4>
+        <p>You scored below 70% in: <strong>${needsWork.join(', ')}</strong>. Review your notes and try again!</p>
+      </div>`;
+  } else {
+    document.getElementById('needs-work-display').innerHTML = '';
+  }
+
+  // Q&A Review
+  let qaHTML = `<div class="qa-review"><h3>📋 DETAILED QUESTION REVIEW</h3>`;
+  qs.forEach((q, i) => {
+    const wasCorrect = userAnswers[i] === q.correct;
+    const letters = ['A','B','C','D'];
+    const chosen = userAnswers[i] !== null ? `${letters[userAnswers[i]]}. ${q.choices[userAnswers[i]]}` : 'Not answered';
+    qaHTML += `
+      <div class="qa-item ${wasCorrect ? 'qa-correct' : 'qa-incorrect'}">
+        <div class="qa-q"><strong>Q${i+1}:</strong> ${q.q}</div>
+        <div class="qa-chosen">Your answer: ${wasCorrect ? '✅' : '❌'} ${chosen}</div>
+        ${!wasCorrect ? `<div class="qa-correct-ans">✅ Correct: ${letters[q.correct]}. ${q.choices[q.correct]}</div>` : ''}
+      </div>`;
+  });
+  qaHTML += '</div>';
+  document.getElementById('qa-review-display').innerHTML = qaHTML;
+
+  // Session score
+  const timeTaken = 'N/A';
+  const entry = {
+    title: currentTest.title,
+    correct, total, pct, grade,
+    date: new Date().toLocaleDateString(),
+    student: _studentName,
+    topicBreakdown: topicBreakdownStr
+  };
+  sessionScores.push(entry);
+
+  // Save to Sheets
+  const payload = {
+    student: _studentName,
+    quizTitle: currentTest.title,
+    correct,
+    total,
+    pct: pct + '%',
+    grade,
+    date: new Date().toLocaleDateString(),
+    timeTaken,
+    topicBreakdown: topicBreakdownStr
+  };
+  saveToSheets(payload);
+
+  showTab('results');
+}
+
+// ============================================================
+// GOOGLE SHEETS
+// ============================================================
+function saveToSheets(payload) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg = document.getElementById('sheets-save-msg');
+  const wrapper = icon ? icon.closest('div') : null;
+
+  if (!SHEETS_CONFIG.enabled) {
+    if (icon) icon.textContent = '⚠️';
+    if (msg) msg.textContent = 'Google Sheets not configured.';
+    if (wrapper) wrapper.style.cssText = 'display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin:16px auto;font-size:.82rem;color:#854d0e;max-width:340px;';
+    return;
+  }
+
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  const wrapper = icon.closest('div');
+  if (status === 'success') {
+    icon.textContent = '✅';
+    msg.textContent = 'Score saved to Google Sheets!';
+    if (wrapper) wrapper.style.cssText = 'display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin:16px auto;font-size:.82rem;max-width:340px;';
+  } else {
+    icon.textContent = '❌';
+    msg.textContent = 'Could not save — check your Apps Script URL.';
+    if (wrapper) wrapper.style.cssText = 'display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;margin:16px auto;font-size:.82rem;max-width:340px;';
+  }
+}
+
+// ============================================================
+// SCORES SCREEN
+// ============================================================
+function showScores() {
+  const banner = document.getElementById('sheets-status-banner');
+  const content = document.getElementById('scores-content');
+  const studentBanner = document.getElementById('student-banner');
+
+  if (_studentName) {
+    studentBanner.style.display = 'flex';
+    document.getElementById('student-name-display').textContent = _studentName;
+  } else {
+    studentBanner.style.display = 'none';
+  }
+
+  if (SHEETS_CONFIG.enabled) {
+    banner.innerHTML = `<div style="padding:10px 14px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:8px;font-size:.82rem;color:#34d399;">✅ Google Sheets connected — scores auto-save after each test.</div>`;
+  } else {
+    banner.innerHTML = `<div style="padding:10px 14px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;font-size:.82rem;color:#fbbf24;">⚠️ Google Sheets not configured. Scores saved in this session only.</div>`;
+  }
+
+  if (sessionScores.length === 0) {
+    content.innerHTML = `<div class="no-scores">No tests completed yet this session.<br>Take a test to see your results here!</div>`;
+    return;
+  }
+
+  const gradeColor = (pct) => pct >= 80 ? 'var(--accent-green)' : pct >= 70 ? 'var(--accent-yellow)' : 'var(--accent-red)';
+
+  content.innerHTML = sessionScores.map((s, i) => `
+    <div class="score-entry">
+      <div>
+        <div class="se-title">${s.title}</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);">${s.date} • ${s.student}</div>
+      </div>
+      <div class="se-pct" style="color:${gradeColor(s.pct)}">${s.pct}% (${s.grade})</div>
+      <div class="se-breakdown">Score: ${s.correct}/${s.total} | ${s.topicBreakdown}</div>
+    </div>
+  `).reverse().join('');
+}
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+function showTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+  document.getElementById(`screen-${tab}`).classList.add('active');
+  const tabEl = document.querySelector(`[onclick="showTab('${tab}')"]`);
+  if (tabEl) tabEl.classList.add('active');
+
+  if (tab === 'scores') showScores();
+}
+
+// Init
+showTab('home');
+</script>
+</body>
+</html>
