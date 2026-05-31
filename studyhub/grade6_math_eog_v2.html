@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 Math EOG — Wake County</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1b36;--blue:#1a4fa0;--sky:#3b82f6;--teal:#0ea5c8;
+  --gold:#f5a623;--green:#22c55e;--red:#ef4444;--purple:#8b5cf6;
+  --light:#eef4ff;--card:#ffffff;--border:#dde6f5;
+  --text:#1e293b;--muted:#64748b;--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(ellipse at 15% 0%,#1a3a6e 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 90%,#0c2040 0%,transparent 55%)}
+
+/* HEADER */
+#hdr{background:rgba(13,27,54,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);
+  padding:0 24px;display:flex;align-items:center;gap:14px;height:62px;position:sticky;top:0;z-index:200}
+.logo{font-size:1.25rem;font-weight:900;color:#fff;letter-spacing:-.5px}
+.logo em{color:var(--gold);font-style:normal}
+.nav-tabs{display:flex;gap:4px;margin-left:auto}
+.ntab{padding:7px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.83rem;background:transparent;color:rgba(255,255,255,.45);transition:all .2s}
+.ntab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.ntab.on{background:var(--sky);color:#fff}
+
+/* PAGES */
+.pg{display:none;padding:28px 22px;max-width:920px;margin:0 auto}
+.pg.on{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+.hero{text-align:center;padding:44px 0 28px}
+.hero h1{font-size:2.3rem;font-weight:900;color:#fff;line-height:1.15;margin-bottom:10px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:rgba(255,255,255,.55);font-size:1rem;margin-bottom:32px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin-bottom:28px}
+.tcard{background:#fff;border-radius:var(--r);padding:22px 18px;cursor:pointer;transition:all .2s;
+  border:2px solid transparent;text-align:center;position:relative;overflow:hidden}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.28);border-color:var(--sky)}
+.tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.tcard:nth-child(1)::before{background:linear-gradient(90deg,#3b82f6,#0ea5c8)}
+.tcard:nth-child(2)::before{background:linear-gradient(90deg,#f5a623,#f87171)}
+.tcard:nth-child(3)::before{background:linear-gradient(90deg,#22c55e,#0ea5c8)}
+.tcard:nth-child(4)::before{background:linear-gradient(90deg,#a855f7,#3b82f6)}
+.tnum{font-family:'Space Mono',monospace;font-size:2.4rem;font-weight:700;color:var(--blue);line-height:1;margin-bottom:6px}
+.tcard h3{font-size:.95rem;font-weight:800;color:var(--text);margin-bottom:3px}
+.tcard p{font-size:.78rem;color:var(--muted)}
+.tbadge{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700}
+.tbadge.done{background:#e0f2fe;color:#0369a1}
+.tbadge.new{background:#fef9c3;color:#854d0e}
+.tstrip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r);
+  padding:18px 22px;color:rgba(255,255,255,.65);font-size:.83rem;line-height:1.75}
+.tstrip strong{color:var(--gold)}
+
+/* NAME MODAL */
+#nm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;
+  justify-content:center;z-index:500;backdrop-filter:blur(7px)}
+.mbox{background:#fff;border-radius:20px;padding:38px;max-width:410px;width:90%;text-align:center;
+  box-shadow:0 24px 64px rgba(0,0,0,.4)}
+.mbox h2{font-size:1.45rem;font-weight:900;color:var(--navy);margin-bottom:7px}
+.mbox p{color:var(--muted);margin-bottom:22px;font-size:.88rem}
+#ni{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:10px;
+  font-size:1rem;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s;margin-bottom:14px}
+#ni:focus{border-color:var(--sky)}
+
+/* BUTTONS */
+.btn{padding:11px 26px;border:none;border-radius:10px;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:.92rem;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.bp{background:var(--sky);color:#fff}.bp:hover{background:#2563eb;transform:translateY(-1px)}
+.bs{background:var(--light);color:var(--blue)}.bs:hover{background:#dbeafe}
+.bsm{padding:7px 16px;font-size:.8rem}
+.bfull{width:100%;justify-content:center}
+.bgreen{background:var(--green);color:#fff}.bgreen:hover{background:#16a34a}
+.bred{background:var(--red);color:#fff}
+
+/* QUIZ LAYOUT */
+#qpg{display:none;min-height:calc(100vh - 62px);flex-direction:column}
+#qpg.on{display:flex}
+.qhdr{background:rgba(13,27,54,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);
+  padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:62px;z-index:100}
+.qtitle{color:#fff;font-weight:800;font-size:.95rem;min-width:80px}
+.qpbar{flex:2;height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;min-width:100px}
+.qpfill{height:100%;background:linear-gradient(90deg,var(--sky),var(--teal));border-radius:4px;transition:width .4s}
+.qctr{color:rgba(255,255,255,.55);font-size:.78rem;font-family:'Space Mono',monospace;white-space:nowrap}
+.qtimer-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ttimer{color:var(--gold);font-family:'Space Mono',monospace;font-weight:700;font-size:.92rem}
+.qtimer-lbl{font-size:.65rem;color:rgba(255,255,255,.35);font-family:'Space Mono',monospace}
+.qtimer-q{color:rgba(255,255,255,.7);font-family:'Space Mono',monospace;font-size:.8rem}
+
+.qbody{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 20px}
+.qcard{background:#fff;border-radius:18px;padding:28px;max-width:800px;width:100%;
+  box-shadow:0 4px 28px rgba(0,0,0,.2)}
+.tbadge2{display:inline-block;padding:3px 11px;border-radius:20px;background:#eff6ff;
+  color:#1d4ed8;font-size:.73rem;font-weight:700;margin-bottom:14px;letter-spacing:.3px}
+.qnum{font-family:'Space Mono',monospace;color:var(--muted);font-size:.76rem;margin-bottom:5px}
+.qtext{font-size:1.08rem;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:20px}
+
+/* DIAGRAM CONTAINER */
+.diagram{background:#f8faff;border:1.5px solid var(--border);border-radius:12px;
+  padding:18px;margin-bottom:20px;display:flex;justify-content:center;overflow-x:auto}
+.diagram svg{max-width:100%;height:auto}
+
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:9px}
+.cbtn{display:flex;align-items:flex-start;gap:13px;padding:13px 16px;border-radius:11px;
+  border:2px solid var(--border);background:#fafbff;cursor:pointer;text-align:left;
+  transition:all .15s;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:600;
+  color:var(--text);width:100%}
+.cbtn:hover:not(:disabled){border-color:var(--sky);background:#eff6ff}
+.cltr{min-width:29px;height:29px;border-radius:50%;background:var(--border);display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:.82rem;color:var(--blue);flex-shrink:0}
+.cbtn.sel{border-color:var(--sky);background:#eff6ff}
+.cbtn.sel .cltr{background:var(--sky);color:#fff}
+.cbtn.ok{border-color:var(--green);background:#f0fdf4}
+.cbtn.ok .cltr{background:var(--green);color:#fff}
+.cbtn.ng{border-color:var(--red);background:#fef2f2}
+.cbtn.ng .cltr{background:var(--red);color:#fff}
+.cbtn:disabled{cursor:default}
+
+/* GR INPUT */
+.gr-field{padding:12px 15px;border:2px solid var(--border);border-radius:10px;
+  font-size:1rem;font-family:'Space Mono',monospace;width:200px;outline:none;transition:border-color .2s}
+.gr-field:focus{border-color:var(--sky)}
+.gr-field.ok{border-color:var(--green);background:#f0fdf4}
+.gr-field.ng{border-color:var(--red);background:#fef2f2}
+
+/* FEEDBACK */
+.fb{margin-top:14px;padding:12px 16px;border-radius:10px;font-weight:700;display:none;align-items:center;gap:9px}
+.fb.show{display:flex}
+.fb.ok{background:#f0fdf4;color:#15803d;border:1.5px solid #bbf7d0}
+.fb.ng{background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca}
+
+.qactions{display:flex;gap:10px;margin-top:22px;justify-content:flex-end;flex-wrap:wrap}
+
+/* PER-Q TIMER DISPLAY */
+.qtimeinfo{font-size:.78rem;color:var(--muted);font-family:'Space Mono',monospace;margin-top:8px;text-align:right}
+
+/* RESULTS */
+.rcard{background:#fff;border-radius:18px;padding:30px;max-width:820px;width:100%;
+  margin:28px auto;box-shadow:0 4px 28px rgba(0,0,0,.2)}
+.rhdr{text-align:center;margin-bottom:26px}
+.ring{width:118px;height:118px;border-radius:50%;border:8px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 14px}
+.ring .rpct{font-family:'Space Mono',monospace;font-size:1.55rem;font-weight:700;color:var(--navy);line-height:1}
+.ring .rgl{font-size:.72rem;color:var(--muted);font-weight:700}
+.rtitle{font-size:1.55rem;font-weight:900;color:var(--navy);margin-bottom:3px}
+.rsub{color:var(--muted);font-size:.88rem}
+
+.srow{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.schip{flex:1;min-width:90px;background:var(--light);border-radius:10px;padding:14px;text-align:center}
+.schip .sv{font-family:'Space Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--navy)}
+.schip .sl{font-size:.72rem;color:var(--muted);font-weight:700;margin-top:2px}
+
+.tbk h3{font-weight:800;font-size:.87rem;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.trow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.tnm{flex:1;font-size:.83rem;font-weight:600;color:var(--text)}
+.tbbg{flex:2;height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.tbfill{height:100%;border-radius:4px;background:var(--sky);transition:width .6s}
+.tbfill.low{background:var(--red)}.tbfill.mid{background:var(--gold)}.tbfill.hi{background:var(--green)}
+.tfr{font-size:.78rem;font-family:'Space Mono',monospace;color:var(--muted);white-space:nowrap}
+
+.qrev h3{font-weight:800;font-size:.87rem;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.qi{border:1.5px solid var(--border);border-radius:10px;padding:13px;margin-bottom:9px;font-size:.86rem}
+.qi.ok{border-color:#bbf7d0;background:#f0fdf4}.qi.ng{border-color:#fecaca;background:#fef2f2}
+.qiq{font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.4}
+.qid{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.qiw{color:var(--red);font-weight:700}.qic{color:var(--green);font-weight:700}
+.qit{color:var(--muted);font-size:.78rem}
+.qitime{color:var(--purple);font-family:'Space Mono',monospace;font-size:.75rem}
+
+/* SCORES PAGE */
+#sp .ptitle{color:#fff;font-size:1.55rem;font-weight:900;margin-bottom:22px}
+.stcard{background:#fff;border-radius:var(--r);padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.stcard h3{font-weight:900;color:var(--navy);font-size:1.05rem}
+.stcard p{color:var(--muted);font-size:.83rem}
+.sent{background:#fff;border-radius:var(--r);padding:18px 22px;margin-bottom:10px;
+  display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.sbadge{min-width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;font-weight:700;font-size:.88rem;color:#fff;flex-shrink:0}
+.sinf{flex:1}
+.sinf h4{font-weight:800;color:var(--navy);margin-bottom:2px}
+.sinf p{color:var(--muted);font-size:.8rem}
+.sgrade{font-family:'Space Mono',monospace;font-weight:700;font-size:1.25rem;color:var(--navy)}
+.empty{text-align:center;padding:44px;color:rgba(255,255,255,.38);
+  background:rgba(255,255,255,.04);border-radius:var(--r)}
+
+#sheets-save-status{border-radius:10px}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="logo">Math<em>EOG</em></div>
+  <div style="color:rgba(255,255,255,.35);font-size:.76rem">Wake County · Grade 6</div>
+  <nav class="nav-tabs">
+    <button class="ntab on" onclick="showPg('home')">Tests</button>
+    <button class="ntab" onclick="showPg('sp')">Scores</button>
+  </nav>
+</header>
+
+<!-- NAME MODAL -->
+<div id="nm">
+  <div class="mbox">
+    <div style="font-size:2rem;margin-bottom:7px">🎓</div>
+    <h2>What's your name?</h2>
+    <p>We'll track your scores and save them to Google Sheets.</p>
+    <input type="text" id="ni" placeholder="Enter your full name" autocomplete="name"/>
+    <button class="btn bp bfull" onclick="submitName()">Let's Go! →</button>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="pg on" id="home-page">
+  <div class="hero">
+    <h1>NC Grade 6 Math<br><span>EOG Practice Tests</span></h1>
+    <p>4 unique tests · 45 questions each · SVG diagrams · Timed per question</p>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="tstrip">
+    <strong>Topics:</strong> Ratios &amp; Proportional Relationships · Number System (GCF, LCM, Integers, Fractions, Decimals) · Expressions &amp; Equations · Geometry (Area, Surface Area, Volume, Coordinate Plane) · Statistics &amp; Probability (Mean, Median, Box Plots, Dot Plots)
+  </div>
+</div>
+
+<!-- QUIZ PAGE (flex column, full height) -->
+<div id="qpg">
+  <div class="qhdr">
+    <div class="qtitle" id="qlbl">Test 01</div>
+    <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+    <div class="qctr" id="qctr">Q 1 / 45</div>
+    <div class="qtimer-wrap">
+      <div class="ttimer" id="ttimer">00:00</div>
+      <div class="qtimer-lbl">TOTAL</div>
+      <div class="qtimer-q" id="qtimer-q">Q: 0s</div>
+    </div>
+  </div>
+  <div class="qbody" id="qbody"></div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div class="pg" id="results-page">
+  <div class="qbody"><div class="rcard" id="rcrd"></div></div>
+</div>
+
+<!-- SCORES PAGE -->
+<div class="pg" id="sp">
+  <div class="ptitle">📊 Score History</div>
+  <div id="sheets-status-banner"></div>
+  <div id="scores-content"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════
+const SHEETS_CONFIG={
+  webAppUrl:'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled:false
+};
+if(SHEETS_CONFIG.webAppUrl&&SHEETS_CONFIG.webAppUrl!=='YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')SHEETS_CONFIG.enabled=true;
+
+let _studentName=localStorage.getItem('math7plus_studentName')||'';
+let sessionScores=[];
+let _pendingTestIdx=null;
+
+// ══════════════════════════════════════════
+//  SVG HELPER FUNCTIONS
+// ══════════════════════════════════════════
+function svgWrap(content,w,h){
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="font-family:'Nunito',sans-serif">${content}</svg>`;
+}
+function gridLines(x0,y0,x1,y1,step){
+  let s='';
+  for(let x=x0;x<=x1;x+=step)s+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="#e2e8f0" stroke-width="1"/>`;
+  for(let y=y0;y<=y1;y+=step)s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+  return s;
+}
+// Coordinate plane: origin ox,oy, scale px per unit, range
+function coordPlane(ox,oy,scale,xMin,xMax,yMin,yMax,W,H,points,labels){
+  let s='';
+  // grid
+  for(let gx=xMin;gx<=xMax;gx++){
+    const px=ox+gx*scale;
+    s+=`<line x1="${px}" y1="10" x2="${px}" y2="${H-10}" stroke="${gx===0?'#1e293b':'#e2e8f0'}" stroke-width="${gx===0?1.5:1}"/>`;
+    if(gx!==0)s+=`<text x="${px}" y="${oy+18}" text-anchor="middle" font-size="11" fill="#64748b">${gx}</text>`;
+  }
+  for(let gy=yMin;gy<=yMax;gy++){
+    const py=oy-gy*scale;
+    s+=`<line x1="10" y1="${py}" x2="${W-10}" y2="${py}" stroke="${gy===0?'#1e293b':'#e2e8f0'}" stroke-width="${gy===0?1.5:1}"/>`;
+    if(gy!==0)s+=`<text x="${ox-7}" y="${py+4}" text-anchor="end" font-size="11" fill="#64748b">${gy}</text>`;
+  }
+  // axes arrows
+  s+=`<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1e293b"/></marker></defs>`;
+  s+=`<line x1="10" y1="${oy}" x2="${W-8}" y2="${oy}" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>`;
+  s+=`<line x1="${ox}" y1="${H-10}" x2="${ox}" y2="8" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>`;
+  s+=`<text x="${W-5}" y="${oy-5}" font-size="12" fill="#1e293b">x</text>`;
+  s+=`<text x="${ox+5}" y="14" font-size="12" fill="#1e293b">y</text>`;
+  // points
+  (points||[]).forEach(([px,py,lbl,col])=>{
+    const cx=ox+px*scale,cy=oy-py*scale;
+    s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="${col||'#3b82f6'}" stroke="#fff" stroke-width="1.5"/>`;
+    if(lbl)s+=`<text x="${cx+8}" y="${cy-6}" font-size="12" font-weight="700" fill="${col||'#3b82f6'}">${lbl}</text>`;
+  });
+  // labels
+  (labels||[]).forEach(([x,y,txt,col,anch])=>{
+    const cx=ox+x*scale,cy=oy-y*scale;
+    s+=`<text x="${cx}" y="${cy}" font-size="12" fill="${col||'#1e293b'}" text-anchor="${anch||'middle'}">${txt}</text>`;
+  });
+  return s;
+}
+function numberLine(W,H,min,max,step,highlights,openCircles,arrowRight,arrowLeft,label){
+  const pad=40,ox=pad,oy=H/2;const range=max-min,scale=(W-2*pad)/range;
+  let s='';
+  s+=`<line x1="${ox}" y1="${oy}" x2="${W-pad}" y2="${oy}" stroke="#1e293b" stroke-width="2"/>`;
+  // ticks + labels
+  for(let v=min;v<=max;v+=step){
+    const x=ox+(v-min)*scale;
+    s+=`<line x1="${x}" y1="${oy-7}" x2="${x}" y2="${oy+7}" stroke="#1e293b" stroke-width="1.5"/>`;
+    s+=`<text x="${x}" y="${oy+22}" text-anchor="middle" font-size="13" fill="#1e293b">${v}</text>`;
+  }
+  // highlights (shaded regions)
+  (highlights||[]).forEach(([x0,x1,col])=>{
+    const px0=ox+(x0-min)*scale,px1=ox+(x1-min)*scale;
+    s+=`<rect x="${px0}" y="${oy-6}" width="${px1-px0}" height="12" fill="${col||'#3b82f6'}" opacity=".3"/>`;
+  });
+  // open/closed circles
+  (openCircles||[]).forEach(([v,open,col])=>{
+    const x=ox+(v-min)*scale;
+    if(open){s+=`<circle cx="${x}" cy="${oy}" r="6" fill="white" stroke="${col||'#1e293b'}" stroke-width="2"/>`;}
+    else{s+=`<circle cx="${x}" cy="${oy}" r="6" fill="${col||'#1e293b'}"/>`;}
+  });
+  if(arrowRight){const x=ox+(arrowRight-min)*scale;s+=`<polygon points="${W-pad+2},${oy} ${W-pad-8},${oy-5} ${W-pad-8},${oy+5}" fill="#1e293b"/>`;}
+  if(label)s+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="#64748b">${label}</text>`;
+  return svgWrap(s,W,H);
+}
+function rectPrism3D(W,H,lbl,ww,wh,wd,dimW,dimH,dimD){
+  // simple 3D box with dimensions
+  const fx=60,fy=50,fw=ww,fh=wh,depth=wd,angle=25;
+  const dx=Math.cos(angle*Math.PI/180)*depth,dy=Math.sin(angle*Math.PI/180)*depth;
+  let s='';
+  // front
+  s+=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>`;
+  // top
+  s+=`<polygon points="${fx},${fy} ${fx+dx},${fy-dy} ${fx+fw+dx},${fy-dy} ${fx+fw},${fy}" fill="#bfdbfe" stroke="#1e40af" stroke-width="2"/>`;
+  // right
+  s+=`<polygon points="${fx+fw},${fy} ${fx+fw+dx},${fy-dy} ${fx+fw+dx},${fy+fh-dy} ${fx+fw},${fy+fh}" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>`;
+  // dimension labels
+  const mx=fx+fw/2,my=fy+fh+18;
+  s+=`<text x="${mx}" y="${my}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">${dimW}</text>`;
+  s+=`<text x="${fx-18}" y="${fy+fh/2}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">${dimH}</text>`;
+  s+=`<text x="${fx+fw+dx/2+14}" y="${fy-dy/2}" text-anchor="start" font-size="13" font-weight="700" fill="#1e40af">${dimD}</text>`;
+  if(lbl)s+=`<text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${lbl}</text>`;
+  return svgWrap(s,W,H);
+}
+function netRect(W,H,d1,d2,d3,dim1,dim2,dim3){
+  // cross-shaped net: dim1=l, dim2=w, dim3=h, units in px
+  const ux=28,uy=22;
+  const l=d1*ux,w=d2*ux,h=d3*ux;
+  // lay out: left side, front, right side, back along top row; top and bottom faces
+  const ox=20,oy=h+20;
+  let s='';const fc=["#dbeafe","#bfdbfe","#e0f2fe","#cffafe","#ede9fe","#fce7f3"];
+  // front face at center
+  s+=`<rect x="${ox+h}" y="${oy}" width="${l}" height="${h}" fill="${fc[0]}" stroke="#1e40af" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+h+l/2}" y="${oy+h/2+5}" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="700">front</text>`;
+  // left
+  s+=`<rect x="${ox}" y="${oy}" width="${h}" height="${h}" fill="${fc[1]}" stroke="#1e40af" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+h/2}" y="${oy+h/2+5}" text-anchor="middle" font-size="10" fill="#1e40af">side</text>`;
+  // right
+  s+=`<rect x="${ox+h+l}" y="${oy}" width="${h}" height="${h}" fill="${fc[1]}" stroke="#1e40af" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+h+l+h/2}" y="${oy+h/2+5}" text-anchor="middle" font-size="10" fill="#1e40af">side</text>`;
+  // back
+  s+=`<rect x="${ox+2*h+l}" y="${oy}" width="${l}" height="${h}" fill="${fc[2]}" stroke="#1e40af" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+2*h+l+l/2}" y="${oy+h/2+5}" text-anchor="middle" font-size="10" fill="#1e40af">back</text>`;
+  // top
+  s+=`<rect x="${ox+h}" y="${oy-w}" width="${l}" height="${w}" fill="${fc[3]}" stroke="#1e40af" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+h+l/2}" y="${oy-w/2+5}" text-anchor="middle" font-size="10" fill="#1e40af">top</text>`;
+  // bottom
+  s+=`<rect x="${ox+h}" y="${oy+h}" width="${l}" height="${w}" fill="${fc[3]}" stroke="#1e40af" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+h+l/2}" y="${oy+h+w/2+5}" text-anchor="middle" font-size="10" fill="#1e40af">bottom</text>`;
+  // dimension labels
+  s+=`<text x="${ox+h+l/2}" y="${oy-w-8}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">${dim1}</text>`;
+  s+=`<text x="${ox-12}" y="${oy+h/2}" text-anchor="end" font-size="12" font-weight="700" fill="#1e40af">${dim3}</text>`;
+  s+=`<text x="${ox-12}" y="${oy-w/2+5}" text-anchor="end" font-size="12" font-weight="700" fill="#1e40af">${dim2}</text>`;
+  return svgWrap(s,W,H);
+}
+function triangle2D(W,H,base,height,bLabel,hLabel,col){
+  const pad=30;
+  const bx=pad,by=H-pad,tw=W-2*pad,th=H-2*pad;
+  const apex_x=bx+tw/2,apex_y=by-th;
+  let s='';
+  s+=`<polygon points="${bx},${by} ${bx+tw},${by} ${apex_x},${apex_y}" fill="${col||'#dbeafe'}" stroke="#1e40af" stroke-width="2"/>`;
+  // base label
+  s+=`<text x="${bx+tw/2}" y="${by+18}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">${bLabel}</text>`;
+  // height dashed line
+  s+=`<line x1="${apex_x}" y1="${apex_y}" x2="${apex_x}" y2="${by}" stroke="#1e40af" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+  // right angle mark
+  s+=`<rect x="${apex_x}" y="${by-10}" width="10" height="10" fill="none" stroke="#1e40af" stroke-width="1.5"/>`;
+  // height label
+  s+=`<text x="${apex_x+14}" y="${(apex_y+by)/2+5}" font-size="13" font-weight="700" fill="#1e40af">${hLabel}</text>`;
+  return svgWrap(s,W,H);
+}
+function boxPlot(W,H,mn,q1,med,q3,mx,scale_min,scale_max,label){
+  const pad=40,oy=H/2,scale=(W-2*pad)/(scale_max-scale_min);
+  const px=v=>pad+(v-scale_min)*scale;
+  let s='';
+  // axis
+  s+=`<line x1="${pad}" y1="${oy}" x2="${W-pad}" y2="${oy}" stroke="#94a3b8" stroke-width="1"/>`;
+  // ticks
+  for(let v=scale_min;v<=scale_max;v+=5){
+    const x=px(v);
+    s+=`<line x1="${x}" y1="${oy-5}" x2="${x}" y2="${oy+5}" stroke="#94a3b8" stroke-width="1"/>`;
+    s+=`<text x="${x}" y="${oy+18}" text-anchor="middle" font-size="10" fill="#64748b">${v}</text>`;
+  }
+  // whiskers
+  s+=`<line x1="${px(mn)}" y1="${oy}" x2="${px(q1)}" y2="${oy}" stroke="#1e40af" stroke-width="2"/>`;
+  s+=`<line x1="${px(q3)}" y1="${oy}" x2="${px(mx)}" y2="${oy}" stroke="#1e40af" stroke-width="2"/>`;
+  s+=`<line x1="${px(mn)}" y1="${oy-8}" x2="${px(mn)}" y2="${oy+8}" stroke="#1e40af" stroke-width="2"/>`;
+  s+=`<line x1="${px(mx)}" y1="${oy-8}" x2="${px(mx)}" y2="${oy+8}" stroke="#1e40af" stroke-width="2"/>`;
+  // box
+  s+=`<rect x="${px(q1)}" y="${oy-14}" width="${px(q3)-px(q1)}" height="28" fill="#bfdbfe" stroke="#1e40af" stroke-width="2"/>`;
+  // median
+  s+=`<line x1="${px(med)}" y1="${oy-14}" x2="${px(med)}" y2="${oy+14}" stroke="#1e40af" stroke-width="2.5"/>`;
+  if(label)s+=`<text x="${W/2}" y="${H-5}" text-anchor="middle" font-size="11" fill="#64748b">${label}</text>`;
+  return svgWrap(s,W,H);
+}
+function dotPlot(W,H,data,label,xMin,xMax){
+  // data: array of values; stack dots
+  const pad=40,oy=H-30,scale=(W-2*pad)/(xMax-xMin);
+  const px=v=>pad+(v-xMin)*scale;
+  const counts={};
+  data.forEach(v=>{counts[v]=(counts[v]||0)+1});
+  let s='';
+  // axis
+  s+=`<line x1="${pad}" y1="${oy}" x2="${W-pad}" y2="${oy}" stroke="#1e293b" stroke-width="2"/>`;
+  for(let v=xMin;v<=xMax;v++){
+    const x=px(v);
+    s+=`<line x1="${x}" y1="${oy-5}" x2="${x}" y2="${oy+5}" stroke="#1e293b" stroke-width="1.5"/>`;
+    s+=`<text x="${x}" y="${oy+18}" text-anchor="middle" font-size="11" fill="#1e293b">${v}</text>`;
+  }
+  // dots
+  Object.entries(counts).forEach(([v,c])=>{
+    for(let i=0;i<c;i++){
+      s+=`<circle cx="${px(parseInt(v))}" cy="${oy-14-i*15}" r="6" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>`;
+    }
+  });
+  if(label)s+=`<text x="${W/2}" y="${H-3}" text-anchor="middle" font-size="11" fill="#64748b">${label}</text>`;
+  return svgWrap(s,W,H);
+}
+function quadrilateral(W,H,vertices,labels,fillColor){
+  const pts=vertices.map(([x,y])=>`${x},${y}`).join(' ');
+  let s=`<polygon points="${pts}" fill="${fillColor||'#dbeafe'}" stroke="#1e40af" stroke-width="2"/>`;
+  (labels||[]).forEach(([x,y,t])=>{
+    s+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">${t}</text>`;
+  });
+  return svgWrap(s,W,H);
+}
+function tetrahedronNet(W,H,base,ht){
+  // 4 equilateral triangles forming tetrahedron net
+  const cx=W/2,cy=H/2;
+  const s2=base,h2=ht;
+  // center triangle
+  const t0=[[cx-s2/2,cy+h2/3],[cx+s2/2,cy+h2/3],[cx,cy-2*h2/3]];
+  // 3 outer triangles
+  const t1=[[cx-s2/2,cy+h2/3],[cx+s2/2,cy+h2/3],[cx,cy+h2/3+h2]]; // bottom
+  const t2=[[cx-s2/2,cy+h2/3],[cx,cy-2*h2/3],[cx-s2/2-s2*0.5,cy+h2/3-h2]]; // left
+  const t3=[[cx+s2/2,cy+h2/3],[cx,cy-2*h2/3],[cx+s2/2+s2*0.5,cy+h2/3-h2]]; // right
+  const colors=["#dbeafe","#bfdbfe","#e0f2fe","#cffafe"];
+  let s='';
+  [t0,t1,t2,t3].forEach((t,i)=>{
+    s+=`<polygon points="${t.map(p=>p.join(',')).join(' ')}" fill="${colors[i]}" stroke="#1e40af" stroke-width="2"/>`;
+  });
+  // dimension label on center triangle base
+  s+=`<text x="${cx}" y="${cy+h2/3+16}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">${base} cm</text>`;
+  s+=`<text x="${cx+20}" y="${cy-2}" text-anchor="start" font-size="12" fill="#1e40af" font-style="italic">h≈${ht} cm</text>`;
+  return svgWrap(s,W,H);
+}
+function proportionGraph(W,H,pts,xLabel,yLabel,xMax,yMax){
+  const padL=50,padB=40,padT=20,padR=20;
+  const gw=W-padL-padR,gh=H-padB-padT;
+  const ox=padL,oy=padT+gh;
+  const sx=gw/xMax,sy=gh/yMax;
+  let s='';
+  // grid
+  for(let gx=0;gx<=xMax;gx++){const x=ox+gx*sx;s+=`<line x1="${x}" y1="${padT}" x2="${x}" y2="${oy}" stroke="#e2e8f0" stroke-width="1"/>`; s+=`<text x="${x}" y="${oy+16}" text-anchor="middle" font-size="11" fill="#64748b">${gx}</text>`;}
+  for(let gy=0;gy<=yMax;gy+=10){const y=oy-gy*sy;s+=`<line x1="${ox}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`; if(gy>0)s+=`<text x="${ox-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${gy}</text>`;}
+  // axes
+  s+=`<line x1="${ox}" y1="${oy}" x2="${W-padR}" y2="${oy}" stroke="#1e293b" stroke-width="1.5"/>`;
+  s+=`<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${padT}" stroke="#1e293b" stroke-width="1.5"/>`;
+  s+=`<text x="${ox+gw/2}" y="${H}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${xLabel}</text>`;
+  s+=`<text x="12" y="${padT+gh/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90,12,${padT+gh/2})">${yLabel}</text>`;
+  // line
+  if(pts.length>=2){
+    const ps=pts.map(([x,y])=>`${ox+x*sx},${oy-y*sy}`).join(' ');
+    s+=`<polyline points="${ps}" fill="none" stroke="#3b82f6" stroke-width="2.5"/>`;
+    s+=`<polygon points="${ox+pts[pts.length-1][0]*sx+5},${oy-pts[pts.length-1][1]*sy} ${ox+pts[pts.length-1][0]*sx-2},${oy-pts[pts.length-1][1]*sy-4} ${ox+pts[pts.length-1][0]*sx-2},${oy-pts[pts.length-1][1]*sy+4}" fill="#3b82f6"/>`;
+  }
+  pts.forEach(([x,y])=>{s+=`<circle cx="${ox+x*sx}" cy="${oy-y*sy}" r="4" fill="#1e40af"/>`;});
+  return svgWrap(s,W,H);
+}
+function absValueModel(W,H,startPt,jumps){
+  // number line with arc jumps showing adding/subtracting
+  const pad=40,oy=H*0.55,min=-8,max=8;
+  const scale=(W-2*pad)/(max-min);
+  const px=v=>pad+(v-min)*scale;
+  let s='';
+  s+=`<line x1="${pad}" y1="${oy}" x2="${W-pad}" y2="${oy}" stroke="#1e293b" stroke-width="2"/>`;
+  for(let v=min;v<=max;v++){
+    const x=px(v);
+    s+=`<line x1="${x}" y1="${oy-6}" x2="${x}" y2="${oy+6}" stroke="#1e293b" stroke-width="1.5"/>`;
+    s+=`<text x="${x}" y="${oy+20}" text-anchor="middle" font-size="11" fill="#1e293b">${v}</text>`;
+  }
+  // starting point
+  s+=`<circle cx="${px(startPt)}" cy="${oy}" r="6" fill="#1e40af"/>`;
+  // arc jumps
+  jumps.forEach(([from,to,col,lbl])=>{
+    const x1=px(from),x2=px(to),mid=(x1+x2)/2,r=Math.abs(x2-x1)/2;
+    const above=from<to;
+    const ry=r*0.7;
+    s+=`<path d="M${x1},${oy} A${r},${ry} 0 0,${above?0:1} ${x2},${oy}" fill="none" stroke="${col||'#f5a623'}" stroke-width="2.5"/>`;
+    // arrowhead at x2
+    const dir=above?1:-1;
+    s+=`<polygon points="${x2},${oy} ${x2-6*dir},${oy-4} ${x2-6*dir},${oy+4}" fill="${col||'#f5a623'}"/>`;
+    if(lbl)s+=`<text x="${mid}" y="${above?oy-ry-4:oy+ry+14}" text-anchor="middle" font-size="11" font-weight="700" fill="${col||'#f5a623'}">${lbl}</text>`;
+  });
+  return svgWrap(s,W,H);
+}
+
+// ══════════════════════════════════════════
+//  QUESTION BANK  (45 per test, 4 tests)
+// ══════════════════════════════════════════
+const T={RP:'Ratios & Proportions',NS:'Number System',EE:'Expressions & Equations',GEO:'Geometry',SP:'Statistics & Probability'};
+
+// diagram factory: returns HTML string or '' 
+function makeDiagram(id){
+  switch(id){
+    case 'coord_JK': return `<div class="diagram">${svgWrap(coordPlane(160,120,25,-6,4,-1,5,280,200,[[-4,3,'J','#e11d48'],[2,3,'K','#1d4ed8']],[]),280,200)}</div>`;
+    case 'coord_MP': return `<div class="diagram">${svgWrap(coordPlane(80,120,25,-3,3,-3,4,220,200,[[-1,2,'M','#e11d48'],[-1,-1,'P','#1d4ed8']],[]),220,200)}</div>`;
+    case 'coord_9units': return `<div class="diagram">${svgWrap(coordPlane(160,110,18,-8,8,-2,7,340,210,[[-6,4,'(−6,4)','#e11d48']],[[-6+9,4,'?','#3b82f6','middle']]),340,210)}</div>`;
+    case 'numline_b6': return numberLine(380,70,3,9,1,[],[6,true,'#1e40af'],true,false,'b > 6  (choose the correct graph)');
+    case 'numline_neg': return `<div class="diagram">${absValueModel(400,90,4,[[-3,4,'#f5a623','+7']])}</div>`;
+    case 'net_8x3x2': return `<div class="diagram">${netRect(480,220,8,3,2,'8 ft','2 ft','3 ft')}</div>`;
+    case 'net_2x2x4': return `<div class="diagram">${netRect(400,200,4,2,2,'4 m','2 m','2 m')}</div>`;
+    case 'box_8x3x2': return `<div class="diagram">${rectPrism3D(320,180,'Rectangular Prism',140,90,50,'8 ft','3 ft','2 ft')}</div>`;
+    case 'box_5x3x4': return `<div class="diagram">${rectPrism3D(320,180,'',130,100,55,'5 ft','3 ft','4 ft')}</div>`;
+    case 'tri_10x6': return `<div class="diagram">${triangle2D(320,180,10,6,'b = 10 in','h = 6 in','#dbeafe')}</div>`;
+    case 'tetra_12x10': return `<div class="diagram">${tetrahedronNet(420,240,120,104)}</div>`;
+    case 'boxplot_books': return `<div class="diagram">${boxPlot(480,90,74,79,83,92,100,70,105,'Books checked out over 7 days')}</div>`;
+    case 'boxplot_q': return `<div class="diagram">${boxPlot(480,90,20,30,45,60,80,10,90,'Box Plot')}</div>`;
+    case 'dotplot_hours': return `<div class="diagram">${dotPlot(420,130,[1,2,2,3,3,4,4,4,5,5,5,5,6,6,6,6,7,7,7,8,8,8],'Hours Worked',0,9)}</div>`;
+    case 'prop_graph': return `<div class="diagram">${proportionGraph(380,200,[[0,0],[1,20],[2,40],[3,60]],'Number of Lawns','Money Earned ($)',4,70)}</div>`;
+    case 'quad_coords': return `<div class="diagram">${svgWrap(coordPlane(120,90,20,-4,4,0,10,280,210,[[-2,3,'(−2,3)','#1d4ed8'],[-1,7,'(−1,7)','#1d4ed8'],[2,7,'(2,7)','#1d4ed8'],[0,3,'(0,3)','#1d4ed8']],[]),280,210)}</div>`;
+    case 'numline_b6_choices':
+      // Show 4 number line options A-D
+      const makeNL=(open,right)=>{
+        const pad=32,W=200,H=55,oy=H/2,min=3,max=9,scale=(W-2*pad)/(max-min);
+        const px=v=>pad+(v-min)*scale;
+        let s=`<line x1="${pad}" y1="${oy}" x2="${W-pad}" y2="${oy}" stroke="#1e293b" stroke-width="1.5"/>`;
+        for(let v=4;v<=8;v++){const x=px(v);s+=`<line x1="${x}" y1="${oy-5}" x2="${x}" y2="${oy+5}" stroke="#1e293b" stroke-width="1"/>`;s+=`<text x="${x}" y="${oy+16}" text-anchor="middle" font-size="10" fill="#1e293b">${v}</text>`;}
+        const cx=px(6);
+        s+=open?`<circle cx="${cx}" cy="${oy}" r="5" fill="white" stroke="#1e40af" stroke-width="2"/>`:
+                 `<circle cx="${cx}" cy="${oy}" r="5" fill="#1e40af"/>`;
+        if(right){s+=`<polygon points="${W-pad},${oy} ${W-pad-10},${oy-5} ${W-pad-10},${oy+5}" fill="#1e40af"/><line x1="${cx}" y1="${oy}" x2="${W-pad}" y2="${oy}" stroke="#1e40af" stroke-width="2.5"/>`;}
+        else{s+=`<polygon points="${pad},${oy} ${pad+10},${oy-5} ${pad+10},${oy+5}" fill="#1e40af"/><line x1="${pad}" y1="${oy}" x2="${cx}" y2="${oy}" stroke="#1e40af" stroke-width="2.5"/>`;}
+        return svgWrap(s,W,H);
+      };
+      return `<div class="diagram" style="flex-direction:column;gap:8px;align-items:flex-start">
+        ${['A','B','C','D'].map((l,i)=>`<div style="display:flex;align-items:center;gap:10px"><span style="font-weight:800;color:#1e40af;font-size:.9rem;min-width:18px">${l}</span>${makeNL(i<2,i%2===0)}</div>`).join('')}
+      </div>`;
+    default: return '';
+  }
+}
+
+const BANK=[
+  // ── RATIOS & PROPORTIONS (18) ──
+  {q:"A recipe uses 3 cups of flour for every 2 cups of sugar. If you use 6 cups of sugar, how many cups of flour are needed?",type:"MC",choices:["6","7","9","12"],answer:"C",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"A car travels 180 miles in 3 hours. What is the unit rate in miles per hour?",type:"MC",choices:["45 mph","54 mph","60 mph","72 mph"],answer:"C",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"A school cafeteria orders plain milk and chocolate milk in a ratio of 1 to 3. What is the ratio of chocolate milk to total milk ordered?",type:"MC",choices:["1 chocolate for every 3 total","1 chocolate for every 4 total","3 chocolates for every 1 total","3 chocolates for every 4 total"],answer:"D",topic:"RP",std:"6.RP.1",diag:''},
+  {q:"Which ratio is NOT equivalent to 48 : 6?",type:"MC",choices:["24 to 3","96 to 12","72 to 9","100 to 58"],answer:"D",topic:"RP",std:"6.RP.1",diag:''},
+  {q:"James has 42 stamps and gives Karen 20. What percent of his stamps does James give Karen? (Round to nearest whole percent.)",type:"MC",choices:["42%","48%","52%","54%"],answer:"B",topic:"RP",std:"6.RP.4",diag:''},
+  {q:"Ashley made 88 out of 116 shots during the basketball season. Approximately what percent of shots did she make?",type:"MC",choices:["70%","76%","82%","88%"],answer:"B",topic:"RP",std:"6.RP.4",diag:''},
+  {q:"Tracy has 780 stamps. Twenty percent are rare. How many of her stamps are rare?",type:"MC",choices:["624","312","156","130"],answer:"C",topic:"RP",std:"6.RP.4",diag:''},
+  {q:"A necklace's price is directly proportional to its length. A 9‑inch necklace sells for $147. How much does a 21‑inch necklace cost?",type:"MC",choices:["$343","$392","$441","$490"],answer:"A",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"Elizabeth reads a 160‑page book and must read 5% per night to finish on time. How many pages per night must she read?",type:"MC",choices:["80","16","8","4"],answer:"C",topic:"RP",std:"6.RP.4",diag:''},
+  {q:"Variables x and y are proportional. When x = 1, y = 3; when x = 3, y = 9; when x = 4, y = 12. What is y when x = 9?",type:"MC",choices:["15","18","24","27"],answer:"D",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"A map scale is 1 inch = 50 miles. Two cities are 3.5 inches apart on the map. What is the actual distance?",type:"MC",choices:["100 miles","150 miles","175 miles","200 miles"],answer:"C",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"John's dog ate 50 cans of dog food in 31 days. Approximately how many cans would it eat in 6 days?",type:"MC",choices:["25","12","10","4"],answer:"C",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"Ms. Foust has a bug collection: 14 bugs have yellow markings, 8 have red markings, and 12 have both. What is the ratio of bugs with markings of one color only to bugs with both colors?",type:"MC",choices:["11 : 6","6 : 11","11 : 20","20 : 11"],answer:"A",topic:"RP",std:"6.RP.1",diag:''},
+  {q:"A class has 12 boys and 18 girls. What is the ratio of boys to total students, in simplest form?",type:"MC",choices:["2 : 3","2 : 5","3 : 5","1 : 3"],answer:"B",topic:"RP",std:"6.RP.1",diag:''},
+  {q:"A quiz has 25 questions. Julie got 17, Kyle 19, Malik 22, Olivia 24. Which student answered exactly 88% correctly?",type:"MC",choices:["Julie","Kyle","Malik","Olivia"],answer:"C",topic:"RP",std:"6.RP.4",diag:''},
+  {q:"A store has 25% off. An item normally costs $64. What is the sale price?",type:"MC",choices:["$16","$39","$48","$52"],answer:"C",topic:"RP",std:"6.RP.4",diag:''},
+  {q:"The ratio of red to blue marbles is 5 : 3. There are 15 red marbles. How many blue marbles are there?",type:"MC",choices:["6","9","12","25"],answer:"B",topic:"RP",std:"6.RP.3",diag:''},
+  {q:"A car drives 240 miles on 8 gallons. At the same rate, how many miles can it drive on 11 gallons?",type:"MC",choices:["264","286","300","330"],answer:"D",topic:"RP",std:"6.RP.3",diag:''},
+
+  // ── NUMBER SYSTEM (17) ──
+  {q:"Which inequality about absolute values is true?",type:"MC",choices:["| −4 | < 2","| −2 | < 2","| −4 | > −2","−2 > | 2 |"],answer:"C",topic:"NS",std:"6.NS.5",diag:''},
+  {q:"Points J(−4, 3) and K(2, 3) are vertices of a polygon. What is the distance between J and K?",type:"MC",choices:["2 units","4 units","6 units","8 units"],answer:"C",topic:"NS",std:"6.G.3",diag:'coord_JK'},
+  {q:"Point M is at (−1, 2) and point P is at (−1, −1). What is the distance between M and P?",type:"MC",choices:["1 unit","2 units","3 units","4 units"],answer:"C",topic:"NS",std:"6.NS.8",diag:'coord_MP'},
+  {q:"Two whole numbers have a GCF of 2 and an LCM of 60. One number is 10. What is the other number?",type:"GR",answer:"12",topic:"NS",std:"6.NS.4",note:"Enter a whole number",diag:''},
+  {q:"What is the value of  2 × 11.27 − 14.66 ?",type:"GR",answer:"7.88",topic:"NS",std:"6.NS.3",note:"Enter decimal (e.g. 7.88)",diag:''},
+  {q:"What is the value of  (4 × 10³) + (5 × 10⁴) ?",type:"GR",answer:"54000",topic:"NS",std:"6.EE.1",note:"Enter whole number",diag:''},
+  {q:"An airplane traveled 125½ miles in ¼ of an hour. What was its average speed in miles per hour?",type:"GR",answer:"502",topic:"NS",std:"6.NS.1",note:"Enter whole number",diag:''},
+  {q:"Which point is located exactly 9 units away from (−6, 4)?",type:"MC",choices:["(3, 4)","(3, −4)","(−15, −4)","(15, 4)"],answer:"A",topic:"NS",std:"6.NS.8",diag:'coord_9units'},
+  {q:"City F = 58°F. City G is 5° cooler than F. City H is 8° warmer than G. City J is 13° cooler than F. City K is 12° warmer than H. Order the cities coldest → warmest.",type:"MC",choices:["J, G, F, H, K","G, H, K, J, F","K, H, F, G, J","F, J, K, H, G"],answer:"A",topic:"NS",std:"6.NS.7a",diag:''},
+  {q:"The ratio of boys to girls is 3 to 4. There are 9 boys. How many girls are there?",type:"GR",answer:"12",topic:"NS",std:"6.RP.3",note:"Enter whole number",diag:''},
+  {q:"Adam drives 3,250 miles at 250 miles per day. How many days will the trip take?",type:"GR",answer:"13",topic:"NS",std:"6.NS.2",note:"Enter whole number",diag:''},
+  {q:"A baking pan has a base area of 80¾ sq in and a width of 8½ in. What is the length (in inches)?",type:"GR",answer:"9.5",topic:"NS",std:"6.NS.1",note:"Enter decimal",diag:''},
+  {q:"What is the GCF of 36 and 48?",type:"MC",choices:["4","6","12","24"],answer:"C",topic:"NS",std:"6.NS.4",diag:''},
+  {q:"What is the LCM of 4 and 6?",type:"MC",choices:["8","12","24","48"],answer:"B",topic:"NS",std:"6.NS.4",diag:''},
+  {q:"Order from least to greatest: −5, 3, −2, 0, −7",type:"MC",choices:["−7, −5, −2, 0, 3","−2, −5, −7, 0, 3","3, 0, −2, −5, −7","0, −2, 3, −5, −7"],answer:"A",topic:"NS",std:"6.NS.7a",diag:''},
+  {q:"What is  4⅓ ÷ 1⅓ ?",type:"MC",choices:["3","3¼","3⅙","4"],answer:"B",topic:"NS",std:"6.NS.1",diag:''},
+  {q:"Allie bought 2 movie tickets for $7.50 each, 3 sodas for $2.50 each, popcorn for $6.50, and some candy. She spent $32.00 total. How much did the candy cost? (Enter as dollars.cents)",type:"GR",answer:"3.00",topic:"NS",std:"6.EE.7",note:"Enter dollars.cents",diag:''},
+
+  // ── EXPRESSIONS & EQUATIONS (18) ──
+  {q:"What is the value of n in the equation:   84.62 = n ÷ 10²",type:"MC",choices:["0.8462","8.462","846.2","8,462"],answer:"D",topic:"EE",std:"6.EE.1",diag:''},
+  {q:"Which expression means '6 less than the product of 4 and a number y'?",type:"MC",choices:["4y − 6","6 − 4y","(4 + y) − 6","6 − (4 + y)"],answer:"A",topic:"EE",std:"6.EE.2",diag:''},
+  {q:"When a number n is decreased by 13, the result is greater than 2. Which set of values satisfies this?",type:"MC",choices:["n = 15","n > 15","n < 15","n ≥ 15"],answer:"B",topic:"EE",std:"6.EE.8",diag:''},
+  {q:"A regular 12‑sided figure has side length (3x + 5). What is the perimeter?",type:"MC",choices:["15x + 5","15x + 17","36x + 5","36x + 60"],answer:"D",topic:"EE",std:"6.EE.3",diag:''},
+  {q:"Which expression equals '3 increased by twice the number n'?",type:"MC",choices:["3(2 + n)","2(3 + n)","2 + n + 3","3 + 2n"],answer:"D",topic:"EE",std:"6.EE.2",diag:''},
+  {q:"The number line below shows 4 possible graphs. Which graph correctly represents b > 6?",type:"MC",choices:["Graph A — open circle at 6, arrow right","Graph B — open circle at 6, arrow left","Graph C — closed circle at 6, arrow right","Graph D — closed circle at 6, arrow left"],answer:"A",topic:"EE",std:"6.EE.8",diag:'numline_b6_choices'},
+  {q:"Madison read m books. Renee read 5 times as many as Madison. Ben read 1 less than 2 times as many as Renee. Which expression represents the number of books Ben read?",type:"MC",choices:["2(5m) − 1","2(5m − 1)","1 − 2(5m)","5(1 − 2m)"],answer:"A",topic:"EE",std:"6.EE.6",diag:''},
+  {q:"Which number goes in the blank to make this equation true?    12(x + 4) − 3 = 12x + ___",type:"GR",answer:"45",topic:"EE",std:"6.EE.3",note:"Enter whole number",diag:''},
+  {q:"The graph below shows the amount of money Henry earns mowing lawns. Which equation best represents the graph?",type:"MC",choices:["y = 20x","x = 20y","y = 10x","x = 10y"],answer:"A",topic:"EE",std:"6.EE.9",diag:'prop_graph'},
+  {q:"Lydia wants a test average of at least 90 across 4 tests. Her first 3 scores were 96, 88, and 94. What is the minimum she needs on test 4?",type:"MC",choices:["80","82","86","90"],answer:"B",topic:"EE",std:"6.SP.3a",diag:''},
+  {q:"Evaluate:  3² + 4 × 5 − 6",type:"MC",choices:["19","23","27","43"],answer:"B",topic:"EE",std:"6.EE.1",diag:''},
+  {q:"What is  5³ ?",type:"MC",choices:["15","25","125","625"],answer:"C",topic:"EE",std:"6.EE.1",diag:''},
+  {q:"Solve for x:   x + 14 = 31",type:"GR",answer:"17",topic:"EE",std:"6.EE.7",note:"Enter whole number",diag:''},
+  {q:"Solve for n:   6n = 84",type:"GR",answer:"14",topic:"EE",std:"6.EE.7",note:"Enter whole number",diag:''},
+  {q:"Which expression is NOT equivalent to 4(3 + x)?",type:"MC",choices:["12 + 4x","4 · 3 + 4 · x","16 + x","4x + 12"],answer:"C",topic:"EE",std:"6.EE.3",diag:''},
+  {q:"Jeremy's last 5 quiz scores were 68, 75, 83, 88, and 92. What is the lowest score he can get on quiz 6 to have an average of at least 80?",type:"MC",choices:["78","76","74","72"],answer:"C",topic:"EE",std:"6.SP.3a",diag:''},
+  {q:"A model on a number line starts at 4, moves left 7 spaces. Which expression does this represent?",type:"MC",choices:["4 − (−7)","4 + (−7)","4 − (−3)","4 + (−3)"],answer:"B",topic:"EE",std:"6.NS.9a",diag:'numline_neg'},
+  {q:"Which value of x makes the inequality  3x < 18  true?",type:"MC",choices:["x = 6","x = 7","x = 5","x = 8"],answer:"C",topic:"EE",std:"6.EE.8",diag:''},
+
+  // ── GEOMETRY (15) ──
+  {q:"Two vertices of a polygon are J(−4, 3) and K(2, 3). What is the distance between J and K?",type:"MC",choices:["2 units","4 units","6 units","8 units"],answer:"C",topic:"GEO",std:"6.G.3",diag:'coord_JK'},
+  {q:"A container shaped as a right rectangular prism measures 18¼ in × 12½ in × 5½ in and is filled ¾ full. What is the volume of water in the container?",type:"MC",choices:["1,568 23/64 cu in","1,254 11/16 cu in","941 1/64 cu in","313 43/64 cu in"],answer:"C",topic:"GEO",std:"6.G.2",diag:'box_8x3x2'},
+  {q:"The net below is for a rectangular prism with dimensions 8 ft × 3 ft × 2 ft. What is the surface area of the prism?",type:"MC",choices:["22 sq ft","40 sq ft","46 sq ft","92 sq ft"],answer:"D",topic:"GEO",std:"6.G.4",diag:'net_8x3x2'},
+  {q:"The net below is for a right rectangular prism. What is the surface area?",type:"MC",choices:["32 m²","36 m²","40 m²","48 m²"],answer:"C",topic:"GEO",std:"6.G.4",diag:'net_2x2x4'},
+  {q:"The quadrilateral below has vertices (−2, 3), (−1, 7), (2, 7), and (0, 3). What is the area of the quadrilateral?",type:"MC",choices:["10 sq units","9.5 sq units","9 sq units","8.5 sq units"],answer:"A",topic:"GEO",std:"6.G.1",diag:'quad_coords'},
+  {q:"The net below is made of 4 congruent equilateral triangles (base = 12 cm, height ≈ 10.4 cm). What is the approximate surface area of this 3‑D figure?",type:"MC",choices:["131 cm²","250 cm²","262 cm²","500 cm²"],answer:"B",topic:"GEO",std:"6.G.4",diag:'tetra_12x10'},
+  {q:"A rectangle has length 12 cm and width 7 cm. What is its area?",type:"MC",choices:["38 cm²","74 cm²","84 cm²","96 cm²"],answer:"C",topic:"GEO",std:"6.G.1",diag:''},
+  {q:"The triangle below has a base of 10 inches and a height of 6 inches. What is the area?",type:"MC",choices:["30 sq in","32 sq in","60 sq in","120 sq in"],answer:"A",topic:"GEO",std:"6.G.1",diag:'tri_10x6'},
+  {q:"A box is 5 ft long, 3 ft wide, and 4 ft tall. What is the volume?",type:"MC",choices:["47 cu ft","60 cu ft","75 cu ft","94 cu ft"],answer:"B",topic:"GEO",std:"6.G.2",diag:'box_5x3x4'},
+  {q:"Point A is at (3, −2) and Point B is at (3, 5). What is the distance between them?",type:"MC",choices:["3 units","5 units","7 units","9 units"],answer:"C",topic:"GEO",std:"6.G.3",diag:''},
+  {q:"A parallelogram has a base of 9 m and a height of 5 m. What is its area?",type:"MC",choices:["28 m²","40 m²","45 m²","90 m²"],answer:"C",topic:"GEO",std:"6.G.1",diag:''},
+  {q:"A cube has side length 6 cm. What is the total surface area?",type:"MC",choices:["36 cm²","72 cm²","144 cm²","216 cm²"],answer:"D",topic:"GEO",std:"6.G.4",diag:''},
+  {q:"A rectangular pool is 25 m long, 10 m wide, and 2 m deep. What is the volume?",type:"MC",choices:["250 m³","350 m³","500 m³","700 m³"],answer:"C",topic:"GEO",std:"6.G.2",diag:''},
+  {q:"A triangle with vertices at (1,1), (5,1), and (3,5) is plotted. What is the area?",type:"MC",choices:["6 sq units","8 sq units","10 sq units","12 sq units"],answer:"B",topic:"GEO",std:"6.G.1",diag:''},
+  {q:"A rectangular prism has a length of 10 in, width of 4 in, and height of 3 in. What is its surface area?",type:"MC",choices:["82 sq in","124 sq in","164 sq in","248 sq in"],answer:"C",topic:"GEO",std:"6.G.4",diag:''},
+
+  // ── STATISTICS & PROBABILITY (12) ──
+  {q:"Lisa babysat for 4 weeks earning $33, $27.50, $55, and $44. What was her mean weekly deposit? (Enter as dollars.cents)",type:"GR",answer:"39.88",topic:"SP",std:"6.SP.3a",note:"Enter dollars.cents",diag:''},
+  {q:"A librarian recorded books checked out over 7 days: 92, 76, 83, 74, 84, 95, 100. The box plot below shows these data. Which box plot correctly displays this data?",type:"MC",choices:["Box plot A: Q1≈76, Med≈84, Q3≈95","Box plot B: Q1≈74, Med≈83, Q3≈92","Box plot C: Q1≈76, Med≈83, Q3≈95","Box plot D: Q1≈83, Med≈90, Q3≈96"],answer:"C",topic:"SP",std:"6.SP.4",diag:'boxplot_books'},
+  {q:"The dot plot shows hours worked by employees. Employees earn $15/hr. How many employees earned more than $90 yesterday? (Tip: $90 ÷ $15 = 6 hours; count employees working MORE than 6 hours.)",type:"MC",choices:["2","7","11","15"],answer:"B",topic:"SP",std:"6.SP.4",diag:'dotplot_hours'},
+  {q:"A cafeteria recorded student lunch counts: Mon = 148, Tue = 136, Wed = 130, Thu = 142. What is the mean number of students across the four days?",type:"MC",choices:["124","127","136","139"],answer:"D",topic:"SP",std:"6.SP.5b",diag:''},
+  {q:"Quiz scores: 68, 75, 83, 88, 92. What is the median?",type:"MC",choices:["75","83","85","88"],answer:"B",topic:"SP",std:"6.SP.3a",diag:''},
+  {q:"Data set: 4, 7, 2, 9, 5, 3, 8. What is the range?",type:"MC",choices:["5","6","7","9"],answer:"C",topic:"SP",std:"6.SP.5b",diag:''},
+  {q:"Student heights (inches): 58, 60, 62, 60, 64, 58, 66. What is the mode?",type:"MC",choices:["58 and 60","60","62","64"],answer:"A",topic:"SP",std:"6.SP.5b",diag:''},
+  {q:"Lydia's first 3 test scores: 96, 88, 94. What is the mean of these three scores?",type:"MC",choices:["91","92","93","94"],answer:"C",topic:"SP",std:"6.SP.3a",diag:''},
+  {q:"Data: 2, 4, 6, 8, 10. The mean is 6. What is the mean absolute deviation (MAD)?",type:"MC",choices:["2","2.4","3","4"],answer:"A",topic:"SP",std:"6.SP.5b",diag:''},
+  {q:"The box plot below shows data with minimum 20, Q1 = 30, median = 45, Q3 = 60, maximum = 80. What is the interquartile range (IQR)?",type:"MC",choices:["20","30","45","60"],answer:"B",topic:"SP",std:"6.SP.4",diag:'boxplot_q'},
+  {q:"A data set has a median of 45, lower quartile of 30, and upper quartile of 65. What is the IQR?",type:"MC",choices:["15","20","35","45"],answer:"C",topic:"SP",std:"6.SP.4",diag:''},
+  {q:"Jeremy's 5 quiz scores are 68, 75, 83, 88, 92. What is the mean?",type:"MC",choices:["79.2","80","81.2","83"],answer:"C",topic:"SP",std:"6.SP.3a",diag:''},
+];
+
+// ══════════════════════════════════════════
+//  BUILD 4 TESTS (45 unique each)
+// ══════════════════════════════════════════
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;}
+function buildTests(){
+  const tests=[[],[],[],[]];
+  const pool=shuffle([...BANK]);
+  // ensure 80 unique slots minimum (pool has 80 questions)
+  // each test gets 45 from the 80, with some overlap
+  // create 4 pools using all 80 and cycling
+  const extended=[...pool,...shuffle([...BANK]),...shuffle([...BANK])];
+  for(let t=0;t<4;t++){tests[t]=extended.slice(t*45,t*45+45);}
+  return tests;
+}
+let TESTS=buildTests();
+
+// ══════════════════════════════════════════
+//  TIMER STATE
+// ══════════════════════════════════════════
+let totalSeconds=0;
+let qSeconds=0;
+let qTimes=[]; // seconds per question
+let timerInterval=null;
+
+function startTimers(){
+  clearInterval(timerInterval);
+  totalSeconds=0;qSeconds=0;qTimes=[];
+  timerInterval=setInterval(()=>{
+    totalSeconds++;qSeconds++;
+    const m=String(Math.floor(totalSeconds/60)).padStart(2,'0');
+    const s=String(totalSeconds%60).padStart(2,'0');
+    const el=document.getElementById('ttimer');if(el)el.textContent=`${m}:${s}`;
+    const qel=document.getElementById('qtimer-q');if(qel)qel.textContent=`Q: ${qSeconds}s`;
+  },1000);
+}
+function stopTimers(){clearInterval(timerInterval);}
+function resetQTimer(){qSeconds=0;}
+function recordQTime(){qTimes[currentQ]=qSeconds;resetQTimer();}
+
+// ══════════════════════════════════════════
+//  QUIZ STATE
+// ══════════════════════════════════════════
+let currentTest=null,currentQ=0,answers=[];
+
+// ══════════════════════════════════════════
+//  PAGE NAV
+// ══════════════════════════════════════════
+function showPg(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('qpg').classList.remove('on');
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  const pg=document.getElementById(id+'-page')||document.getElementById(id);
+  if(pg)pg.classList.add('on');
+  document.querySelectorAll('.ntab').forEach(t=>{
+    if(t.textContent.toLowerCase().includes(id==='home'?'test':id))t.classList.add('on');
+  });
+  if(id==='sp')renderScores();
+  if(id==='home')renderHome();
+}
+
+// ══════════════════════════════════════════
+//  HOME
+// ══════════════════════════════════════════
+function getBest(i){const v=localStorage.getItem('eog6_best_'+i);return v!==null?parseInt(v):null;}
+function renderHome(){
+  const g=document.getElementById('tgrid');if(!g)return;g.innerHTML='';
+  for(let i=0;i<4;i++){
+    const b=getBest(i);
+    g.innerHTML+=`<div class="tcard" onclick="startTest(${i})">
+      <div style="font-size:.7rem;color:var(--muted);font-weight:700;margin-bottom:3px">PRACTICE TEST</div>
+      <div class="tnum">0${i+1}</div>
+      <h3>Grade 6 EOG</h3>
+      <p>45 questions · Timed</p>
+      ${b!==null?`<div class="tbadge done">${b}% best</div>`:`<div class="tbadge new">Not taken yet</div>`}
+    </div>`;
+  }
+}
+
+// ══════════════════════════════════════════
+//  NAME GATE
+// ══════════════════════════════════════════
+function startTest(idx){
+  _pendingTestIdx=idx;
+  if(!_studentName){document.getElementById('nm').style.display='flex';document.getElementById('ni').focus();}
+  else doLaunch(idx);
+}
+function submitName(){
+  const v=document.getElementById('ni').value.trim();if(!v)return;
+  _studentName=v;localStorage.setItem('math7plus_studentName',v);
+  document.getElementById('nm').style.display='none';doLaunch(_pendingTestIdx);
+}
+document.getElementById('ni').addEventListener('keydown',e=>{if(e.key==='Enter')submitName();});
+
+// ══════════════════════════════════════════
+//  LAUNCH QUIZ
+// ══════════════════════════════════════════
+function doLaunch(idx){
+  TESTS=buildTests();
+  currentTest=idx;currentQ=0;
+  answers=new Array(45).fill(null);
+  qTimes=new Array(45).fill(0);
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  const qpg=document.getElementById('qpg');qpg.classList.remove('on');
+  qpg.style.display='flex';qpg.classList.add('on');
+  startTimers();
+  renderQ();
+}
+
+// ══════════════════════════════════════════
+//  RENDER QUESTION
+// ══════════════════════════════════════════
+function renderQ(){
+  const q=TESTS[currentTest][currentQ];
+  document.getElementById('qlbl').textContent=`Test 0${currentTest+1}`;
+  document.getElementById('qctr').textContent=`Q ${currentQ+1} / 45`;
+  document.getElementById('qpf').style.width=`${(currentQ/45)*100}%`;
+  const answered=answers[currentQ]!==null;
+  const chosen=answered?answers[currentQ].chosen:null;
+  const diagramHTML=q.diag?makeDiagram(q.diag):'';
+  let inputHTML='';
+  if(q.type==='MC'){
+    const letters=['A','B','C','D'];
+    inputHTML=`<div class="choices">`+q.choices.map((c,i)=>{
+      let cls='cbtn';
+      if(answered){if(letters[i]===q.answer)cls+=' ok';else if(letters[i]===chosen)cls+=' ng';}
+      return `<button class="${cls}"${answered?' disabled':''} onclick="answerMC('${letters[i]}')">
+        <span class="cltr">${letters[i]}</span><span>${c}</span></button>`;
+    }).join('')+`</div>`;
+  }else{
+    const isCor=answered&&answers[currentQ].correct;
+    const isWrng=answered&&!answers[currentQ].correct;
+    inputHTML=`<p style="font-size:.83rem;color:var(--muted);margin-bottom:10px;font-style:italic">${q.note||'Enter your answer'}</p>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <input type="text" id="gri" class="gr-field${isCor?' ok':isWrng?' ng':''}"
+          placeholder="Answer" ${answered?`value="${chosen}" disabled`:''} 
+          onkeydown="if(event.key==='Enter'&&!${answered})answerGR()"/>
+        ${!answered?`<button class="btn bp bsm" onclick="answerGR()">Check ✓</button>`:''}
+      </div>`;
+  }
+  let fbHTML='';
+  if(answered){
+    const ok=answers[currentQ].correct;
+    fbHTML=`<div class="fb ${ok?'ok':'ng'} show">${ok?'✅ Correct!':'❌ Correct answer: '+q.answer}</div>`;
+  }
+  const prevTime=qTimes[currentQ]>0?`<div class="qtimeinfo">Time on this question: ${qTimes[currentQ]}s</div>`:'';
+  document.getElementById('qbody').innerHTML=`
+    <div class="qcard">
+      <div class="tbadge2">${T[q.topic]} · ${q.std}</div>
+      <div class="qnum">Question ${currentQ+1} of 45</div>
+      <div class="qtext">${q.q}</div>
+      ${diagramHTML}
+      ${inputHTML}
+      ${fbHTML}
+      ${prevTime}
+    </div>
+    <div class="qactions">
+      ${currentQ>0?`<button class="btn bs" onclick="navQ(-1)">← Prev</button>`:''}
+      ${answered&&currentQ<44?`<button class="btn bp" onclick="navQ(1)">Next →</button>`:''}
+      ${answered&&currentQ===44?`<button class="btn bgreen" onclick="finishTest()">Finish Test 🎉</button>`:''}
+    </div>`;
+  if(q.type==='GR'&&!answered)setTimeout(()=>document.getElementById('gri')?.focus(),50);
+}
+
+function answerMC(letter){
+  if(answers[currentQ]!==null)return;
+  recordQTime();
+  const q=TESTS[currentTest][currentQ];
+  answers[currentQ]={chosen:letter,correct:letter===q.answer,topic:q.topic,q:q.q,answer:q.answer,std:q.std,timeSec:qTimes[currentQ]};
+  renderQ();
+}
+function answerGR(){
+  const q=TESTS[currentTest][currentQ];
+  const el=document.getElementById('gri');if(!el||!el.value.trim())return;
+  recordQTime();
+  const v=el.value.trim();
+  const ok=v===q.answer||parseFloat(v)===parseFloat(q.answer)||v.replace(/\s/g,'')===q.answer.replace(/\s/g,'');
+  answers[currentQ]={chosen:v,correct:ok,topic:q.topic,q:q.q,answer:q.answer,std:q.std,timeSec:qTimes[currentQ]};
+  renderQ();
+}
+function navQ(dir){
+  currentQ=Math.max(0,Math.min(44,currentQ+dir));
+  resetQTimer();
+  renderQ();
+}
+
+// ══════════════════════════════════════════
+//  FINISH
+// ══════════════════════════════════════════
+function finishTest(){
+  stopTimers();
+  const mm=String(Math.floor(totalSeconds/60)).padStart(2,'0');
+  const ss=String(totalSeconds%60).padStart(2,'0');
+  const timeTaken=`${mm}:${ss}`;
+  let correct=0;const topicMap={};
+  answers.forEach(a=>{
+    if(!a)return;
+    if(!topicMap[a.topic])topicMap[a.topic]={c:0,t:0};
+    topicMap[a.topic].t++;
+    if(a.correct){correct++;topicMap[a.topic].c++;}
+  });
+  const pct=Math.round((correct/45)*100);
+  const grade=pct>=93?'A+':pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';
+  const prev=getBest(currentTest);
+  if(prev===null||pct>prev)localStorage.setItem('eog6_best_'+currentTest,pct);
+  const topicBreakdown=Object.entries(topicMap).map(([t,v])=>`${T[t]}: ${v.c}/${v.t}`).join(' | ');
+  // per-question time summary
+  const qTimeStr=answers.map((a,i)=>a?`Q${i+1}:${a.timeSec||0}s`:'').filter(Boolean).join(',');
+  const avgQTime=answers.filter(a=>a).length>0
+    ?Math.round(answers.filter(a=>a).reduce((s,a)=>s+(a.timeSec||0),0)/answers.filter(a=>a).length):0;
+
+  const entry={title:`Test 0${currentTest+1} - Grade 6 EOG`,correct,total:45,pct,grade,
+    date:new Date().toLocaleDateString(),student:_studentName,timeTaken,topicBreakdown,
+    avgQTime,qTimeStr,answers:answers.slice()};
+  sessionScores.push(entry);
+  const hist=JSON.parse(localStorage.getItem('eog6_hist')||'[]');
+  hist.unshift(entry);localStorage.setItem('eog6_hist',JSON.stringify(hist.slice(0,50)));
+
+  saveToSheets({student:_studentName,quizTitle:`Test 0${currentTest+1} - Grade 6 EOG Math`,
+    correct,total:45,pct:pct+'%',grade,date:entry.date,timeTaken,topicBreakdown,
+    avgQuestionTime:avgQTime+'s',perQuestionTimes:qTimeStr});
+  renderResults(entry,topicMap);
+}
+
+// ══════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════
+function renderResults(entry,topicMap){
+  document.getElementById('qpg').classList.remove('on');
+  document.getElementById('qpg').style.display='none';
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('results-page').classList.add('on');
+  const rc=entry.pct>=80?'var(--green)':entry.pct>=60?'var(--gold)':'var(--red)';
+  const sheetsNote=SHEETS_CONFIG.enabled
+    ?`<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.8rem"><span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets…</span></div>`
+    :`<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:14px;font-size:.77rem;color:#854d0e">⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL.</div>`;
+  const topicRows=Object.entries(topicMap).map(([t,v])=>{
+    const p=Math.round((v.c/v.t)*100);const cls=p>=80?'hi':p>=60?'mid':'low';
+    return `<div class="trow"><div class="tnm">${T[t]}</div><div class="tbbg"><div class="tbfill ${cls}" style="width:${p}%"></div></div><div class="tfr">${v.c}/${v.t}</div></div>`;
+  }).join('');
+  const qaHTML=entry.answers.map((a,i)=>{
+    if(!a)return'';const cls=a.correct?'ok':'ng';
+    return `<div class="qi ${cls}">
+      <div class="qiq">${i+1}. ${a.q.substring(0,120)}${a.q.length>120?'…':''}</div>
+      <div class="qid">
+        ${!a.correct?`<span class="qiw">Your: ${a.chosen}</span>`:''}
+        <span class="qic">✓ ${a.answer}</span>
+        <span class="qit">${T[a.topic]} · ${a.std}</span>
+        <span class="qitime">⏱ ${a.timeSec||0}s</span>
+      </div></div>`;
+  }).join('');
+  document.getElementById('rcrd').innerHTML=`
+    ${sheetsNote}
+    <div class="rhdr">
+      <div class="ring" style="border-color:${rc}">
+        <div class="rpct">${entry.pct}%</div><div class="rgl">${entry.grade}</div></div>
+      <div class="rtitle">${entry.pct>=80?'🎉 Great work!':entry.pct>=60?'👍 Good effort!':'💪 Keep practicing!'}</div>
+      <div class="rsub">${_studentName} · Test 0${currentTest+1} · ${entry.date} · Total time: ${entry.timeTaken} · Avg/Q: ${entry.avgQTime}s</div>
+    </div>
+    <div class="srow">
+      <div class="schip"><div class="sv">${entry.correct}</div><div class="sl">CORRECT</div></div>
+      <div class="schip"><div class="sv">${45-entry.correct}</div><div class="sl">MISSED</div></div>
+      <div class="schip"><div class="sv">${entry.timeTaken}</div><div class="sl">TOTAL TIME</div></div>
+      <div class="schip"><div class="sv">${entry.avgQTime}s</div><div class="sl">AVG/Q</div></div>
+      <div class="schip"><div class="sv">${entry.grade}</div><div class="sl">GRADE</div></div>
+    </div>
+    <div class="tbk" style="margin-bottom:22px"><h3>📊 Topic Breakdown</h3>${topicRows}</div>
+    <div class="qrev" style="margin-bottom:22px"><h3>📝 Question Review</h3>${qaHTML}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn bp" onclick="goHome()">← All Tests</button>
+      <button class="btn bs" onclick="showPg('sp')">Score History</button>
+      <button class="btn bs" onclick="retake()">Retake Test</button>
+    </div>`;
+}
+function goHome(){
+  document.getElementById('qpg').style.display='none';
+  document.getElementById('qpg').classList.remove('on');
+  showPg('home');
+}
+function retake(){TESTS=buildTests();doLaunch(currentTest);}
+
+// ══════════════════════════════════════════
+//  SCORES PAGE
+// ══════════════════════════════════════════
+function renderScores(){
+  const ban=document.getElementById('sheets-status-banner');
+  ban.innerHTML=SHEETS_CONFIG.enabled
+    ?`<div style="padding:11px 15px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-size:.83rem;color:#15803d;font-weight:700;margin-bottom:14px">✅ Google Sheets active — all scores + per-question times are being saved!</div>`
+    :`<div style="padding:11px 15px;background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;font-size:.8rem;color:#854d0e;margin-bottom:14px">⚠️ Configure your Apps Script URL to enable Google Sheets saving.</div>`;
+  const sc=document.getElementById('scores-content');
+  const hist=JSON.parse(localStorage.getItem('eog6_hist')||'[]');
+  let stCard='';
+  if(_studentName)stCard=`<div class="stcard">
+    <div><h3>👤 ${_studentName}</h3><p>${hist.length} test${hist.length!==1?'s':''} completed</p></div>
+    <button class="btn bs bsm" onclick="changeName()">Change Name</button></div>`;
+  if(!hist.length){
+    sc.innerHTML=stCard+`<div class="empty"><div style="font-size:2.5rem">📋</div><p>No tests taken yet. Pick a test to start!</p>
+      <button class="btn bp bsm" style="margin-top:14px" onclick="showPg('home')">Go to Tests</button></div>`;return;
+  }
+  sc.innerHTML=stCard+hist.map(e=>{
+    const bg=e.pct>=80?'#22c55e':e.pct>=60?'#f5a623':'#ef4444';
+    return `<div class="sent">
+      <div class="sbadge" style="background:${bg}">${e.pct}%</div>
+      <div class="sinf">
+        <h4>${e.title}</h4>
+        <p>${e.student} · ${e.date} · ⏱ ${e.timeTaken||'N/A'} total · ~${e.avgQTime||'?'}s/Q · ${e.correct}/45 correct</p>
+        <p style="margin-top:3px;font-size:.76rem">${e.topicBreakdown||''}</p>
+      </div>
+      <div class="sgrade">${e.grade}</div></div>`;
+  }).join('');
+}
+function changeName(){_studentName='';localStorage.removeItem('math7plus_studentName');renderScores();}
+
+// ══════════════════════════════════════════
+//  GOOGLE SHEETS
+// ══════════════════════════════════════════
+function saveToSheets(payload){
+  if(!SHEETS_CONFIG.enabled)return;
+  fetch(SHEETS_CONFIG.webAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
+    .then(()=>updateSaveStatus('success')).catch(()=>updateSaveStatus('error'));
+}
+function updateSaveStatus(status){
+  const icon=document.getElementById('sheets-save-icon');
+  const msg=document.getElementById('sheets-save-msg');
+  if(!icon||!msg)return;
+  if(status==='success'){icon.textContent='✅';msg.textContent='Score saved to Google Sheets!';}
+  else{icon.textContent='❌';msg.textContent='Could not save — check your Apps Script URL.';}
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+renderHome();
+</script>
+</body>
+</html>
