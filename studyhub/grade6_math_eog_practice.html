@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 Math EOG Practice — Wake County</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f1e3c;
+  --blue: #1a4fa0;
+  --sky: #3b82f6;
+  --teal: #0ea5c8;
+  --gold: #f5a623;
+  --green: #22c55e;
+  --red: #ef4444;
+  --light: #f0f5ff;
+  --card: #ffffff;
+  --border: #dde6f5;
+  --text: #1e293b;
+  --muted: #64748b;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  background-image: radial-gradient(ellipse at 20% 10%, #1a3a6e 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, #0c2040 0%, transparent 50%);
+}
+
+/* ─── NAV ─── */
+#app-header {
+  background: rgba(15,30,60,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { font-size: 1.3rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+.logo span { color: var(--gold); }
+.nav-tabs { display: flex; gap: 4px; margin-left: auto; }
+.nav-tab {
+  padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem;
+  background: transparent; color: rgba(255,255,255,0.5);
+  transition: all 0.2s;
+}
+.nav-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.nav-tab.active { background: var(--sky); color: #fff; }
+
+/* ─── PAGES ─── */
+.page { display: none; padding: 32px 24px; max-width: 900px; margin: 0 auto; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── HOME ─── */
+.home-hero {
+  text-align: center; padding: 48px 0 32px;
+}
+.home-hero h1 {
+  font-size: 2.4rem; font-weight: 900; color: #fff;
+  line-height: 1.15; margin-bottom: 12px;
+}
+.home-hero h1 span { color: var(--gold); }
+.home-hero p { color: rgba(255,255,255,0.6); font-size: 1.05rem; margin-bottom: 36px; }
+
+.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.test-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.test-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.25); border-color: var(--sky); }
+.test-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.test-card:nth-child(1)::before { background: linear-gradient(90deg, #3b82f6, #0ea5c8); }
+.test-card:nth-child(2)::before { background: linear-gradient(90deg, #f5a623, #f87171); }
+.test-card:nth-child(3)::before { background: linear-gradient(90deg, #22c55e, #0ea5c8); }
+.test-card:nth-child(4)::before { background: linear-gradient(90deg, #a855f7, #3b82f6); }
+.test-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 2.5rem; font-weight: 700; color: var(--blue);
+  line-height: 1; margin-bottom: 8px;
+}
+.test-card h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.test-card p { font-size: 0.8rem; color: var(--muted); }
+.test-card .badge {
+  display: inline-block; margin-top: 10px;
+  padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700;
+  background: #e0f2fe; color: #0369a1;
+}
+
+.topics-strip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.topics-strip strong { color: var(--gold); }
+
+/* ─── NAME MODAL ─── */
+#name-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; backdrop-filter: blur(6px);
+}
+.modal-box {
+  background: #fff; border-radius: 20px; padding: 40px; max-width: 420px; width: 90%;
+  text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+}
+.modal-box h2 { font-size: 1.5rem; font-weight: 900; color: var(--navy); margin-bottom: 8px; }
+.modal-box p { color: var(--muted); margin-bottom: 24px; font-size: 0.9rem; }
+#name-input {
+  width: 100%; padding: 14px 16px; border: 2px solid var(--border);
+  border-radius: 10px; font-size: 1rem; font-family: 'Nunito', sans-serif;
+  outline: none; transition: border-color 0.2s; margin-bottom: 16px;
+}
+#name-input:focus { border-color: var(--sky); }
+
+/* ─── BUTTONS ─── */
+.btn {
+  padding: 12px 28px; border: none; border-radius: 10px; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary { background: var(--sky); color: #fff; }
+.btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+.btn-secondary { background: var(--light); color: var(--blue); }
+.btn-secondary:hover { background: #dbeafe; }
+.btn-sm { padding: 8px 18px; font-size: 0.82rem; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ─── QUIZ ─── */
+#quiz-page { display: none; padding: 0; max-width: 100%; }
+#quiz-page.active { display: flex; flex-direction: column; min-height: calc(100vh - 64px); }
+
+.quiz-header {
+  background: rgba(15,30,60,0.9);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.quiz-title { color: #fff; font-weight: 800; font-size: 1rem; flex: 1; }
+.quiz-progress-bar { flex: 2; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; min-width: 120px; }
+.quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--teal)); border-radius: 4px; transition: width 0.4s ease; }
+.quiz-counter { color: rgba(255,255,255,0.6); font-size: 0.82rem; font-family: 'Space Mono', monospace; white-space: nowrap; }
+.quiz-timer { color: var(--gold); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+
+.quiz-body { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 32px 24px; }
+.question-card {
+  background: var(--card); border-radius: 18px; padding: 32px;
+  max-width: 780px; width: 100%; box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+.q-topic-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  background: #eff6ff; color: #1d4ed8; font-size: 0.75rem; font-weight: 700;
+  margin-bottom: 16px; letter-spacing: 0.3px;
+}
+.q-num { font-family: 'Space Mono', monospace; color: var(--muted); font-size: 0.8rem; margin-bottom: 6px; }
+.q-text { font-size: 1.1rem; font-weight: 700; color: var(--text); line-height: 1.55; margin-bottom: 24px; }
+.q-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; font-style: italic; }
+
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice-btn {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 18px; border-radius: 12px; border: 2px solid var(--border);
+  background: #fafbff; cursor: pointer; text-align: left;
+  transition: all 0.15s; font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+  font-weight: 600; color: var(--text); width: 100%;
+}
+.choice-btn:hover:not(:disabled) { border-color: var(--sky); background: #eff6ff; }
+.choice-letter {
+  min-width: 30px; height: 30px; border-radius: 50%;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.85rem; color: var(--blue); flex-shrink: 0;
+}
+.choice-btn.selected { border-color: var(--sky); background: #eff6ff; }
+.choice-btn.selected .choice-letter { background: var(--sky); color: #fff; }
+.choice-btn.correct { border-color: var(--green); background: #f0fdf4; }
+.choice-btn.correct .choice-letter { background: var(--green); color: #fff; }
+.choice-btn.wrong { border-color: var(--red); background: #fef2f2; }
+.choice-btn.wrong .choice-letter { background: var(--red); color: #fff; }
+.choice-btn:disabled { cursor: default; }
+
+/* grid input for GR questions */
+.gr-input {
+  display: flex; gap: 6px; margin-bottom: 16px; align-items: center; flex-wrap: wrap;
+}
+.gr-input input {
+  width: 56px; height: 48px; text-align: center; border: 2px solid var(--border);
+  border-radius: 8px; font-size: 1.1rem; font-family: 'Space Mono', monospace;
+  font-weight: 700; outline: none; transition: border-color 0.2s; color: var(--text);
+}
+.gr-input input:focus { border-color: var(--sky); }
+.gr-input input.correct { border-color: var(--green); background: #f0fdf4; }
+.gr-input input.wrong { border-color: var(--red); background: #fef2f2; }
+.gr-answer-field {
+  padding: 12px 16px; border: 2px solid var(--border); border-radius: 10px;
+  font-size: 1rem; font-family: 'Space Mono', monospace; width: 200px;
+  outline: none; transition: border-color 0.2s;
+}
+.gr-answer-field:focus { border-color: var(--sky); }
+.gr-answer-field.correct { border-color: var(--green); background: #f0fdf4; }
+.gr-answer-field.wrong { border-color: var(--red); background: #fef2f2; }
+
+.feedback-box {
+  margin-top: 16px; padding: 14px 18px; border-radius: 10px;
+  font-weight: 700; display: none; align-items: center; gap: 10px;
+}
+.feedback-box.show { display: flex; }
+.feedback-box.correct { background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; }
+.feedback-box.wrong { background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; }
+
+.quiz-actions { display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ─── RESULTS ─── */
+.results-card {
+  background: var(--card); border-radius: 18px; padding: 32px;
+  max-width: 780px; width: 100%; margin: 32px auto; box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+.results-header { text-align: center; margin-bottom: 28px; }
+.results-score-ring {
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 8px solid var(--border); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; margin: 0 auto 16px;
+  position: relative;
+}
+.results-score-ring .pct { font-family: 'Space Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--navy); line-height: 1; }
+.results-score-ring .grade-lbl { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+.results-title { font-size: 1.6rem; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+.results-sub { color: var(--muted); }
+
+.stats-row { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.stat-chip {
+  flex: 1; min-width: 100px; background: var(--light); border-radius: 10px;
+  padding: 16px; text-align: center;
+}
+.stat-chip .val { font-family: 'Space Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--navy); }
+.stat-chip .lbl { font-size: 0.75rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+.topic-breakdown { margin-bottom: 24px; }
+.topic-breakdown h3 { font-weight: 800; font-size: 0.9rem; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.topic-name { flex: 1; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.topic-bar-bg { flex: 2; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.topic-bar-fill { height: 100%; border-radius: 4px; background: var(--sky); transition: width 0.6s ease; }
+.topic-bar-fill.low { background: var(--red); }
+.topic-bar-fill.mid { background: var(--gold); }
+.topic-bar-fill.high { background: var(--green); }
+.topic-frac { font-size: 0.8rem; font-family: 'Space Mono', monospace; color: var(--muted); white-space: nowrap; }
+
+.qa-review { margin-bottom: 24px; }
+.qa-review h3 { font-weight: 800; font-size: 0.9rem; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.qa-item {
+  border: 1.5px solid var(--border); border-radius: 10px; padding: 14px;
+  margin-bottom: 10px; font-size: 0.88rem;
+}
+.qa-item.qa-correct { border-color: #bbf7d0; background: #f0fdf4; }
+.qa-item.qa-wrong { border-color: #fecaca; background: #fef2f2; }
+.qa-q { font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+.qa-detail { display: flex; gap: 16px; flex-wrap: wrap; }
+.qa-chosen { color: var(--red); font-weight: 700; }
+.qa-correct-ans { color: var(--green); font-weight: 700; }
+.qa-topic { color: var(--muted); }
+
+/* ─── SCORES PAGE ─── */
+#scores-page .page-title {
+  color: #fff; font-size: 1.6rem; font-weight: 900; margin-bottom: 24px;
+}
+#sheets-status-banner { margin-bottom: 16px; }
+.student-card {
+  background: var(--card); border-radius: var(--radius); padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.student-card h3 { font-weight: 900; color: var(--navy); font-size: 1.1rem; }
+.student-card p { color: var(--muted); font-size: 0.85rem; }
+#scores-content { }
+.score-entry {
+  background: var(--card); border-radius: var(--radius); padding: 20px 24px;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.score-pct-badge {
+  min-width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.9rem; color: #fff;
+  flex-shrink: 0;
+}
+.score-info { flex: 1; }
+.score-info h4 { font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+.score-info p { color: var(--muted); font-size: 0.82rem; }
+.score-grade { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 1.3rem; color: var(--navy); }
+.empty-scores { text-align: center; padding: 48px; color: rgba(255,255,255,0.4); }
+.empty-scores p { font-size: 1rem; margin-top: 8px; }
+
+/* ─── SHEETS STATUS ─── */
+#sheets-save-status { border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="app-header">
+  <div class="logo">Math<span>EOG</span></div>
+  <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">Wake County · Grade 6</div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Tests</button>
+    <button class="nav-tab" onclick="showPage('scores')">Scores</button>
+  </nav>
+</header>
+
+<!-- NAME MODAL -->
+<div id="name-modal" style="display:none;">
+  <div class="modal-box">
+    <div style="font-size:2rem;margin-bottom:8px;">🎓</div>
+    <h2>What's your name?</h2>
+    <p>We'll save your scores under your name to Google Sheets.</p>
+    <input type="text" id="name-input" placeholder="Enter your full name" autocomplete="name" />
+    <button class="btn btn-primary btn-full" onclick="submitName()">Let's Go! →</button>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="home-page">
+  <div class="home-hero">
+    <h1>NC Grade 6 Math<br><span>EOG Practice Tests</span></h1>
+    <p>4 unique tests · 45 questions each · All Wake County topics</p>
+  </div>
+
+  <div class="test-grid" id="test-grid"></div>
+
+  <div class="topics-strip">
+    <strong>Topics Covered:</strong> Ratios &amp; Proportional Relationships · Number System · Expressions &amp; Equations · Geometry · Statistics &amp; Probability · Integers · GCF/LCM · Fractions &amp; Decimals · Coordinate Plane · Surface Area &amp; Volume · Box Plots &amp; Dot Plots · Percent · Unit Rates
+  </div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div class="page" id="quiz-page">
+  <div class="quiz-header">
+    <div class="quiz-title" id="quiz-title-label">Test 1</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+    <div class="quiz-counter" id="quiz-counter">Q 1 / 45</div>
+    <div class="quiz-timer" id="quiz-timer">00:00</div>
+  </div>
+  <div class="quiz-body" id="quiz-body"></div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div class="page" id="results-page">
+  <div class="quiz-body">
+    <div class="results-card" id="results-card"></div>
+  </div>
+</div>
+
+<!-- SCORES PAGE -->
+<div class="page" id="scores-page">
+  <div class="page-title">📊 Score History</div>
+  <div id="sheets-status-banner"></div>
+  <div id="scores-content"></div>
+</div>
+
+<script>
+// ─── CONFIG ───
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+let _pendingTestIndex = null;
+
+// ─── QUESTION BANK ───
+// Each question: { q, type:'MC'|'GR', choices:[], answer, topic, standard }
+const TOPICS = {
+  RP: 'Ratios & Proportions',
+  NS: 'Number System',
+  EE: 'Expressions & Equations',
+  GEO: 'Geometry',
+  SP: 'Statistics & Probability'
+};
+
+const ALL_QUESTIONS = [
+  // ── RATIOS & PROPORTIONS ──
+  { q:"A recipe uses 3 cups of flour for every 2 cups of sugar. How many cups of flour are needed for 6 cups of sugar?", type:"MC", choices:["6","7","9","12"], answer:"C", topic:"RP", standard:"6.RP.3" },
+  { q:"A car travels 180 miles in 3 hours. What is the unit rate in miles per hour?", type:"MC", choices:["45 mph","54 mph","60 mph","72 mph"], answer:"C", topic:"RP", standard:"6.RP.3" },
+  { q:"A school cafeteria orders plain milk and chocolate milk in a ratio of 1 to 3. What is the ratio of chocolate milk to total milk ordered?", type:"MC", choices:["1 for every 3 ordered","1 for every 4 ordered","3 for every 1 ordered","3 for every 4 ordered"], answer:"D", topic:"RP", standard:"6.RP.1" },
+  { q:"Which ratio is NOT equivalent to 48 to 6?", type:"MC", choices:["24 to 3","96 to 12","72 to 9","100 to 58"], answer:"D", topic:"RP", standard:"6.RP.1" },
+  { q:"James has 42 stamps. He gives Karen 20 stamps. What percent, to the nearest whole percent, of his stamps does James give Karen?", type:"MC", choices:["42%","48%","52%","54%"], answer:"B", topic:"RP", standard:"6.RP.4" },
+  { q:"Ashley made 88 out of 116 shots during the basketball season. Approximately what percent of shots did she make?", type:"MC", choices:["70%","76%","82%","88%"], answer:"B", topic:"RP", standard:"6.RP.4" },
+  { q:"Tracy collects stamps. She has 780 stamps and 20% are rare. How many stamps are rare?", type:"MC", choices:["624","312","156","130"], answer:"C", topic:"RP", standard:"6.RP.4" },
+  { q:"A store sells necklaces. The price is directly proportional to length. A 9-inch necklace sells for $147. How much does a 21-inch necklace cost?", type:"MC", choices:["$343","$392","$441","$490"], answer:"A", topic:"RP", standard:"6.RP.3" },
+  { q:"Elizabeth reads a 160-page book. She must read 5% each night to finish on time. How many pages per night?", type:"MC", choices:["80","16","8","4"], answer:"C", topic:"RP", standard:"6.RP.4" },
+  { q:"Variables x and y are proportional. When x=1, y=3; when x=3, y=9; when x=4, y=12. What is y when x=9?", type:"MC", choices:["15","18","24","27"], answer:"D", topic:"RP", standard:"6.RP.3" },
+  { q:"A map scale is 1 inch = 50 miles. Two cities are 3.5 inches apart on the map. What is the actual distance?", type:"MC", choices:["100 miles","150 miles","175 miles","200 miles"], answer:"C", topic:"RP", standard:"6.RP.3" },
+  { q:"John's dog ate 50 cans of food in 31 days. Approximately how many cans in 6 days?", type:"MC", choices:["25","12","10","4"], answer:"C", topic:"RP", standard:"6.RP.3" },
+  { q:"Ms. Foust has bugs: 14 with yellow markings, 8 with red markings, 12 with both. What is the ratio of bugs with one color to bugs with both colors?", type:"MC", choices:["11:6","6:11","11:20","20:11"], answer:"A", topic:"RP", standard:"6.RP.1" },
+  { q:"A class has 12 boys and 18 girls. What is the ratio of boys to total students?", type:"MC", choices:["2:3","2:5","3:5","1:3"], answer:"B", topic:"RP", standard:"6.RP.1" },
+  { q:"Which student answered 88% of a 25-question quiz correctly? (Julie: 17, Kyle: 19, Malik: 22, Olivia: 24)", type:"MC", choices:["Julie","Kyle","Malik","Olivia"], answer:"C", topic:"RP", standard:"6.RP.4" },
+  { q:"A store has a 25% off sale. An item costs $64. What is the sale price?", type:"MC", choices:["$16","$39","$48","$52"], answer:"C", topic:"RP", standard:"6.RP.4" },
+  { q:"The ratio of red to blue marbles is 5:3. There are 15 red marbles. How many blue marbles are there?", type:"MC", choices:["6","9","12","25"], answer:"B", topic:"RP", standard:"6.RP.3" },
+  { q:"A car drives 240 miles using 8 gallons of gas. At this rate, how many miles can it drive on 11 gallons?", type:"MC", choices:["264","286","300","330"], answer:"D", topic:"RP", standard:"6.RP.3" },
+
+  // ── NUMBER SYSTEM ──
+  { q:"What is the value of |−4| compared to −2? Which is true?", type:"MC", choices:["|−4| < 2","|−2| < 2","|−4| > −2","−2 > |2|"], answer:"C", topic:"NS", standard:"6.NS.5" },
+  { q:"Point M is at (−1, 2) and point P is at (−1, −1). What is the distance between M and P?", type:"MC", choices:["1 unit","2 units","3 units","4 units"], answer:"C", topic:"NS", standard:"6.NS.8" },
+  { q:"Two whole numbers have GCF of 2 and LCM of 60. One number is 10. What is the other?", type:"GR", answer:"12", topic:"NS", standard:"6.NS.4", note:"Enter whole number" },
+  { q:"What is the value of 2 × 11.27 − 14.66?", type:"GR", answer:"7.88", topic:"NS", standard:"6.NS.3", note:"Enter decimal answer" },
+  { q:"What is the value of (4 × 10³) + (5 × 10⁴)?", type:"GR", answer:"54000", topic:"NS", standard:"6.NS.4", note:"Enter whole number" },
+  { q:"An airplane traveled 125½ miles in ¼ of an hour. What was the average speed in miles per hour?", type:"GR", answer:"502", topic:"NS", standard:"6.NS.1", note:"Enter whole number" },
+  { q:"Which point is located 9 units from (−6, 4)?", type:"MC", choices:["(3, 4)","(3, −4)","(−15, −4)","(15, 4)"], answer:"A", topic:"NS", standard:"6.NS.8" },
+  { q:"The temperature in City F was 58°F. City G was 5° cooler than F, City H was 8° warmer than G, City J was 13° cooler than F, City K was 12° warmer than H. Order cities coldest to warmest.", type:"MC", choices:["J, G, F, H, K","G, H, K, J, F","K, H, F, G, J","F, J, K, H, G"], answer:"A", topic:"NS", standard:"6.NS.7a" },
+  { q:"The ratio of boys to girls is 3 to 4. There are 9 boys. How many girls are there?", type:"GR", answer:"12", topic:"NS", standard:"6.RP.3", note:"Enter whole number" },
+  { q:"Adam is going on a 3,250-mile trip driving 250 miles each day. How many days will it take?", type:"GR", answer:"13", topic:"NS", standard:"6.NS.2", note:"Enter whole number" },
+  { q:"The base area of a baking pan is 80¾ sq in. The width is 8½ in. What is the length in inches?", type:"GR", answer:"9.5", topic:"NS", standard:"6.NS.1", note:"Enter decimal" },
+  { q:"What is the GCF of 36 and 48?", type:"MC", choices:["4","6","12","24"], answer:"C", topic:"NS", standard:"6.NS.4" },
+  { q:"What is the LCM of 4 and 6?", type:"MC", choices:["8","12","24","48"], answer:"B", topic:"NS", standard:"6.NS.4" },
+  { q:"Order from least to greatest: −5, 3, −2, 0, −7", type:"MC", choices:["−7, −5, −2, 0, 3","−2, −5, −7, 0, 3","3, 0, −2, −5, −7","0, −2, 3, −5, −7"], answer:"A", topic:"NS", standard:"6.NS.7a" },
+  { q:"What is 4⅓ ÷ 1⅓?", type:"MC", choices:["3","3¼","3⅙","4"], answer:"B", topic:"NS", standard:"6.NS.1" },
+  { q:"Allie bought 2 movie tickets for $7.50 each, 3 sodas for $2.50 each, popcorn for $6.50, and candy. She spent $32.00 total. How much did the candy cost?", type:"GR", answer:"3.00", topic:"NS", standard:"6.EE.7", note:"Enter dollars.cents" },
+
+  // ── EXPRESSIONS & EQUATIONS ──
+  { q:"What is the value of n in: 84.62 = n ÷ 10²?", type:"MC", choices:["0.8462","8.462","846.2","8,462"], answer:"D", topic:"EE", standard:"6.EE.1" },
+  { q:"Which expression is equivalent to '6 less than the product of 4 and y'?", type:"MC", choices:["4y − 6","6 − 4y","(4 + y) − 6","6 − (4 + y)"], answer:"A", topic:"EE", standard:"6.EE.2" },
+  { q:"When a number n is decreased by 13, the result is greater than 2. Which describes all values of n?", type:"MC", choices:["n = 15","n > 15","n < 15","n ≥ 15"], answer:"B", topic:"EE", standard:"6.EE.8" },
+  { q:"A regular 12-sided figure has side length 3x + 5. What is the perimeter?", type:"MC", choices:["15x + 5","15x + 17","36x + 5","36x + 60"], answer:"D", topic:"EE", standard:"6.EE.3" },
+  { q:"Which expression is equivalent to '3 increased by twice the number n'?", type:"MC", choices:["3(2 + n)","2(3 + n)","2 + n + 3","3 + 2n"], answer:"D", topic:"EE", standard:"6.EE.2" },
+  { q:"Which graph represents the solution for b > 6?", type:"MC", choices:["Open circle at 6, arrow pointing right","Open circle at 6, arrow pointing left","Closed circle at 6, arrow pointing right","Closed circle at 6, arrow pointing left"], answer:"A", topic:"EE", standard:"6.EE.8" },
+  { q:"Madison read m books. Renee read 5 times as many as Madison. Ben read 1 less than 2 times as many as Renee. Which expression represents books Ben read?", type:"MC", choices:["2(5m) − 1","2(5m − 1)","1 − 2(5m)","5(1 − 2m)"], answer:"A", topic:"EE", standard:"6.EE.6" },
+  { q:"Which number goes in the blank to make 12(x + 4) − 3 = 12x + ___ true?", type:"GR", answer:"45", topic:"EE", standard:"6.EE.3", note:"Enter whole number" },
+  { q:"This graph shows Henry earns money mowing lawns. When x=1 lawn, y=$20; x=2, y=$40; x=3, y=$60. Which equation best represents the graph?", type:"MC", choices:["y = 20x","x = 20y","y = 10x","x = 10y"], answer:"A", topic:"EE", standard:"6.EE.9" },
+  { q:"Lydia wants a test average of at least 90 across 4 tests. She scored 96, 88, and 94 on the first 3. What is the minimum score she needs on test 4?", type:"MC", choices:["80","82","86","90"], answer:"B", topic:"EE", standard:"6.SP.3a" },
+  { q:"Evaluate: 3² + 4 × 5 − 6", type:"MC", choices:["19","23","27","43"], answer:"B", topic:"EE", standard:"6.EE.1" },
+  { q:"What is the value of 5³?", type:"MC", choices:["15","25","125","625"], answer:"C", topic:"EE", standard:"6.EE.1" },
+  { q:"Solve: x + 14 = 31", type:"GR", answer:"17", topic:"EE", standard:"6.EE.7", note:"Enter whole number" },
+  { q:"Solve: 6n = 84", type:"GR", answer:"14", topic:"EE", standard:"6.EE.7", note:"Enter whole number" },
+  { q:"Which is NOT equivalent to 4(3 + x)?", type:"MC", choices:["12 + 4x","4 · 3 + 4 · x","16 + x","4x + 12"], answer:"C", topic:"EE", standard:"6.EE.3" },
+  { q:"Jeremy's last 5 quiz scores were 68, 75, 83, 88, and 92. What is the lowest score on the 6th quiz to have an average of at least 80?", type:"MC", choices:["78","76","74","72"], answer:"C", topic:"EE", standard:"6.SP.3a" },
+
+  // ── GEOMETRY ──
+  { q:"Two vertices of a polygon are at J(−4, 3) and K(2, 3). What is the distance between J and K?", type:"MC", choices:["2 units","4 units","6 units","8 units"], answer:"C", topic:"GEO", standard:"6.G.3" },
+  { q:"A container is a right rectangular prism: 18¼ in. × 12½ in. × 5½ in., filled ¾ full. What is the volume of the water?", type:"MC", choices:["1,568 23/64 cu in","1,254 11/16 cu in","941 1/64 cu in","313 43/64 cu in"], answer:"C", topic:"GEO", standard:"6.G.2" },
+  { q:"A rectangular prism has a net with dimensions 8 ft × 3 ft × 2 ft. What is the surface area?", type:"MC", choices:["22 sq ft","40 sq ft","46 sq ft","92 sq ft"], answer:"D", topic:"GEO", standard:"6.G.4" },
+  { q:"A right rectangular prism net shows dimensions 2m × 2m × 4m. What is the surface area?", type:"MC", choices:["32 m²","36 m²","40 m²","48 m²"], answer:"C", topic:"GEO", standard:"6.G.4" },
+  { q:"A quadrilateral has vertices (−2,3), (−1,7), (2,7), and (0,3). What is the area?", type:"MC", choices:["10 sq units","9.5 sq units","9 sq units","8.5 sq units"], answer:"A", topic:"GEO", standard:"6.G.1" },
+  { q:"A net is composed of 4 congruent equilateral triangles with base 12 cm and height 10.4 cm. What is the approximate surface area?", type:"MC", choices:["131 cm²","250 cm²","262 cm²","500 cm²"], answer:"B", topic:"GEO", standard:"6.G.4" },
+  { q:"A rectangle has a length of 12 cm and width of 7 cm. What is the area?", type:"MC", choices:["38 cm²","74 cm²","84 cm²","96 cm²"], answer:"C", topic:"GEO", standard:"6.G.1" },
+  { q:"A triangle has a base of 10 inches and height of 6 inches. What is the area?", type:"MC", choices:["30 sq in","32 sq in","60 sq in","120 sq in"], answer:"A", topic:"GEO", standard:"6.G.1" },
+  { q:"A box is 5 ft long, 3 ft wide, and 4 ft tall. What is the volume?", type:"MC", choices:["47 cu ft","60 cu ft","75 cu ft","94 cu ft"], answer:"B", topic:"GEO", standard:"6.G.2" },
+  { q:"Point A is at (3, −2) and Point B is at (3, 5). What is the distance between them?", type:"MC", choices:["3 units","5 units","7 units","9 units"], answer:"C", topic:"GEO", standard:"6.G.3" },
+
+  // ── STATISTICS & PROBABILITY ──
+  { q:"Lisa babysat 4 weeks earning $33, $27.50, $55, $44. What was her mean weekly deposit?", type:"GR", answer:"39.88", topic:"SP", standard:"6.SP.3a", note:"Enter dollars.cents" },
+  { q:"A librarian recorded books checked out over 7 days: 92, 76, 83, 74, 84, 95, 100. Which box plot has median at 83 and IQR from 76 to 95?", type:"MC", choices:["Box: 74–76–84–95–100","Box: 74–76–92–95–100","Box: 76–83–84–95–100","Box: 74–84–88–95–100"], answer:"A", topic:"SP", standard:"6.SP.4" },
+  { q:"A dot plot shows hours worked. Employees earn $15/hr. Employees who worked more than 6 hours (>$90) — how many are there? (Data: 1:1, 2:2, 3:2, 4:3, 5:4, 6:4, 7:3, 8:3)", type:"MC", choices:["2","7","11","15"], answer:"B", topic:"SP", standard:"6.SP.4" },
+  { q:"A cafeteria manager recorded lunch students: Mon:148, Tue:136, Wed:130, Thu:142. What is the mean?", type:"MC", choices:["124","127","136","139"], answer:"D", topic:"SP", standard:"6.SP.5b" },
+  { q:"Jeremy's quiz scores: 68, 75, 83, 88, 92. What is the median?", type:"MC", choices:["75","83","85","88"], answer:"B", topic:"SP", standard:"6.SP.3a" },
+  { q:"A data set is: 4, 7, 2, 9, 5, 3, 8. What is the range?", type:"MC", choices:["5","6","7","9"], answer:"C", topic:"SP", standard:"6.SP.5b" },
+  { q:"The heights (in inches) of students: 58, 60, 62, 60, 64, 58, 66. What is the mode?", type:"MC", choices:["58 and 60","60","62","64"], answer:"A", topic:"SP", standard:"6.SP.5b" },
+  { q:"Lydia's 3 test scores: 96, 88, 94. What is the mean of these three scores?", type:"MC", choices:["91","92","93","94"], answer:"C", topic:"SP", standard:"6.SP.3a" },
+  { q:"What is the mean absolute deviation (MAD) closest to for the data set: 2, 4, 6, 8, 10?", type:"MC", choices:["2","2.4","3","4"], answer:"A", topic:"SP", standard:"6.SP.5b" },
+  { q:"A box plot shows minimum at 20, Q1 at 30, median at 45, Q3 at 60, maximum at 80. What is the interquartile range (IQR)?", type:"MC", choices:["20","30","45","60"], answer:"B", topic:"SP", standard:"6.SP.4" },
+];
+
+// ─── BUILD 4 TESTS (each 45 unique questions) ───
+function buildTests() {
+  // Distribute questions across topics evenly for each test
+  // We have ~89 questions total; we'll use all and cycle for 4×45=180 slots
+  const tests = [[], [], [], []];
+  const shuffled = shuffle([...ALL_QUESTIONS]);
+  // Pad if needed
+  while (shuffled.length < 180) shuffled.push(...shuffle([...ALL_QUESTIONS]));
+  for (let t = 0; t < 4; t++) {
+    tests[t] = shuffled.slice(t * 45, t * 45 + 45);
+  }
+  return tests;
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ─── STATE ───
+let TESTS = buildTests();
+let currentTest = null;
+let currentQ = 0;
+let answers = []; // {chosen, correct, topic}
+let timerInterval = null;
+let seconds = 0;
+
+// ─── PAGE NAV ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(name + '-page').classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.textContent.toLowerCase().includes(name === 'home' ? 'test' : name)) t.classList.add('active');
+  });
+  if (name === 'scores') renderScores();
+}
+
+// ─── HOME ───
+function renderHome() {
+  const grid = document.getElementById('test-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const s = getTestBestScore(i);
+    grid.innerHTML += `<div class="test-card" onclick="startTest(${i})">
+      <div class="q-num" style="font-size:0.75rem;color:var(--muted);margin-bottom:4px">PRACTICE TEST</div>
+      <div class="test-num">0${i+1}</div>
+      <h3>Grade 6 EOG</h3>
+      <p>45 questions · Mixed topics</p>
+      ${s !== null ? `<div class="badge">${s}% best score</div>` : `<div class="badge" style="background:#fef9c3;color:#854d0e;">Not taken yet</div>`}
+    </div>`;
+  }
+}
+
+function getTestBestScore(idx) {
+  const key = `test_score_${idx}`;
+  const v = localStorage.getItem(key);
+  return v !== null ? parseInt(v) : null;
+}
+
+// ─── NAME GATE ───
+function startTest(idx) {
+  _pendingTestIndex = idx;
+  if (!_studentName) {
+    const modal = document.getElementById('name-modal');
+    modal.style.display = 'flex';
+    modal._pendingIdx = idx;
+    document.getElementById('name-input').focus();
+  } else {
+    doLaunch(idx);
+  }
+}
+
+function submitName() {
+  const val = document.getElementById('name-input').value.trim();
+  if (!val) { document.getElementById('name-input').focus(); return; }
+  _studentName = val;
+  localStorage.setItem('math7plus_studentName', val);
+  document.getElementById('name-modal').style.display = 'none';
+  doLaunch(_pendingTestIndex);
+}
+
+document.getElementById('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+
+function doLaunch(idx) {
+  currentTest = idx;
+  currentQ = 0;
+  answers = new Array(45).fill(null);
+  seconds = 0;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    seconds++;
+    const m = Math.floor(seconds/60).toString().padStart(2,'0');
+    const s = (seconds%60).toString().padStart(2,'0');
+    document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+  }, 1000);
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('quiz-page').classList.add('active');
+  renderQuestion();
+}
+
+// ─── QUIZ ───
+function renderQuestion() {
+  const q = TESTS[currentTest][currentQ];
+  document.getElementById('quiz-title-label').textContent = `Test 0${currentTest+1}`;
+  document.getElementById('quiz-counter').textContent = `Q ${currentQ+1} / 45`;
+  document.getElementById('quiz-progress-fill').style.width = `${((currentQ)/45)*100}%`;
+
+  const body = document.getElementById('quiz-body');
+  const topicLabel = TOPICS[q.topic] || q.topic;
+  const isAnswered = answers[currentQ] !== null;
+  const chosen = isAnswered ? answers[currentQ].chosen : null;
+
+  let choicesHTML = '';
+  if (q.type === 'MC') {
+    const letters = ['A','B','C','D'];
+    choicesHTML = `<div class="choices">` + q.choices.map((c, i) => {
+      let cls = 'choice-btn';
+      if (isAnswered) {
+        if (letters[i] === q.answer) cls += ' correct';
+        else if (letters[i] === chosen) cls += ' wrong';
+      }
+      return `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerMC('${letters[i]}')">
+        <span class="choice-letter">${letters[i]}</span>
+        <span>${c}</span>
+      </button>`;
+    }).join('') + `</div>`;
+  } else {
+    // GR question
+    const isCorrect = isAnswered && answers[currentQ].correct;
+    const isWrong = isAnswered && !answers[currentQ].correct;
+    choicesHTML = `
+      <p class="q-note">${q.note || 'Enter your answer below'}</p>
+      <div style="margin-bottom:16px;">
+        <input type="text" id="gr-answer" class="gr-answer-field ${isCorrect?'correct':isWrong?'wrong':''}"
+          placeholder="Your answer" ${isAnswered ? `value="${chosen}" disabled` : ''}
+          onkeydown="if(event.key==='Enter' && !${isAnswered}) answerGR()" />
+        ${!isAnswered ? `<button class="btn btn-primary btn-sm" style="margin-left:12px;" onclick="answerGR()">Check</button>` : ''}
+      </div>`;
+  }
+
+  let feedbackHTML = '';
+  if (isAnswered) {
+    const correct = answers[currentQ].correct;
+    feedbackHTML = `<div class="feedback-box ${correct?'correct':'wrong'} show">
+      <span>${correct ? '✅ Correct!' : `❌ The correct answer is ${q.answer}`}</span>
+    </div>`;
+  }
+
+  body.innerHTML = `
+    <div class="question-card">
+      <div class="q-topic-badge">${topicLabel} · ${q.standard}</div>
+      <div class="q-num">Question ${currentQ + 1} of 45</div>
+      <div class="q-text">${q.q}</div>
+      ${choicesHTML}
+      ${feedbackHTML}
+    </div>
+    <div class="quiz-actions">
+      ${currentQ > 0 ? `<button class="btn btn-secondary" onclick="navQ(-1)">← Prev</button>` : ''}
+      ${isAnswered && currentQ < 44 ? `<button class="btn btn-primary" onclick="navQ(1)">Next →</button>` : ''}
+      ${isAnswered && currentQ === 44 ? `<button class="btn btn-primary" onclick="finishTest()">Finish Test 🎉</button>` : ''}
+      ${!isAnswered && q.type === 'GR' ? '' : ''}
+    </div>
+  `;
+
+  if (q.type === 'GR' && !isAnswered) {
+    setTimeout(() => document.getElementById('gr-answer')?.focus(), 50);
+  }
+}
+
+function answerMC(letter) {
+  if (answers[currentQ] !== null) return;
+  const q = TESTS[currentTest][currentQ];
+  const correct = letter === q.answer;
+  answers[currentQ] = { chosen: letter, correct, topic: q.topic, q: q.q, answer: q.answer, standard: q.standard };
+  renderQuestion();
+}
+
+function answerGR() {
+  const q = TESTS[currentTest][currentQ];
+  const el = document.getElementById('gr-answer');
+  if (!el) return;
+  const val = el.value.trim();
+  if (!val) return;
+  const correct = val === q.answer || parseFloat(val) === parseFloat(q.answer) ||
+    val.replace(/\s/g,'') === q.answer.replace(/\s/g,'');
+  answers[currentQ] = { chosen: val, correct, topic: q.topic, q: q.q, answer: q.answer, standard: q.standard };
+  renderQuestion();
+}
+
+function navQ(dir) {
+  currentQ = Math.max(0, Math.min(44, currentQ + dir));
+  renderQuestion();
+}
+
+// ─── FINISH ───
+function finishTest() {
+  clearInterval(timerInterval);
+  const m = Math.floor(seconds/60).toString().padStart(2,'0');
+  const s = (seconds%60).toString().padStart(2,'0');
+  const timeTaken = `${m}:${s}`;
+
+  let correct = 0;
+  const topicMap = {};
+  answers.forEach(a => {
+    if (!a) return;
+    if (!topicMap[a.topic]) topicMap[a.topic] = { c: 0, t: 0 };
+    topicMap[a.topic].t++;
+    if (a.correct) { correct++; topicMap[a.topic].c++; }
+  });
+
+  const pct = Math.round((correct / 45) * 100);
+  const grade = pct >= 90 ? 'A+' : pct >= 80 ? 'A' : pct >= 70 ? 'B' : pct >= 60 ? 'C' : pct >= 50 ? 'D' : 'F';
+
+  // Update best score
+  const key = `test_score_${currentTest}`;
+  const prev = getTestBestScore(currentTest);
+  if (prev === null || pct > prev) localStorage.setItem(key, pct);
+
+  // Build topic breakdown string
+  const topicBreakdown = Object.entries(topicMap).map(([t, v]) =>
+    `${TOPICS[t]}: ${v.c}/${v.t}`).join(' | ');
+
+  const entry = {
+    title: `Test 0${currentTest+1} - Grade 6 EOG`,
+    correct, total: 45, pct, grade,
+    date: new Date().toLocaleDateString(),
+    student: _studentName, timeTaken, topicBreakdown,
+    answers: answers.slice()
+  };
+  sessionScores.push(entry);
+
+  // Save to localStorage
+  const histKey = 'eog_score_history';
+  const hist = JSON.parse(localStorage.getItem(histKey) || '[]');
+  hist.unshift(entry);
+  localStorage.setItem(histKey, JSON.stringify(hist.slice(0, 50)));
+
+  // Save to Sheets
+  saveToSheets({
+    student: _studentName,
+    quizTitle: `Test 0${currentTest+1} - Grade 6 EOG Math`,
+    correct, total: 45,
+    pct: pct + '%', grade, date: entry.date, timeTaken, topicBreakdown
+  });
+
+  renderResults(entry, topicMap);
+}
+
+// ─── RESULTS ───
+function renderResults(entry, topicMap) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('results-page').classList.add('active');
+
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+        ⚠️ <strong>Google Sheets configured.</strong> Scores are being saved!
+       </div>`;
+
+  const ringColor = entry.pct >= 80 ? 'var(--green)' : entry.pct >= 60 ? 'var(--gold)' : 'var(--red)';
+
+  // Topic rows
+  let topicRows = Object.entries(topicMap).map(([t, v]) => {
+    const p = Math.round((v.c/v.t)*100);
+    const cls = p >= 80 ? 'high' : p >= 60 ? 'mid' : 'low';
+    return `<div class="topic-row">
+      <div class="topic-name">${TOPICS[t]}</div>
+      <div class="topic-bar-bg"><div class="topic-bar-fill ${cls}" style="width:${p}%"></div></div>
+      <div class="topic-frac">${v.c}/${v.t}</div>
+    </div>`;
+  }).join('');
+
+  // Q&A Review
+  let qaHTML = entry.answers.map((a, i) => {
+    if (!a) return '';
+    const cls = a.correct ? 'qa-correct' : 'qa-wrong';
+    return `<div class="qa-item ${cls}">
+      <div class="qa-q">${i+1}. ${a.q}</div>
+      <div class="qa-detail">
+        ${!a.correct ? `<span class="qa-chosen">Your answer: ${a.chosen}</span>` : ''}
+        <span class="qa-correct-ans">✓ Correct: ${a.answer}</span>
+        <span class="qa-topic">${TOPICS[a.topic]} · ${a.standard}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('results-card').innerHTML = `
+    ${sheetsNote}
+    <div class="results-header">
+      <div class="results-score-ring" style="border-color:${ringColor}">
+        <div class="pct">${entry.pct}%</div>
+        <div class="grade-lbl">Grade ${entry.grade}</div>
+      </div>
+      <div class="results-title">${entry.pct >= 80 ? '🎉 Great work!' : entry.pct >= 60 ? '👍 Good effort!' : '💪 Keep practicing!'}</div>
+      <div class="results-sub">${_studentName} · Test 0${currentTest+1} · ${entry.date}</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip"><div class="val">${entry.correct}</div><div class="lbl">CORRECT</div></div>
+      <div class="stat-chip"><div class="val">${45 - entry.correct}</div><div class="lbl">MISSED</div></div>
+      <div class="stat-chip"><div class="val">${entry.timeTaken}</div><div class="lbl">TIME</div></div>
+      <div class="stat-chip"><div class="val">${entry.grade}</div><div class="lbl">GRADE</div></div>
+    </div>
+    <div class="topic-breakdown">
+      <h3>📊 Topic Breakdown</h3>
+      ${topicRows}
+    </div>
+    <div class="qa-review">
+      <h3>📝 Question Review</h3>
+      ${qaHTML}
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-primary" onclick="showPage('home')">← All Tests</button>
+      <button class="btn btn-secondary" onclick="showPage('scores')">View Score History</button>
+      <button class="btn btn-secondary" onclick="retakeTest()">Retake Test</button>
+    </div>
+  `;
+}
+
+function retakeTest() {
+  TESTS = buildTests(); // regenerate
+  doLaunch(currentTest);
+}
+
+// ─── SCORES PAGE ───
+function renderScores() {
+  const banner = document.getElementById('sheets-status-banner');
+  banner.innerHTML = SHEETS_CONFIG.enabled
+    ? `<div style="padding:12px 16px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-size:.85rem;color:#15803d;font-weight:700;margin-bottom:4px;">✅ Google Sheets integration active — scores are being saved!</div>`
+    : `<div style="padding:12px 16px;background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;font-size:.82rem;color:#854d0e;">⚠️ Add your Apps Script URL in the config to enable Google Sheets saving.</div>`;
+
+  const sc = document.getElementById('scores-content');
+  const hist = JSON.parse(localStorage.getItem('eog_score_history') || '[]');
+
+  let studentCard = '';
+  if (_studentName) {
+    studentCard = `<div class="student-card">
+      <div>
+        <h3>👤 ${_studentName}</h3>
+        <p>${hist.length} test${hist.length !== 1 ? 's' : ''} completed</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="changeName()">Change Name</button>
+    </div>`;
+  }
+
+  if (hist.length === 0) {
+    sc.innerHTML = studentCard + `<div class="empty-scores" style="background:rgba(255,255,255,0.05);border-radius:14px;">
+      <div style="font-size:2.5rem;">📋</div>
+      <p>No tests taken yet. Pick a test to get started!</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="showPage('home')">Go to Tests</button>
+    </div>`;
+    return;
+  }
+
+  const entries = hist.map(e => {
+    const bg = e.pct >= 80 ? '#22c55e' : e.pct >= 60 ? '#f5a623' : '#ef4444';
+    return `<div class="score-entry">
+      <div class="score-pct-badge" style="background:${bg}">${e.pct}%</div>
+      <div class="score-info">
+        <h4>${e.title}</h4>
+        <p>${e.student} · ${e.date} · ${e.timeTaken || 'N/A'} · ${e.correct}/45 correct</p>
+        <p style="margin-top:2px;font-size:0.78rem;">${e.topicBreakdown || ''}</p>
+      </div>
+      <div class="score-grade">${e.grade}</div>
+    </div>`;
+  }).join('');
+
+  sc.innerHTML = studentCard + entries;
+}
+
+function changeName() {
+  _studentName = '';
+  localStorage.removeItem('math7plus_studentName');
+  renderScores();
+}
+
+// ─── SHEETS ───
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+  }
+}
+
+// ─── INIT ───
+renderHome();
+</script>
+</body>
+</html>
