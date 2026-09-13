@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measuring Circles — Math 7 Plus Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-navy:#0b2138;
+    --bg-navy-deep:#081827;
+    --panel-navy:#123253;
+    --panel-navy-light:#173e66;
+    --grid-line:rgba(255,255,255,0.055);
+    --ink:#eaf2f8;
+    --ink-dim:#93add6;
+    --ink-faint:#5d7ba3;
+    --brass:#c98a4b;
+    --brass-bright:#e6a95f;
+    --cyan:#7fd1e6;
+    --good:#5fbf87;
+    --good-bg:#12301f;
+    --bad:#e2705f;
+    --bad-bg:#3a1a17;
+    --warn:#e0b959;
+    --warn-bg:#332608;
+    --radius-lg:14px;
+    --radius-md:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--bg-navy);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:28px 28px;
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    padding:32px 16px 64px;
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0; font-weight:600;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  #app{max-width:720px; margin:0 auto;}
+
+  .masthead{display:flex; align-items:center; gap:14px; margin-bottom:28px;}
+  .masthead svg{flex-shrink:0;}
+  .masthead h1{font-size:1.5rem; color:var(--ink); letter-spacing:0.2px;}
+  .masthead p{margin:2px 0 0; color:var(--ink-dim); font-size:0.9rem;}
+
+  .card{
+    background:var(--panel-navy);
+    border:1px solid var(--panel-navy-light);
+    border-radius:var(--radius-lg);
+    padding:28px;
+    margin-bottom:20px;
+  }
+
+  .field label{display:block; font-size:0.85rem; color:var(--ink-dim); margin-bottom:8px;}
+  .field input[type=text]{
+    width:100%; padding:12px 14px; border-radius:var(--radius-md);
+    border:1px solid var(--panel-navy-light); background:var(--bg-navy-deep);
+    color:var(--ink); font-size:1rem; font-family:'Work Sans', sans-serif;
+  }
+  .field input[type=text]:focus{outline:2px solid var(--brass); outline-offset:1px;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:999px; border:none; cursor:pointer;
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:0.95rem;
+    transition:transform 0.08s ease, background 0.15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--brass); color:#20140a;}
+  .btn-primary:hover{background:var(--brass-bright);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--panel-navy-light);}
+  .btn-ghost:hover{border-color:var(--brass);}
+  .btn-block{width:100%;}
+  .btn:disabled{opacity:0.4; cursor:not-allowed;}
+
+  .test-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:520px){ .test-grid{grid-template-columns:1fr;} }
+  .test-pick{
+    background:var(--bg-navy-deep); border:1px solid var(--panel-navy-light);
+    border-radius:var(--radius-md); padding:20px; text-align:left; cursor:pointer;
+    color:var(--ink); width:100%; font-family:inherit;
+  }
+  .test-pick:hover{border-color:var(--brass);}
+  .test-pick .letter{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%; background:var(--panel-navy-light);
+    font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--brass-bright);
+    margin-bottom:12px;
+  }
+  .test-pick h3{font-size:1.05rem; margin-bottom:4px;}
+  .test-pick .meta{font-size:0.82rem; color:var(--ink-dim);}
+  .test-pick .best{font-size:0.8rem; color:var(--good); margin-top:8px;}
+
+  .row-between{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .link-btn{background:none; border:none; color:var(--cyan); cursor:pointer; font-size:0.9rem; font-family:'Work Sans', sans-serif; padding:4px 0; text-decoration:underline; text-underline-offset:3px;}
+
+  .progress-track{height:6px; background:var(--bg-navy-deep); border-radius:4px; overflow:hidden; margin-bottom:18px;}
+  .progress-fill{height:100%; background:var(--brass); transition:width 0.25s ease;}
+
+  .quiz-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+  .quiz-count{font-size:0.85rem; color:var(--ink-dim);}
+  .quiz-concept{
+    display:inline-block; font-size:0.72rem; color:var(--cyan); background:rgba(127,209,230,0.1);
+    border:1px solid rgba(127,209,230,0.3); border-radius:6px; padding:3px 9px; margin-bottom:14px;
+  }
+  .timer{font-family:'IBM Plex Mono', monospace; font-size:0.95rem; color:var(--brass-bright);}
+  .timer .lbl{color:var(--ink-faint); font-size:0.72rem; margin-right:4px; font-family:'Work Sans',sans-serif;}
+
+  .diagram-wrap{
+    background:var(--bg-navy-deep); border:1px solid var(--panel-navy-light);
+    border-radius:var(--radius-md); padding:10px; margin-bottom:18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .diagram-wrap svg{max-width:100%; height:auto; display:block;}
+
+  .question-text{font-size:1.1rem; line-height:1.5; margin-bottom:18px;}
+
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .option{
+    text-align:left; padding:14px 16px; border-radius:var(--radius-md);
+    border:1.5px solid var(--panel-navy-light); background:var(--bg-navy-deep);
+    color:var(--ink); cursor:pointer; font-size:0.98rem; font-family:'Work Sans', sans-serif;
+    display:flex; align-items:center; gap:10px;
+  }
+  .option:hover:not(:disabled){border-color:var(--brass);}
+  .option .tag{
+    width:24px; height:24px; border-radius:50%; border:1.5px solid var(--ink-faint);
+    display:flex; align-items:center; justify-content:center; font-size:0.75rem; flex-shrink:0;
+    font-family:'IBM Plex Mono', monospace; color:var(--ink-dim);
+  }
+  .option:disabled{cursor:default;}
+  .option.correct{border-color:var(--good); background:var(--good-bg);}
+  .option.correct .tag{border-color:var(--good); color:var(--good); background:rgba(95,191,135,0.15);}
+  .option.wrong{border-color:var(--bad); background:var(--bad-bg);}
+  .option.wrong .tag{border-color:var(--bad); color:var(--bad); background:rgba(226,112,95,0.15);}
+
+  .explain{
+    margin-top:14px; padding:12px 14px; border-radius:var(--radius-md);
+    background:rgba(127,209,230,0.07); border:1px solid rgba(127,209,230,0.25);
+    color:var(--ink-dim); font-size:0.88rem; line-height:1.5;
+  }
+
+  .quiz-actions{margin-top:20px; display:flex; justify-content:flex-end;}
+
+  .score-hero{text-align:center; padding:12px 0 6px;}
+  .score-hero .big{font-family:'Space Grotesk', sans-serif; font-size:2.6rem; font-weight:700; color:var(--brass-bright);}
+  .score-hero .pct{color:var(--ink-dim); font-size:1rem; margin-top:2px;}
+  .score-stats{display:flex; justify-content:center; gap:26px; margin-top:16px; flex-wrap:wrap;}
+  .score-stats div{text-align:center;}
+  .score-stats .val{font-family:'IBM Plex Mono', monospace; font-size:1.1rem; color:var(--ink);}
+  .score-stats .lbl{font-size:0.75rem; color:var(--ink-faint); margin-top:2px;}
+
+  #sheets-save-status, .sheets-banner{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    border-radius:8px; margin:16px 0; font-size:0.82rem;
+  }
+
+  .concept-table{width:100%; border-collapse:collapse; margin-top:6px;}
+  .concept-table td{padding:8px 4px; font-size:0.88rem; border-bottom:1px solid var(--panel-navy-light);}
+  .concept-table td:last-child{text-align:right; font-family:'IBM Plex Mono', monospace; color:var(--ink-dim);}
+
+  .review-item{border-bottom:1px solid var(--panel-navy-light); padding:14px 0;}
+  .review-item:last-child{border-bottom:none;}
+  .review-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
+  .review-q{font-size:0.92rem; line-height:1.45; flex:1;}
+  .review-badge{
+    flex-shrink:0; width:22px; height:22px; border-radius:50%; display:flex;
+    align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; margin-top:2px;
+  }
+  .review-badge.ok{background:var(--good-bg); color:var(--good);}
+  .review-badge.no{background:var(--bad-bg); color:var(--bad);}
+  .review-meta{font-size:0.8rem; color:var(--ink-dim); margin-top:6px; line-height:1.6;}
+  .review-meta .wrong-ans{color:var(--bad);}
+  .review-meta .right-ans{color:var(--good);}
+  .review-time{color:var(--ink-faint); font-family:'IBM Plex Mono', monospace; font-size:0.78rem;}
+
+  .history-item{
+    background:var(--bg-navy-deep); border:1px solid var(--panel-navy-light);
+    border-radius:var(--radius-md); padding:14px 16px; margin-bottom:10px;
+  }
+  .history-item .row-between{margin-bottom:4px;}
+  .history-item h4{font-size:0.95rem; margin:0;}
+  .history-item .sub{font-size:0.78rem; color:var(--ink-faint);}
+  .history-score{font-family:'IBM Plex Mono', monospace; font-size:1rem; color:var(--brass-bright);}
+
+  .name-card{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--bg-navy-deep); border:1px solid var(--panel-navy-light);
+    border-radius:var(--radius-md); padding:14px 16px; margin-bottom:18px;
+  }
+  .name-card .who{font-size:0.95rem;}
+  .name-card .who .lbl{display:block; font-size:0.72rem; color:var(--ink-faint);}
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(4,12,22,0.72); display:flex;
+    align-items:center; justify-content:center; padding:20px; z-index:50;
+  }
+  .modal-box{
+    background:var(--panel-navy); border:1px solid var(--panel-navy-light);
+    border-radius:var(--radius-lg); padding:26px; max-width:380px; width:100%;
+  }
+  .modal-box h2{font-size:1.15rem; margin-bottom:8px;}
+  .modal-box p{color:var(--ink-dim); font-size:0.88rem; margin-top:0; margin-bottom:16px;}
+
+  .empty-note{color:var(--ink-dim); font-size:0.9rem; text-align:center; padding:20px 0;}
+  .nav-back{margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   MEASURING CIRCLES — MATH 7 PLUS PRACTICE (Unit 1, WCPSS)
+   ============================================================ */
+
+/* ---------- Google Sheets integration config (per spec) ---------- */
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+
+let sessionScores = [];
+const LS_SESSION_KEY = 'measuringCircles_sessionScores';
+const LS_DETAIL_KEY = 'measuringCircles_detailedAttempts';
+try {
+  const storedSessions = localStorage.getItem(LS_SESSION_KEY);
+  if (storedSessions) sessionScores = JSON.parse(storedSessions);
+} catch (e) { sessionScores = []; }
+
+function persistSessionScores() {
+  try { localStorage.setItem(LS_SESSION_KEY, JSON.stringify(sessionScores)); } catch (e) {}
+}
+
+function getDetailedAttempts() {
+  try {
+    const raw = localStorage.getItem(LS_DETAIL_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+function saveDetailedAttempt(attempt) {
+  const all = getDetailedAttempts();
+  all.push(attempt);
+  try { localStorage.setItem(LS_DETAIL_KEY, JSON.stringify(all)); } catch (e) {}
+}
+
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',   // REQUIRED — do not change
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  const box = icon.closest('div');
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    if (box) box.style.cssText += 'background:var(--good-bg);border-color:var(--good);';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    if (box) box.style.cssText += 'background:var(--bad-bg);border-color:var(--bad);';
+  }
+}
+
+function buildSheetsNote() {
+  return SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" class="sheets-banner" style="background:var(--warn-bg);border:1.5px solid var(--warn);">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div class="sheets-banner" style="background:var(--warn-bg);border:1.5px solid var(--warn);color:var(--warn);">
+        ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+       </div>`;
+}
+
+/* ---------- Formatting helpers ---------- */
+function formatMMSS(ms) {
+  const totalSec = Math.round(ms / 1000);
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function gradeFor(pct) {
+  if (pct >= 97) return 'A+';
+  if (pct >= 93) return 'A';
+  if (pct >= 90) return 'A-';
+  if (pct >= 87) return 'B+';
+  if (pct >= 83) return 'B';
+  if (pct >= 80) return 'B-';
+  if (pct >= 77) return 'C+';
+  if (pct >= 70) return 'C';
+  if (pct >= 60) return 'D';
+  return 'F';
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+/* ============================================================
+   GEOMETRY DIAGRAMS (inline SVG, real geometry, not decorative)
+   ============================================================ */
+function svgWrap(inner, w, h) {
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+    <style>
+      .lbl{font-family:'IBM Plex Mono',monospace;font-size:14px;fill:#eaf2f8;}
+      .lbl-sm{font-family:'IBM Plex Mono',monospace;font-size:12px;fill:#93add6;}
+      .cap{font-family:'Work Sans',sans-serif;font-size:12.5px;fill:#93add6;}
+    </style>
+    ${inner}
+  </svg>`;
+}
+
+function diagIdentify(kind) {
+  const cx = 130, cy = 105, r = 70;
+  const base = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>`;
+  const dot = `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#c98a4b"/>`;
+  if (kind === 'radius') {
+    return svgWrap(`${base}${dot}
+      <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3"/>
+      <text x="${cx - 14}" y="${cy - 12}" class="lbl">A</text>
+      <text x="${cx + r + 8}" y="${cy + 5}" class="lbl">B</text>`, 260, 210);
+  }
+  if (kind === 'diameter') {
+    return svgWrap(`${base}${dot}
+      <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3"/>
+      <text x="${cx - r - 20}" y="${cy + 5}" class="lbl">P</text>
+      <text x="${cx + r + 8}" y="${cy + 5}" class="lbl">Q</text>`, 260, 210);
+  }
+  if (kind === 'chord') {
+    return svgWrap(`${base}${dot}
+      <line x1="64" y1="76" x2="184" y2="55" stroke="#e6a95f" stroke-width="3"/>
+      <text x="42" y="72" class="lbl">M</text>
+      <text x="192" y="52" class="lbl">N</text>`, 260, 210);
+  }
+  // circumference highlight
+  return svgWrap(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e6a95f" stroke-width="4"/>${dot}
+    <text x="${cx - 46}" y="${cy + r + 26}" class="cap">the distance around the circle</text>`, 260, 210);
+}
+
+function diagRadius(value, unit) {
+  const cx = 130, cy = 105, r = 70;
+  return svgWrap(`
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#c98a4b"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3"/>
+    <text x="${cx + 8}" y="${cy - 10}" class="lbl">${value} ${unit}</text>
+  `, 260, 210);
+}
+
+function diagDiameter(value, unit) {
+  const cx = 130, cy = 105, r = 70;
+  return svgWrap(`
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#c98a4b"/>
+    <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3"/>
+    <text x="${cx - 30}" y="${cy + 22}" class="lbl">${value} ${unit}</text>
+  `, 260, 210);
+}
+
+function diagSemicircle(value, unit, isDiameter) {
+  const cx = 130, base = 140, r = 70;
+  const arc = `M${cx - r},${base} A${r},${r} 0 0 1 ${cx + r},${base}`;
+  let extra = '';
+  if (isDiameter) {
+    extra = `<text x="${cx - 30}" y="${base + 22}" class="lbl">${value} ${unit}</text>`;
+  } else {
+    extra = `<line x1="${cx}" y1="${base}" x2="${cx}" y2="${base - r}" stroke="#e6a95f" stroke-width="3" stroke-dasharray="5,4"/>
+      <text x="${cx + 8}" y="${base - r + 16}" class="lbl">${value} ${unit}</text>`;
+  }
+  return svgWrap(`
+    <path d="${arc}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <line x1="${cx - r}" y1="${base}" x2="${cx + r}" y2="${base}" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${base}" r="3.5" fill="#c98a4b"/>
+    ${extra}
+  `, 260, 190);
+}
+
+function diagSquareCircle(side, unit) {
+  const x0 = 45, y0 = 30, s = 170;
+  const cx = x0 + s / 2, cy = y0 + s / 2, r = s / 2;
+  return svgWrap(`
+    <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="rgba(230,169,95,0.12)" stroke="#e6a95f" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b2138" stroke="#7fd1e6" stroke-width="2.5"/>
+    <text x="${x0 + s/2 - 22}" y="${y0 - 10}" class="lbl">${side} ${unit}</text>
+  `, 260, 240);
+}
+
+function diagStadium(length, radius, unit) {
+  const x0 = 65, y0 = 40, len = 130, r = 45;
+  const x1 = x0 + len;
+  const path = `M${x0},${y0} L${x1},${y0} A${r},${r} 0 0 1 ${x1},${y0 + 2*r} L${x0},${y0 + 2*r} A${r},${r} 0 0 1 ${x0},${y0}`;
+  return svgWrap(`
+    <path d="${path}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <line x1="${x0}" y1="${y0 - 12}" x2="${x1}" y2="${y0 - 12}" stroke="#e6a95f" stroke-width="1.5"/>
+    <text x="${x0 + len/2 - 22}" y="${y0 - 18}" class="lbl-sm">${length} ${unit}</text>
+    <line x1="${x1}" y1="${y0 + r}" x2="${x1 + r}" y2="${y0 + r}" stroke="#e6a95f" stroke-width="2.5" stroke-dasharray="5,4"/>
+    <text x="${x1 + r - 34}" y="${y0 + r - 8}" class="lbl-sm">${radius} ${unit}</text>
+  `, 260, 190);
+}
+
+function diagUnknownFromMeasure(measureLabel, value, unit) {
+  const cx = 130, cy = 118, r = 65;
+  return svgWrap(`
+    <text x="${cx - 90}" y="30" class="cap">${measureLabel} ≈ ${value} ${unit}</text>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#c98a4b"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3" stroke-dasharray="5,4"/>
+    <text x="${cx + 12}" y="${cy - 10}" class="lbl">r = ?</text>
+  `, 260, 220);
+}
+
+function diagPiRatio(dValue, cValue, unit) {
+  const cx = 130, cy = 112, r = 62;
+  return svgWrap(`
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#c98a4b"/>
+    <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3"/>
+    <text x="${cx - 26}" y="${cy + 22}" class="lbl">d = ${dValue} ${unit}</text>
+    <path d="M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}" fill="none" stroke="#e6a95f" stroke-width="2" stroke-dasharray="3,4" transform="translate(0,-6)"/>
+    <text x="${cx - 34}" y="${cy - r - 8}" class="lbl-sm">C ≈ ${cValue} ${unit}</text>
+  `, 260, 210);
+}
+
+/* ============================================================
+   QUESTION BANK — Unit 1: Measuring Circles (Math 7 Plus)
+   40 unique questions, no repeats between Test A and Test B
+   ============================================================ */
+const CONCEPTS = [
+  'Parts of a Circle', 'Radius & Diameter', 'Understanding Pi',
+  'Circumference', 'Area', 'Circumference → Radius', 'Area → Radius',
+  'Semicircles', 'Composite Figures', 'Real-World Problems'
+];
+
+const TEST_A = [
+  { concept:'Parts of a Circle', prompt:'In the diagram, segment AB starts at the center of the circle and ends on the circle. What is segment AB called?', diagram:diagIdentify('radius'), options:['Radius','Diameter','Chord','Circumference'], correct:0, explanation:'A segment from the center of a circle to any point on the circle is a radius.' },
+  { concept:'Parts of a Circle', prompt:'In the diagram, segment PQ passes through the center and has both endpoints on the circle. What is segment PQ called?', diagram:diagIdentify('diameter'), options:['Chord','Diameter','Radius','Arc'], correct:1, explanation:'A segment through the center connecting two points on the circle is a diameter — it is twice the radius.' },
+  { concept:'Radius & Diameter', prompt:'A circle has a diameter of 14 cm. What is its radius?', diagram:diagDiameter(14,'cm'), options:['7 cm','14 cm','28 cm','3.5 cm'], correct:0, explanation:'Radius is half the diameter: 14 ÷ 2 = 7 cm.' },
+  { concept:'Radius & Diameter', prompt:'The radius of a circle is 9 in. What is the diameter?', diagram:diagRadius(9,'in'), options:['4.5 in','9 in','18 in','27 in'], correct:2, explanation:'Diameter is twice the radius: 9 × 2 = 18 in.' },
+  { concept:'Understanding Pi', prompt:'Dividing the circumference of a circle by its diameter always gives approximately which value?', diagram:diagPiRatio(1,3.14,''), options:['1.57','3.14','4.13','2.14'], correct:1, explanation:'C ÷ d is always about 3.14 — this ratio is π (pi), the same for every circle.' },
+  { concept:'Understanding Pi', prompt:'A circle has a diameter of 4 cm and a circumference of about 12.56 cm. What is C ÷ d?', diagram:diagPiRatio(4,12.56,'cm'), options:['4', '8', '3.14', '1.57'], correct:2, explanation:'12.56 ÷ 4 = 3.14, confirming the constant ratio π.' },
+  { concept:'Circumference', prompt:'Find the circumference of a circle with a radius of 5 cm. Use π ≈ 3.14.', diagram:diagRadius(5,'cm'), options:['31.4 cm','15.7 cm','78.5 cm','62.8 cm'], correct:0, explanation:'C = 2πr = 2 × 3.14 × 5 = 31.4 cm.' },
+  { concept:'Circumference', prompt:'Find the circumference of a circle with a diameter of 8 in. Use π ≈ 3.14.', diagram:diagDiameter(8,'in'), options:['12.56 in','25.12 in','50.24 in','6.28 in'], correct:1, explanation:'C = πd = 3.14 × 8 = 25.12 in.' },
+  { concept:'Area', prompt:'Find the area of a circle with a radius of 6 cm. Use π ≈ 3.14.', diagram:diagRadius(6,'cm'), options:['113.04 cm²','37.68 cm²','18.84 cm²','226.08 cm²'], correct:0, explanation:'A = πr² = 3.14 × 6² = 3.14 × 36 = 113.04 cm².' },
+  { concept:'Area', prompt:'Find the area of a circle with a diameter of 10 cm. Use π ≈ 3.14.', diagram:diagDiameter(10,'cm'), options:['31.4 cm²','78.5 cm²','15.7 cm²','157 cm²'], correct:1, explanation:'Radius = 5 cm, so A = 3.14 × 5² = 78.5 cm².' },
+  { concept:'Circumference → Radius', prompt:'A circle has a circumference of 62.8 cm. Use π ≈ 3.14 to find its diameter.', diagram:diagUnknownFromMeasure('Circumference',62.8,'cm'), options:['20 cm','10 cm','31.4 cm','40 cm'], correct:0, explanation:'d = C ÷ π = 62.8 ÷ 3.14 = 20 cm.' },
+  { concept:'Circumference → Radius', prompt:'A circle has a circumference of 37.68 in. Use π ≈ 3.14 to find its radius.', diagram:diagUnknownFromMeasure('Circumference',37.68,'in'), options:['12 in','18.84 in','6 in','3 in'], correct:2, explanation:'r = C ÷ (2π) = 37.68 ÷ 6.28 = 6 in.' },
+  { concept:'Area → Radius', prompt:'A circle has an area of 78.5 cm². Use π ≈ 3.14 to find its radius.', diagram:diagUnknownFromMeasure('Area',78.5,'cm²'), options:['5 cm','10 cm','25 cm','15.7 cm'], correct:0, explanation:'r² = A ÷ π = 78.5 ÷ 3.14 = 25, so r = 5 cm.' },
+  { concept:'Area → Radius', prompt:'A circle has an area of 153.86 in². Use π ≈ 3.14 to find its diameter.', diagram:diagUnknownFromMeasure('Area',153.86,'in²'), options:['7 in','49 in','14 in','28 in'], correct:2, explanation:'r² = 153.86 ÷ 3.14 = 49, so r = 7 in and d = 14 in.' },
+  { concept:'Semicircles', prompt:'A semicircle sits on a diameter of 10 cm. Find the perimeter (distance all the way around it). Use π ≈ 3.14.', diagram:diagSemicircle(10,'cm',true), options:['25.7 cm','15.7 cm','31.4 cm','20 cm'], correct:0, explanation:'Perimeter = half the circumference + the diameter = (3.14 × 10 ÷ 2) + 10 = 15.7 + 10 = 25.7 cm.' },
+  { concept:'Semicircles', prompt:'A semicircle has a radius of 6 cm. Find its area. Use π ≈ 3.14.', diagram:diagSemicircle(6,'cm',false), options:['56.52 cm²','113.04 cm²','37.68 cm²','18.84 cm²'], correct:0, explanation:'Area = half of πr² = 0.5 × 3.14 × 36 = 56.52 cm².' },
+  { concept:'Composite Figures', prompt:'A square with side length 10 cm has a circle cut out of its center that touches all four sides. Find the leftover (shaded) area. Use π ≈ 3.14.', diagram:diagSquareCircle(10,'cm'), options:['21.5 cm²','78.5 cm²','100 cm²','178.5 cm²'], correct:0, explanation:'Square area = 100 cm². Circle area (r = 5) = 78.5 cm². Leftover = 100 − 78.5 = 21.5 cm².' },
+  { concept:'Composite Figures', prompt:'A running track is shaped like a rectangle with a semicircle on each end (radius 5 m, straight section 20 m). Find the total perimeter. Use π ≈ 3.14.', diagram:diagStadium(20,5,'m'), options:['71.4 m','60 m','80 m','94.2 m'], correct:0, explanation:'The two semicircle ends make one full circle: circumference = 2 × 3.14 × 5 = 31.4 m. Add the two straight sides: 2 × 20 = 40 m. Total = 71.4 m.' },
+  { concept:'Real-World Problems', prompt:'A circular garden has a radius of 4 m. How much fencing is needed to go around it? Use π ≈ 3.14.', diagram:diagRadius(4,'m'), options:['25.12 m','12.56 m','50.24 m','16 m'], correct:0, explanation:'Fencing needed = circumference = 2 × 3.14 × 4 = 25.12 m.' },
+  { concept:'Real-World Problems', prompt:'A pizza has a diameter of 12 in. What is the area of the pizza? Use π ≈ 3.14.', diagram:diagDiameter(12,'in'), options:['113.04 in²','37.68 in²','18.84 in²','226.08 in²'], correct:0, explanation:'Radius = 6 in, so A = 3.14 × 6² = 113.04 in².' }
+];
+
+const TEST_B = [
+  { concept:'Parts of a Circle', prompt:'In the diagram, segment MN connects two points on the circle but does NOT pass through the center. What is segment MN called?', diagram:diagIdentify('chord'), options:['Diameter','Radius','Chord','Tangent'], correct:2, explanation:'A segment joining two points on a circle without passing through the center is a chord.' },
+  { concept:'Parts of a Circle', prompt:'What do we call the distance measured all the way around a circle, shown highlighted in the diagram?', diagram:diagIdentify('circumference'), options:['Area','Circumference','Diameter','Radius'], correct:1, explanation:'The distance around a circle is its circumference.' },
+  { concept:'Radius & Diameter', prompt:'A circle has a radius of 12 mm. What is its diameter?', diagram:diagRadius(12,'mm'), options:['6 mm','12 mm','24 mm','36 mm'], correct:2, explanation:'Diameter is twice the radius: 12 × 2 = 24 mm.' },
+  { concept:'Radius & Diameter', prompt:'The diameter of a wheel is 26 cm. What is its radius?', diagram:diagDiameter(26,'cm'), options:['52 cm','13 cm','26 cm','6.5 cm'], correct:1, explanation:'Radius is half the diameter: 26 ÷ 2 = 13 cm.' },
+  { concept:'Understanding Pi', prompt:'A circle has a diameter of 10 cm and a circumference of about 31.4 cm. What is C ÷ d, rounded to the nearest hundredth?', diagram:diagPiRatio(10,31.4,'cm'), options:['3.10','3.14','3.41','4.10'], correct:1, explanation:'31.4 ÷ 10 = 3.14, the value of π.' },
+  { concept:'Understanding Pi', prompt:'Which value is closest to π?', diagram:null, options:['3.41','1.34','3.14','4.13'], correct:2, explanation:'π is approximately 3.14 (or 22/7).' },
+  { concept:'Circumference', prompt:'Find the circumference of a circle with a radius of 7 cm. Use π ≈ 22/7.', diagram:diagRadius(7,'cm'), options:['44 cm','22 cm','154 cm','88 cm'], correct:0, explanation:'C = 2πr = 2 × (22/7) × 7 = 44 cm.' },
+  { concept:'Circumference', prompt:'Find the circumference of a circle with a diameter of 15 m. Use π ≈ 3.14.', diagram:diagDiameter(15,'m'), options:['47.1 m','23.55 m','94.2 m','15.7 m'], correct:0, explanation:'C = πd = 3.14 × 15 = 47.1 m.' },
+  { concept:'Area', prompt:'Find the area of a circle with a radius of 14 cm. Use π ≈ 22/7.', diagram:diagRadius(14,'cm'), options:['616 cm²','44 cm²','308 cm²','1232 cm²'], correct:0, explanation:'A = πr² = (22/7) × 14² = (22/7) × 196 = 616 cm².' },
+  { concept:'Area', prompt:'Find the area of a circle with a diameter of 6 in. Use π ≈ 3.14.', diagram:diagDiameter(6,'in'), options:['28.26 in²','9.42 in²','18.84 in²','56.52 in²'], correct:0, explanation:'Radius = 3 in, so A = 3.14 × 3² = 28.26 in².' },
+  { concept:'Circumference → Radius', prompt:'A circle has a circumference of 88 cm. Use π ≈ 22/7 to find its diameter.', diagram:diagUnknownFromMeasure('Circumference',88,'cm'), options:['28 cm','14 cm','44 cm','56 cm'], correct:0, explanation:'d = C ÷ π = 88 ÷ (22/7) = 28 cm.' },
+  { concept:'Circumference → Radius', prompt:'A circle has a circumference of 50.24 m. Use π ≈ 3.14 to find its radius.', diagram:diagUnknownFromMeasure('Circumference',50.24,'m'), options:['8 m','16 m','25.12 m','4 m'], correct:0, explanation:'r = C ÷ (2π) = 50.24 ÷ 6.28 = 8 m.' },
+  { concept:'Area → Radius', prompt:'A circle has an area of 154 cm². Use π ≈ 22/7 to find its radius.', diagram:diagUnknownFromMeasure('Area',154,'cm²'), options:['7 cm','14 cm','49 cm','22 cm'], correct:0, explanation:'r² = A ÷ π = 154 ÷ (22/7) = 49, so r = 7 cm.' },
+  { concept:'Area → Radius', prompt:'A circle has an area of 452.16 m². Use π ≈ 3.14 to find its radius.', diagram:diagUnknownFromMeasure('Area',452.16,'m²'), options:['12 m','24 m','6 m','144 m'], correct:0, explanation:'r² = 452.16 ÷ 3.14 = 144, so r = 12 m.' },
+  { concept:'Semicircles', prompt:'A semicircle sits on a diameter of 14 cm. Find its perimeter. Use π ≈ 22/7.', diagram:diagSemicircle(14,'cm',true), options:['36 cm','22 cm','44 cm','58 cm'], correct:0, explanation:'Half the circumference = (22/7) × 7 = 22 cm. Perimeter = 22 + 14 = 36 cm.' },
+  { concept:'Semicircles', prompt:'A semicircle has a radius of 10 cm. Find its area. Use π ≈ 3.14.', diagram:diagSemicircle(10,'cm',false), options:['157 cm²','314 cm²','78.5 cm²','31.4 cm²'], correct:0, explanation:'Area = 0.5 × 3.14 × 10² = 0.5 × 314 = 157 cm².' },
+  { concept:'Composite Figures', prompt:'A circle with radius 4 cm is inscribed in a square with side length 8 cm, touching all four sides. Find the leftover (shaded) area. Use π ≈ 3.14.', diagram:diagSquareCircle(8,'cm'), options:['13.76 cm²','50.24 cm²','64 cm²','114.24 cm²'], correct:0, explanation:'Square area = 64 cm². Circle area = 3.14 × 4² = 50.24 cm². Leftover = 64 − 50.24 = 13.76 cm².' },
+  { concept:'Composite Figures', prompt:'A running track is shaped like a rectangle with a semicircle on each end (radius 7 m, straight section 30 m). Find the total perimeter. Use π ≈ 3.14.', diagram:diagStadium(30,7,'m'), options:['103.96 m','90 m','120 m','87.92 m'], correct:0, explanation:'The semicircle ends form one circle: circumference = 2 × 3.14 × 7 = 43.96 m. Add the straight sides: 2 × 30 = 60 m. Total = 103.96 m.' },
+  { concept:'Real-World Problems', prompt:'A circular swimming pool has a diameter of 20 ft. Find the circumference of the pool. Use π ≈ 3.14.', diagram:diagDiameter(20,'ft'), options:['62.8 ft','31.4 ft','314 ft','20 ft'], correct:0, explanation:'C = πd = 3.14 × 20 = 62.8 ft.' },
+  { concept:'Real-World Problems', prompt:'A clock face has a radius of 7 cm. Find the area of the clock face. Use π ≈ 22/7.', diagram:diagRadius(7,'cm'), options:['154 cm²','44 cm²','22 cm²','308 cm²'], correct:0, explanation:'A = πr² = (22/7) × 7² = (22/7) × 49 = 154 cm².' }
+];
+
+const TESTS = { A: TEST_A, B: TEST_B };
+const TEST_TITLES = { A: 'Test A — Measuring Circles', B: 'Test B — Measuring Circles' };
+
+/* ============================================================
+   APP STATE + RENDERING
+   ============================================================ */
+let state = {
+  screen: 'home',
+  testId: null,
+  order: [],          // shuffled question objects with shuffled options for this attempt
+  index: 0,
+  answers: [],         // { chosenIndex, correct, timeMs, optionOrder }
+  questionStartedAt: 0,
+  testStartedAt: 0,
+  timerInterval: null
+};
+
+const app = document.getElementById('app');
+
+function masthead() {
+  return `
+    <div class="masthead">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <circle cx="21" cy="21" r="16" stroke="#c98a4b" stroke-width="2.5"/>
+        <line x1="21" y1="21" x2="34" y2="21" stroke="#7fd1e6" stroke-width="2.5"/>
+        <circle cx="21" cy="21" r="2.5" fill="#e6a95f"/>
+      </svg>
+      <div>
+        <h1>Measuring Circles</h1>
+        <p>Math 7 Plus · Unit 1 · Wake County Public Schools</p>
+      </div>
+    </div>`;
+}
+
+function bestForTest(id) {
+  const attempts = sessionScores.filter(s => s.testId === id);
+  if (!attempts.length) return null;
+  return attempts.reduce((best, s) => (s.pctNum > best.pctNum ? s : best), attempts[0]);
+}
+
+function renderHome() {
+  let nameSection = '';
+  if (_studentName) {
+    nameSection = `
+      <div class="name-card">
+        <div class="who"><span class="lbl">Signed in as</span>${escapeHtml(_studentName)}</div>
+        <button class="link-btn" id="changeNameBtn">Change</button>
+      </div>`;
+  }
+
+  const aBest = bestForTest('A');
+  const bBest = bestForTest('B');
+
+  app.innerHTML = `
+    ${masthead()}
+    ${nameSection}
+    <div class="card">
+      <h2 style="margin-bottom:6px;">Unit 1 — Measuring Circles</h2>
+      <p style="color:var(--ink-dim); font-size:0.9rem; margin-top:4px;">Two 20-question practice tests. Every question is timed, and scores are recorded to Google Sheets and saved on this device.</p>
+      <div class="test-grid" style="margin-top:18px;">
+        <button class="test-pick" data-test="A">
+          <span class="letter">A</span>
+          <h3>Test A</h3>
+          <div class="meta">20 questions · parts, circumference, area, composite figures</div>
+          ${aBest ? `<div class="best">Best: ${aBest.correct}/${aBest.total} (${aBest.pct})</div>` : ''}
+        </button>
+        <button class="test-pick" data-test="B">
+          <span class="letter">B</span>
+          <h3>Test B</h3>
+          <div class="meta">20 questions · a fresh, non-repeating set</div>
+          ${bBest ? `<div class="best">Best: ${bBest.correct}/${bBest.total} (${bBest.pct})</div>` : ''}
+        </button>
+      </div>
+    </div>
+    <div class="row-between">
+      <button class="link-btn" id="viewHistoryBtn">View score history →</button>
+    </div>
+  `;
+
+  document.querySelectorAll('.test-pick').forEach(btn => {
+    btn.addEventListener('click', () => tryLaunch(btn.getAttribute('data-test')));
+  });
+  const changeBtn = document.getElementById('changeNameBtn');
+  if (changeBtn) changeBtn.addEventListener('click', () => showNameModal(null));
+  document.getElementById('viewHistoryBtn').addEventListener('click', () => { state.screen = 'history'; render(); });
+}
+
+function tryLaunch(testId) {
+  if (!_studentName) {
+    showNameModal({ launch: testId });
+    return;
+  }
+  launchTest(testId);
+}
+
+function showNameModal(pendingLaunch) {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'name-modal';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <h2>What's your name?</h2>
+      <p>This is used to label your scores in the results sheet.</p>
+      <div class="field">
+        <input type="text" id="name-input" placeholder="First and last name" autocomplete="off">
+      </div>
+      <div style="display:flex; gap:10px; margin-top:18px;">
+        <button class="btn btn-ghost" id="nameCancelBtn" style="flex:1;">Cancel</button>
+        <button class="btn btn-primary" id="nameSaveBtn" style="flex:1;">Continue</button>
+      </div>
+    </div>`;
+  overlay._pendingLaunch = pendingLaunch;
+  document.body.appendChild(overlay);
+  const input = overlay.querySelector('#name-input');
+  input.value = _studentName || '';
+  input.focus();
+
+  function _doLaunch() {
+    const launch = overlay._pendingLaunch;
+    overlay.remove();
+    if (launch && launch.launch) {
+      launchTest(launch.launch);
+    } else {
+      render();
+    }
+  }
+
+  overlay.querySelector('#nameSaveBtn').addEventListener('click', () => {
+    const val = input.value.trim();
+    if (!val) { input.focus(); return; }
+    _studentName = val;
+    localStorage.setItem('math7plus_studentName', _studentName);
+    _doLaunch();
+  });
+  overlay.querySelector('#nameCancelBtn').addEventListener('click', () => overlay.remove());
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') overlay.querySelector('#nameSaveBtn').click(); });
+}
+
+function launchTest(testId) {
+  const questions = TESTS[testId];
+  const order = shuffle(questions).map(q => {
+    const optionIndices = shuffle(q.options.map((_, i) => i));
+    return {
+      concept: q.concept,
+      prompt: q.prompt,
+      diagram: q.diagram,
+      explanation: q.explanation,
+      options: optionIndices.map(i => q.options[i]),
+      correct: optionIndices.indexOf(q.correct)
+    };
+  });
+  state = {
+    screen: 'quiz',
+    testId,
+    order,
+    index: 0,
+    answers: [],
+    questionStartedAt: Date.now(),
+    testStartedAt: Date.now(),
+    timerInterval: null
+  };
+  render();
+}
+
+function renderQuiz() {
+  clearInterval(state.timerInterval);
+  const q = state.order[state.index];
+  const total = state.order.length;
+  const pct = Math.round((state.index / total) * 100);
+
+  app.innerHTML = `
+    ${masthead()}
+    <div class="card">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      <div class="quiz-top">
+        <span class="quiz-count">${TEST_TITLES[state.testId]} · Question ${state.index + 1} of ${total}</span>
+        <span class="timer"><span class="lbl">time</span><span id="qTimer" class="mono">00:00</span></span>
+      </div>
+      <div class="quiz-concept">${escapeHtml(q.concept)}</div>
+      ${q.diagram ? `<div class="diagram-wrap">${q.diagram}</div>` : ''}
+      <div class="question-text">${escapeHtml(q.prompt)}</div>
+      <div class="options" id="optionsWrap">
+        ${q.options.map((opt, i) => `
+          <button class="option" data-idx="${i}">
+            <span class="tag">${String.fromCharCode(65 + i)}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="explainWrap"></div>
+      <div class="quiz-actions" id="actionsWrap"></div>
+    </div>
+  `;
+
+  state.questionStartedAt = Date.now();
+  const timerEl = document.getElementById('qTimer');
+  state.timerInterval = setInterval(() => {
+    timerEl.textContent = formatMMSS(Date.now() - state.questionStartedAt);
+  }, 250);
+
+  document.querySelectorAll('#optionsWrap .option').forEach(btn => {
+    btn.addEventListener('click', () => selectAnswer(parseInt(btn.getAttribute('data-idx'), 10)));
+  });
+}
+
+function selectAnswer(chosenIdx) {
+  clearInterval(state.timerInterval);
+  const q = state.order[state.index];
+  const timeMs = Date.now() - state.questionStartedAt;
+  const isCorrect = chosenIdx === q.correct;
+
+  state.answers.push({
+    concept: q.concept,
+    prompt: q.prompt,
+    chosenText: q.options[chosenIdx],
+    correctText: q.options[q.correct],
+    isCorrect,
+    timeMs
+  });
+
+  document.querySelectorAll('#optionsWrap .option').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === chosenIdx) btn.classList.add('wrong');
+  });
+
+  if (q.explanation) {
+    document.getElementById('explainWrap').innerHTML = `<div class="explain">${escapeHtml(q.explanation)}</div>`;
+  }
+
+  const isLast = state.index === state.order.length - 1;
+  document.getElementById('actionsWrap').innerHTML = `
+    <button class="btn btn-primary" id="nextBtn">${isLast ? 'Finish Test' : 'Next Question'}</button>
+  `;
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (isLast) finishTest();
+    else { state.index += 1; renderQuiz(); }
+  });
+}
+
+function finishTest() {
+  clearInterval(state.timerInterval);
+  const totalTimeMs = Date.now() - state.testStartedAt;
+  const correctCount = state.answers.filter(a => a.isCorrect).length;
+  const total = state.answers.length;
+  const pctNum = Math.round((correctCount / total) * 100);
+  const grade = gradeFor(pctNum);
+
+  // Concept breakdown
+  const conceptStats = {};
+  state.answers.forEach(a => {
+    if (!conceptStats[a.concept]) conceptStats[a.concept] = { correct: 0, total: 0 };
+    conceptStats[a.concept].total += 1;
+    if (a.isCorrect) conceptStats[a.concept].correct += 1;
+  });
+  const topicBreakdown = Object.keys(conceptStats)
+    .map(c => `${c}: ${conceptStats[c].correct}/${conceptStats[c].total}`)
+    .join(' | ');
+
+  const dateStr = new Date().toLocaleDateString();
+  const timeTaken = formatMMSS(totalTimeMs);
+
+  const entry = {
+    testId: state.testId,
+    title: TEST_TITLES[state.testId],
+    correct: correctCount,
+    total,
+    pct: pctNum + '%',
+    pctNum,
+    date: dateStr,
+    student: _studentName,
+    timeTaken
+  };
+  sessionScores.push(entry);
+  persistSessionScores();
+
+  saveDetailedAttempt({
+    testId: state.testId,
+    title: TEST_TITLES[state.testId],
+    student: _studentName,
+    date: dateStr,
+    timeTaken,
+    correct: correctCount,
+    total,
+    pct: pctNum,
+    conceptStats,
+    questions: state.answers
+  });
+
+  const payload = {
+    student: _studentName,
+    quizTitle: TEST_TITLES[state.testId],
+    correct: correctCount,
+    total,
+    pct: pctNum + '%',
+    grade,
+    date: dateStr,
+    timeTaken,
+    topicBreakdown
+  };
+  saveToSheets(payload);
+
+  state.screen = 'results';
+  state.lastResult = { entry, conceptStats, answers: state.answers.slice(), totalTimeMs, grade };
+  render();
+}
+
+function renderResults() {
+  const r = state.lastResult;
+  const avgMs = r.answers.reduce((s, a) => s + a.timeMs, 0) / r.answers.length;
+
+  const conceptRows = Object.keys(r.conceptStats).map(c => `
+    <tr><td>${escapeHtml(c)}</td><td>${r.conceptStats[c].correct}/${r.conceptStats[c].total}</td></tr>
+  `).join('');
+
+  const reviewItems = r.answers.map((a, i) => `
+    <div class="review-item">
+      <div class="review-top">
+        <div class="review-q">${i + 1}. ${escapeHtml(a.prompt)}</div>
+        <div class="review-badge ${a.isCorrect ? 'ok' : 'no'}">${a.isCorrect ? '✓' : '✗'}</div>
+      </div>
+      <div class="review-meta">
+        ${a.isCorrect
+          ? `Your answer: <span class="right-ans">${escapeHtml(a.chosenText)}</span>`
+          : `Your answer: <span class="wrong-ans">${escapeHtml(a.chosenText)}</span> · Correct: <span class="right-ans">${escapeHtml(a.correctText)}</span>`}
+        &nbsp;·&nbsp; <span class="review-time">${formatMMSS(a.timeMs)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  app.innerHTML = `
+    ${masthead()}
+    <div class="card">
+      <div class="score-hero">
+        <div class="big">${r.entry.correct}/${r.entry.total}</div>
+        <div class="pct">${r.entry.pct} · Grade ${r.grade}</div>
+      </div>
+      <div class="score-stats">
+        <div><div class="val">${r.entry.timeTaken}</div><div class="lbl">total time</div></div>
+        <div><div class="val">${formatMMSS(avgMs)}</div><div class="lbl">avg / question</div></div>
+        <div><div class="val">${escapeHtml(r.entry.title.split('—')[0].trim())}</div><div class="lbl">test</div></div>
+      </div>
+      ${buildSheetsNote()}
+      <h3 style="margin:18px 0 6px; font-size:1rem;">By concept</h3>
+      <table class="concept-table">${conceptRows}</table>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px; font-size:1rem;">Question review</h3>
+      ${reviewItems}
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="retryOtherBtn">Try the other test</button>
+      <button class="btn btn-ghost" id="historyBtn2">Score history</button>
+      <button class="btn btn-ghost" id="homeBtn2">Back home</button>
+    </div>
+  `;
+
+  document.getElementById('retryOtherBtn').addEventListener('click', () => {
+    tryLaunch(state.testId === 'A' ? 'B' : 'A');
+  });
+  document.getElementById('historyBtn2').addEventListener('click', () => { state.screen = 'history'; render(); });
+  document.getElementById('homeBtn2').addEventListener('click', () => { state.screen = 'home'; render(); });
+}
+
+function renderHistory() {
+  const bannerHtml = SHEETS_CONFIG.enabled
+    ? `<div class="sheets-banner" style="background:rgba(95,191,135,0.1); border:1.5px solid var(--good); color:var(--good);">🔗 Connected to Google Sheets — every finished test is recorded there automatically.</div>`
+    : `<div class="sheets-banner" style="background:var(--warn-bg); border:1.5px solid var(--warn); color:var(--warn);">⚠️ Google Sheets not configured. Scores are still saved on this device.</div>`;
+
+  const items = sessionScores.slice().reverse();
+  const listHtml = items.length
+    ? items.map(s => `
+        <div class="history-item">
+          <div class="row-between">
+            <h4>${escapeHtml(s.title)}</h4>
+            <span class="history-score">${s.correct}/${s.total}</span>
+          </div>
+          <div class="sub">${escapeHtml(s.student || 'Unknown')} · ${escapeHtml(s.date)} · ${escapeHtml(s.timeTaken)} · ${s.pct}</div>
+        </div>
+      `).join('')
+    : `<div class="empty-note">No tests completed yet on this device.</div>`;
+
+  app.innerHTML = `
+    ${masthead()}
+    <button class="link-btn nav-back" id="backHomeBtn">← Back</button>
+    <div class="card">
+      ${_studentName ? `
+        <div class="name-card">
+          <div class="who"><span class="lbl">Signed in as</span>${escapeHtml(_studentName)}</div>
+          <button class="link-btn" id="changeNameBtn2">Change</button>
+        </div>` : ''}
+      <div id="sheets-status-banner">${bannerHtml}</div>
+      <div id="scores-content">
+        <h3 style="margin-bottom:10px; font-size:1rem;">Session score history</h3>
+        ${listHtml}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('backHomeBtn').addEventListener('click', () => { state.screen = 'home'; render(); });
+  const changeBtn = document.getElementById('changeNameBtn2');
+  if (changeBtn) changeBtn.addEventListener('click', () => showNameModal(null));
+}
+
+function render() {
+  if (state.screen === 'home') renderHome();
+  else if (state.screen === 'quiz') renderQuiz();
+  else if (state.screen === 'results') renderResults();
+  else if (state.screen === 'history') renderHistory();
+}
+
+render();
+</script>
+</body>
+</html>
