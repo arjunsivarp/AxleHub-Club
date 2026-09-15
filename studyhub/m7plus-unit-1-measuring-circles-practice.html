@@ -80,7 +80,7 @@
   .btn-block{width:100%;}
   .btn:disabled{opacity:0.4; cursor:not-allowed;}
 
-  .test-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .test-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:16px;}
   @media (max-width:520px){ .test-grid{grid-template-columns:1fr;} }
   .test-pick{
     background:var(--bg-navy-deep); border:1px solid var(--panel-navy-light);
@@ -403,13 +403,16 @@ function diagSemicircle(value, unit, isDiameter) {
   `, 260, 190);
 }
 
-function diagSquareCircle(side, unit) {
+function diagSquareCircle(side, unit, circleRadius) {
   const x0 = 45, y0 = 30, s = 170;
-  const cx = x0 + s / 2, cy = y0 + s / 2, r = s / 2;
+  const cx = x0 + s / 2, cy = y0 + s / 2;
+  const actualR = circleRadius || side / 2;
+  const r = (actualR / (side / 2)) * (s / 2);
   return svgWrap(`
     <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="rgba(230,169,95,0.12)" stroke="#e6a95f" stroke-width="2.5"/>
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b2138" stroke="#7fd1e6" stroke-width="2.5"/>
     <text x="${x0 + s/2 - 22}" y="${y0 - 10}" class="lbl">${side} ${unit}</text>
+    ${circleRadius ? `<text x="${cx - 18}" y="${cy - r - 6 > y0+14 ? cy - r - 6 : cy + 4}" class="lbl-sm">r=${circleRadius}${unit}</text>` : ''}
   `, 260, 240);
 }
 
@@ -447,6 +450,85 @@ function diagPiRatio(dValue, cValue, unit) {
     <path d="M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}" fill="none" stroke="#e6a95f" stroke-width="2" stroke-dasharray="3,4" transform="translate(0,-6)"/>
     <text x="${cx - 34}" y="${cy - r - 8}" class="lbl-sm">C ≈ ${cValue} ${unit}</text>
   `, 260, 210);
+}
+
+function diagUnknownFromMeasureExact(measureLabel, value, unit) {
+  const cx = 130, cy = 118, r = 65;
+  return svgWrap(`
+    <text x="${cx - 90}" y="30" class="cap">${measureLabel} = ${value} ${unit}</text>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#c98a4b"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#e6a95f" stroke-width="3" stroke-dasharray="5,4"/>
+    <text x="${cx + 12}" y="${cy - 10}" class="lbl">r = ?</text>
+  `, 260, 220);
+}
+
+function diagTwoCircles(sizeA, labelA, sizeB, labelB) {
+  const maxSize = Math.max(sizeA, sizeB);
+  const maxR = 55;
+  const rA = Math.max(20, (sizeA / maxSize) * maxR);
+  const rB = Math.max(20, (sizeB / maxSize) * maxR);
+  const baseline = 140, cxA = 85, cxB = 205;
+  const cyA = baseline - rA, cyB = baseline - rB;
+  return svgWrap(`
+    <line x1="20" y1="${baseline}" x2="270" y2="${baseline}" stroke="#5d7ba3" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="${cxA}" cy="${cyA}" r="${rA}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <circle cx="${cxB}" cy="${cyB}" r="${rB}" fill="none" stroke="#e6a95f" stroke-width="2.5"/>
+    <text x="${cxA - 32}" y="${baseline + 22}" class="lbl-sm">${labelA}</text>
+    <text x="${cxB - 32}" y="${baseline + 22}" class="lbl-sm">${labelB}</text>
+  `, 290, 190);
+}
+
+function diagAnnulus(rInner, rOuter, unit) {
+  const cx = 130, cy = 110, ro = 80;
+  const ri = Math.max(20, (rInner / rOuter) * ro);
+  return svgWrap(`
+    <circle cx="${cx}" cy="${cy}" r="${ro}" fill="rgba(230,169,95,0.15)" stroke="#e6a95f" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="${ri}" fill="#0b2138" stroke="#7fd1e6" stroke-width="2.5"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + ri}" y2="${cy}" stroke="#7fd1e6" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="${cx + ri/2 - 16}" y="${cy - 8}" class="lbl-sm">${rInner} ${unit}</text>
+    <line x1="${cx + ri}" y1="${cy}" x2="${cx + ro}" y2="${cy}" stroke="#e6a95f" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="${cx + ri + (ro-ri)/2 - 20}" y="${cy - 16}" class="lbl-sm">path</text>
+  `, 260, 210);
+}
+
+function diagArchShape(sideLen, diameter, unit) {
+  const w = 100, r = w / 2, x0 = 90, x1 = x0 + w, yTop = 60, yBottom = 175;
+  const path = `M${x0},${yBottom} L${x0},${yTop} A${r},${r} 0 0 1 ${x1},${yTop} L${x1},${yBottom} L${x0},${yBottom}`;
+  return svgWrap(`
+    <path d="${path}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <text x="${x0 - 58}" y="${(yTop + yBottom)/2}" class="lbl-sm">${sideLen} ${unit}</text>
+    <text x="${x0 + w/2 - 22}" y="${yBottom + 20}" class="lbl-sm">${diameter} ${unit}</text>
+  `, 260, 210);
+}
+
+function diagQuarterCircleCorner(rectW, rectH, radius, unit) {
+  const x0 = 40, y0 = 30, w = 190, h = 130;
+  const rPix = (radius / rectW) * w;
+  return svgWrap(`
+    <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#7fd1e6" stroke-width="2.5"/>
+    <path d="M${x0 + rPix},${y0} A${rPix},${rPix} 0 0 1 ${x0},${y0 + rPix} L${x0},${y0} Z" fill="rgba(230,169,95,0.25)" stroke="#e6a95f" stroke-width="2"/>
+    <text x="${x0 + w/2 - 26}" y="${y0 - 10}" class="lbl-sm">${rectW} ${unit}</text>
+    <text x="${x0 - 34}" y="${y0 + h/2}" class="lbl-sm">${rectH} ${unit}</text>
+    <text x="${x0 + 10}" y="${y0 + rPix + 14}" class="lbl-sm">r=${radius}${unit}</text>
+  `, 270, 190);
+}
+
+function diagClockArc(handLen, unit) {
+  const cx = 130, cy = 110, r = 70;
+  // full clock face, highlight a 270-degree arc (3/4) from top going clockwise
+  const startX = cx, startY = cy - r;
+  const endAngle = -90 + 270; // degrees, clockwise from top
+  const rad = endAngle * Math.PI / 180;
+  const endX = cx + r * Math.cos(rad), endY = cy + r * Math.sin(rad);
+  return svgWrap(`
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#5d7ba3" stroke-width="1.5" stroke-dasharray="3,4"/>
+    <path d="M${startX},${startY} A${r},${r} 0 1 1 ${endX},${endY}" fill="none" stroke="#e6a95f" stroke-width="4"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r}" stroke="#7fd1e6" stroke-width="3"/>
+    <circle cx="${cx}" cy="${cy}" r="4" fill="#c98a4b"/>
+    <text x="${cx + 8}" y="${cy - r + 18}" class="lbl-sm">${handLen} ${unit}</text>
+    <text x="${cx - 60}" y="${cy + r + 22}" class="cap">highlighted arc = 45 minutes of sweep</text>
+  `, 260, 220);
 }
 
 /* ============================================================
@@ -505,8 +587,35 @@ const TEST_B = [
   { concept:'Real-World Problems', prompt:'A clock face has a radius of 7 cm. Find the area of the clock face. Use π ≈ 22/7.', diagram:diagRadius(7,'cm'), options:['154 cm²','44 cm²','22 cm²','308 cm²'], correct:0, explanation:'A = πr² = (22/7) × 7² = (22/7) × 49 = 154 cm².' }
 ];
 
-const TESTS = { A: TEST_A, B: TEST_B };
-const TEST_TITLES = { A: 'Test A — Measuring Circles', B: 'Test B — Measuring Circles' };
+/* ============================================================
+   TEST C — Advanced Real-World Word Problems
+   20 multi-step scenarios requiring careful reading
+   ============================================================ */
+const TEST_C = [
+  { concept:'Circumference: Multi-Step', prompt:'A rope is wrapped exactly once around a cylindrical barrel with a diameter of 60 cm. Approximately 15 more centimeters of rope are used to tie a knot. What is the total length of rope needed, rounded to the nearest whole centimeter? Use π ≈ 3.14.', diagram:diagDiameter(60,'cm'), options:['203 cm','188 cm','218 cm','233 cm'], correct:0, explanation:'Circumference = π × 60 = 188.4 cm. Add the 15 cm for the knot: 188.4 + 15 = 203.4 ≈ 203 cm.' },
+  { concept:'Circumference → Radius', prompt:'A circular fountain has a circumference of exactly 54π feet. What is the radius of the fountain?', diagram:diagUnknownFromMeasureExact('Circumference','54π','ft'), options:['27 ft','54 ft','108 ft','13.5 ft'], correct:0, explanation:'Since C = 2πr, if C = 54π then 2r = 54, so r = 27 ft.' },
+  { concept:'Composite Figures', prompt:'A running track is shaped like a rectangle with a semicircle on each end. The straight section is 24 ft long, and each semicircular end has a radius of 5 ft. If a runner completes 3 full laps around the track, how far did the runner travel in total? Round to the nearest tenth. Use π ≈ 3.14.', diagram:diagStadium(24,5,'ft'), options:['238.2 ft','79.4 ft','158.8 ft','217.4 ft'], correct:0, explanation:'One lap = 2 × 24 (straight sides) + 2π(5) (the two semicircle ends make one full circle) = 48 + 31.4 = 79.4 ft. Three laps = 79.4 × 3 = 238.2 ft.' },
+  { concept:'Composite Figures', prompt:'Using the same track (straight section 24 ft, semicircle ends with radius 5 ft), what is the area enclosed inside the track (the infield), including the rectangle and both semicircle ends? Use π ≈ 3.14.', diagram:diagStadium(24,5,'ft'), options:['318.5 sq ft','240 sq ft','78.5 sq ft','396.5 sq ft'], correct:0, explanation:'Rectangle area = 24 × 10 (the diameter) = 240 sq ft. The two semicircle ends together make one full circle: π × 5² = 78.5 sq ft. Total = 240 + 78.5 = 318.5 sq ft.' },
+  { concept:'Real-World: Materials', prompt:'A restaurant needs to paint a circular patio with a diameter of 50 feet. Each gallon of paint covers about 300 square feet, and paint is sold in 5-gallon buckets that cover about 1,500 square feet each. How many buckets must be purchased? Use π ≈ 3.14.', diagram:diagDiameter(50,'ft'), options:['2 buckets','1 bucket','3 buckets','4 buckets'], correct:0, explanation:'Area = π × 25² = 1,962.5 sq ft. One bucket covers 1,500 sq ft, so 1,962.5 ÷ 1,500 ≈ 1.31 — you must round up to 2 buckets since partial buckets cannot be purchased.' },
+  { concept:'Real-World: Composite Area', prompt:'A gym rents a rectangular room measuring 60 ft by 40 ft. The room contains 3 circular exercise mats, each with a diameter of 12 ft, laid out without overlapping. To the nearest square foot, how many square feet of the floor are NOT covered by the mats? Use π ≈ 3.14.', diagram:diagQuarterCircleCorner(60,40,12,'ft'), options:['2,061 sq ft','2,400 sq ft','339 sq ft','2,739 sq ft'], correct:0, explanation:'Room area = 60 × 40 = 2,400 sq ft. Each mat has radius 6 ft, so one mat’s area = π × 6² = 113.04 sq ft; three mats = 339.12 sq ft. Uncovered floor = 2,400 − 339.12 ≈ 2,061 sq ft.' },
+  { concept:'Real-World: Comparison', prompt:'A circular pool cover has a radius of 8 ft. The owner buys a smaller cover with a radius of 5 ft instead. How much less material (area) does the smaller cover need compared to the larger one? Round to the nearest tenth. Use π ≈ 3.14.', diagram:diagTwoCircles(8,'8 ft',5,'5 ft'), options:['122.5 sq ft','78.5 sq ft','28.3 sq ft','201.0 sq ft'], correct:0, explanation:'Large cover area = π × 8² = 200.96 sq ft. Small cover area = π × 5² = 78.5 sq ft. Difference = 200.96 − 78.5 = 122.46 ≈ 122.5 sq ft. (You cannot just use the difference of the radii — 8 − 5 = 3 — to find the area difference.)' },
+  { concept:'Real-World: Comparison', prompt:'A tablecloth needs edge trim sewn around its border. The old tablecloth is circular with a diameter of 3 ft. The new one has a diameter of 8 ft. How much more trim (in circumference) is needed for the new tablecloth than the old one? Use π ≈ 3.14.', diagram:diagTwoCircles(3,'3 ft (old)',8,'8 ft (new)'), options:['15.7 ft','25.12 ft','9.42 ft','5 ft'], correct:0, explanation:'New circumference = π × 8 = 25.12 ft. Old circumference = π × 3 = 9.42 ft. Difference = 25.12 − 9.42 = 15.7 ft. (The difference in diameters, 5 ft, is not the same as the difference in circumference.)' },
+  { concept:'Composite Figures', prompt:'A window is shaped like a rectangle topped with a semicircle, as shown. The two straight vertical sides are each 22 ft, the flat bottom is 8 ft, and the semicircular top has a diameter of 8 ft. Which expression correctly represents the perimeter of the entire window?', diagram:diagArchShape(22,8,'ft'), options:['22 + 22 + 8 + 4π','22 + 22 + 8 + 8π','22 + 8 + 4π','44 + 16 + 4π'], correct:0, explanation:'The two straight sides (22 + 22) and the flat bottom (8) are added to the semicircle’s arc length, which is half the circumference: π × r = π × 4 = 4π. Using the full circumference (8π) or doubling the bottom would overcount.' },
+  { concept:'Real-World: Multi-Step', prompt:'A bicycle wheel has a diameter of 26 inches. How many complete revolutions does the wheel make while traveling 1 mile (5,280 feet, which is 63,360 inches)? Round DOWN to the nearest whole revolution, since a partial turn does not count. Use π ≈ 3.14.', diagram:diagDiameter(26,'in'), options:['776','777','388','65'], correct:0, explanation:'One revolution covers the circumference: π × 26 = 81.64 in. Revolutions = 63,360 ÷ 81.64 ≈ 776.09, which rounds DOWN to 776 complete revolutions.' },
+  { concept:'Real-World: Percent', prompt:'A circular sprinkler is placed in a corner of a rectangular lawn that measures 40 ft by 30 ft (1,200 sq ft total). Because it is in the corner, the sprinkler only waters a quarter-circle area with a reach (radius) of 15 ft. To the nearest percent, what percent of the lawn does the sprinkler water? Use π ≈ 3.14.', diagram:diagQuarterCircleCorner(40,30,15,'ft'), options:['15%','59%','25%','6%'], correct:0, explanation:'A full circle of radius 15 ft has area π × 15² = 706.5 sq ft. A quarter of that is 176.625 sq ft. As a percent of the 1,200 sq ft lawn: 176.625 ÷ 1,200 ≈ 14.7%, which rounds to 15%.' },
+  { concept:'Real-World: Best Value', prompt:'A small pizza has a diameter of 10 in and costs $8. A large pizza has a diameter of 16 in and costs $14. Which pizza gives more area per dollar, and by about how much (to the nearest tenth of a square inch)? Use π ≈ 3.14.', diagram:diagTwoCircles(5,'Small: 10 in / $8',8,'Large: 16 in / $14'), options:['Large, by about 4.5 sq in per dollar','Small, by about 4.5 sq in per dollar','Large, by about 9.8 sq in per dollar','They give the same value'], correct:0, explanation:'Small: area = π × 5² = 78.5 sq in ÷ $8 = 9.8 sq in per dollar. Large: area = π × 8² = 200.96 sq in ÷ $14 ≈ 14.4 sq in per dollar. The large pizza gives about 14.4 − 9.8 = 4.5 more square inches per dollar.' },
+  { concept:'Real-World: Composite Area', prompt:'A circular garden has a radius of 10 ft. A walking path of uniform width 2 ft surrounds the garden, so the outer edge of the path is a circle with radius 12 ft. What is the area of just the path (the ring around the garden), rounded to the nearest whole number? Use π ≈ 3.14.', diagram:diagAnnulus(10,12,'ft'), options:['138 sq ft','452 sq ft','314 sq ft','766 sq ft'], correct:0, explanation:'Outer circle area = π × 12² = 452.16 sq ft. Inner circle (garden) area = π × 10² = 314 sq ft. Path area = 452.16 − 314 = 138.16 ≈ 138 sq ft.' },
+  { concept:'Real-World: Multi-Step', prompt:'A jeweler is adding gold trim around the edge of a circular medal with a diameter of 5 cm. The trim costs $2.00 per centimeter of edge. How much will the trim cost for one medal, rounded to the nearest cent? Use π ≈ 3.14.', diagram:diagDiameter(5,'cm'), options:['$31.40','$15.70','$19.63','$62.80'], correct:0, explanation:'The edge is the circumference: π × 5 = 15.7 cm. Cost = 15.7 × $2.00 = $31.40.' },
+  { concept:'Real-World: Composite Area', prompt:'A circular flower bed with a radius of 7 ft sits in the center of a 20 ft by 20 ft square lawn. The rest of the lawn needs grass seed. One bag of seed covers 40 square feet. What is the smallest number of bags needed to cover the lawn around the flower bed? Use π ≈ 3.14.', diagram:diagSquareCircle(20,'ft',7), options:['7 bags','6 bags','10 bags','4 bags'], correct:0, explanation:'Lawn area = 20 × 20 = 400 sq ft. Flower bed area = π × 7² = 153.86 sq ft. Area needing seed = 400 − 153.86 = 246.14 sq ft. Bags needed = 246.14 ÷ 40 ≈ 6.15, which must round UP to 7 bags.' },
+  { concept:'Real-World: Multi-Step', prompt:'A cylindrical fish tank has a circular base with a circumference of 62.8 inches. What is the area of the base, rounded to the nearest whole number? Use π ≈ 3.14.', diagram:diagUnknownFromMeasure('Circumference',62.8,'in'), options:['314 sq in','100 sq in','1,256 sq in','31.4 sq in'], correct:0, explanation:'First find the radius: r = C ÷ (2π) = 62.8 ÷ 6.28 = 10 in. Then area = π × 10² = 314 sq in.' },
+  { concept:'Real-World: Multi-Step', prompt:'Two circular pools sit in a backyard: Pool A has a diameter of 18 ft and Pool B has a diameter of 24 ft. Each pool needs its own separate ring of fencing around it, and fencing costs $12 per foot. What is the total cost to fence both pools, rounded to the nearest dollar? Use π ≈ 3.14.', diagram:diagTwoCircles(18,'Pool A: 18 ft',24,'Pool B: 24 ft'), options:['$1,583','$678','$904','$504'], correct:0, explanation:'Circumference of A = π × 18 = 56.52 ft; of B = π × 24 = 75.36 ft. Total fencing = 131.88 ft. Cost = 131.88 × $12 ≈ $1,583.' },
+  { concept:'Understanding Pi', prompt:'If the radius of a circle is doubled, by what percent does the area of the circle increase?', diagram:diagTwoCircles(1,'r',2,'2r'), options:['300%','200%','400%','100%'], correct:0, explanation:'Original area = πr². New area = π(2r)² = 4πr² — four times as large. The increase is 4πr² − πr² = 3πr², which is 300% of the original area (a 300% increase, not a 400% increase).' },
+  { concept:'Real-World: Multi-Step', prompt:'A Ferris wheel has a diameter of 50 ft. If a rider stays on for 8 complete rotations, how far does the rider travel in total? Round to the nearest whole foot. Use π ≈ 3.14.', diagram:diagDiameter(50,'ft'), options:['1,256 ft','157 ft','628 ft','2,512 ft'], correct:0, explanation:'One rotation covers the circumference: π × 50 = 157 ft. Eight rotations: 157 × 8 = 1,256 ft.' },
+  { concept:'Real-World: Multi-Step', prompt:'A clock’s minute hand is 9 cm long. How far does the tip of the minute hand travel in 45 minutes (three-quarters of an hour)? Round to the nearest hundredth. Use π ≈ 3.14.', diagram:diagClockArc(9,'cm'), options:['42.39 cm','56.52 cm','14.13 cm','28.26 cm'], correct:0, explanation:'In a full hour, the tip travels the full circumference: 2π × 9 = 56.52 cm. In 45 minutes (¾ of an hour), it travels ¾ × 56.52 = 42.39 cm.' }
+];
+
+const TESTS = { A: TEST_A, B: TEST_B, C: TEST_C };
+const TEST_TITLES = { A: 'Test A — Measuring Circles', B: 'Test B — Measuring Circles', C: 'Test C — Advanced Word Problems' };
 
 /* ============================================================
    APP STATE + RENDERING
@@ -557,13 +666,14 @@ function renderHome() {
 
   const aBest = bestForTest('A');
   const bBest = bestForTest('B');
+  const cBest = bestForTest('C');
 
   app.innerHTML = `
     ${masthead()}
     ${nameSection}
     <div class="card">
       <h2 style="margin-bottom:6px;">Unit 1 — Measuring Circles</h2>
-      <p style="color:var(--ink-dim); font-size:0.9rem; margin-top:4px;">Two 20-question practice tests. Every question is timed, and scores are recorded to Google Sheets and saved on this device.</p>
+      <p style="color:var(--ink-dim); font-size:0.9rem; margin-top:4px;">Three 20-question practice tests. Every question is timed, and scores are recorded to Google Sheets and saved on this device.</p>
       <div class="test-grid" style="margin-top:18px;">
         <button class="test-pick" data-test="A">
           <span class="letter">A</span>
@@ -576,6 +686,12 @@ function renderHome() {
           <h3>Test B</h3>
           <div class="meta">20 questions · a fresh, non-repeating set</div>
           ${bBest ? `<div class="best">Best: ${bBest.correct}/${bBest.total} (${bBest.pct})</div>` : ''}
+        </button>
+        <button class="test-pick" data-test="C">
+          <span class="letter">C</span>
+          <h3>Test C — Advanced</h3>
+          <div class="meta">20 questions · multi-step, real-world word problems</div>
+          ${cBest ? `<div class="best">Best: ${cBest.correct}/${cBest.total} (${cBest.pct})</div>` : ''}
         </button>
       </div>
     </div>
@@ -856,14 +972,14 @@ function renderResults() {
       ${reviewItems}
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <button class="btn btn-primary" id="retryOtherBtn">Try the other test</button>
+      <button class="btn btn-primary" id="retryOtherBtn">Choose another test</button>
       <button class="btn btn-ghost" id="historyBtn2">Score history</button>
       <button class="btn btn-ghost" id="homeBtn2">Back home</button>
     </div>
   `;
 
   document.getElementById('retryOtherBtn').addEventListener('click', () => {
-    tryLaunch(state.testId === 'A' ? 'B' : 'A');
+    state.screen = 'home'; render();
   });
   document.getElementById('historyBtn2').addEventListener('click', () => { state.screen = 'history'; render(); });
   document.getElementById('homeBtn2').addEventListener('click', () => { state.screen = 'home'; render(); });
