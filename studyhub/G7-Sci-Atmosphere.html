@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7th Grade Atmosphere Practice Tests — Wake County NC</title>
+<style>
+  :root{
+    --navy:#0f2942; --blue:#1d6fa5; --sky:#4fb3e8; --sky-light:#eaf6fd;
+    --green:#2f9e5c; --amber:#e2a53b; --red:#d9534f; --ink:#1b2733; --muted:#5c6b78;
+    --card:#ffffff; --bg:#f4f8fb; --border:#dde7ee;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+  #app{max-width:820px;margin:0 auto;padding:20px 16px 60px;}
+  h1,h2,h3{margin:0 0 8px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-badge{width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,var(--sky),var(--blue));display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .brand h1{font-size:17px;color:var(--navy);}
+  .brand p{margin:0;font-size:12px;color:var(--muted);}
+  .student-pill{font-size:13px;background:var(--sky-light);border:1px solid var(--border);color:var(--navy);padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;}
+  .student-pill button{border:none;background:none;color:var(--blue);font-size:12px;cursor:pointer;text-decoration:underline;padding:0;}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,41,66,.04);}
+  .card h2{font-size:15px;color:var(--navy);}
+  .card h3{font-size:14px;color:var(--navy);}
+  .muted{color:var(--muted);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:600px){.grid2{grid-template-columns:1fr;}}
+
+  .test-card{border:1.5px solid var(--border);border-radius:14px;padding:18px;text-align:left;background:#fff;cursor:pointer;transition:.15s;}
+  .test-card:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(29,111,165,.12);}
+  .test-card .num{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-weight:700;}
+  .test-card h3{margin:4px 0 6px;font-size:17px;}
+  .test-card p{margin:0;font-size:13px;color:var(--muted);}
+  .test-card .meta{margin-top:12px;display:flex;gap:14px;font-size:12px;color:var(--muted);}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:9px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;}
+  .btn:hover{background:var(--navy);}
+  .btn.secondary{background:#fff;color:var(--blue);border:1.5px solid var(--blue);}
+  .btn.secondary:hover{background:var(--sky-light);}
+  .btn.full{width:100%;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  .modal-backdrop{position:fixed;inset:0;background:rgba(15,41,66,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;}
+  .modal{background:#fff;border-radius:14px;padding:26px;max-width:380px;width:100%;}
+  .modal input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;margin:12px 0 16px;}
+
+  .progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .progress-bar{flex:1;height:8px;background:var(--border);border-radius:999px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .2s;}
+  .timer-badge{font-variant-numeric:tabular-nums;font-size:13px;background:var(--navy);color:#fff;padding:5px 11px;border-radius:999px;white-space:nowrap;}
+
+  .q-topic{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);font-weight:700;margin-bottom:6px;}
+  .q-text{font-size:17px;font-weight:600;margin-bottom:14px;line-height:1.4;}
+  .choice{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14.5px;cursor:pointer;transition:.12s;}
+  .choice:hover{border-color:var(--blue);background:var(--sky-light);}
+  .choice.selected{border-color:var(--blue);background:var(--sky-light);font-weight:600;}
+  .choice-letter{display:inline-flex;width:22px;height:22px;border-radius:6px;background:var(--border);color:var(--navy);align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-right:10px;}
+
+  .diagram-box{background:var(--sky-light);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:16px;text-align:center;}
+  .diagram-box svg{max-width:100%;height:auto;}
+  .diagram-caption{font-size:11.5px;color:var(--muted);margin-top:4px;}
+
+  .quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+
+  .score-circle{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto 10px;color:#fff;}
+  .score-circle .pct{font-size:26px;font-weight:800;}
+  .score-circle .frac{font-size:12px;opacity:.9;}
+  .grade-row{display:flex;justify-content:center;gap:22px;margin:12px 0 4px;flex-wrap:wrap;text-align:center;}
+  .grade-row div{font-size:12px;color:var(--muted);}
+  .grade-row strong{display:block;font-size:16px;color:var(--navy);}
+
+  .topic-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px;}
+  .topic-bar-row .tname{width:190px;flex-shrink:0;color:var(--ink);}
+  .topic-bar-track{flex:1;height:8px;background:var(--border);border-radius:999px;overflow:hidden;}
+  .topic-bar-fill{height:100%;background:var(--green);}
+  .topic-bar-row .tfrac{width:42px;text-align:right;color:var(--muted);flex-shrink:0;}
+
+  .review-item{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+  .review-item.correct{border-left:4px solid var(--green);}
+  .review-item.incorrect{border-left:4px solid var(--red);}
+  .review-item .rq{font-size:13.5px;font-weight:600;margin-bottom:6px;}
+  .review-item .ra{font-size:12.5px;color:var(--muted);margin-bottom:2px;}
+  .review-item .rtag{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;margin-left:6px;}
+  .rtag.correct{background:#e6f6ec;color:var(--green);}
+  .rtag.incorrect{background:#fdeceb;color:var(--red);}
+  .review-time{font-size:11px;color:var(--muted);float:right;}
+
+  .status-banner{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:.85rem;border:1.5px solid;}
+  .status-banner.pending{background:#f0fdf4;border-color:#86efac;}
+  .status-banner.success{background:#f0fdf4;border-color:#86efac;}
+  .status-banner.error{background:#fef2f2;border-color:#fca5a5;}
+  .status-banner.off{background:#fef9c3;border-color:#fde047;color:#854d0e;}
+
+  .history-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .history-row:last-child{border-bottom:none;}
+  .history-row .hleft strong{display:block;font-size:14px;}
+  .history-row .hleft span{font-size:12px;color:var(--muted);}
+  .history-score{font-weight:700;}
+
+  .nav-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .nav-tabs button{border:1.5px solid var(--border);background:#fff;color:var(--navy);padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600;}
+  .nav-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  footer.note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =======================================================================
+   SHEETS_CONFIG — Google Sheets score-saving (per required methodology)
+   ======================================================================= */
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = JSON.parse(localStorage.getItem('math7plus_sessionScores') || '[]');
+let fullResults = JSON.parse(localStorage.getItem('math7plus_fullResults') || '[]');
+
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',   // REQUIRED — do not change
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  const wrap = document.getElementById('sheets-save-status');
+  if (!icon || !msg || !wrap) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    wrap.className = 'status-banner success';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    wrap.className = 'status-banner error';
+  }
+}
+
+/* =======================================================================
+   DIAGRAMS — real inline SVG geometry, not decorative images
+   ======================================================================= */
+const SVG = {
+  composition: `
+  <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(105,105)">
+      <circle r="80" fill="none" stroke="#dde7ee" stroke-width="40"/>
+      <circle r="80" fill="none" stroke="#1d6fa5" stroke-width="40"
+              stroke-dasharray="391.9 502.4" stroke-dashoffset="0" transform="rotate(-90)"/>
+      <circle r="80" fill="none" stroke="#2f9e5c" stroke-width="40"
+              stroke-dasharray="105.5 502.4" stroke-dashoffset="-391.9" transform="rotate(-90)"/>
+      <circle r="80" fill="none" stroke="#e2a53b" stroke-width="40"
+              stroke-dasharray="5.0 502.4" stroke-dashoffset="-497.4" transform="rotate(-90)"/>
+      <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2733">Air</text>
+    </g>
+    <g font-size="12.5" fill="#1b2733">
+      <rect x="215" y="55" width="12" height="12" fill="#1d6fa5"/>
+      <text x="232" y="65">Nitrogen — 78%</text>
+      <rect x="215" y="80" width="12" height="12" fill="#2f9e5c"/>
+      <text x="232" y="90">Oxygen — 21%</text>
+      <rect x="215" y="105" width="12" height="12" fill="#e2a53b"/>
+      <text x="232" y="115">Argon &amp; CO₂ — 1%</text>
+    </g>
+  </svg>`,
+
+  pressure: `
+  <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="230" x2="380" y2="230" stroke="#1b2733" stroke-width="2"/>
+    <text x="10" y="245" font-size="11" fill="#5c6b78">Earth's surface</text>
+    <line x1="100" y1="60" x2="100" y2="230" stroke="#1b2733" stroke-width="2" stroke-dasharray="3 3"/>
+    <rect x="70" y="40" width="60" height="190" rx="6" fill="#eaf6fd" stroke="#1d6fa5" stroke-width="1.5"/>
+    <line x1="270" y1="120" x2="270" y2="230" stroke="#1b2733" stroke-width="2" stroke-dasharray="3 3"/>
+    <rect x="240" y="100" width="60" height="130" rx="6" fill="#eaf6fd" stroke="#1d6fa5" stroke-width="1.5"/>
+    <g fill="#1d6fa5">
+      <circle cx="82" cy="55" r="3.4"/><circle cx="100" cy="50" r="3.4"/><circle cx="118" cy="58" r="3.4"/>
+      <circle cx="88" cy="80" r="3.4"/><circle cx="108" cy="78" r="3.4"/><circle cx="120" cy="90" r="3.4"/>
+      <circle cx="80" cy="105" r="3.4"/><circle cx="100" cy="108" r="3.4"/><circle cx="118" cy="112" r="3.4"/>
+      <circle cx="86" cy="132" r="3.4"/><circle cx="104" cy="130" r="3.4"/><circle cx="120" cy="138" r="3.4"/>
+      <circle cx="82" cy="158" r="3.4"/><circle cx="100" cy="160" r="3.4"/><circle cx="118" cy="165" r="3.4"/>
+      <circle cx="88" cy="185" r="3.4"/><circle cx="106" cy="188" r="3.4"/><circle cx="120" cy="195" r="3.4"/>
+      <circle cx="82" cy="212" r="3.4"/><circle cx="100" cy="215" r="3.4"/><circle cx="118" cy="210" r="3.4"/>
+    </g>
+    <g fill="#1d6fa5">
+      <circle cx="252" cy="115" r="3.4"/><circle cx="270" cy="110" r="3.4"/><circle cx="288" cy="118" r="3.4"/>
+      <circle cx="260" cy="150" r="3.4"/><circle cx="280" cy="155" r="3.4"/>
+      <circle cx="255" cy="190" r="3.4"/><circle cx="278" cy="195" r="3.4"/><circle cx="290" cy="180" r="3.4"/>
+    </g>
+    <path d="M100 15 L100 35 M92 28 L100 38 L108 28" stroke="#0f2942" stroke-width="2.5" fill="none"/>
+    <path d="M270 65 L270 95 M262 88 L270 98 L278 88" stroke="#0f2942" stroke-width="2.5" fill="none"/>
+    <text x="100" y="10" text-anchor="middle" font-size="11" fill="#0f2942">weight of air</text>
+    <text x="100" y="240" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2733">Sea Level — taller column, higher pressure</text>
+    <text x="270" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2733">High Altitude — shorter column, lower pressure</text>
+  </svg>`,
+
+  layers: `
+  <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="200" height="270" fill="#020c1a"/>
+    <rect x="0" y="230" width="200" height="40" fill="#3a2a18"/>
+    <rect x="0" y="200" width="200" height="30" fill="#1d6fa5" opacity=".9"/>
+    <rect x="0" y="150" width="200" height="50" fill="#4fb3e8" opacity=".85"/>
+    <rect x="0" y="95" width="200" height="55" fill="#8fd0ee" opacity=".8"/>
+    <rect x="0" y="45" width="200" height="50" fill="#c9e9f7" opacity=".75"/>
+    <rect x="0" y="0" width="200" height="45" fill="#eaf6fd" opacity=".55"/>
+    <g font-size="11.5" fill="#0f2942" font-weight="700">
+      <text x="205" y="220">Troposphere</text>
+      <text x="205" y="180">Stratosphere</text>
+      <text x="205" y="125">Mesosphere</text>
+      <text x="205" y="72">Thermosphere</text>
+      <text x="205" y="25">Exosphere</text>
+    </g>
+    <g font-size="10" fill="#5c6b78">
+      <text x="205" y="233">0–12 km · weather, we live here</text>
+      <text x="205" y="193">12–50 km · ozone layer</text>
+      <text x="205" y="138">50–85 km · coldest layer</text>
+      <text x="205" y="85">85–600 km · hottest, ionosphere</text>
+      <text x="205" y="38">600+ km · satellites, "space"</text>
+    </g>
+    <text x="100" y="285" text-anchor="middle" font-size="11" fill="#3a2a18" font-weight="700">Earth's surface</text>
+  </svg>`,
+
+  greenhouse: `
+  <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="400" height="250" fill="#eaf6fd"/>
+    <circle cx="55" cy="45" r="28" fill="#e2a53b"/>
+    <text x="55" y="90" text-anchor="middle" font-size="11" fill="#1b2733" font-weight="700">Sun</text>
+    <path d="M20 205 Q200 165 380 205 L400 250 L0 250 Z" fill="#2f9e5c"/>
+    <text x="200" y="235" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="700">Earth's surface</text>
+    <path d="M20 150 Q200 118 380 150" stroke="#4fb3e8" stroke-width="18" fill="none" opacity=".55"/>
+    <text x="200" y="112" text-anchor="middle" font-size="11" fill="#0f2942" font-weight="700">Atmosphere (greenhouse gases)</text>
+    <line x1="80" y1="70" x2="150" y2="200" stroke="#e2a53b" stroke-width="2"/>
+    <line x1="95" y1="60" x2="230" y2="200" stroke="#e2a53b" stroke-width="2"/>
+    <line x1="110" y1="55" x2="300" y2="205" stroke="#e2a53b" stroke-width="2"/>
+    <path d="M170 195 L150 130" stroke="#d9534f" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M220 197 L245 128" stroke="#d9534f" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M250 130 L270 90" stroke="#d9534f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#d9534f"/>
+      </marker>
+    </defs>
+    <text x="330" y="80" font-size="10.5" fill="#d9534f" font-weight="700">heat trapped</text>
+    <text x="330" y="93" font-size="10.5" fill="#d9534f" font-weight="700">&amp; re-radiated</text>
+  </svg>`
+};
+
+/* =======================================================================
+   QUESTION BANK — 40 unique questions, NC 7th grade Earth Science (ESS.7.2)
+   Topics: Composition & Properties of Air, Atmospheric Pressure & Density,
+   Layers of the Atmosphere, Ozone Layer & UV Index, Heat Index & Air
+   Pollution, Greenhouse Effect & Human Impact
+   ======================================================================= */
+const T = {
+  C: 'Composition & Properties of Air',
+  P: 'Atmospheric Pressure & Density',
+  L: 'Layers of the Atmosphere',
+  O: 'Ozone Layer & UV Index',
+  H: 'Heat Index & Air Pollution',
+  G: 'Greenhouse Effect & Human Impact'
+};
+
+const QUESTIONS = {
+1:{topic:T.C, q:"What gas makes up about 78% of Earth's atmosphere?", choices:["Oxygen","Argon","Nitrogen","Carbon dioxide"], correct:2, exp:"Nitrogen makes up about 78% of the atmosphere, the largest share of the gases we breathe.", diagram:"composition"},
+2:{topic:T.C, q:"What gas makes up about 21% of Earth's atmosphere?", choices:["Nitrogen","Argon","Ozone","Oxygen"], correct:3, exp:"Oxygen makes up about 21% of the atmosphere and is essential for humans and animals to breathe.", diagram:"composition"},
+3:{topic:T.C, q:"Which of these makes up about 1% of the atmosphere along with other trace gases?", choices:["Argon and CO2","Nitrogen gas","Oxygen gas","Water vapor"], correct:0, exp:"Argon, carbon dioxide, and other trace gases make up about 1% of the atmosphere."},
+4:{topic:T.C, q:"Air is described as having mass because...", choices:["it is a force","it is made of matter","it takes up space","it is invisible"], correct:1, exp:"Air has mass because it is made of matter — tiny particles of gas."},
+5:{topic:T.C, q:"Which property of air describes the fact that air takes up space?", choices:["Density","Pressure","Mass","Volume"], correct:3, exp:"Volume describes the amount of space that air takes up."},
+6:{topic:T.C, q:"Which best explains why hot air rises and cold air sinks?", choices:["Hot air has more mass","Cold air has more pressure","Hot air is less dense","Hot air takes up less volume"], correct:2, exp:"Hot air molecules spread farther apart, making hot air less dense, so it rises above denser cold air."},
+7:{topic:T.C, q:"Air pressure is best defined as", choices:["the weight of air pushing down","the space air takes up","the mass of air molecules","the temperature of the air"], correct:0, exp:"Air pressure is the force caused by the weight of air pressing down on a surface."},
+39:{topic:T.C, q:"Which gas is essential for humans and animals to breathe and makes up about 21% of air?", choices:["Nitrogen","Oxygen","Carbon dioxide","Argon"], correct:1, exp:"Oxygen, about 21% of the atmosphere, is the gas humans and animals need to breathe."},
+
+8:{topic:T.P, q:"As altitude increases, air pressure...", choices:["Increases","Stays the same","Doubles","Decreases"], correct:3, exp:"At higher altitude there is a shorter column of air above pushing down, so air pressure decreases."},
+9:{topic:T.P, q:"Why is air pressure higher at sea level than at the top of a mountain?", choices:["A taller column of air presses down","There is more oxygen at sea level","The temperature is higher at sea level","There is less gravity at sea level"], correct:0, exp:"At sea level, a taller column of air stretches up to the top of the atmosphere, pushing down with more force.", diagram:"pressure"},
+10:{topic:T.P, q:"At a higher altitude, the same volume of air contains...", choices:["More molecules, making it denser","The same number of molecules","Fewer molecules, so it is less dense","No molecules at all"], correct:2, exp:"At higher altitudes, the same amount of space contains fewer air molecules, making the air less dense.", diagram:"pressure"},
+11:{topic:T.P, q:"Which instrument is used to measure air pressure?", choices:["Thermometer","Barometer","Anemometer","Hygrometer"], correct:1, exp:"A barometer measures atmospheric pressure and helps forecast weather changes."},
+12:{topic:T.P, q:"A barometer is most useful for", choices:["Measuring wind speed","Measuring humidity","Measuring temperature at altitude","Forecasting weather changes"], correct:3, exp:"Barometers track changes in air pressure, which helps forecast upcoming weather."},
+13:{topic:T.P, q:"Between two equal-size boxes of air — one 25 km high and one 100 km high — which box of air is LESS dense?", choices:["The 100 km box","The 25 km box","They are equally dense","Cannot be determined"], correct:0, exp:"The box at 100 km (higher altitude) has fewer air molecules in the same volume, making it less dense."},
+
+14:{topic:T.L, q:"Which layer of the atmosphere is closest to Earth's surface?", choices:["Stratosphere","Mesosphere","Troposphere","Thermosphere"], correct:2, exp:"The troposphere is the lowest layer, closest to Earth's surface, where we live.", diagram:"layers"},
+15:{topic:T.L, q:"What is the correct order of the atmospheric layers from Earth's surface outward?", choices:["Exosphere, Thermosphere, Mesosphere, Stratosphere, Troposphere","Troposphere, Stratosphere, Mesosphere, Thermosphere, Exosphere","Troposphere, Mesosphere, Stratosphere, Thermosphere, Exosphere","Stratosphere, Troposphere, Thermosphere, Mesosphere, Exosphere"], correct:1, exp:"From the surface outward: Troposphere, Stratosphere, Mesosphere, Thermosphere, Exosphere.", diagram:"layers"},
+16:{topic:T.L, q:"In which layer does almost all weather occur?", choices:["Stratosphere","Mesosphere","Exosphere","Troposphere"], correct:3, exp:"Weather occurs in the troposphere, the layer closest to Earth's surface."},
+17:{topic:T.L, q:"Which layer contains the ozone layer that absorbs UV radiation?", choices:["Stratosphere","Troposphere","Mesosphere","Thermosphere"], correct:0, exp:"The stratosphere contains the ozone layer, which absorbs harmful UV radiation."},
+18:{topic:T.L, q:"In the mesosphere, as altitude increases, temperature...", choices:["Increases","Stays constant","Decreases","Increases then decreases"], correct:2, exp:"In the mesosphere, temperature decreases with altitude, making it the coldest atmospheric layer."},
+19:{topic:T.L, q:"Which layer is the hottest layer, where temperature increases with altitude?", choices:["Mesosphere","Thermosphere","Stratosphere","Exosphere"], correct:1, exp:"The thermosphere is the hottest layer because it absorbs high-energy solar radiation."},
+20:{topic:T.L, q:"Which layer contains the ionosphere and reflects radio waves back to Earth?", choices:["Troposphere","Mesosphere","Exosphere","Thermosphere"], correct:3, exp:"The thermosphere contains the ionosphere, which reflects radio waves back to Earth."},
+21:{topic:T.L, q:"Which layer is the outermost layer of the atmosphere, where satellites orbit?", choices:["Exosphere","Thermosphere","Mesosphere","Stratosphere"], correct:0, exp:"The exosphere is the outermost layer, where satellites and space shuttles orbit Earth."},
+40:{topic:T.L, q:"As you move from the troposphere into the stratosphere, what happens to the temperature trend?", choices:["It keeps decreasing at the same rate","It stays exactly the same","It begins to increase with altitude","It becomes impossible to measure"], correct:2, exp:"Temperature starts increasing in the stratosphere because the ozone layer absorbs UV radiation and warms the air."},
+
+22:{topic:T.O, q:"What is the main function of the ozone layer?", choices:["To create weather patterns","To absorb harmful UV radiation","To reflect radio waves","To trap heat near Earth's surface"], correct:1, exp:"The ozone layer absorbs most of the sun's harmful ultraviolet (UV) radiation."},
+23:{topic:T.O, q:"What causes ozone depletion?", choices:["Water vapor in the air","Nitrogen gas molecules","Oxygen in the atmosphere","CFCs (chlorofluorocarbons)"], correct:3, exp:"CFCs, once used in aerosol sprays and cooling devices, break down and destroy ozone molecules."},
+24:{topic:T.O, q:"In which layer is ozone helpful, and in which is it harmful to breathe?", choices:["Helpful in stratosphere, harmful in troposphere","Helpful in troposphere, harmful in stratosphere","Helpful in both layers","Harmful in both layers"], correct:0, exp:"Ozone is helpful in the stratosphere (blocking UV rays) but harmful to breathe in the troposphere."},
+25:{topic:T.O, q:"The UV index is a scale that measures", choices:["How hot the air feels to your skin","The level of air pollution outside","How intense the sun's UV rays are","The overall atmospheric pressure"], correct:2, exp:"The UV index, from 1–11+, tells you how intense the sun's UV rays are predicted to be."},
+26:{topic:T.O, q:"How does a thinner ozone layer affect the UV index?", choices:["It lowers the UV index","It raises the UV index","It has no effect on UV index","It only affects heat index"], correct:1, exp:"A thinner ozone layer lets more UV radiation reach Earth's surface, raising the UV index."},
+27:{topic:T.O, q:"Which of these historically released CFCs that contributed to ozone depletion?", choices:["Reusable water bottles","Rooftop solar panels","Wind turbine blades","Aerosol spray cans"], correct:3, exp:"Older aerosol spray cans, cooling devices, and foam production released ozone-depleting CFCs."},
+
+28:{topic:T.H, q:"Heat index describes", choices:["What the temperature feels like outside","The actual air temperature alone","The intensity of UV rays outside","The atmospheric pressure at the ground"], correct:0, exp:"Heat index is what the temperature feels like to the body when humidity and air temperature combine."},
+29:{topic:T.H, q:"How does high humidity affect the heat index?", choices:["It makes the air feel cooler","It has almost no effect at all","It makes the air feel hotter","It slightly lowers air pressure"], correct:2, exp:"High humidity slows sweat evaporation, so the body can't cool off as easily, making it feel hotter."},
+30:{topic:T.H, q:"How does a high heat index impact air pollution?", choices:["It has no effect on pollution","It traps pollutants near the ground","It removes pollutants from the air","It only affects the ozone layer"], correct:1, exp:"Higher temperatures trap pollutants near the ground, increasing the concentration of harmful substances."},
+35:{topic:T.H, q:"What does AQI stand for?", choices:["Atmospheric Quality Indicator","Annual Quality Index","Air Quantity Index","Air Quality Index"], correct:3, exp:"AQI stands for Air Quality Index, a measure of how polluted the air is."},
+36:{topic:T.H, q:"Wildfires can affect air quality by", choices:["Releasing smoke that lowers air quality","Removing all pollutants from the air","Greatly increasing oxygen levels","Actively cooling the atmosphere"], correct:0, exp:"Wildfires release smoke and particulates into the air, which can significantly lower air quality."},
+37:{topic:T.H, q:"Which of these is a type of severe storm associated with hazardous weather?", choices:["Volcanic eruption","Earthquake","Hurricane","Tsunami"], correct:2, exp:"Hurricanes are severe storms, along with tornadoes, blizzards, and thunderstorms, that can pose hazards."},
+38:{topic:T.H, q:"A mitigation strategy for reducing the impact of hazardous heat index days includes", choices:["Staying outside during the peak afternoon heat","Staying hydrated and limiting outdoor time","Continuing to ignore weather alerts","Increasing strenuous physical activity outdoors"], correct:1, exp:"Staying hydrated and limiting outdoor activity during dangerous heat helps reduce health risks."},
+
+31:{topic:T.G, q:"What is the greenhouse effect?", choices:["Gases reflect all sunlight away from Earth","Gases block all UV radiation","Gases create wind patterns","Gases trap the sun's heat, warming Earth"], correct:3, exp:"The greenhouse effect occurs when gases trap the sun's heat in the atmosphere, warming the Earth.", diagram:"greenhouse"},
+32:{topic:T.G, q:"Which of the following is a major greenhouse gas?", choices:["Carbon dioxide","Nitrogen gas","Argon gas","Oxygen gas"], correct:0, exp:"Carbon dioxide is a major greenhouse gas, along with methane, nitrous oxide, water vapor, and CFCs.", diagram:"greenhouse"},
+33:{topic:T.G, q:"Which human activity contributes to an increase in greenhouse gases?", choices:["Recycling household waste","Using solar panels","Burning fossil fuels","Planting new trees"], correct:2, exp:"Burning fossil fuels releases extra greenhouse gases like carbon dioxide into the atmosphere."},
+34:{topic:T.G, q:"Which action would help reduce greenhouse gas emissions?", choices:["Burning more fossil coal","Using renewable energy sources","Cutting down more forests","Increasing car exhaust fumes"], correct:1, exp:"Using green energy sources like solar and wind helps reduce greenhouse gas emissions."}
+};
+
+const TEST1_IDS = [1,3,5,7,8,10,12,14,16,18,20,22,24,26,28,30,31,33,36,38];
+const TEST2_IDS = [2,4,6,39,9,11,13,15,17,19,21,40,23,25,27,29,35,37,32,34];
+
+/* =======================================================================
+   APP STATE & HELPERS
+   ======================================================================= */
+const app = document.getElementById('app');
+let state = { screen: 'home', testNum: null, order: [], idx: 0, answers: [], selected: null,
+              qStartTime: 0, testStartTime: 0, tickHandle: null };
+
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+}
+function letter(i){ return ['A','B','C','D'][i]; }
+function gradeFor(pct){
+  if(pct>=97) return 'A+';
+  if(pct>=93) return 'A';
+  if(pct>=90) return 'A-';
+  if(pct>=87) return 'B+';
+  if(pct>=83) return 'B';
+  if(pct>=80) return 'B-';
+  if(pct>=77) return 'C+';
+  if(pct>=73) return 'C';
+  if(pct>=70) return 'C-';
+  if(pct>=60) return 'D';
+  return 'F';
+}
+function gradeColor(pct){
+  if(pct>=85) return '#2f9e5c';
+  if(pct>=70) return '#e2a53b';
+  return '#d9534f';
+}
+function persist(){
+  localStorage.setItem('math7plus_sessionScores', JSON.stringify(sessionScores));
+  localStorage.setItem('math7plus_fullResults', JSON.stringify(fullResults));
+}
+
+function topBar(activeTab){
+  return `
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🌎</div>
+      <div>
+        <h1>Atmosphere Practice Tests</h1>
+        <p>7th Grade Earth Science · Wake County, NC</p>
+      </div>
+    </div>
+    ${_studentName ? `<div class="student-pill">👤 ${escapeHtml(_studentName)} <button onclick="changeStudent()">change</button></div>` : ''}
+  </div>
+  <div class="nav-tabs">
+    <button class="${activeTab==='home'?'active':''}" onclick="goHome()">Practice Tests</button>
+    <button class="${activeTab==='scores'?'active':''}" onclick="goScores()">My Scores</button>
+  </div>`;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* =======================================================================
+   NAME MODAL
+   ======================================================================= */
+function renderNameModal(){
+  app.innerHTML = `
+  <div class="modal-backdrop">
+    <div class="modal">
+      <h2>Welcome! 👋</h2>
+      <p class="muted">Enter your name so your scores can be tracked and saved.</p>
+      <input id="name-input" type="text" placeholder="Your full name" autofocus>
+      <button class="btn full" onclick="submitName()">Start Practicing</button>
+    </div>
+  </div>`;
+  document.getElementById('name-input').addEventListener('keydown', e=>{ if(e.key==='Enter') submitName(); });
+}
+function submitName(){
+  const v = document.getElementById('name-input').value.trim();
+  if(!v){ return; }
+  _studentName = v;
+  localStorage.setItem('math7plus_studentName', v);
+  render();
+}
+function changeStudent(){
+  renderNameModal();
+}
+
+/* =======================================================================
+   HOME SCREEN
+   ======================================================================= */
+function goHome(){ state.screen='home'; render(); }
+function goScores(){ state.screen='scores'; render(); }
+
+function renderHome(){
+  app.innerHTML = `
+  ${topBar('home')}
+  <div class="card">
+    <h2>Choose a practice test</h2>
+    <p class="muted" style="margin-top:0;font-size:13px;">Each test has 20 unique questions covering atmosphere composition, pressure &amp; density, the five layers, the ozone layer &amp; UV index, heat index &amp; air pollution, and the greenhouse effect. No questions repeat between the two tests. Diagrams appear right in the questions that need them.</p>
+    <div class="grid2" style="margin-top:14px;">
+      <div class="test-card" onclick="startTest(1)">
+        <div class="num">Test 1</div>
+        <h3>Atmosphere Practice — Set A</h3>
+        <p>20 questions · timed · covers all six topic areas</p>
+        <div class="meta"><span>⏱ Self-paced</span><span>📊 4 diagrams</span></div>
+      </div>
+      <div class="test-card" onclick="startTest(2)">
+        <div class="num">Test 2</div>
+        <h3>Atmosphere Practice — Set B</h3>
+        <p>20 questions · timed · no overlap with Set A</p>
+        <div class="meta"><span>⏱ Self-paced</span><span>📊 4 diagrams</span></div>
+      </div>
+    </div>
+  </div>
+  <footer class="note">Scores save to your teacher's Google Sheet automatically, and also stay saved on this device.</footer>
+  `;
+}
+
+/* =======================================================================
+   QUIZ FLOW
+   ======================================================================= */
+function shuffledChoices(qid){
+  // stable per-question order (based on qid) so it doesn't reshuffle on re-render
+  return [0,1,2,3];
+}
+
+function startTest(n){
+  state.screen = 'quiz';
+  state.testNum = n;
+  state.order = (n===1 ? TEST1_IDS : TEST2_IDS).slice();
+  state.idx = 0;
+  state.answers = [];
+  state.selected = null;
+  state.testStartTime = Date.now();
+  state.qStartTime = Date.now();
+  render();
+  startTicker();
+}
+
+function startTicker(){
+  if(state.tickHandle) clearInterval(state.tickHandle);
+  state.tickHandle = setInterval(()=>{
+    const el = document.getElementById('live-timer');
+    if(el) el.textContent = fmtTime(Date.now()-state.qStartTime);
+    const tot = document.getElementById('total-timer');
+    if(tot) tot.textContent = 'Total: '+fmtTime(Date.now()-state.testStartTime);
+  }, 250);
+}
+function stopTicker(){
+  if(state.tickHandle){ clearInterval(state.tickHandle); state.tickHandle=null; }
+}
+
+function selectChoice(i){
+  state.selected = i;
+  render();
+}
+
+function nextQuestion(){
+  if(state.selected===null) return;
+  const qid = state.order[state.idx];
+  const q = QUESTIONS[qid];
+  const timeMs = Date.now()-state.qStartTime;
+  state.answers.push({ qid, question:q.q, topic:q.topic, choiceIndex:state.selected,
+    choiceText:q.choices[state.selected], correctIndex:q.correct, correctText:q.choices[q.correct],
+    isCorrect: state.selected===q.correct, timeMs });
+
+  if(state.idx < state.order.length-1){
+    state.idx++;
+    state.selected = null;
+    state.qStartTime = Date.now();
+    render();
+  } else {
+    finishTest();
+  }
+}
+
+function finishTest(){
+  stopTicker();
+  const totalTimeMs = Date.now()-state.testStartTime;
+  const correct = state.answers.filter(a=>a.isCorrect).length;
+  const total = state.answers.length;
+  const pct = Math.round(correct/total*100);
+  const grade = gradeFor(pct);
+
+  // topic breakdown
+  const topicMap = {};
+  state.answers.forEach(a=>{
+    if(!topicMap[a.topic]) topicMap[a.topic] = {correct:0, total:0};
+    topicMap[a.topic].total++;
+    if(a.isCorrect) topicMap[a.topic].correct++;
+  });
+  const topicBreakdownStr = Object.keys(topicMap).map(t=>`${t}: ${topicMap[t].correct}/${topicMap[t].total}`).join(' | ');
+
+  const result = {
+    title: 'Atmosphere Practice Test — Set '+(state.testNum===1?'A':'B'),
+    correct, total, pct, grade,
+    date: new Date().toLocaleDateString(),
+    timeTaken: fmtTime(totalTimeMs),
+    topicBreakdown: topicBreakdownStr,
+    topicMap,
+    answers: state.answers,
+    student: _studentName
+  };
+
+  const entry = { title: result.title, correct, total, pct, date: result.date, student: _studentName, timeTaken: result.timeTaken, grade };
+  sessionScores.push(entry);
+  fullResults.push(result);
+  persist();
+
+  state.screen = 'results';
+  state.lastResult = result;
+  render();
+
+  saveToSheets({
+    student: _studentName,
+    quizTitle: result.title,
+    correct: correct,
+    total: total,
+    pct: pct+'%',
+    grade: grade,
+    date: result.date,
+    timeTaken: result.timeTaken,
+    topicBreakdown: topicBreakdownStr
+  });
+}
+
+function renderQuiz(){
+  const qid = state.order[state.idx];
+  const q = QUESTIONS[qid];
+  const progressPct = Math.round((state.idx/state.order.length)*100);
+
+  app.innerHTML = `
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🌎</div>
+      <div>
+        <h1>Set ${state.testNum===1?'A':'B'} — Question ${state.idx+1} of ${state.order.length}</h1>
+        <p id="total-timer">Total: ${fmtTime(Date.now()-state.testStartTime)}</p>
+      </div>
+    </div>
+    <div class="timer-badge">⏱ <span id="live-timer">00:00</span></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+  </div>
+  <div class="card">
+    <div class="q-topic">${q.topic}</div>
+    <div class="q-text">${escapeHtml(q.q)}</div>
+    ${q.diagram ? `<div class="diagram-box">${SVG[q.diagram]}<div class="diagram-caption">Use the diagram to help answer this question.</div></div>` : ''}
+    ${q.choices.map((c,i)=>`
+      <button class="choice ${state.selected===i?'selected':''}" onclick="selectChoice(${i})">
+        <span class="choice-letter">${letter(i)}</span>${escapeHtml(c)}
+      </button>`).join('')}
+    <div class="quiz-actions">
+      <span class="muted" style="font-size:12.5px;">${state.answers.length} answered so far</span>
+      <button class="btn" ${state.selected===null?'disabled':''} onclick="nextQuestion()">
+        ${state.idx < state.order.length-1 ? 'Next Question →' : 'Finish Test'}
+      </button>
+    </div>
+  </div>`;
+  startTicker();
+}
+
+/* =======================================================================
+   RESULTS SCREEN
+   ======================================================================= */
+function renderResults(){
+  const r = state.lastResult;
+  const color = gradeColor(r.pct);
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" class="status-banner pending">
+        <span id="sheets-save-icon">⏳</span>
+        <span id="sheets-save-msg">Saving to Google Sheets...</span>
+       </div>`
+    : `<div class="status-banner off">⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in SHEETS_CONFIG.</div>`;
+
+  app.innerHTML = `
+  ${topBar('home')}
+  <div class="card" style="text-align:center;">
+    ${sheetsNote}
+    <h2>${escapeHtml(r.title)}</h2>
+    <div class="score-circle" style="background:${color};">
+      <div class="pct">${r.pct}%</div>
+      <div class="frac">${r.correct}/${r.total} correct</div>
+    </div>
+    <div class="grade-row">
+      <div>Grade<strong>${r.grade}</strong></div>
+      <div>Total Time<strong>${r.timeTaken}</strong></div>
+      <div>Date<strong>${r.date}</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Results by topic</h3>
+    ${Object.keys(r.topicMap).map(t=>{
+      const d = r.topicMap[t];
+      const pct = Math.round(d.correct/d.total*100);
+      return `<div class="topic-bar-row">
+        <div class="tname">${t}</div>
+        <div class="topic-bar-track"><div class="topic-bar-fill" style="width:${pct}%"></div></div>
+        <div class="tfrac">${d.correct}/${d.total}</div>
+      </div>`;
+    }).join('')}
+  </div>
+
+  <div class="card">
+    <h3>Question-by-question review</h3>
+    ${r.answers.map((a,i)=>`
+      <div class="review-item ${a.isCorrect?'correct':'incorrect'}">
+        <span class="review-time">${fmtTime(a.timeMs)}</span>
+        <div class="rq">Q${i+1}. ${escapeHtml(a.question)}</div>
+        <div class="ra">Your answer: ${escapeHtml(a.choiceText)}
+          <span class="rtag ${a.isCorrect?'correct':'incorrect'}">${a.isCorrect?'Correct':'Incorrect'}</span>
+        </div>
+        ${!a.isCorrect ? `<div class="ra">Correct answer: ${escapeHtml(a.correctText)}</div>` : ''}
+      </div>`).join('')}
+  </div>
+
+  <div class="grid2">
+    <button class="btn secondary full" onclick="goHome()">Back to Tests</button>
+    <button class="btn full" onclick="goScores()">View My Scores</button>
+  </div>
+  `;
+}
+
+/* =======================================================================
+   SCORES SCREEN
+   ======================================================================= */
+function renderScoresPage(){
+  const banner = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-status-banner" class="status-banner success">🔗 Connected to Google Sheets — new scores save automatically.</div>`
+    : `<div id="sheets-status-banner" class="status-banner off">⚠️ Google Sheets not configured — scores are only saved on this device.</div>`;
+
+  const historyHtml = sessionScores.length===0
+    ? `<p class="muted">No tests taken yet on this device. Take a practice test to see your history here.</p>`
+    : sessionScores.slice().reverse().map(s=>`
+      <div class="history-row">
+        <div class="hleft">
+          <strong>${escapeHtml(s.title)}</strong>
+          <span>${escapeHtml(s.student)} · ${s.date} · ⏱ ${s.timeTaken}</span>
+        </div>
+        <div class="history-score" style="color:${gradeColor(s.pct)};">${s.pct}% (${s.grade})</div>
+      </div>`).join('');
+
+  app.innerHTML = `
+  ${topBar('scores')}
+  <div id="scores-content" class="card">
+    ${banner}
+    <div class="student-pill" style="margin-bottom:14px;">👤 ${escapeHtml(_studentName)} <button onclick="changeStudent()">change</button></div>
+    <h3>Score history (this device)</h3>
+    ${historyHtml}
+  </div>
+  `;
+}
+
+/* =======================================================================
+   MAIN RENDER SWITCH
+   ======================================================================= */
+function render(){
+  stopTicker();
+  if(!_studentName){ renderNameModal(); return; }
+  if(state.screen==='home') renderHome();
+  else if(state.screen==='quiz') renderQuiz();
+  else if(state.screen==='results') renderResults();
+  else if(state.screen==='scores') renderScoresPage();
+  else renderHome();
+}
+
+render();
+</script>
+</body>
+</html>
