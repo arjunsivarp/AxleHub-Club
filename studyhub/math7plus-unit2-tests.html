@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math 7 Plus – Unit 2 Practice Tests</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f1f5f9;color:#0f172a;margin:0}
+nav{background:#1e293b;padding:10px 16px;display:flex;gap:12px;align-items:center}
+nav b{color:#fff;flex:1}nav button{background:#334155;color:#fff;border:0;padding:6px 12px;border-radius:6px;cursor:pointer}
+#app{max-width:760px;margin:16px auto;padding:0 12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0002}
+.b{background:#2563eb;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer;margin:4px 0}
+.b:disabled{background:#94a3b8}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:8px;padding:10px;margin:6px 0;font-size:1rem;cursor:pointer}
+.opt.sel{border-color:#2563eb;background:#dbeafe}
+.hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#tm{color:#475569;font-variant-numeric:tabular-nums}
+.con{display:inline-block;background:#e0e7ff;color:#3730a3;font-size:.75rem;padding:2px 8px;border-radius:99px}
+.ok{color:#16a34a}.no{color:#dc2626}
+#name-modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center}
+#name-modal .card{width:300px}#name-input{width:100%;padding:8px;font-size:1rem;box-sizing:border-box;margin:8px 0}
+svg{max-width:260px;display:block;margin:6px auto}
+details{margin:6px 0}summary{cursor:pointer}
+.rv{border-top:1px solid #e2e8f0;padding:8px 0;font-size:.92rem}
+</style></head><body>
+<nav><b>📐 Math 7 Plus · Unit 2</b><button onclick="home()">Home</button><button onclick="scoresPage()">Scores</button></nav>
+<div id="app"></div>
+<script>
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+let cur = null, iv = null;
+const LS = 'math7plus_u2_scores';
+
+// Question format: [concept, text, [correct, wrong, wrong, wrong], diagram]
+// Diagrams: ['r', top, side] rectangle | ['t', apex, left, right] triangle | ['l', leftAngle, rightAngle] straight line
+const TW='Two-step equations',DP='Distributive property',EQ='Equivalent expressions',VB='Variables on both sides',IN='Inequalities',GE='Geometry equations',WP='Word problems';
+const A=[
+[TW,'Solve: 3x + 7 = 28',['x = 7','x = 8','x = 21','x = 35/3']],
+[TW,'Solve: x/4 − 3 = 5',['x = 32','x = 8','x = 2','x = 12']],
+[TW,'Solve: −2x + 9 = −5',['x = 7','x = −7','x = 2','x = −2']],
+[TW,'Solve: (2/3)x − 4 = 8',['x = 18','x = 8','x = 6','x = 12']],
+[DP,'Simplify: 4(2x − 3)',['8x − 12','8x − 3','6x − 12','8x + 12']],
+[DP,'Simplify: 3(x + 4) − 2x',['x + 12','5x + 12','x + 4','5x + 4']],
+[EQ,'Which expression is equivalent to 6x + 9?',['3(2x + 3)','3(2x + 9)','6(x + 9)','9(x + 6)']],
+[DP,'Solve: 5(x − 2) = 35',['x = 9','x = 5','x = 7','x = 37/5']],
+[VB,'Solve: 4x − 3 = 2x + 11',['x = 7','x = 4','x = 14','x = 7/3']],
+[VB,'Solve: 3(x + 1) = 2x + 10',['x = 7','x = 13','x = 3','x = 9']],
+[IN,'Solve: 2x − 5 > 9',['x > 7','x > 2','x < 7','x > 14']],
+[IN,'Solve: −3x ≤ 12',['x ≥ −4','x ≤ −4','x ≥ 4','x ≤ 4']],
+[IN,'Solve: x/2 + 3 < 8',['x < 10','x < 5','x > 10','x < 22']],
+[IN,'Which value makes 4x + 1 ≥ 17 true and is the smallest such whole number?',['x = 4','x = 3','x = 2','x = −4']],
+[GE,'The perimeter of the rectangle is 46 cm. Write and solve an equation to find w.',['w = 8 cm','w = 16 cm','w = 31 cm','w = 4 cm'],['r','15 cm','w']],
+[GE,'The three angles of the triangle are x°, 2x° and 3x°. Find x.',['x = 30','x = 60','x = 90','x = 20'],['t','2x°','x°','3x°']],
+[GE,'The two angles form a straight line (they add to 180°). Find x.',['x = 30','x = 36','x = 25','x = 18'],['l','(3x + 10)°','(2x + 20)°']],
+[GE,'The perimeter of the rectangle is 38 units. Find x.',['x = 7','x = 9','x = 14','x = 5'],['r','x + 5','x']],
+[WP,'Maya has $50 and spends $8 each week. After how many weeks will she have exactly $10 left?',['5 weeks','6 weeks','4 weeks','8 weeks']],
+[WP,'A taxi charges $3 plus $2 per mile. Ella has $25. Which inequality shows how many miles m she can ride?',['2m + 3 ≤ 25','2m + 3 ≥ 25','2m ≤ 3 + 25','3m + 2 ≤ 25']]
+];
+const B=[
+[TW,'Solve: 5x − 4 = 31',['x = 7','x = 27/5','x = 35','x = 9']],
+[TW,'Solve: x/3 + 6 = 10',['x = 12','x = 4','x = 48','x = 16']],
+[TW,'Solve: −4x − 3 = 13',['x = −4','x = 4','x = −2.5','x = −7']],
+[TW,'Solve: (3/4)x + 2 = 11',['x = 12','x = 9','x = 36','x = 6.75']],
+[DP,'Simplify: 5(x + 2)',['5x + 10','5x + 2','x + 10','5x − 10']],
+[DP,'Simplify: 2(3x − 4) + 5x',['11x − 8','11x − 4','8x − 8','6x − 3']],
+[EQ,'Which expression is equivalent to 12x − 18?',['6(2x − 3)','6(2x − 18)','12(x − 18)','2(6x − 18)']],
+[DP,'Solve: 2(x − 4) = 18',['x = 13','x = 9','x = 5','x = 22']],
+[VB,'Solve: 7x + 2 = 3x + 18',['x = 4','x = 5','x = 2.5','x = 16']],
+[VB,'Solve: 2(x + 5) = 3x + 1',['x = 9','x = −9','x = 11','x = 3']],
+[IN,'Solve: 3x + 4 < 19',['x < 5','x > 5','x < 15','x ≤ 5']],
+[IN,'Solve: −x/2 ≥ 3',['x ≤ −6','x ≥ −6','x ≤ −1.5','x ≥ 6']],
+[IN,'Solve: 4(x − 1) > 12',['x > 4','x > 2','x < 4','x > 16']],
+[IN,'Which value is NOT a solution of 2x − 3 ≤ 7?',['x = 6','x = 5','x = 0','x = −5']],
+[GE,'The perimeter of the rectangle is 36 m. Find the width w.',['w = 5 m','w = 10 m','w = 23 m','w = 7 m'],['r','13 m','w']],
+[GE,'The angles of the triangle are x°, (x + 20)° and (x + 40)°. Find x.',['x = 40','x = 60','x = 30','x = 20'],['t','x°','(x + 20)°','(x + 40)°']],
+[GE,'The angles form a straight line. What is the measure of the larger angle?',['110°','70°','30°','120°'],['l','(4x − 10)°','(2x + 10)°']],
+[GE,'The perimeter of the rectangle is 44 units. Find x.',['x = 7','x = 8','x = 5','x = 6.5'],['r','2x + 1','x']],
+[WP,'A gym charges a $20 sign-up fee plus $12 per month. Jo paid $104 total. For how many months was she a member?',['7 months','8 months','9 months','6 months']],
+[WP,'Sam has $60. He buys a $12 shirt and then concert tickets at $8 each. What is the greatest number of tickets he can buy?',['6 tickets','7 tickets','5 tickets','8 tickets']]
+];
+const C=[
+[WP,'A rectangular garden is 3 ft longer than twice its width. It takes 54 ft of fencing to go all the way around. How long is the garden?',['19 ft','8 ft','11 ft','27 ft'],['r','2w + 3','w']],
+[WP,'Plan A costs $25 plus $4 per GB of data. Plan B costs $10 plus $7 per GB. At how many GB do both plans cost the same?',['5 GB','15 GB','3 GB','8 GB']],
+[WP,'A triangular banner has angles x°, (2x − 10)° and (x + 30)°. What is the measure of the largest angle?',['70°','40°','80°','110°'],['t','x°','(2x − 10)°','(x + 30)°']],
+[WP,'A club needs to raise at least $400. It has $85 and spends $15 on supplies once. Each baked pack sells for $6. How many packs must it sell?',['At least 55','At least 52','At least 66','At most 55']],
+[WP,'A jacket is marked down 20%, then a $6 coupon is applied. The final price is $42. What was the original price?',['$60','$48','$52.50','$57.50']],
+[WP,'A road sign has two angles on a straight line: (3x + 35)° and (5x − 15)°. What is the smaller angle?',['85°','95°','20°','100°'],['l','(3x + 35)°','(5x − 15)°']]
+];
+const T={A:{title:'Unit 2 Test A',qs:A},B:{title:'Unit 2 Test B',qs:B},C:{title:'Advanced Real-World Word Problems',qs:C}};
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const f=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const app=()=>document.getElementById('app');
+
+function dg(d){
+  if(!d)return '';
+  const tx=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="#0f172a">${esc(t)}</text>`;
+  let s='<svg viewBox="0 0 240 130" role="img" aria-label="geometry diagram">';
+  if(d[0]=='r')s+=`<rect x="40" y="28" width="150" height="72" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>${tx(115,20,d[1])}${tx(215,68,d[2])}${tx(115,118,d[1])}${tx(18,68,d[2])}`;
+  if(d[0]=='t')s+=`<polygon points="120,12 25,110 215,110" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>${tx(120,45,d[1])}${tx(62,104,d[2])}${tx(180,104,d[3])}`;
+  if(d[0]=='l')s+=`<line x1="10" y1="100" x2="230" y2="100" stroke="#0369a1" stroke-width="2"/><line x1="110" y1="100" x2="165" y2="15" stroke="#0369a1" stroke-width="2"/><circle cx="110" cy="100" r="3" fill="#0369a1"/>${tx(70,80,d[1])}${tx(170,85,d[2])}`;
+  return s+'</svg>';
+}
+
+function start(k){
+  if(!_studentName){showModal({k});return;}
+  _doLaunch(k);
+}
+function showModal(p){
+  const m=document.createElement('div');m.id='name-modal';
+  m.innerHTML='<div class="card"><h3>Student name</h3><input id="name-input" placeholder="Enter your name"><button class="b" onclick="submitName()">Continue</button></div>';
+  m._pendingLaunch=p;document.body.appendChild(m);
+}
+function submitName(){
+  const m=document.getElementById('name-modal');
+  const name=document.getElementById('name-input').value.trim();
+  if(!name)return;
+  _studentName=name;localStorage.setItem('math7plus_studentName',name);
+  const p=m._pendingLaunch;m.remove();
+  if(p&&p.k)_doLaunch(p.k);else scoresPage();
+}
+function changeName(){_studentName='';localStorage.removeItem('math7plus_studentName');showModal({k:null});}
+
+function _doLaunch(k){
+  clearInterval(iv);
+  cur={k,i:0,t0:Date.now(),q0:Date.now(),qs:T[k].qs.map(q=>({c:q[0],q:q[1],d:q[3],ans:q[2][0],o:shuffle(q[2]),sel:null,time:0}))};
+  show();iv=setInterval(tick,1000);
+}
+function tick(){
+  const el=document.getElementById('tm');if(!el||!cur)return;
+  el.textContent='Question '+f(Math.round((Date.now()-cur.q0)/1000))+' · Total '+f(Math.round((Date.now()-cur.t0)/1000));
+}
+function show(){
+  const q=cur.qs[cur.i],last=cur.i==cur.qs.length-1;
+  app().innerHTML=`<div class="card"><div class="hd"><b>${T[cur.k].title} · Q${cur.i+1}/${cur.qs.length}</b><span id="tm"></span></div>
+  <span class="con">${q.c}</span><p style="font-size:1.05rem">${esc(q.q)}</p>${dg(q.d)}
+  ${q.o.map((o,j)=>`<button class="opt${q.sel===j?' sel':''}" onclick="pick(${j})">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}
+  <button class="b" id="nx" onclick="nxt()" ${q.sel==null?'disabled':''}>${last?'Finish':'Next'}</button></div>`;
+  cur.q0=Date.now();tick();
+}
+function pick(j){
+  cur.qs[cur.i].sel=j;
+  document.querySelectorAll('.opt').forEach((b,x)=>b.classList.toggle('sel',x==j));
+  document.getElementById('nx').disabled=false;
+}
+function nxt(){
+  const q=cur.qs[cur.i];q.time=Math.round((Date.now()-cur.q0)/1000);
+  if(cur.i<cur.qs.length-1){cur.i++;show();}else finish();
+}
+
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+
+function reviewHTML(det){
+  return det.map((r,i)=>`<div class="rv"><b>Q${i+1}.</b> <span class="con">${r.c}</span> ${esc(r.q)}${dg(r.d)}
+  Your answer: <b class="${r.ok?'ok':'no'}">${r.sel==null?'(none)':esc(r.sel)} ${r.ok?'✔ Correct':'✘ Incorrect'}</b>
+  ${r.ok?'':' · Correct answer: <b>'+esc(r.ans)+'</b>'} · ⏱ ${f(r.time)}</div>`).join('');
+}
+function finish(){
+  clearInterval(iv);
+  const total=cur.qs.length,secs=Math.round((Date.now()-cur.t0)/1000);
+  const det=cur.qs.map(q=>{const sel=q.sel==null?null:q.o[q.sel];return{c:q.c,q:q.q,d:q.d,sel,ans:q.ans,ok:sel===q.ans,time:q.time};});
+  const correct=det.filter(r=>r.ok).length,p=Math.round(correct/total*100);
+  const grade=p>=95?'A+':p>=85?'A':p>=75?'B':p>=65?'C':'D';
+  const tb={};det.forEach(r=>{tb[r.c]=tb[r.c]||[0,0];tb[r.c][1]++;if(r.ok)tb[r.c][0]++;});
+  const topicBreakdown=Object.keys(tb).map(k=>k+': '+tb[k][0]+'/'+tb[k][1]).join(' | ')
+    +' || Q times: '+det.map((r,i)=>'Q'+(i+1)+(r.ok?'✓':'✗')+' '+f(r.time)).join(', ');
+  const title=T[cur.k].title;
+  const entry={title,correct,total,pct:p,date:new Date().toLocaleDateString(),student:_studentName,timeTaken:f(secs),grade,detail:det,breakdown:tb};
+  sessionScores.push(entry);
+  try{const h=JSON.parse(localStorage.getItem(LS)||'[]');h.push(entry);localStorage.setItem(LS,JSON.stringify(h.slice(-30)));}catch(e){}
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;">
+      <span id="sheets-save-icon">⏳</span>
+      <span id="sheets-save-msg">Saving to Google Sheets...</span>
+     </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+      ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+     </div>`;
+  app().innerHTML=`<div class="card"><h2>${title}</h2><h1>${correct}/${total} · ${p}% · Grade ${grade}</h1>
+  <p>⏱ Total time: <b>${f(secs)}</b> · Student: ${esc(_studentName)}</p>${sheetsNote}
+  <p><b>Concepts:</b> ${Object.keys(tb).map(k=>esc(k)+' '+tb[k][0]+'/'+tb[k][1]).join(' · ')}</p>
+  <button class="b" onclick="home()">Home</button> <button class="b" onclick="scoresPage()">All scores</button></div>
+  <div class="card"><h3>Review</h3>${reviewHTML(det)}</div>`;
+  saveToSheets({student:_studentName,quizTitle:title,correct,total,pct:p+'%',grade,date:new Date().toLocaleDateString(),timeTaken:f(secs),topicBreakdown});
+  cur=null;
+}
+
+function home(){
+  clearInterval(iv);cur=null;
+  app().innerHTML=`<div class="card"><h2>Unit 2: Expressions, Equations &amp; Inequalities</h2>
+  <p>Wake County Math 7 Plus. Pick a test. The timer records every question and the total.</p>
+  <button class="b" onclick="start('A')">Test A (20 questions)</button><br>
+  <button class="b" onclick="start('B')">Test B (20 different questions)</button><br>
+  <button class="b" style="background:#7c3aed" onclick="start('C')">Advanced word problems (${C.length} questions)</button></div>`;
+}
+function renderScores(){
+  document.getElementById('sheets-status-banner').innerHTML=SHEETS_CONFIG.enabled
+    ?'<div class="card" style="background:#f0fdf4">✅ Google Sheets connected</div>'
+    :'<div class="card" style="background:#fef9c3">⚠️ Google Sheets not configured</div>';
+  let h=[];try{h=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){}
+  document.getElementById('scores-content').innerHTML=
+   `<div class="card">Student: <b>${esc(_studentName||'(not set)')}</b> <button class="b" style="padding:4px 10px" onclick="changeName()">Change</button></div>`+
+   (h.length?h.slice().reverse().map(e=>`<div class="card"><details><summary><b>${esc(e.title)}</b> · ${e.correct}/${e.total} (${e.pct}%) · ${e.grade} · ⏱ ${e.timeTaken} · ${e.date}</summary>${reviewHTML(e.detail)}</details></div>`).join(''):'<div class="card">No scores yet.</div>');
+}
+function scoresPage(){
+  clearInterval(iv);cur=null;
+  app().innerHTML='<div id="sheets-status-banner"></div><div id="scores-content"></div>';
+  renderScores();
+}
+home();
+</script></body></html>
