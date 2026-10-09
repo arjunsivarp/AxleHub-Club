@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atmosphere Test Prep – 7th Grade Science</title>
+<style>
+:root{--bg:#f3f8fc;--card:#fff;--ink:#12263a;--mut:#5b6b7b;--pri:#1565c0;--pri2:#0d47a1;--acc:#0e9f8e;--ok:#15803d;--okbg:#f0fdf4;--bad:#b91c1c;--badbg:#fef2f2;--line:#d8e3ee;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#0e9f8e);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.1rem}
+.brand small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
+.navb{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer;margin-left:6px;font-size:.9rem}
+.navb.active,.navb:hover{background:#fff;color:var(--pri2)}
+main{padding:18px 0 60px}
+.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,42,67,.06)}
+h1,h2,h3{margin:0 0 8px}
+h2{font-size:1.35rem}
+h3{font-size:1.05rem}
+.mut{color:var(--mut)}
+.small{font-size:.82rem}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:1rem;cursor:pointer;background:var(--pri);color:#fff}
+.btn:hover{background:var(--pri2)}
+.btn.ghost{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.ghost:hover{background:#eaf3fd}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #fca5a5}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.tcard{border-top:5px solid var(--pri)}
+.tcard.b{border-top-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chip{background:#e8f1fb;color:var(--pri2);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600}
+.chip.concept{background:#e6f7f4;color:#0b6b60}
+details.facts{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;background:#fafcff}
+details.facts summary{cursor:pointer;font-weight:700}
+details.facts ul{margin:8px 0 4px 18px;padding:0}
+/* test */
+.tbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.big{background:#0d47a1;color:#fff;border-color:#0d47a1}
+.prog{height:8px;background:#dbe7f3;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.prog>div{height:100%;background:linear-gradient(90deg,#1976d2,#0e9f8e);width:0;transition:width .25s}
+.qtext{font-size:1.12rem;font-weight:600;margin:10px 0 14px}
+.choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:1rem;cursor:pointer;color:var(--ink)}
+.choice:hover{border-color:#90b9e6;background:#f5faff}
+.choice.sel{border-color:var(--pri);background:#e8f2ff}
+.choice .k{flex:0 0 26px;height:26px;border-radius:50%;background:#e2ecf6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.choice.sel .k{background:var(--pri);color:#fff}
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.dot{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:.82rem;color:var(--ink)}
+.dot.ans{background:#dcebfb;border-color:#90b9e6}
+.dot.cur{outline:3px solid var(--acc)}
+/* diagrams */
+.dgwrap{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:6px 0 10px;text-align:center}
+.dgwrap svg{width:100%;max-width:520px;height:auto;display:inline-block}
+.dgcap{font-size:.76rem;color:var(--mut)}
+.steps{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:8px;text-align:left}
+@media(max-width:560px){.steps{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+.step{display:flex;gap:10px;align-items:center;background:#e0f2fe;border:1.5px solid #7dd3fc;border-radius:10px;padding:8px 10px;font-size:.9rem}
+.step b{flex:0 0 28px;height:28px;border-radius:50%;background:#06b6d4;color:#fff;display:flex;align-items:center;justify-content:center}
+.step.blank{background:#fef9c3;border:2px dashed #eab308;font-weight:800}
+.step.blank b{background:#eab308}
+/* results */
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bigscore{font-size:3rem;font-weight:800;line-height:1;color:var(--pri2)}
+.grade{font-size:2.2rem;font-weight:800;border:4px solid var(--acc);border-radius:16px;padding:2px 16px;color:#0b6b60}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#f1f6fb;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;min-width:80px}
+.bar>div{height:100%;border-radius:99px}
+.rv{border:1.5px solid var(--line);border-left-width:6px;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff}
+.rv.ok{border-left-color:#16a34a}
+.rv.no{border-left-color:#dc2626}
+.rv .ans{padding:7px 10px;border-radius:8px;margin:5px 0;font-size:.92rem}
+.rv .ans.good{background:var(--okbg);border:1px solid #86efac}
+.rv .ans.wrong{background:var(--badbg);border:1px solid #fca5a5}
+.rv .ans.neutral{background:#f8fafc;border:1px solid var(--line)}
+.rv .why{font-size:.88rem;background:#fffbea;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;margin-top:6px}
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(10,25,41,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%}
+.modal input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font-size:1.05rem;margin:10px 0 14px}
+.modal input:focus{outline:none;border-color:var(--pri)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <div class="brand">🌎 Atmosphere Test Prep<small>7th Grade Science · Wake County Public Schools, NC</small></div>
+  <nav><button class="navb active" id="nav-home">Home</button><button class="navb" id="nav-scores">Scores</button></nav>
+</div></header>
+<main class="wrap">
+  <section id="view-home"></section>
+  <section id="view-test" class="hidden"></section>
+  <section id="view-results" class="hidden"></section>
+  <section id="view-scores" class="hidden">
+    <h2>Scores</h2>
+    <div id="sheets-status-banner"></div>
+    <div id="scores-content"></div>
+  </section>
+</main>
+
+<script>
+/* ============ Google Sheets config (must stay at the top) ============ */
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+
+/* Student name (shared across all websites, never renamed) */
+let _studentName = '';
+try { _studentName = localStorage.getItem('math7plus_studentName') || ''; } catch (e) { _studentName = ''; }
+
+let sessionScores = [];   // scores completed in this browser session
+
+/* ============ Diagram helpers ============ */
+let _uid = 0;
+function uid(p) { _uid++; return (p || 'u') + _uid; }
+function rng(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function svgWrap(w, h, inner, label) {
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">' + inner + '</svg>';
+}
+function badge(x, y, t, fill) {
+  fill = fill || '#1e293b';
+  return '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + fill + '" stroke="#fff" stroke-width="2"/><text x="' + x + '" y="' + (y + 4.6) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">' + t + '</text>';
+}
+function arrowMarker(id, color) {
+  return '<marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + color + '"/></marker>';
+}
+function polar(cx, cy, r, deg) { const a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function slice(cx, cy, r, a0, a1, fill) {
+  const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1);
+  return '<path d="M' + cx + ' ' + cy + 'L' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + 'Z" fill="' + fill + '" stroke="#fff" stroke-width="2"/>';
+}
+function pill(x, y, t) {
+  const w = t.length * 9 + 14;
+  return '<rect x="' + (x - w / 2) + '" y="' + (y - 12) + '" width="' + w + '" height="24" rx="12" fill="#fff" stroke="#334155" stroke-width="1.5"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">' + t + '</text>';
+}
+
+/* ---- 1. Pie chart: composition of air ---- */
+function dPie(o) {
+  const cx = 150, cy = 135, r = 95;
+  let s = '';
+  s += slice(cx, cy, r, 0, 280.8, '#3b82f6');
+  s += slice(cx, cy, r, 280.8, 356.4, '#ef4444');
+  s += slice(cx, cy, r, 356.4, 360, '#facc15');
+  const nPos = polar(cx, cy, r * 0.55, 140.4), oPos = polar(cx, cy, r * 0.62, 318.6);
+  s += '<line x1="' + (cx - 3) + '" y1="' + (cy - r + 1) + '" x2="' + (cx - 34) + '" y2="22" stroke="#334155" stroke-width="1.5"/>';
+  if (o.mode === 'pct') {
+    s += pill(nPos[0], nPos[1], '78%') + pill(oPos[0], oPos[1], '21%') + pill(cx - 44, 20, '1%');
+  } else {
+    const L = o.letters;
+    s += badge(nPos[0], nPos[1], L[0]) + badge(oPos[0], oPos[1], L[1]) + badge(cx - 44, 20, L[2]);
+  }
+  s += '<text x="300" y="250" text-anchor="end" font-size="10" fill="#64748b">Composition of Earth\'s air</text>';
+  return svgWrap(300, 256, s, 'Pie chart showing the composition of Earth\'s air');
+}
+
+/* ---- 2. Boxes of air with particles ---- */
+function dAirBox(o) {
+  const r = rng(o.seed || 7);
+  let s = '', i, k;
+  const boxes = [{ x: 20, fill: o.labeled ? '#dbeafe' : '#f1f5f9', n: o.counts[0], lab: o.names[0], hot: false },
+                 { x: 215, fill: o.labeled ? '#fee2e2' : '#f1f5f9', n: o.counts[1], lab: o.names[1], hot: true }];
+  for (k = 0; k < 2; k++) {
+    const b = boxes[k];
+    s += '<rect x="' + b.x + '" y="40" width="150" height="140" rx="6" fill="' + b.fill + '" stroke="#475569" stroke-width="2"/>';
+    s += '<text x="' + (b.x + 75) + '" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">' + b.lab + '</text>';
+    const pts = [];
+    let guard = 0;
+    while (pts.length < b.n && guard < 4000) {
+      guard++;
+      const px = b.x + 10 + r() * 130, py = 50 + r() * 120;
+      let okp = true;
+      for (i = 0; i < pts.length; i++) { const dx = pts[i][0] - px, dy = pts[i][1] - py; if (dx * dx + dy * dy < 90) { okp = false; break; } }
+      if (okp) pts.push([px, py]);
+    }
+    pts.forEach(function (p) {
+      if (o.tails && b.hot) s += '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + (p[0] - 7).toFixed(1) + '" y2="' + (p[1] + 5).toFixed(1) + '" stroke="#ef4444" stroke-width="1.5"/>';
+      s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.6" fill="' + (b.hot ? '#b91c1c' : '#1d4ed8') + '"/>';
+    });
+  }
+  s += '<text x="190" y="205" text-anchor="middle" font-size="10" fill="#64748b">Both boxes are the same size. Each dot is an air particle.</text>';
+  return svgWrap(380, 212, s, 'Two equal boxes of air, each filled with a different number of particles');
+}
+
+/* ---- 3. Column of air (density vs altitude) ---- */
+function dColumn(o) {
+  const r = rng(11);
+  const id = uid('g');
+  let s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ff"/><stop offset="1" stop-color="#b7d4f2"/></linearGradient></defs>';
+  s += '<rect x="100" y="40" width="160" height="190" fill="url(#' + id + ')" stroke="#475569" stroke-width="2"/>';
+  let n = 0, guard = 0;
+  while (n < 230 && guard < 8000) {
+    guard++;
+    const x = 106 + r() * 148, y = 46 + r() * 178, t = (y - 40) / 190;
+    if (r() < 0.04 + 0.96 * t * t) { s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.4" fill="#1d4ed8"/>'; n++; }
+  }
+  s += '<text x="92" y="46" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Top of</text><text x="92" y="60" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">atmosphere</text>';
+  s += '<text x="92" y="226" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Sea level</text>';
+  s += '<line x1="262" y1="66" x2="300" y2="66" stroke="#0f172a" stroke-width="1.5"/>' + badge(314, 66, o.top);
+  s += '<line x1="262" y1="212" x2="300" y2="212" stroke="#0f172a" stroke-width="1.5"/>' + badge(314, 212, o.bottom);
+  s += '<text x="180" y="250" text-anchor="middle" font-size="10" fill="#64748b">Column of air, each dot is an air molecule</text>';
+  return svgWrap(360, 256, s, 'A column of air from sea level to the top of the atmosphere');
+}
+
+/* ---- 4. Climbing a mountain ---- */
+function dMountain() {
+  const r = rng(5);
+  const id = uid('m');
+  function xL(y) { return 230 - (y - 50) * 0.95; }
+  function xR(y) { return 230 + (y - 50) * 0.85; }
+  let s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#eff6ff"/></linearGradient></defs>';
+  s += '<rect x="0" y="0" width="420" height="270" fill="url(#' + id + ')"/>';
+  s += '<polygon points="40,250 230,50 400,250" fill="#8b7355"/><polygon points="40,250 230,50 400,250" fill="none" stroke="#5c4a32" stroke-width="2"/>';
+  s += '<polygon points="205,85 230,50 255,85 242,78 230,90 218,78" fill="#fff"/>';
+  s += '<rect x="0" y="250" width="420" height="20" fill="#6b8f4e"/>';
+  let n = 0, guard = 0;
+  while (n < 230 && guard < 9000) {
+    guard++;
+    const x = 6 + r() * 408, y = 8 + r() * 238, t = (y - 8) / 238;
+    if (x > xL(y) - 8 && x < xR(y) + 8 && y > 45) continue;
+    if (r() < 0.03 + 0.97 * Math.pow(t, 1.5)) { s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.4" fill="#1d4ed8" opacity=".75"/>'; n++; }
+  }
+  [[238, '1'], [150, '2'], [76, '3']].forEach(function (p) {
+    const y = p[0];
+    s += '<polygon points="' + (xL(y) + 4) + ',' + (y + 2) + ' ' + (xL(y) + 18) + ',' + (y - 22) + ' ' + (xL(y) + 14) + ',' + (y + 2) + '" fill="#dc2626" opacity="0"/>';
+    s += badge(xL(y) + 8, y - 4, p[1], '#dc2626');
+  });
+  s += '<line x1="20" y1="240" x2="20" y2="40" stroke="#334155" stroke-width="2" marker-end="url(#' + id + 'a)"/>' + '<defs>' + arrowMarker(id + 'a', '#334155') + '</defs>';
+  s += '<text x="30" y="36" font-size="11" font-weight="700" fill="#0f172a">Higher altitude</text>';
+  s += '<text x="400" y="264" text-anchor="end" font-size="10" fill="#fff">Dots = air molecules</text>';
+  return svgWrap(420, 270, s, 'A mountain with a climber at three heights; air molecules are spread farther apart higher up');
+}
+
+/* ---- 5. Balance scale: air has mass ---- */
+function dScale() {
+  const ox = 20;
+  let s = '';
+  s += '<polygon points="' + (160 + ox) + ',70 ' + (135 + ox) + ',200 ' + (185 + ox) + ',200" fill="#94a3b8"/><rect x="' + (110 + ox) + '" y="198" width="100" height="10" rx="4" fill="#64748b"/>';
+  s += '<line x1="' + (51 + ox) + '" y1="85.3" x2="' + (269 + ox) + '" y2="54.7" stroke="#334155" stroke-width="6" stroke-linecap="round"/>';
+  s += '<circle cx="' + (160 + ox) + '" cy="70" r="7" fill="#1e293b"/>';
+  [[51 + ox, 85.3, 140], [269 + ox, 54.7, 110]].forEach(function (p) {
+    s += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + (p[0] - 34) + '" y2="' + p[2] + '" stroke="#64748b"/><line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + (p[0] + 34) + '" y2="' + p[2] + '" stroke="#64748b"/>';
+    s += '<rect x="' + (p[0] - 38) + '" y="' + p[2] + '" width="76" height="6" rx="3" fill="#475569"/>';
+  });
+  const bx = 51 + ox, by = 140 - 24;
+  s += '<circle cx="' + bx + '" cy="' + by + '" r="24" fill="#f97316" stroke="#9a3412" stroke-width="2"/>';
+  s += '<path d="M' + (bx - 24) + ' ' + by + 'H' + (bx + 24) + 'M' + bx + ' ' + (by - 24) + 'V' + (by + 24) + 'M' + (bx - 17) + ' ' + (by - 17) + 'Q' + bx + ' ' + by + ' ' + (bx - 17) + ' ' + (by + 17) + 'M' + (bx + 17) + ' ' + (by - 17) + 'Q' + bx + ' ' + by + ' ' + (bx + 17) + ' ' + (by + 17) + '" stroke="#9a3412" stroke-width="1.5" fill="none"/>';
+  const fx = 269 + ox, fy = 110 - 4;
+  s += '<ellipse cx="' + fx + '" cy="' + fy + '" rx="26" ry="5" fill="#f97316" stroke="#9a3412" stroke-width="2"/>';
+  s += '<text x="' + (51 + ox) + '" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ball X</text><text x="' + (51 + ox) + '" y="190" text-anchor="middle" font-size="11" fill="#334155">(full of air)</text>';
+  s += '<text x="' + (269 + ox) + '" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ball Y</text><text x="' + (269 + ox) + '" y="190" text-anchor="middle" font-size="11" fill="#334155">(air let out)</text>';
+  s += '<text x="180" y="224" text-anchor="middle" font-size="10" fill="#64748b">Both balls are made of the same rubber</text>';
+  return svgWrap(360, 230, s, 'A balance scale; the ball full of air is lower than the flat ball');
+}
+
+/* ---- 6. Layers of the atmosphere (labels top to bottom) ---- */
+function dLayers(o) {
+  const L = o.labels; // top -> bottom : exo, thermo, meso, strato, tropo
+  const bands = [[20, 80, '#0b1b3a'], [80, 150, '#1e3a8a'], [150, 215, '#3b6fc4'], [215, 285, '#7db2e8'], [285, 345, '#cfe8fb']];
+  let s = '';
+  bands.forEach(function (b, i) {
+    s += '<rect x="100" y="' + b[0] + '" width="230" height="' + (b[1] - b[0]) + '" fill="' + b[2] + '"/>';
+    s += badge(66, (b[0] + b[1]) / 2, L[i]);
+  });
+  s += '<rect x="100" y="345" width="230" height="34" fill="#4f9d58"/><path d="M100 352 Q160 340 215 352 T330 350 V379 H100Z" fill="#3b82c4" opacity=".0"/>';
+  s += '<text x="215" y="367" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Earth\'s surface</text>';
+  // stars in exosphere
+  [[120, 30], [150, 62], [190, 36], [225, 68], [305, 30], [320, 66]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.4" fill="#fff"/>'; });
+  // satellite
+  s += '<g transform="translate(270 48)"><rect x="-6" y="-5" width="12" height="10" fill="#e5e7eb"/><rect x="-26" y="-3" width="17" height="6" fill="#60a5fa"/><rect x="9" y="-3" width="17" height="6" fill="#60a5fa"/></g>';
+  // aurora + ISS
+  s += '<path d="M120 96 Q135 120 128 140 M140 94 Q155 118 148 140 M160 98 Q172 120 168 140" stroke="#4ade80" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round"/>';
+  s += '<g transform="translate(270 112)"><rect x="-8" y="-4" width="16" height="8" fill="#e5e7eb"/><rect x="-30" y="-8" width="16" height="4" fill="#93c5fd"/><rect x="-30" y="4" width="16" height="4" fill="#93c5fd"/><rect x="14" y="-8" width="16" height="4" fill="#93c5fd"/><rect x="14" y="4" width="16" height="4" fill="#93c5fd"/></g>';
+  // meteors
+  [[160, 165], [230, 178], [280, 200]].forEach(function (p) { s += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + (p[0] + 30) + '" y2="' + (p[1] + 18) + '" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><circle cx="' + (p[0] + 31) + '" cy="' + (p[1] + 18.5) + '" r="3.2" fill="#fb923c"/>'; });
+  // ozone band + weather balloon
+  s += '<rect x="100" y="236" width="230" height="14" fill="#34d399" opacity=".5"/>';
+  s += '<circle cx="165" cy="262" r="9" fill="#fca5a5" stroke="#7f1d1d"/><line x1="165" y1="271" x2="165" y2="280" stroke="#7f1d1d"/><rect x="161" y="280" width="8" height="5" fill="#475569"/>';
+  // plane + clouds
+  s += '<g transform="translate(260 303)"><path d="M-22 0 L18 -2 L24 0 L18 2Z" fill="#fff" stroke="#475569"/><path d="M-4 0 L-12 -10 L-8 -10 L4 0Z M-4 0 L-12 10 L-8 10 L4 0Z" fill="#cbd5e1" stroke="#475569" stroke-width=".8"/></g>';
+  [[135, 328], [215, 322], [290, 332]].forEach(function (p) { s += '<g fill="#fff" stroke="#94a3b8" stroke-width="1"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="9"/><circle cx="' + (p[0] + 11) + '" cy="' + (p[1] - 4) + '" r="12"/><circle cx="' + (p[0] + 24) + '" cy="' + p[1] + '" r="9"/></g>'; });
+  // altitude ticks
+  [[80, '~600 km'], [150, '~85 km'], [215, '~50 km'], [285, '~12 km'], [345, '0 km']].forEach(function (t) {
+    s += '<line x1="330" y1="' + t[0] + '" x2="338" y2="' + t[0] + '" stroke="#334155"/><text x="342" y="' + (t[0] + 4) + '" font-size="11" fill="#334155">' + t[1] + '</text>';
+  });
+  s += '<text x="215" y="12" text-anchor="middle" font-size="10" fill="#64748b">Farther from Earth ↑</text>';
+  s += '<text x="215" y="395" text-anchor="middle" font-size="10" fill="#64748b">Not drawn to scale</text>';
+  return svgWrap(420, 400, s, 'The five layers of the atmosphere shown as stacked bands with letter or number labels');
+}
+
+/* ---- 7. Temperature vs altitude graph ---- */
+function dTempGraph() {
+  let s = '';
+  const bands = [[205, 270, 'Troposphere'], [140, 205, 'Stratosphere'], [80, 140, 'Mesosphere'], [20, 80, 'Thermosphere']];
+  bands.forEach(function (b, i) {
+    s += '<rect x="60" y="' + b[0] + '" width="340" height="' + (b[1] - b[0]) + '" fill="' + (i % 2 ? '#e2e8f0' : '#f1f5f9') + '"/>';
+    s += '<text x="395" y="' + (b[1] - 7) + '" text-anchor="end" font-size="12" font-weight="700" fill="#334155">' + b[2] + '</text>';
+  });
+  const id = uid('t');
+  s += '<defs>' + arrowMarker(id, '#0f172a') + '</defs>';
+  s += '<line x1="60" y1="272" x2="60" y2="12" stroke="#0f172a" stroke-width="2" marker-end="url(#' + id + ')"/>';
+  s += '<line x1="58" y1="270" x2="402" y2="270" stroke="#0f172a" stroke-width="2" marker-end="url(#' + id + ')"/>';
+  s += '<polyline points="230,270 120,205 250,140 90,80 380,22" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/>';
+  [[230, 270], [120, 205], [250, 140], [90, 80], [380, 22]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>'; });
+  s += '<text x="230" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Temperature  (colder ← → hotter)</text>';
+  s += '<text transform="translate(20 150) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Altitude</text>';
+  return svgWrap(420, 308, s, 'Graph of temperature versus altitude through four layers of the atmosphere');
+}
+
+/* ---- 8. Pressure vs altitude bar graph ---- */
+function dPressure() {
+  const data = [[0, 101], [5, 54], [10, 26], [15, 12]];
+  let s = '<line x1="60" y1="20" x2="60" y2="210" stroke="#0f172a" stroke-width="2"/><line x1="60" y1="210" x2="360" y2="210" stroke="#0f172a" stroke-width="2"/>';
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    const y = 210 - v * 1.7;
+    s += '<line x1="56" y1="' + y + '" x2="60" y2="' + y + '" stroke="#0f172a"/><text x="52" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#334155">' + v + '</text>';
+    if (v) s += '<line x1="60" y1="' + y + '" x2="360" y2="' + y + '" stroke="#e2e8f0"/>';
+  });
+  data.forEach(function (d, i) {
+    const x = 85 + i * 70, h = d[1] * 1.7;
+    s += '<rect x="' + x + '" y="' + (210 - h) + '" width="44" height="' + h + '" fill="#3b82f6"/>';
+    s += '<text x="' + (x + 22) + '" y="' + (204 - h) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">' + d[1] + '</text>';
+    s += '<text x="' + (x + 22) + '" y="228" text-anchor="middle" font-size="12" fill="#334155">' + d[0] + ' km</text>';
+  });
+  s += '<text x="210" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Altitude above sea level</text>';
+  s += '<text transform="translate(14 115) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Air pressure (kPa)</text>';
+  return svgWrap(380, 256, s, 'Bar graph of air pressure at 0, 5, 10 and 15 kilometers of altitude');
+}
+
+/* ---- 9. Water cycle ---- */
+function dWater(o) {
+  const L = o.L; // evap, cond, precip, run, trans
+  const id = uid('w');
+  let s = '<defs>' + arrowMarker(id + 'b', '#1d4ed8') + arrowMarker(id + 'g', '#15803d') + arrowMarker(id + 'r', '#0369a1') + '</defs>';
+  s += '<rect width="480" height="300" fill="#dbeafe"/>';
+  s += '<circle cx="48" cy="44" r="22" fill="#fde047"/>';
+  for (let a = 0; a < 360; a += 40) { const p = polar(48, 44, 28, a), q = polar(48, 44, 38, a); s += '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>'; }
+  s += '<rect x="0" y="232" width="210" height="68" fill="#2563eb"/><path d="M10 250 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#93c5fd" stroke-width="2" fill="none"/>';
+  s += '<rect x="200" y="232" width="280" height="68" fill="#6b8f4e"/>';
+  s += '<polygon points="240,234 330,100 420,234" fill="#8b8f7a"/><polygon points="310,128 330,100 350,128 340,124 330,132 320,124" fill="#fff"/>';
+  s += '<path d="M322 140 Q300 190 258 218 L214 238" stroke="#2563eb" stroke-width="4" fill="none" stroke-dasharray="7 4" marker-end="url(#' + id + 'r)"/>';
+  // tree
+  s += '<rect x="441" y="205" width="8" height="30" fill="#7c4a2d"/><circle cx="445" cy="196" r="20" fill="#15803d"/><circle cx="432" cy="206" r="14" fill="#16a34a"/><circle cx="458" cy="206" r="14" fill="#16a34a"/>';
+  s += '<path d="M445 168 L445 128" stroke="#15803d" stroke-width="3" stroke-dasharray="3 5" marker-end="url(#' + id + 'g)"/>';
+  // evaporation arrows
+  [70, 95, 120].forEach(function (x) { s += '<path d="M' + x + ' 226 q-8 -22 0 -44 q8 -22 0 -44" stroke="#1d4ed8" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#' + id + 'b)"/>'; });
+  // cloud + rain
+  s += '<g fill="#fff" stroke="#94a3b8" stroke-width="1.5"><circle cx="150" cy="60" r="20"/><circle cx="178" cy="48" r="27"/><circle cx="210" cy="60" r="21"/><rect x="150" y="62" width="60" height="19" stroke="none"/></g>';
+  [160, 178, 196, 214].forEach(function (x, i) { s += '<line x1="' + x + '" y1="88" x2="' + (x - 6) + '" y2="' + (190 + (i % 2) * 14) + '" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>'; });
+  s += '<path d="M140 112 Q150 98 166 96" stroke="#1d4ed8" stroke-width="3" fill="none" stroke-dasharray="2 6" marker-end="url(#' + id + 'b)"/>';
+  // badges
+  s += badge(48, 168, L.evap) + badge(250, 56, L.cond) + badge(232, 140, L.precip) + badge(296, 205, L.run) + badge(466, 136, L.trans);
+  return svgWrap(480, 300, s, 'The water cycle with five processes marked by letters');
+}
+
+/* ---- 10. Cloud types ---- */
+function dClouds(o) {
+  const L = o.L; // cirrus, cumulus, stratus, nimbus
+  const id = uid('c');
+  let s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbf5"/><stop offset="1" stop-color="#e6f3fd"/></linearGradient></defs>';
+  s += '<rect width="480" height="300" fill="url(#' + id + ')"/><path d="M0 268 Q120 244 240 266 T480 262 V300 H0Z" fill="#6b8f4e"/>';
+  s += '<line x1="20" y1="240" x2="20" y2="30" stroke="#334155" stroke-width="2"/><text x="28" y="40" font-size="11" font-weight="700" fill="#334155">High</text><text x="28" y="236" font-size="11" font-weight="700" fill="#334155">Low</text>';
+  // cirrus
+  s += '<g stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"><path d="M110 62 Q160 36 230 54 Q270 62 300 48"/><path d="M130 76 Q190 56 250 72 Q290 78 330 66"/><path d="M180 44 Q230 28 280 40"/><path d="M110 62 q-10 8 -14 18"/><path d="M300 48 q14 -4 24 6"/></g>';
+  s += badge(352, 58, L.cirrus);
+  // nimbus
+  s += '<g fill="#64748b" stroke="#475569" stroke-width="1.5"><circle cx="100" cy="132" r="22"/><circle cx="132" cy="116" r="30"/><circle cx="168" cy="132" r="26"/><rect x="100" y="132" width="68" height="22" stroke="none"/></g>';
+  for (let x = 100; x <= 170; x += 14) s += '<line x1="' + x + '" y1="160" x2="' + (x - 8) + '" y2="212" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>';
+  s += badge(205, 118, L.nimbus);
+  // cumulus
+  s += '<g fill="#fff" stroke="#cbd5e1" stroke-width="1.5"><circle cx="290" cy="170" r="24"/><circle cx="322" cy="152" r="32"/><circle cx="358" cy="170" r="26"/><rect x="266" y="170" width="118" height="26" rx="10" stroke="none"/></g>';
+  s += badge(405, 160, L.cumulus);
+  // stratus
+  s += '<g stroke="#9ca3af" stroke-width="1"><rect x="230" y="218" width="210" height="10" rx="5" fill="#e5e7eb"/><rect x="250" y="230" width="200" height="10" rx="5" fill="#d1d5db"/><rect x="236" y="242" width="190" height="9" rx="4.5" fill="#e5e7eb"/></g>';
+  s += badge(460, 232, L.stratus);
+  return svgWrap(480, 300, s, 'Four cloud types at different heights in the sky, marked with letters');
+}
+
+/* ---- 11. Cloud formation steps (HTML) ---- */
+const CLOUD_STEPS = [
+  'The sun warms the surface of the Earth',
+  'Evaporation & transpiration convert liquid water to a gas (water vapor)',
+  'Warm, moist air rises',
+  'The air cools as it rises',
+  'Water vapor condenses onto small dust particles in the air',
+  'Tiny droplets of water are formed',
+  'Tiny droplets of water stick together (coalesce)',
+  'Larger, heavier droplets fall to Earth as rain'
+];
+function dSteps(o) {
+  let h = '<div class="steps">';
+  CLOUD_STEPS.forEach(function (t, i) {
+    const blank = (i + 1) === o.blank;
+    h += '<div class="step' + (blank ? ' blank' : '') + '"><b>' + (i + 1) + '</b><span>' + (blank ? '? ? ? (missing step)' : t) + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+/* ---- 12. Ozone: good vs bad ---- */
+function dOzone(o) {
+  const L = o.L; // good, bad
+  const id = uid('o');
+  let s = '<defs>' + arrowMarker(id, '#7c3aed') + '</defs>';
+  s += '<rect width="480" height="300" fill="#dbeafe"/><rect width="480" height="100" fill="#c7d2fe"/>';
+  s += '<rect y="40" width="480" height="30" fill="#34d399" opacity=".55"/>';
+  s += '<circle cx="40" cy="18" r="22" fill="#fde047"/>';
+  [[90, 60], [150, 56], [210, 56], [270, 60]].forEach(function (p, i) { s += '<line x1="' + (60 + i * 55) + '" y1="' + (30 + i * 3) + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#' + id + ')"/>'; });
+  s += '<text x="305" y="22" font-size="11" font-weight="700" fill="#5b21b6">UV rays from the Sun</text>';
+  s += '<text x="472" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#334155">Stratosphere</text>';
+  s += '<text x="472" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#334155">Troposphere</text>';
+  s += '<rect y="262" width="480" height="38" fill="#6b8f4e"/>';
+  // smog
+  s += '<ellipse cx="170" cy="240" rx="150" ry="34" fill="#a16207" opacity=".5"/>';
+  // city
+  [[60, 40, 36], [104, 30, 52], [140, 38, 28], [186, 34, 60], [226, 40, 40]].forEach(function (b) { s += '<rect x="' + b[0] + '" y="' + (262 - b[2]) + '" width="' + b[1] + '" height="' + b[2] + '" fill="#475569"/>'; });
+  s += '<rect x="290" y="232" width="50" height="30" fill="#64748b"/><rect x="296" y="210" width="9" height="22" fill="#334155"/><rect x="316" y="216" width="9" height="16" fill="#334155"/><circle cx="302" cy="202" r="7" fill="#9ca3af"/><circle cx="312" cy="194" r="8" fill="#9ca3af"/>';
+  s += '<line x1="420" y1="56" x2="400" y2="56" stroke="#0f172a" stroke-width="1.5"/>' + badge(432, 56, L.good);
+  s += '<line x1="330" y1="246" x2="316" y2="246" stroke="#0f172a" stroke-width="1.5" opacity="0"/>';
+  s += '<line x1="332" y1="236" x2="278" y2="236" stroke="#0f172a" stroke-width="1.5"/>' + badge(346, 236, L.bad);
+  return svgWrap(480, 300, s, 'Ozone high in the stratosphere and ozone near the ground over a polluted city');
+}
+
+/* ---- 13. Pollution sources ---- */
+const SRC_ICONS = {
+  factory: function () { return '<rect x="14" y="62" width="76" height="40" fill="#64748b"/><rect x="22" y="36" width="11" height="26" fill="#475569"/><rect x="48" y="44" width="11" height="18" fill="#475569"/><rect x="24" y="72" width="10" height="10" fill="#fde047"/><rect x="44" y="72" width="10" height="10" fill="#fde047"/><rect x="64" y="72" width="10" height="10" fill="#fde047"/><circle cx="28" cy="28" r="8" fill="#9ca3af"/><circle cx="38" cy="19" r="10" fill="#9ca3af"/><circle cx="52" cy="12" r="9" fill="#9ca3af"/><circle cx="56" cy="36" r="6" fill="#9ca3af"/><circle cx="64" cy="28" r="8" fill="#9ca3af"/>'; },
+  volcano: function () { return '<polygon points="8,102 48,42 88,102" fill="#7c4a2d"/><polygon points="38,54 48,42 58,54 52,51 48,58 44,51" fill="#f97316"/><path d="M48 50 L44 72 L50 92" stroke="#ef4444" stroke-width="3" fill="none"/><circle cx="48" cy="30" r="12" fill="#6b7280"/><circle cx="64" cy="20" r="13" fill="#6b7280"/><circle cx="34" cy="18" r="10" fill="#6b7280"/>'; },
+  wildfire: function () { return '<rect x="22" y="84" width="6" height="18" fill="#7c4a2d"/><rect x="50" y="84" width="6" height="18" fill="#7c4a2d"/><rect x="78" y="84" width="6" height="18" fill="#7c4a2d"/><polygon points="25,50 10,86 40,86" fill="#166534"/><polygon points="53,46 38,84 68,84" fill="#166534"/><polygon points="81,50 66,86 96,86" fill="#166534"/><path d="M14 90 Q18 60 28 76 Q32 52 42 80 Q50 48 60 80 Q70 54 78 80 Q86 60 92 90Z" fill="#f97316"/><path d="M30 90 Q36 70 44 90Z M62 90 Q70 68 76 90Z" fill="#fde047"/><circle cx="30" cy="34" r="9" fill="#6b7280"/><circle cx="56" cy="26" r="10" fill="#6b7280"/>'; },
+  trash: function () { return '<rect x="30" y="64" width="44" height="40" rx="3" fill="#78716c"/><path d="M34 64 Q38 40 46 52 Q48 34 56 50 Q64 40 70 64Z" fill="#f97316"/><path d="M44 64 Q50 50 56 64Z" fill="#fde047"/><circle cx="52" cy="26" r="9" fill="#9ca3af"/><circle cx="62" cy="16" r="8" fill="#9ca3af"/>'; },
+  car: function () { return '<path d="M26 72 L38 54 L72 54 L84 72Z" fill="#dc2626"/><rect x="14" y="72" width="82" height="22" rx="6" fill="#dc2626"/><path d="M41 58 L36 70 H52 V58Z M56 58 V70 H78 L70 58Z" fill="#bfdbfe"/><circle cx="34" cy="96" r="9" fill="#1f2937"/><circle cx="78" cy="96" r="9" fill="#1f2937"/><circle cx="9" cy="86" r="5" fill="#9ca3af"/><circle cx="4" cy="76" r="4" fill="#9ca3af"/>'; },
+  dust: function () { return '<rect x="0" y="0" width="108" height="120" fill="#fde9c4"/><path d="M0 100 Q30 78 56 96 T108 90 V120 H0Z" fill="#d6a45a"/><path d="M12 56 Q40 40 62 56 T96 48" stroke="#a16207" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 72 Q36 58 60 72 T98 66" stroke="#b45309" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 38 Q44 26 70 38" stroke="#a16207" stroke-width="3" fill="none" stroke-linecap="round"/>'; }
+};
+function dSources(o) {
+  let s = '';
+  o.items.forEach(function (k, i) {
+    const x = 6 + i * 118;
+    s += '<g transform="translate(' + x + ' 8)"><rect width="108" height="120" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><g clip-path="inset(0 round 10px)">' + SRC_ICONS[k]() + '</g>' + badge(14, 14, 'ABCD'.charAt(i)) + '</g>';
+  });
+  return svgWrap(480, 136, s, 'Four pictures of possible sources of air pollution labeled A to D');
+}
+
+function renderDiagram(d) {
+  if (!d) return '';
+  let h;
+  switch (d.t) {
+    case 'pie': h = dPie(d); break;
+    case 'airbox': h = dAirBox(d); break;
+    case 'column': h = dColumn(d); break;
+    case 'mountain': h = dMountain(d); break;
+    case 'scale': h = dScale(d); break;
+    case 'layers': h = dLayers(d); break;
+    case 'temp': h = dTempGraph(d); break;
+    case 'pressure': h = dPressure(d); break;
+    case 'water': h = dWater(d); break;
+    case 'clouds': h = dClouds(d); break;
+    case 'steps': h = dSteps(d); break;
+    case 'ozone': h = dOzone(d); break;
+    case 'sources': h = dSources(d); break;
+    default: h = '';
+  }
+  return '<div class="dgwrap">' + h + '</div>';
+}
+
+/* ============ Question bank: Test A (20) + Test B (20), no repeats ============ */
+const T_COMP = 'Composition of Air', T_PROP = 'Properties of Air', T_LAY = 'Layers of the Atmosphere',
+      T_WAT = 'Water Cycle', T_CLO = 'Clouds', T_AQ = 'Air Quality';
+
+const QUESTIONS = [
+/* ---------------- TEST A ---------------- */
+{ id: 'A01', test: 'A', topic: T_COMP, concept: 'Gas percentages',
+  d: { t: 'pie', mode: 'letters', letters: ['A', 'B', 'C'] },
+  q: 'The pie chart shows the composition of Earth\'s air. Slice A is the largest slice. Which gas makes up slice A?',
+  c: ['Oxygen (about 21%)', 'Nitrogen (about 78%)', 'Carbon dioxide (about 4%)', 'Argon (about 1%)'], a: 1,
+  why: 'Nitrogen is the most abundant gas in air, about 78%. Oxygen is about 21% and argon about 1%.' },
+{ id: 'A02', test: 'A', topic: T_COMP, concept: 'Air is a mixture of gases',
+  q: 'Which statement about the composition of air is correct?',
+  c: ['Air is made of only oxygen.', 'Air is a mixture of gases, mostly nitrogen and oxygen.', 'Air is mostly oxygen with a little nitrogen.', 'Air is mostly argon.'], a: 1,
+  why: 'Air is a mixture of gases: about 78% nitrogen, 21% oxygen, 1% argon, plus tiny amounts of other gases.' },
+{ id: 'A03', test: 'A', topic: T_PROP, concept: 'Hot air vs. cold air',
+  d: { t: 'airbox', labeled: false, names: ['Box X', 'Box Y'], counts: [38, 13], seed: 21 },
+  q: 'Box X and Box Y are the same size. Box X has many more air particles than Box Y. Which box most likely holds hot air, and why?',
+  c: ['Box X, because hot air is more dense', 'Box X, because hot air has more mass', 'Box Y, because hot air spreads out and is less dense', 'Box Y, because hot air is heavier'], a: 2,
+  why: 'Hot air particles move faster and spread out, so there are fewer particles in the same space. That makes hot air less dense.' },
+{ id: 'A04', test: 'A', topic: T_PROP, concept: 'Air density and altitude',
+  d: { t: 'column', top: 'A', bottom: 'B' },
+  q: 'In this column of air, point A is at the top of the atmosphere and point B is at sea level. Which statement is correct?',
+  c: ['Air is denser at A because gravity is weaker there.', 'Air is denser at B because gravity pulls most air molecules close to the surface.', 'Air density is the same at A and B.', 'There are no air molecules at B.'], a: 1,
+  why: 'Gravity holds air molecules near Earth\'s surface, so there are more molecules in the same space at sea level. Density decreases as you go up.' },
+{ id: 'A05', test: 'A', topic: T_PROP, concept: 'Air has mass',
+  d: { t: 'scale' },
+  q: 'A balance holds a ball full of air (Ball X) and a flat ball with the air let out (Ball Y). Ball X\'s side goes down. What does this show?',
+  c: ['Air has mass.', 'Air has no mass.', 'Air has no volume.', 'Rubber is heavier when it is round.'], a: 0,
+  why: 'The ball with air has more mass, so it pulls the scale down. Air is matter and has mass.' },
+{ id: 'A06', test: 'A', topic: T_PROP, concept: 'Definition of air density',
+  q: 'What is air density?',
+  c: ['The number of air molecules in a given space (volume)', 'The force of air pushing on a surface', 'How fast the wind is moving', 'How hot or cold the air is'], a: 0,
+  why: 'Density is how many molecules are packed into a given volume. The force of air pushing on a surface is air pressure.' },
+{ id: 'A07', test: 'A', topic: T_LAY, concept: 'Troposphere',
+  d: { t: 'layers', labels: ['V', 'W', 'X', 'Y', 'Z'] },
+  q: 'Which layer is closest to Earth\'s surface, where we live and where clouds and weather happen?',
+  c: ['Layer V', 'Layer X', 'Layer Y', 'Layer Z'], a: 3,
+  why: 'The troposphere is the bottom layer. It holds most of the air and all of our weather.' },
+{ id: 'A08', test: 'A', topic: T_LAY, concept: 'Stratosphere and the ozone layer',
+  d: { t: 'layers', labels: ['1', '2', '3', '4', '5'] },
+  q: 'Which numbered layer contains the ozone layer that absorbs harmful UV rays from the Sun?',
+  c: ['Layer 2', 'Layer 3', 'Layer 4', 'Layer 5'], a: 2,
+  why: 'The ozone layer is in the stratosphere, the second layer up from the ground (layer 4 in this picture).' },
+{ id: 'A09', test: 'A', topic: T_LAY, concept: 'Temperature changes in the layers',
+  d: { t: 'temp' },
+  q: 'Look at the graph. In which layer of the atmosphere is the air coldest?',
+  c: ['Troposphere', 'Stratosphere', 'Mesosphere', 'Thermosphere'], a: 2,
+  why: 'The line reaches its coldest point at the top of the mesosphere, the coldest layer.' },
+{ id: 'A10', test: 'A', topic: T_LAY, concept: 'Exosphere (outermost layer)',
+  q: 'Which layer is the outermost layer of the atmosphere, where the air gradually fades into space?',
+  c: ['Thermosphere', 'Mesosphere', 'Exosphere', 'Stratosphere'], a: 2,
+  why: 'The exosphere is the outermost layer. Satellites orbit here and the air thins out into space.' },
+{ id: 'A11', test: 'A', topic: T_WAT, concept: 'Evaporation',
+  d: { t: 'water', L: { evap: 'B', cond: 'D', precip: 'A', run: 'E', trans: 'C' } },
+  q: 'Arrow B shows liquid water from the ocean turning into water vapor and rising. What is this process called?',
+  c: ['Condensation', 'Evaporation', 'Precipitation', 'Runoff'], a: 1,
+  why: 'Evaporation is when the Sun\'s energy changes liquid water into water vapor (a gas).' },
+{ id: 'A12', test: 'A', topic: T_WAT, concept: 'Precipitation',
+  d: { t: 'water', L: { evap: 'B', cond: 'D', precip: 'A', run: 'E', trans: 'C' } },
+  q: 'At letter A, water falls from the cloud as rain, snow, sleet, or hail. What is this process called?',
+  c: ['Evaporation', 'Transpiration', 'Condensation', 'Precipitation'], a: 3,
+  why: 'Precipitation is any liquid or solid water that falls from clouds to Earth.' },
+{ id: 'A13', test: 'A', topic: T_WAT, concept: 'Source of energy',
+  q: 'What is the main source of energy that drives the water cycle?',
+  c: ['The Moon', 'The Sun', 'Wind', 'Earth\'s core'], a: 1,
+  why: 'The Sun\'s energy heats water so it evaporates, keeping the whole water cycle moving.' },
+{ id: 'A14', test: 'A', topic: T_CLO, concept: 'Cirrus clouds',
+  d: { t: 'clouds', L: { cirrus: 'A', cumulus: 'B', stratus: 'C', nimbus: 'D' } },
+  q: 'Which letter shows a cirrus cloud?',
+  c: ['Cloud A', 'Cloud B', 'Cloud C', 'Cloud D'], a: 0,
+  why: 'Cirrus clouds are thin, wispy clouds that form very high in the sky. The name means "curl of hair".' },
+{ id: 'A15', test: 'A', topic: T_CLO, concept: 'Stratus clouds',
+  d: { t: 'clouds', L: { cirrus: 'D', cumulus: 'A', stratus: 'B', nimbus: 'C' } },
+  q: 'Which cloud is a low, flat, gray layer that blankets the sky and often brings light rain or drizzle?',
+  c: ['Cloud A', 'Cloud B', 'Cloud C', 'Cloud D'], a: 1,
+  why: 'Stratus means "layer". These low, flat clouds cover the sky like a blanket.' },
+{ id: 'A16', test: 'A', topic: T_CLO, concept: 'What clouds are made of',
+  q: 'What are clouds made of?',
+  c: ['Water droplets and ice crystals', 'Smoke and dust only', 'Invisible water vapor only', 'Nitrogen gas'], a: 0,
+  why: 'Clouds are tiny liquid water droplets and ice crystals. Water vapor itself is invisible.' },
+{ id: 'A17', test: 'A', topic: T_CLO, concept: 'Steps of cloud formation',
+  d: { t: 'steps', blank: 4 },
+  q: 'The steps of cloud formation are shown, but step 4 is missing. Which statement belongs in step 4?',
+  c: ['The air cools as it rises', 'Larger, heavier droplets fall to Earth as rain', 'The sun warms the surface of the Earth', 'Tiny droplets of water stick together (coalesce)'], a: 0,
+  why: 'Warm moist air rises (3), cools as it rises (4), and then the water vapor condenses on dust particles (5).' },
+{ id: 'A18', test: 'A', topic: T_AQ, concept: 'AQI',
+  q: 'What does AQI stand for?',
+  c: ['Atmospheric Quality Indicator', 'Air Quality Index', 'Air Quantity Inspection', 'Annual Quality Index'], a: 1,
+  why: 'AQI is the Air Quality Index. It tells how clean or polluted the air is and whether it is healthy to breathe.' },
+{ id: 'A19', test: 'A', topic: T_AQ, concept: 'Good ozone vs. bad ozone',
+  d: { t: 'ozone', L: { good: 'A', bad: 'B' } },
+  q: 'Letter B shows ozone close to the ground over a city. How does this "bad ozone" affect people?',
+  c: ['It can cause coughing, chest pain, and asthma problems.', 'It blocks harmful UV rays from the Sun.', 'It makes clouds form.', 'It adds extra oxygen to the air we breathe.'], a: 0,
+  why: 'Ozone near the ground (troposphere) is a pollutant that harms health. Ozone high in the stratosphere is the "good" ozone.' },
+{ id: 'A20', test: 'A', topic: T_AQ, concept: 'Sources of air pollution',
+  d: { t: 'sources', items: ['wildfire', 'factory', 'volcano', 'dust'] },
+  q: 'Which picture shows a manmade (human-caused) source of air pollution?',
+  c: ['Picture A', 'Picture B', 'Picture C', 'Picture D'], a: 1,
+  why: 'A factory is manmade. Wildfires, volcano eruptions, and dust storms are natural sources.' },
+
+/* ---------------- TEST B ---------------- */
+{ id: 'B01', test: 'B', topic: T_COMP, concept: 'Gas percentages',
+  d: { t: 'pie', mode: 'pct' },
+  q: 'Which gas is represented by the slice labeled 21%?',
+  c: ['Nitrogen', 'Oxygen', 'Argon', 'Carbon dioxide'], a: 1,
+  why: 'Oxygen makes up about 21% of air. Nitrogen is 78% and argon is 1%.' },
+{ id: 'B02', test: 'B', topic: T_COMP, concept: 'The main gases in air',
+  q: 'Which gas is NOT one of the three most abundant gases in Earth\'s air?',
+  c: ['Nitrogen', 'Oxygen', 'Argon', 'Hydrogen'], a: 3,
+  why: 'The three most abundant gases are nitrogen, oxygen, and argon. Hydrogen is only found in tiny traces.' },
+{ id: 'B03', test: 'B', topic: T_PROP, concept: 'Air density and altitude',
+  d: { t: 'mountain' },
+  q: 'A hiker climbs from point 1 (base) to point 3 (near the summit). What happens to the density of the air around the hiker?',
+  c: ['It increases, with more air molecules in the same space.', 'It decreases, with fewer air molecules in the same space.', 'It stays exactly the same.', 'It becomes zero at point 2.'], a: 1,
+  why: 'As you go up a mountain the air becomes less dense, so there are fewer molecules in the same space.' },
+{ id: 'B04', test: 'B', topic: T_PROP, concept: 'Hot air vs. cold air',
+  d: { t: 'airbox', labeled: true, names: ['Cold air', 'Hot air'], counts: [38, 13], seed: 33, tails: true },
+  q: 'Which pair of statements correctly describes the two boxes?',
+  c: ['Cold air is more dense and falls; hot air is less dense and rises.', 'Cold air is less dense and rises; hot air is more dense and falls.', 'Both cold air and hot air rise.', 'Both cold air and hot air fall.'], a: 0,
+  why: 'Cold air has more particles in the same space (more dense), so it sinks. Hot air is less dense, so it rises.' },
+{ id: 'B05', test: 'B', topic: T_PROP, concept: 'Air pressure and altitude',
+  d: { t: 'pressure' },
+  q: 'The graph shows air pressure at different altitudes. What happens to air pressure as altitude increases?',
+  c: ['It increases.', 'It decreases.', 'It stays the same.', 'It increases and then decreases.'], a: 1,
+  why: 'The bars get shorter as altitude increases: there is less air above you, so air pressure drops.' },
+{ id: 'B06', test: 'B', topic: T_PROP, concept: 'What causes air pressure',
+  q: 'What causes air pressure?',
+  c: ['Air molecules, held near Earth by gravity, pushing on surfaces', 'The Sun heating the ocean', 'Wind blowing across the land', 'Ozone absorbing UV rays'], a: 0,
+  why: 'Gravity pulls air molecules toward Earth, and their weight and motion push on everything. That push is air pressure.' },
+{ id: 'B07', test: 'B', topic: T_LAY, concept: 'Mesosphere',
+  d: { t: 'layers', labels: ['P', 'Q', 'R', 'S', 'T'] },
+  q: 'Meteors burn up as they fall through this layer, which is also the coldest layer. Which layer is it?',
+  c: ['Layer P', 'Layer Q', 'Layer R', 'Layer S'], a: 2,
+  why: 'The mesosphere is the middle layer. It is the coldest, and most meteors burn up here.' },
+{ id: 'B08', test: 'B', topic: T_LAY, concept: 'Temperature changes in the layers',
+  d: { t: 'temp' },
+  q: 'According to the graph, which layer reaches the highest temperatures?',
+  c: ['Troposphere', 'Stratosphere', 'Mesosphere', 'Thermosphere'], a: 3,
+  why: 'The thermosphere absorbs very strong energy from the Sun, so its temperature is the highest of all the layers.' },
+{ id: 'B09', test: 'B', topic: T_LAY, concept: 'Stratosphere and the ozone layer',
+  q: 'Why does the temperature in the stratosphere increase as you go higher?',
+  c: ['The ozone layer absorbs UV radiation from the Sun, which warms the air.', 'It is closer to Earth\'s warm surface.', 'Clouds trap heat there.', 'Meteors burning up heat the air.'], a: 0,
+  why: 'Ozone absorbs UV energy from the Sun. That energy warms the upper stratosphere.' },
+{ id: 'B10', test: 'B', topic: T_LAY, concept: 'Order of the layers',
+  q: 'Which list shows the layers of the atmosphere in order from closest to Earth\'s surface to farthest away?',
+  c: ['Troposphere, stratosphere, mesosphere, thermosphere, exosphere', 'Stratosphere, troposphere, mesosphere, exosphere, thermosphere', 'Exosphere, thermosphere, mesosphere, stratosphere, troposphere', 'Troposphere, mesosphere, stratosphere, thermosphere, exosphere'], a: 0,
+  why: 'From the ground up: troposphere, stratosphere, mesosphere, thermosphere, exosphere.' },
+{ id: 'B11', test: 'B', topic: T_WAT, concept: 'Transpiration',
+  d: { t: 'water', L: { evap: 'D', cond: 'A', precip: 'E', run: 'C', trans: 'B' } },
+  q: 'Arrow B shows water vapor leaving the leaves of a tree. What is this process called?',
+  c: ['Transpiration', 'Precipitation', 'Runoff', 'Condensation'], a: 0,
+  why: 'Transpiration is when plants release water vapor into the air through their leaves.' },
+{ id: 'B12', test: 'B', topic: T_WAT, concept: 'Runoff and accumulation',
+  d: { t: 'water', L: { evap: 'D', cond: 'A', precip: 'E', run: 'C', trans: 'B' } },
+  q: 'The dashed arrow C shows water flowing down the mountain and collecting in the ocean. What is this called?',
+  c: ['Evaporation', 'Condensation', 'Runoff', 'Transpiration'], a: 2,
+  why: 'Runoff is water flowing over land back to rivers, lakes, and the ocean, where it accumulates.' },
+{ id: 'B13', test: 'B', topic: T_WAT, concept: 'Condensation',
+  d: { t: 'water', L: { evap: 'B', cond: 'C', precip: 'A', run: 'E', trans: 'D' } },
+  q: 'At letter C, invisible water vapor cools and changes into tiny liquid droplets that form a cloud. What is this process?',
+  c: ['Evaporation', 'Precipitation', 'Transpiration', 'Condensation'], a: 3,
+  why: 'Condensation is when water vapor cools and changes from a gas into a liquid.' },
+{ id: 'B14', test: 'B', topic: T_CLO, concept: 'Nimbus clouds',
+  d: { t: 'clouds', L: { cirrus: 'C', cumulus: 'D', stratus: 'A', nimbus: 'B' } },
+  q: 'Which cloud is the dark, heavy cloud that is most likely to bring bad weather like heavy rain?',
+  c: ['Cloud A', 'Cloud B', 'Cloud C', 'Cloud D'], a: 1,
+  why: 'Nimbus means "rain". Nimbus clouds are dark and bring rain or storms.' },
+{ id: 'B15', test: 'B', topic: T_CLO, concept: 'Cumulus clouds',
+  d: { t: 'clouds', L: { cirrus: 'B', cumulus: 'A', stratus: 'D', nimbus: 'C' } },
+  q: 'Which cloud is the puffy, cotton-like cloud with a flat bottom that is usually seen on fair-weather days?',
+  c: ['Cloud A', 'Cloud B', 'Cloud C', 'Cloud D'], a: 0,
+  why: 'Cumulus means "heap" or "pile". These puffy clouds usually mean fair weather.' },
+{ id: 'B16', test: 'B', topic: T_CLO, concept: 'Why cirrus clouds are ice',
+  q: 'Why are cirrus clouds made of ice crystals?',
+  c: ['They form so high in the atmosphere that it is cold enough for water to freeze.', 'They form near the ground where it is freezing.', 'They are made of snow that fell from other clouds.', 'They contain smoke from wildfires.'], a: 0,
+  why: 'Cirrus clouds are very high up where temperatures are far below freezing, so the water freezes into ice crystals.' },
+{ id: 'B17', test: 'B', topic: T_CLO, concept: 'Steps of cloud formation',
+  d: { t: 'steps', blank: 7 },
+  q: 'Step 7 in the cloud formation steps is missing. Which statement belongs in step 7?',
+  c: ['Tiny droplets of water stick together (coalesce)', 'Warm, moist air rises', 'The sun warms the surface of the Earth', 'Water vapor condenses onto small dust particles in the air'], a: 0,
+  why: 'Tiny droplets form (6), stick together and become larger (7), and finally the heavy droplets fall as rain (8).' },
+{ id: 'B18', test: 'B', topic: T_AQ, concept: 'AQI',
+  q: 'A city\'s Air Quality Index (AQI) rises from 40 to 160. What does this mean?',
+  c: ['The air quality is getting worse because there is more pollution.', 'The air is getting cleaner.', 'There is more ozone in the stratosphere.', 'The air temperature rose by 120 degrees.'], a: 0,
+  why: 'A higher AQI means more air pollution and a greater health concern.' },
+{ id: 'B19', test: 'B', topic: T_AQ, concept: 'Sources of air pollution',
+  d: { t: 'sources', items: ['trash', 'volcano', 'car', 'factory'] },
+  q: 'Which picture shows a natural source of air pollution?',
+  c: ['Picture A', 'Picture B', 'Picture C', 'Picture D'], a: 1,
+  why: 'A volcanic eruption is natural. Burning trash, cars, and factories are manmade sources.' },
+{ id: 'B20', test: 'B', topic: T_AQ, concept: 'Good ozone vs. bad ozone',
+  d: { t: 'ozone', L: { good: 'B', bad: 'A' } },
+  q: 'Letter B shows ozone high in the stratosphere. How does this "good ozone" help living things?',
+  c: ['It absorbs harmful UV rays from the Sun.', 'It causes asthma and coughing.', 'It creates smog over cities.', 'It makes rain fall.'], a: 0,
+  why: 'The ozone layer in the stratosphere protects Earth from harmful UV rays.' }
+];
+
+const TEST_INFO = {
+  A: { title: 'Atmosphere Practice Test A', css: '' },
+  B: { title: 'Atmosphere Practice Test B', css: 'b' }
+};
+function questionsFor(key) { return QUESTIONS.filter(function (q) { return q.test === key; }); }
+function qById(id) { return QUESTIONS.filter(function (q) { return q.id === id; })[0]; }
+
+const KEY_FACTS = [
+  { t: T_COMP, f: ['Air is a mixture of gases: nitrogen ≈ 78%, oxygen ≈ 21%, argon ≈ 1% (plus tiny amounts of carbon dioxide and others).'] },
+  { t: T_PROP, f: ['Air has mass and takes up space.', 'Density = how many molecules in a given space. Air density and pressure decrease as you go up.', 'Cold air is more dense and falls; hot air is less dense and rises.', 'Gravity holds air near Earth\'s surface; air pressure is air molecules pushing on surfaces.'] },
+  { t: T_LAY, f: ['Order from the ground: Troposphere → Stratosphere → Mesosphere → Thermosphere → Exosphere.', 'Troposphere: weather and clouds; temperature drops with height. Stratosphere: ozone layer, temperature rises with height.', 'Mesosphere: coldest, meteors burn up. Thermosphere: hottest, auroras, space station. Exosphere: outermost, fades into space.'] },
+  { t: T_WAT, f: ['The Sun is the energy source. Evaporation (liquid → gas), transpiration (plants release vapor), condensation (gas → liquid), precipitation (rain, snow, sleet, hail), runoff and accumulation (water flows back and collects).'] },
+  { t: T_CLO, f: ['Clouds are tiny water droplets and ice crystals.', 'Cirrus: high, wispy, ice. Cumulus: puffy, fair weather. Stratus: low, flat layer. Nimbus: rain/storm.', 'Steps: sun warms Earth → evaporation/transpiration → warm moist air rises → cools → vapor condenses on dust → droplets form → droplets coalesce → fall as rain.'] },
+  { t: T_AQ, f: ['AQI = Air Quality Index (higher = more pollution).', 'Manmade sources: factories, burning trash, vehicles. Natural sources: wildfires, volcanoes, dust storms.', 'Good ozone: stratosphere, blocks UV rays. Bad ozone: troposphere, harms health (asthma, chest pain, coughing).'] }
+];
+
+/* ============ Helpers ============ */
+const LS_ATTEMPTS = 'atmosphere_attempts_v1';
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function fmt(sec) { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+function gradeFor(p) { return p >= 95 ? 'A+' : p >= 85 ? 'A' : p >= 75 ? 'B' : p >= 65 ? 'C' : 'D'; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+function barColor(p) { return p >= 85 ? '#16a34a' : p >= 70 ? '#d97706' : '#dc2626'; }
+
+let attempts = [];
+try { attempts = JSON.parse(lsGet(LS_ATTEMPTS) || '[]') || []; } catch (e) { attempts = []; }
+let session = null;     // current test state
+let tickTimer = null;
+
+/* ============ Views ============ */
+function showView(name) {
+  ['home', 'test', 'results', 'scores'].forEach(function (v) {
+    document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+  });
+  document.getElementById('nav-home').classList.toggle('active', name === 'home' || name === 'test' || name === 'results');
+  document.getElementById('nav-scores').classList.toggle('active', name === 'scores');
+  window.scrollTo(0, 0);
+  if (name === 'scores') renderScores();
+  if (name === 'home') renderHome();
+}
+function leaveTestOk() {
+  if (session && !session.done) {
+    if (!confirm('Leave this test? Your progress on this test will be lost.')) return false;
+    stopTimer(); session = null;
+  }
+  return true;
+}
+
+function renderHome() {
+  let h = '<div class="card"><h2>7th Grade Science: Atmosphere</h2>' +
+    '<p class="mut">Two different 20-question practice tests (no repeated questions) built from the Atmosphere study guide: ' +
+    'composition of air, properties of air, layers, water cycle, clouds, and air quality. Every question is timed, and your results are saved on this device and to Google Sheets.</p>' +
+    '<p class="small">Student: <b>' + (_studentName ? esc(_studentName) : 'not entered yet') + '</b> ' +
+    (_studentName ? '<button class="btn ghost" style="padding:3px 10px;font-size:.8rem" onclick="changeName()">Change</button>' : '') + '</p></div>';
+  h += '<div class="grid2">';
+  ['A', 'B'].forEach(function (k) {
+    const qs = questionsFor(k);
+    const topics = {};
+    qs.forEach(function (q) { topics[q.topic] = (topics[q.topic] || 0) + 1; });
+    h += '<div class="card tcard ' + TEST_INFO[k].css + '"><h3>' + TEST_INFO[k].title + '</h3><div class="mut small">' + qs.length + ' questions · timed · diagrams included</div><div class="chips">';
+    Object.keys(topics).forEach(function (t) { h += '<span class="chip">' + t + ' (' + topics[t] + ')</span>'; });
+    h += '</div><button class="btn" onclick="startTest(\'' + k + '\')">Start Test ' + k + '</button></div>';
+  });
+  h += '</div><div class="card"><h3>Quick review: key facts</h3>';
+  KEY_FACTS.forEach(function (k) {
+    h += '<details class="facts"><summary>' + k.t + '</summary><ul>' + k.f.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></details>';
+  });
+  h += '</div>';
+  document.getElementById('view-home').innerHTML = h;
+}
+
+/* ============ Name modal: every test start goes through it ============ */
+function showNameModal(pending) {
+  const old = document.getElementById('name-modal'); if (old) old.remove();
+  const modal = document.createElement('div');
+  modal.id = 'name-modal';
+  modal.className = 'modal-bg';
+  modal.innerHTML = '<div class="modal"><h3>' + (pending && pending.change ? 'Change student name' : 'Who is taking this test?') + '</h3>' +
+    '<div class="mut small">Your name is saved with your score.</div>' +
+    '<input id="name-input" type="text" maxlength="60" placeholder="First and last name" autocomplete="name" value="' + esc(pending && pending.change ? _studentName : '') + '">' +
+    '<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="name-cancel">Cancel</button><button class="btn" id="name-ok">Continue</button></div></div>';
+  modal._pendingLaunch = pending;
+  document.body.appendChild(modal);
+  const inp = document.getElementById('name-input');
+  inp.focus();
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitName(); });
+  document.getElementById('name-ok').addEventListener('click', submitName);
+  document.getElementById('name-cancel').addEventListener('click', function () { modal.remove(); });
+}
+function submitName() {
+  const modal = document.getElementById('name-modal');
+  const inp = document.getElementById('name-input');
+  const name = inp.value.trim();
+  if (!name) { inp.focus(); return; }
+  _studentName = name;
+  try { localStorage.setItem('math7plus_studentName', name); } catch (e) { /* ignore */ }
+  const p = modal._pendingLaunch;
+  modal.remove();
+  if (p && p.test) { _doLaunch(p); }
+  else { renderHome(); if (!document.getElementById('view-scores').classList.contains('hidden')) renderScores(); }
+}
+function changeName() { showNameModal({ change: true }); }
+
+/* ============ Test flow ============ */
+function startTest(key) {
+  if (!_studentName) { showNameModal({ test: key }); return; }
+  _doLaunch({ test: key });
+}
+function _doLaunch(p) {
+  const qs = shuffle(questionsFor(p.test));
+  session = {
+    test: p.test, qs: qs, idx: 0, done: false,
+    order: qs.map(function (q) { return shuffle(q.c.map(function (_, i) { return i; })); }),
+    answers: qs.map(function () { return null; }),
+    times: qs.map(function () { return 0; }),
+    total: 0, last: performance.now(), startedISO: new Date().toISOString()
+  };
+  showView('test');
+  renderTest();
+  stopTimer();
+  tickTimer = setInterval(tick, 250);
+}
+function stopTimer() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+function tick() {
+  if (!session || session.done) return;
+  const now = performance.now();
+  let dt = (now - session.last) / 1000;
+  session.last = now;
+  if (document.hidden) return;      // pause while the tab is hidden
+  if (dt > 5) dt = 0;               // ignore long gaps (computer slept)
+  session.times[session.idx] += dt;
+  session.total += dt;
+  updateTimers();
+}
+function updateTimers() {
+  const a = document.getElementById('t-q'), b = document.getElementById('t-total');
+  if (a) a.textContent = 'This question ' + fmt(session.times[session.idx]);
+  if (b) b.textContent = 'Total ' + fmt(session.total);
+}
+function renderTest() {
+  const s = session, i = s.idx, q = s.qs[i], n = s.qs.length;
+  const answered = s.answers.filter(function (x) { return x !== null; }).length;
+  let h = '<div class="tbar"><div><b>' + TEST_INFO[s.test].title + '</b> <span class="mut small">· ' + esc(_studentName) + '</span></div>' +
+    '<div><span class="pill" id="t-q">This question 0:00</span> <span class="pill big" id="t-total">Total 0:00</span></div></div>';
+  h += '<div class="prog"><div id="prog-bar" style="width:' + (answered / n * 100) + '%"></div></div>';
+  h += '<div class="card"><div class="chips"><span class="chip">Question ' + (i + 1) + ' of ' + n + '</span><span class="chip">' + q.topic + '</span></div>';
+  h += renderDiagram(q.d);
+  h += '<div class="qtext">' + q.q + '</div><div id="choices">';
+  s.order[i].forEach(function (orig, pos) {
+    h += '<button class="choice' + (s.answers[i] === orig ? ' sel' : '') + '" onclick="pick(' + orig + ')"><span class="k">' + 'ABCD'.charAt(pos) + '</span><span>' + q.c[orig] + '</span></button>';
+  });
+  h += '</div><div class="navrow"><button class="btn ghost" onclick="go(' + (i - 1) + ')"' + (i === 0 ? ' disabled' : '') + '>← Previous</button>';
+  h += (i < n - 1) ? '<button class="btn" onclick="go(' + (i + 1) + ')">Next →</button>' : '<button class="btn" onclick="finishTest()">Finish test ✔</button>';
+  h += '</div><div class="dots" id="dots"></div><div style="text-align:right"><button class="btn ghost" style="padding:6px 14px;font-size:.85rem" onclick="finishTest()">Finish test now</button></div></div>';
+  document.getElementById('view-test').innerHTML = h;
+  updateDots(); updateTimers();
+}
+function updateDots() {
+  const s = session; let h = '';
+  s.qs.forEach(function (q, i) { h += '<button class="dot' + (s.answers[i] !== null ? ' ans' : '') + (i === s.idx ? ' cur' : '') + '" onclick="go(' + i + ')">' + (i + 1) + '</button>'; });
+  const d = document.getElementById('dots'); if (d) d.innerHTML = h;
+}
+function pick(orig) {
+  session.answers[session.idx] = orig;
+  const btns = document.querySelectorAll('#choices .choice');
+  session.order[session.idx].forEach(function (o, pos) { btns[pos].classList.toggle('sel', o === orig); });
+  const answered = session.answers.filter(function (x) { return x !== null; }).length;
+  document.getElementById('prog-bar').style.width = (answered / session.qs.length * 100) + '%';
+  updateDots();
+}
+function go(n) {
+  if (n < 0 || n >= session.qs.length) return;
+  session.idx = n; session.last = performance.now();
+  renderTest(); window.scrollTo(0, 0);
+}
+
+/* ============ Results ============ */
+function breakdown(items) {
+  const topics = {}, concepts = {};
+  items.forEach(function (it) {
+    const q = qById(it.qid);
+    [[topics, q.topic], [concepts, q.topic + ' – ' + q.concept]].forEach(function (p) {
+      const m = p[0], k = p[1];
+      if (!m[k]) m[k] = { c: 0, t: 0, time: 0 };
+      m[k].t++; m[k].time += it.time; if (it.ok) m[k].c++;
+    });
+  });
+  return { topics: topics, concepts: concepts };
+}
+function finishTest() {
+  if (!session || session.done) return;
+  const s = session;
+  const unanswered = s.answers.filter(function (x) { return x === null; }).length;
+  if (unanswered && !confirm('You have ' + unanswered + ' unanswered question(s). Finish anyway?')) return;
+  s.done = true; stopTimer();
+  const items = s.qs.map(function (q, i) {
+    return { qid: q.id, order: s.order[i], sel: s.answers[i], ok: s.answers[i] === q.a, time: Math.round(s.times[i] * 10) / 10 };
+  });
+  const correct = items.filter(function (x) { return x.ok; }).length, total = items.length;
+  const pct = Math.round(correct / total * 100), grade = gradeFor(pct);
+  const att = {
+    id: 'att' + Date.now(), test: s.test, title: TEST_INFO[s.test].title, student: _studentName,
+    date: new Date().toLocaleDateString(), iso: new Date().toISOString(),
+    correct: correct, total: total, pct: pct, grade: grade, timeSec: Math.round(s.total), items: items
+  };
+  attempts.push(att);
+  lsSet(LS_ATTEMPTS, JSON.stringify(attempts));
+  const entry = { title: att.title, correct: correct, total: total, pct: pct, date: att.date, student: _studentName, timeTaken: fmt(att.timeSec), grade: grade, id: att.id };
+  sessionScores.push(entry);
+
+  const bd = breakdown(items);
+  const topicStr = Object.keys(bd.topics).map(function (k) { const m = bd.topics[k]; return k + ': ' + m.c + '/' + m.t + ' (avg ' + Math.round(m.time / m.t) + 's)'; }).join(' | ');
+  const conceptStr = Object.keys(bd.concepts).map(function (k) { const m = bd.concepts[k]; return k.split(' – ')[1] + ': ' + m.c + '/' + m.t + ' (' + Math.round(m.time) + 's)'; }).join(' | ');
+  const payload = {
+    student: _studentName,
+    quizTitle: att.title,
+    correct: correct,
+    total: total,
+    pct: pct + '%',
+    grade: grade,
+    date: att.date,
+    timeTaken: fmt(att.timeSec),
+    topicBreakdown: 'TOPICS → ' + topicStr + ' || CONCEPTS → ' + conceptStr,
+    /* extra fields (ignored by the standard script, used by the optional enhanced script) */
+    questionTimes: items.map(function (it, i) { return (i + 1) + ':' + it.qid + ':' + Math.round(it.time) + 's:' + (it.ok ? 'Y' : 'N'); }).join(' | '),
+    questionDetails: items.map(function (it, i) { const q = qById(it.qid); return { n: i + 1, id: it.qid, topic: q.topic, concept: q.concept, correct: it.ok, seconds: Math.round(it.time) }; })
+  };
+
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;">
+      <span id="sheets-save-icon">⏳</span>
+      <span id="sheets-save-msg">Saving to Google Sheets...</span>
+     </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+      ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+     </div>`;
+
+  let h = sheetsNote;
+  h += '<div class="card"><h2>' + att.title + ' – Results</h2><div class="score"><div class="bigscore">' + correct + '/' + total + '</div><div><div style="font-size:1.4rem;font-weight:800">' + pct + '%</div><div class="mut">Total time ' + fmt(att.timeSec) + '</div></div><div class="grade">' + grade + '</div></div></div>';
+  h += topicTableHTML(bd);
+  h += '<div class="card"><h3>Every question and answer</h3><div class="mut small" style="margin-bottom:10px">Your choice, the correct answer, and the time spent on each question.</div>' + reviewHTML(att) + '</div>';
+  h += '<div class="card" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="startTest(\'' + att.test + '\')">Retake Test ' + att.test + '</button><button class="btn" onclick="startTest(\'' + (att.test === 'A' ? 'B' : 'A') + '\')">Try Test ' + (att.test === 'A' ? 'B' : 'A') + '</button><button class="btn ghost" onclick="showView(\'scores\')">All scores</button><button class="btn ghost" onclick="showView(\'home\')">Home</button></div>';
+  document.getElementById('view-results').innerHTML = h;
+  showView('results');
+  saveToSheets(payload);
+}
+
+function topicTableHTML(bd) {
+  let h = '<div class="card"><h3>Results by topic and concept</h3><table><tr><th>Topic / concept</th><th>Score</th><th style="width:28%">Mastery</th><th>Avg time</th></tr>';
+  Object.keys(bd.topics).forEach(function (t) {
+    const m = bd.topics[t], p = Math.round(m.c / m.t * 100);
+    h += '<tr style="background:#f8fbff"><td><b>' + t + '</b></td><td><b>' + m.c + '/' + m.t + '</b></td><td><div class="bar"><div style="width:' + p + '%;background:' + barColor(p) + '"></div></div></td><td>' + fmt(m.time / m.t) + '</td></tr>';
+    Object.keys(bd.concepts).forEach(function (k) {
+      if (k.indexOf(t + ' – ') !== 0) return;
+      const c = bd.concepts[k], cp = Math.round(c.c / c.t * 100);
+      h += '<tr><td style="padding-left:22px" class="small">' + (c.c === c.t ? '✅ ' : '❌ ') + k.split(' – ')[1] + '</td><td class="small">' + c.c + '/' + c.t + '</td><td><div class="bar" style="height:6px"><div style="width:' + cp + '%;background:' + barColor(cp) + '"></div></div></td><td class="small">' + fmt(c.time / c.t) + '</td></tr>';
+    });
+  });
+  return h + '</table></div>';
+}
+
+function reviewHTML(att) {
+  let h = '';
+  att.items.forEach(function (it, i) {
+    const q = qById(it.qid);
+    const letter = function (orig) { return 'ABCD'.charAt(it.order.indexOf(orig)); };
+    h += '<div class="rv ' + (it.ok ? 'ok' : 'no') + '"><div class="chips" style="margin-top:0"><span class="chip">Q' + (i + 1) + '</span><span class="chip">' + q.topic + '</span><span class="chip concept">' + q.concept + '</span><span class="chip">⏱ ' + Math.round(it.time) + 's</span></div>';
+    h += renderDiagram(q.d) + '<div class="qtext" style="font-size:1rem">' + q.q + '</div>';
+    if (it.sel === null) h += '<div class="ans wrong">Your answer: <b>no answer</b> ✘</div>';
+    else h += '<div class="ans ' + (it.ok ? 'good' : 'wrong') + '">Your answer: <b>' + letter(it.sel) + '. ' + q.c[it.sel] + '</b> ' + (it.ok ? '✔ Correct' : '✘ Incorrect') + '</div>';
+    if (!it.ok) h += '<div class="ans good">Correct answer: <b>' + letter(q.a) + '. ' + q.c[q.a] + '</b></div>';
+    h += '<div class="why">💡 ' + q.why + '</div></div>';
+  });
+  return h;
+}
+
+/* ============ Google Sheets save (exact methodology) ============ */
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',   // REQUIRED — do not change
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+
+/* ============ Scores page ============ */
+function renderScores() {
+  const banner = document.getElementById('sheets-status-banner');
+  banner.innerHTML = SHEETS_CONFIG.enabled
+    ? '<div style="padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:14px;font-size:.84rem">✅ <b>Google Sheets connected.</b> New scores are saved automatically when a test is finished.</div>'
+    : '<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:14px;font-size:.84rem;color:#854d0e">⚠️ <b>Google Sheets not configured.</b> Add your Apps Script URL in the config.</div>';
+
+  let h = '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="mut small">Student</div><div style="font-size:1.2rem;font-weight:800">' + (_studentName ? esc(_studentName) : 'Not entered yet') + '</div></div><button class="btn ghost" onclick="changeName()">Change</button></div>';
+
+  h += '<div class="card"><h3>This session</h3>';
+  if (!sessionScores.length) h += '<p class="mut">No tests finished in this session yet.</p>';
+  else {
+    h += '<table><tr><th>Test</th><th>Score</th><th>%</th><th>Grade</th><th>Time</th><th>Date</th></tr>';
+    sessionScores.slice().reverse().forEach(function (e) { h += '<tr><td>' + e.title + '</td><td>' + e.correct + '/' + e.total + '</td><td><b style="color:' + barColor(e.pct) + '">' + e.pct + '%</b></td><td>' + e.grade + '</td><td>' + e.timeTaken + '</td><td>' + e.date + '</td></tr>'; });
+    h += '</table>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><h3>All saved attempts on this device</h3>';
+  if (!attempts.length) h += '<p class="mut">Nothing saved yet. Finish a test to see every question, your choice, and whether it was correct.</p>';
+  else {
+    attempts.slice().reverse().forEach(function (a) {
+      h += '<details class="facts"><summary>' + esc(a.title) + ' · ' + a.correct + '/' + a.total + ' (' + a.pct + '%) · ' + fmt(a.timeSec) + ' · ' + a.date + (a.student ? ' · ' + esc(a.student) : '') + '</summary><div style="margin-top:10px">' + reviewHTML(a) + '</div></details>';
+    });
+    h += '<div style="margin-top:10px"><button class="btn danger" onclick="clearHistory()">Clear saved history on this device</button></div>';
+  }
+  h += '</div>';
+
+  const agg = { concepts: {} };
+  attempts.forEach(function (a) { const b = breakdown(a.items); Object.keys(b.concepts).forEach(function (k) { const m = b.concepts[k]; if (!agg.concepts[k]) agg.concepts[k] = { c: 0, t: 0, time: 0 }; agg.concepts[k].c += m.c; agg.concepts[k].t += m.t; agg.concepts[k].time += m.time; }); });
+  const keys = Object.keys(agg.concepts);
+  if (keys.length) {
+    keys.sort(function (a, b) { return agg.concepts[a].c / agg.concepts[a].t - agg.concepts[b].c / agg.concepts[b].t; });
+    h += '<div class="card"><h3>Concept mastery (all attempts, weakest first)</h3><table><tr><th>Concept</th><th>Correct</th><th style="width:28%">Mastery</th><th>Avg time</th></tr>';
+    keys.forEach(function (k) { const m = agg.concepts[k], p = Math.round(m.c / m.t * 100); h += '<tr><td class="small"><b>' + k.split(' – ')[0] + '</b> – ' + k.split(' – ')[1] + '</td><td>' + m.c + '/' + m.t + '</td><td><div class="bar"><div style="width:' + p + '%;background:' + barColor(p) + '"></div></div></td><td>' + fmt(m.time / m.t) + '</td></tr>'; });
+    h += '</table></div>';
+  }
+  document.getElementById('scores-content').innerHTML = h;
+}
+function clearHistory() {
+  if (!confirm('Delete all saved attempts on this device? (Scores already sent to Google Sheets stay there.)')) return;
+  attempts = []; sessionScores = []; lsSet(LS_ATTEMPTS, '[]'); renderScores();
+}
+
+/* ============ Init ============ */
+document.getElementById('nav-home').addEventListener('click', function () { if (leaveTestOk()) showView('home'); });
+document.getElementById('nav-scores').addEventListener('click', function () { if (leaveTestOk()) showView('scores'); });
+renderHome();
+showView('home');
+</script>
+</body>
+</html>
