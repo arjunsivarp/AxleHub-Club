@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intro to Office Productivity: Presentations Practice Tests</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mu:#64748b;--ac:#2563eb;--bd:#e2e8f0;--ok:#16a34a;--no:#dc2626;--okb:#f0fdf4;--nob:#fef2f2;--dg:#eff6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--ac:#60a5fa;--bd:#334155;--okb:#14532d;--nob:#7f1d1d;--dg:#172554}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--ac:#60a5fa;--bd:#334155;--okb:#14532d;--nob:#7f1d1d;--dg:#172554}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+nav{display:flex;gap:8px;margin-bottom:16px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.o{display:block;width:100%;text-align:left;margin:8px 0}.o.s{border-color:var(--ac);background:var(--dg);font-weight:600}
+.dg{width:100%;max-width:420px;display:block;margin:8px auto;background:var(--dg);border-radius:10px}
+.mu{color:var(--mu);font-size:.85rem}.bar{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.ok{background:var(--okb)}.no{background:var(--nob)}h1{font-size:1.4rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+#name-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#name-modal input{width:100%;padding:10px;font:inherit;border-radius:8px;border:1.5px solid var(--bd);margin:10px 0;background:var(--bg);color:var(--tx)}
+</style></head><body><div class="w">
+<nav><button onclick="showHome()">Tests</button><button onclick="showScores()">Scores</button></nav>
+<div id="app"></div></div>
+<script>
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+let _studentName = '';
+try { _studentName = localStorage.getItem('math7plus_studentName') || ''; } catch (e) {}
+let sessionScores = [];
+let S = null, tick = null;
+
+const TP={P:"Presentation Purpose",V:"Presentation Vocabulary",S:"Presentation Procedures",G:"Graphics, Audio & Video",A:"Animation & Transitions",D:"Delivery Tips",M:"Delivery Methods",X:"Presentation Decisions"};
+const Q=(t,q,a,w,d)=>({t,q,o:[a,...w],c:0,d});
+const T=(t,q,b,d)=>({t,q,o:['True','False'],c:b?0:1,d,tf:1});
+const STEPS=["Determine the purpose","Identify the target audience","Storyboard the content","Select a design","Edit the master slide","Enter the content","Add and format graphics, audio, and video","Add animations and transitions","Practice","Revise as needed"];
+const stepQ=(n,w)=>Q('S',"The flowchart highlights one step in developing a presentation. Which step is it?",STEPS[n-1],w,'flow'+n);
+
+const TESTS=[[
+Q('P',"What is presentation software?","A program used to create slide shows or multimedia presentations",["A program for calculating numbers in tables","A program used only to edit photos","A program for sending email"]),
+Q('P',"What does multimedia mean?","Using more than one medium, such as text, graphics, animation, video and sound",["Using only text on slides","Presenting to more than one audience","Using several computers at once"]),
+Q('P',"What are the three purposes for presentations?","Educational, persuasive, narrative",["Educational, financial, technical","Persuasive, graphic, linear","Narrative, animated, looped"]),
+Q('P',"A presentation meant to advertise or provoke action is which type?","Persuasive",["Educational","Narrative","Looped"]),
+Q('P',"A presentation that trains employees to use new software is which type?","Educational",["Persuasive","Narrative","Rolling"]),
+Q('V',"What is a target audience?","A specific group of people for whom your message is intended",["Everyone who owns a computer","The people who built the software","The slides shown first"]),
+Q('S',"The picture shows frames sketched on paper to plan a presentation. What is this called?","A storyboard",["A master slide","A slide sorter","An animation scheme"],'sb'),
+stepQ(1,["Select a design","Practice","Add animations and transitions"]),
+Q('S',"What is Step 1 in developing a multimedia presentation?","Determine the purpose of the presentation",["Select a design","Enter the content","Practice"]),
+Q('G',"Graphics in a presentation should be used to:","Enhance, not distract",["Fill every empty space","Replace all text","Show off file size"]),
+Q('G',"An embedded object is:","Stored inside the presentation file itself",["Only a pointer to a file elsewhere","Always a video","Deleted after the show"]),
+Q('A',"Transitions control:","How the presentation progresses from one slide to the next",["The font of each slide","The number of bullets","The size of the audience"]),
+Q('D',"Which is a tip under “Prepare” for delivering a presentation?","Have an attention-getting opener",["Talk as fast as possible","Skip the closing","Read every slide word for word"]),
+T('D',"You should dress professionally (proper business attire) when presenting.",1),
+Q('M',"Which delivery method repeats information at a trade show until manually stopped?","Continuous Loop",["Self-Serve","Rolling Script","Group Delivery"],'loop'),
+Q('M',"Which method is self-paced, often interactive, and may be delivered via a website?","Self-Serve",["Continuous Loop","Rolling Script","Group Delivery"]),
+Q('X',"Susie wants to show her dress and discuss restaurant options with friends at her house this afternoon. Is a multimedia presentation appropriate?","No, it would be trivial and not well suited to the purpose",["Yes, it is educational","Yes, it is persuasive","Yes, it is narrative"]),
+Q('X',"James presents his senior project “Counting My Lucky Stars,” about his journey to space, to community leaders. How is it classified?","Narrative, because he is telling the story of his project",["Persuasive, because it has results","Educational, because it has a title","Not appropriate for slides"]),
+Q('V',"What is a master slide?","A template slide that controls the design and layout for all slides",["The first slide in a show","A slide with the most text","A slide with speaker notes"]),
+Q('S',"Bob keyed the presentation title and slide number in the footer. Which step is this?","Edit the master slide",["Enter the content","Select a design","Storyboard the content"])
+],[
+Q('P',"Which is an example of a narrative presentation?","Telling the story of a school trip",["Training on a new procedure","Asking the PTA for funding","Explaining the rule of sevens"]),
+Q('P',"Requesting funds from the PTA is an example of which type?","Persuasive",["Educational","Narrative","Rolling"]),
+T('P',"Content that is trivial or without a clear purpose is inappropriate for presentation software.",1),
+Q('P',"Which content is inappropriate for presentation software?","Content that loses its meaning when translated to slides",["Steps to explain a procedure","A pitch to a committee","A training overview"]),
+Q('P',"Once you decide to use presentation software, what is the next step?","Determine the best method of delivery",["Print handouts","Buy a template","Delete the notes"]),
+Q('V',"What is a transition?","The effect that occurs when moving from one slide to the next",["Movement applied to objects within a slide","A pre-formatted space for text","A speaker note"]),
+Q('V',"What is animation?","Movement applied to objects, text, or images within a slide",["The effect between two slides","A collection of frames on paper","The first slide of a show"]),
+Q('V',"What is a title slide?","Generally the first slide, which introduces the presentation",["The last slide with credits","A slide of only images","A hidden slide"]),
+Q('V',"The picture shows all slides at once so they can be rearranged. Which view is this?","Slide Sorter / Grid View",["Presentation Mode","Notes Section","Master View"],'views'),
+Q('V',"The dashed boxes on this layout, where text or images can be inserted, are called:","Placeholders",["Hyperlinks","Transitions","Themes"],'ph'),
+stepQ(4,["Edit the master slide","Storyboard the content","Practice"]),
+Q('S',"Using a beach template for a presentation at a youth retreat at Atlantic Beach is an example of which step?","Select a design",["Edit the master slide","Enter the content","Add animations"]),
+Q('S',"Anything applied to the master slide is applied to:","All slides in the presentation",["Only the title slide","Only the next slide","No slides until saved"]),
+Q('S',"This slide breaks which guideline for entering content?","The rule of sevens",["The master slide rule","The embedded file rule","The storyboard rule"],'sev'),
+Q('G',"This slide mixes a cartoon with a photo. Which guideline is broken?","Use graphic types consistently",["Place images near their text","Keep file sizes small","Set volume level"],'mix'),
+Q('G',"A linked object means the presentation file:","Saves only the filename, not the whole file",["Stores the entire file inside","Plays the file automatically","Compresses the file"],'lnk'),
+Q('G',"Which is a way audio or video can be set to play?","On mouse click",["Only by e-mail","Only when printed","Only in Slide Sorter view"]),
+Q('A',"Animation in a presentation:","Adds visual interest and emphasizes key parts",["Controls how slides are saved","Edits the master slide","Sets the file size"]),
+Q('X',"Tanika shows seniors how to log on and register for a STEM program in the computer lab. Is a presentation appropriate and what type is it?","Yes, educational",["Yes, persuasive","Yes, narrative","No, not appropriate"]),
+Q('M',"Which method is a supplement to a speaker-delivered presentation?","Group Delivery with Speaker",["Continuous Loop","Self-Serve","Rolling Script"])
+],[
+Q('P',"What is the purpose of an educational presentation?","To train, present information, emphasize a key point, or explain procedures",["To advertise or provoke action","To tell a story or entertain","To post credits"]),
+Q('P',"A presentation to convince the school board to add a new club is:","Persuasive",["Educational","Narrative","N/A"]),
+Q('P',"The purpose of a narrative presentation is to:","Broadcast messages, tell a story, or entertain",["Train employees","Advertise a product","Explain a procedure"]),
+Q('V',"What does it mean to embed media?","Insert it directly into a slide from another platform",["Delete it from a slide","Rename it","Print it"]),
+Q('V',"What is a hyperlink?","A clickable link to a website, email, or another slide",["A transition effect","A type of storyboard","A speaker note"]),
+Q('V',"What is a slide layout?","The arrangement of elements such as text, images, and video on a slide",["A set of speaker notes","A saved show","A volume setting"]),
+Q('V',"What is the Notes section for?","Speaker notes or reminders not visible to the audience",["Full-screen display","Rearranging slides","Hyperlinks"]),
+Q('V',"What is an object?","Any element on a slide, such as clip art, text, charts, or video",["Only a picture","Only a sound","A slide number"]),
+Q('S',"A storyboard is used to:","Determine the number of slides and organize the content",["Apply animations","Edit the footer","Package linked files"],'sb'),
+Q('S',"Bob decided his audience would include business leaders, parents, and classmates. Which step is this?","Identify the target audience",["Determine the purpose","Select a design","Storyboard the content"]),
+T('S',"Slide titles are included in the rule-of-sevens count.",0),
+stepQ(6,["Select a design","Practice","Edit the master slide"]),
+Q('S',"What does Step 10 say to do?","Repeat Steps 4–9 as needed to fine-tune the presentation",["Start over at Step 1","Delete the master slide","Print the slides"]),
+Q('S',"In Step 9 (Practice), you practice:","Timing and speech patterns such as tone, speed, and transition phrases",["Only spelling","Only animations","Only file packaging"]),
+Q('G',"Where should an image be placed?","Close to the text it illustrates",["Always in a corner","Covering the text","On the last slide"]),
+T('G',"The file size of an image should not slow down the presentation.",1),
+Q('A',"What is a preset animation scheme?","Several animation effects tied together that complement each other",["A single transition","A speaker note","A slide layout"]),
+Q('A',"Which animation tool keeps the audience focused on the current bullet?","Dimming",["Embedding","Linking","Masking"]),
+Q('D',"What should you leave time for at the end of a presentation?","Answering questions",["Reformatting slides","Printing","Changing the theme"]),
+Q('X',"Lars plans a grand-opening speech thanking supporters to a crowd standing around briefly. Is multimedia presentation software appropriate?","No, he would quickly lose the audience’s attention",["Yes, it is educational","Yes, it is persuasive","Yes, it is narrative"]),
+Q('M',"Posting movie or TV credits is best done with which method?","Rolling Script",["Continuous Loop","Self-Serve","Group Delivery"])
+],[
+Q('P',"Which scenario is an educational presentation?","Training students how to log on and register for a program",["Asking a club to donate money","Telling a funny story","Advertising a sale"]),
+T('P',"A multimedia presentation is always the best way to share any message.",0),
+Q('V',"What is a theme?","A pre-designed set of slide layouts and formatting options",["A speaker note","A clickable link","A group of slides"]),
+Q('V',"What is image masking?","Changing the shape of an image, such as cropping it into a circle",["Hiding an image","Compressing a file","Linking a picture"]),
+Q('V',"What is Presentation Mode?","A view that shows the slides full screen for an audience",["A view of all slides at once","A view of speaker notes","A view of the master"]),
+Q('V',"What is a graphic?","A picture used to enhance, not distract",["A transition effect","A text placeholder","A hyperlink"]),
+Q('V',"What are format options?","Tools to customize the size, color, and style of text or media",["Slide shows on loop","Presentation themes only","Speaker notes"]),
+Q('S',"A logo must appear on every slide. Where should you add it?","On the master slide",["On each slide separately","In the notes","In slide sorter view"],'master'),
+Q('S',"Which steps in developing a presentation are optional?","Step 7 (graphics, audio, video) and Step 8 (animations, transitions)",["Steps 1 and 2","Steps 5 and 6","Steps 9 and 10"]),
+stepQ(8,["Select a design","Enter the content","Practice"]),
+Q('S',"Bob added text to each slide. Which step is this?","Enter the content",["Edit the master slide","Select a design","Add graphics"]),
+Q('S',"Bob added a sound file and a picture to a slide. Which step is this?","Add and format graphics, audio, and video",["Enter the content","Add animations and transitions","Edit the master slide"]),
+Q('G',"If an object is linked, what should you do before moving to another computer?","Package the presentation with all supporting files",["Delete the linked file","Rename the slides","Turn off the audio"],'lnk'),
+Q('G',"Which item should you determine when adding audio or video?","The volume level",["The font color","The slide count","The footer"]),
+Q('A',"Random transitions can be set:","Globally for the whole presentation or individually",["Only once per slide","Only on the title slide","Only with audio"]),
+Q('A',"How should the speed of each transition be?","Consistent and enhance the message",["Different on every slide","As fast as possible","Very slow"]),
+Q('D',"Which is a tip under “Talking”?","Watch your audience and take your cues from them",["Talk very fast","Avoid eye contact","Never pause"]),
+Q('D',"Which is part of “Presenting a Presentation”?","Set up needed equipment and always do a test run",["Skip the handouts","Begin without checking","Read the notes aloud"]),
+Q('M',"A presentation that is stand-alone and played at a moderate pace for user participation uses which method?","Rolling Script",["Continuous Loop","Self-Serve","Group Delivery"]),
+Q('X',"The FBLA chapter asks the PTA for funds for the State Conference. How is the presentation classified?","Persuasive",["Educational","Narrative","Not appropriate"])
+]];
+
+function dgWrap(inner,h){return '<svg class="dg" viewBox="0 0 360 '+(h||150)+'" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" role="img">'+inner+'</svg>';}
+const ST='stroke="#64748b" stroke-width="1.5"';
+function diagram(k){
+  if(!k)return '';
+  if(k.startsWith('flow')){const n=+k.slice(4);let s='';
+    for(let i=0;i<10;i++){const x=14+(i%5)*68,y=i<5?20:84,on=i+1===n;
+      s+='<rect x="'+x+'" y="'+y+'" width="56" height="44" rx="8" fill="'+(on?'#2563eb':'#fff')+'" '+ST+'/><text x="'+(x+28)+'" y="'+(y+28)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+(on?'#fff':'#334155')+'">'+(i+1)+'</text>';
+      if(i%5<4)s+='<path d="M'+(x+56)+' '+(y+22)+'h12" '+ST+'/>';}
+    return dgWrap(s+'<path d="M300 64v10h-272v10" fill="none" '+ST+'/>');}
+  if(k==='sb'){let s='';for(let i=0;i<4;i++){const x=14+(i%2)*170,y=10+(i>>1)*68;
+    s+='<rect x="'+x+'" y="'+y+'" width="150" height="56" fill="#fff" '+ST+'/><circle cx="'+(x+30)+'" cy="'+(y+28)+'" r="'+(8+i*2)+'" fill="none" '+ST+'/><path d="M'+(x+60)+' '+(y+18)+'h70M'+(x+60)+' '+(y+30)+'h55M'+(x+60)+' '+(y+42)+'h65" '+ST+'/>';}
+    return dgWrap(s);}
+  if(k==='master'){let s='<rect x="10" y="20" width="150" height="110" fill="#fff" '+ST+'/><circle cx="140" cy="38" r="9" fill="#f59e0b"/><text x="85" y="95" text-anchor="middle" font-size="12" fill="#334155">MASTER SLIDE</text><text x="205" y="14" font-size="9" fill="#334155">Slides 1–3 (all show the logo)</text>';
+    for(let i=0;i<3;i++){const y=22+i*38;s+='<rect x="200" y="'+y+'" width="80" height="32" fill="#fff" '+ST+'/><circle cx="270" cy="'+(y+8)+'" r="4" fill="#f59e0b"/><path d="M164 75L196 '+(y+16)+'" '+ST+' marker-end="url(#a)"/>';}
+    return dgWrap('<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#64748b"/></marker></defs>'+s);}
+  if(k==='sev'){let s='<rect x="20" y="6" width="320" height="138" fill="#fff" '+ST+'/><text x="30" y="22" font-size="11" font-weight="700" fill="#0f172a">Our Plan</text>';
+    for(let i=0;i<9;i++)s+='<text x="30" y="'+(36+i*12)+'" font-size="8" fill="#334155">• This is one long line with far too many words in it ('+(i+1)+')</text>';
+    return dgWrap(s);}
+  if(k==='mix')return dgWrap('<rect x="20" y="6" width="320" height="138" fill="#fff" '+ST+'/><circle cx="90" cy="70" r="34" fill="#fde047" '+ST+'/><circle cx="78" cy="62" r="3" fill="#000"/><circle cx="102" cy="62" r="3" fill="#000"/><path d="M76 80q14 12 28 0" fill="none" stroke="#000" stroke-width="2"/><rect x="190" y="30" width="120" height="80" fill="#7dd3fc"/><circle cx="285" cy="52" r="10" fill="#fde68a"/><path d="M190 110l40-45 30 30 20-20 30 35z" fill="#4d7c0f"/><text x="90" y="125" text-anchor="middle" font-size="9" fill="#334155">cartoon</text><text x="250" y="125" text-anchor="middle" font-size="9" fill="#334155">photo</text>');
+  if(k==='lnk')return dgWrap('<text x="90" y="14" text-anchor="middle" font-size="10" fill="#334155">Presentation A</text><rect x="20" y="20" width="140" height="50" fill="#fff" '+ST+'/><text x="90" y="49" text-anchor="middle" font-size="10" fill="#334155">pointer: video.mp4</text><path d="M90 70v28" '+ST+' stroke-dasharray="4"/><rect x="45" y="98" width="90" height="40" fill="#fde68a" '+ST+'/><text x="90" y="122" text-anchor="middle" font-size="10">video.mp4</text><text x="270" y="14" text-anchor="middle" font-size="10" fill="#334155">Presentation B</text><rect x="200" y="20" width="140" height="118" fill="#fff" '+ST+'/><rect x="225" y="60" width="90" height="40" fill="#fde68a" '+ST+'/><text x="270" y="84" text-anchor="middle" font-size="10">video.mp4</text>');
+  if(k==='views'){let s='';for(let i=0;i<6;i++)s+='<rect x="'+(20+(i%3)*108)+'" y="'+(14+(i>>1>0&&i>2?64:0))+'" width="96" height="54" fill="#fff" '+ST+'/><text x="'+(68+(i%3)*108)+'" y="'+(46+(i>2?64:0))+'" text-anchor="middle" font-size="14" fill="#334155">'+(i+1)+'</text>';return dgWrap(s);}
+  if(k==='ph')return dgWrap('<rect x="20" y="6" width="320" height="138" fill="#fff" '+ST+'/><rect x="40" y="18" width="280" height="30" fill="none" '+ST+' stroke-dasharray="5"/><text x="180" y="38" text-anchor="middle" font-size="11" fill="#64748b">Click to add title</text><rect x="40" y="58" width="280" height="76" fill="none" '+ST+' stroke-dasharray="5"/><text x="180" y="100" text-anchor="middle" font-size="11" fill="#64748b">Click to add text</text>');
+  if(k==='loop'){return dgWrap('<defs><marker id="b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#64748b"/></marker></defs><path d="M110 40h140" '+ST+' marker-end="url(#b)"/><path d="M250 110h-140" '+ST+' marker-end="url(#b)"/><path d="M270 50q30 25 0 50M90 100q-30-25 0-50" fill="none" '+ST+'/><rect x="30" y="50" width="70" height="50" fill="#fff" '+ST+'/><rect x="260" y="50" width="70" height="50" fill="#fff" '+ST+'/><text x="180" y="78" text-anchor="middle" font-size="11" fill="#334155">repeats…</text><text x="65" y="80" text-anchor="middle" font-size="10">Slide 1</text><text x="295" y="80" text-anchor="middle" font-size="10">Last</text>');}
+  return '';
+}
+
+const app=()=>document.getElementById('app');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function grade(p){return p>=95?'A+':p>=85?'A':p>=75?'B':p>=65?'C':'D';}
+function loadHist(){try{return JSON.parse(localStorage.getItem('presIntro_history')||'[]');}catch(e){return [];}}
+function saveHist(e){try{const h=loadHist();h.push(e);localStorage.setItem('presIntro_history',JSON.stringify(h));}catch(e2){}}
+
+function showHome(){
+  clearInterval(tick);S=null;
+  app().innerHTML='<div class="c"><h1>Intro to Office Productivity: Presentations</h1><div class="mu">Four different tests, 20 questions each, no repeated questions. Every question and the whole test are timed.</div></div><div class="g">'+
+  TESTS.map((t,i)=>'<div class="c"><b>Practice Test '+(i+1)+'</b><div class="mu">20 questions</div><button class="p" style="margin-top:10px" onclick="startTest('+i+')">Start</button></div>').join('')+'</div>';
+}
+function startTest(ti){
+  if(!_studentName){showNameModal(ti);return;}
+  _doLaunch(ti);
+}
+function showNameModal(ti){
+  const modal=document.createElement('div');modal.id='name-modal';
+  modal._pendingLaunch={ti:ti};
+  modal.innerHTML='<div class="c" style="max-width:340px;width:100%"><b>Enter your name</b><input id="name-input" placeholder="Your name" autocomplete="name"><button class="p" id="name-go">Start</button></div>';
+  document.body.appendChild(modal);
+  const go=()=>{const name=document.getElementById('name-input').value.trim();if(!name)return;
+    _studentName=name;try{localStorage.setItem('math7plus_studentName',name);}catch(e){}
+    const p=modal._pendingLaunch;modal.remove();if(p)_doLaunch(p.ti);};
+  document.getElementById('name-go').onclick=go;
+  document.getElementById('name-input').onkeydown=e=>{if(e.key==='Enter')go();};
+  document.getElementById('name-input').focus();
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function _doLaunch(ti){
+  const qs=TESTS[ti].map(q=>{let o=q.o.map((x,i)=>({x:x,ok:i===q.c}));if(!q.tf)o=shuffle(o);return {t:q.t,q:q.q,d:q.d,o:o};});
+  S={ti:ti,qs:qs,i:0,sel:null,ans:[],t0:Date.now(),q0:Date.now()};
+  clearInterval(tick);tick=setInterval(updTimers,250);drawQ();
+}
+function updTimers(){if(!S)return;const a=document.getElementById('tt'),b=document.getElementById('qt');
+  if(a)a.textContent=fmt((Date.now()-S.t0)/1000);if(b)b.textContent=fmt((Date.now()-S.q0)/1000);}
+function drawQ(){
+  const q=S.qs[S.i];S.sel=null;S.q0=Date.now();
+  app().innerHTML='<div class="c"><div class="bar"><b>Test '+(S.ti+1)+' · Question '+(S.i+1)+' of 20</b><span class="mu">Total <span id="tt">0:00</span> · Question <span id="qt">0:00</span></span></div></div>'+
+  '<div class="c"><div class="mu">'+TP[q.t]+'</div><p style="margin:6px 0"><b>'+esc(q.q)+'</b></p>'+diagram(q.d)+
+  q.o.map((o,i)=>'<button class="o" id="o'+i+'" onclick="pick('+i+')">'+esc(o.x)+'</button>').join('')+
+  '<button class="p" id="nx" onclick="nextQ()" disabled style="margin-top:8px;opacity:.5">'+(S.i===19?'Finish test':'Next')+'</button></div>';
+  updTimers();
+}
+function pick(i){S.sel=i;S.qs[S.i].o.forEach((_,j)=>document.getElementById('o'+j).classList.toggle('s',j===i));const n=document.getElementById('nx');n.disabled=false;n.style.opacity=1;}
+function nextQ(){
+  if(S.sel===null)return;const q=S.qs[S.i],secs=Math.round((Date.now()-S.q0)/1000),o=q.o[S.sel];
+  S.ans.push({n:S.i+1,topic:TP[q.t],q:q.q,d:q.d,chosen:o.x,correct:q.o.find(z=>z.ok).x,ok:o.ok,secs:secs});
+  if(S.i<19){S.i++;drawQ();}else finish();
+}
+function finish(){
+  clearInterval(tick);
+  const total=Math.round((Date.now()-S.t0)/1000),correct=S.ans.filter(a=>a.ok).length,pct=Math.round(correct/20*100);
+  const tb={};S.ans.forEach(a=>{tb[a.topic]=tb[a.topic]||[0,0];tb[a.topic][1]++;if(a.ok)tb[a.topic][0]++;});
+  const topicStr=Object.keys(tb).map(k=>k+': '+tb[k][0]+'/'+tb[k][1]).join(' | ');
+  const qStr=S.ans.map(a=>'Q'+a.n+' '+a.secs+'s '+(a.ok?'✓':'✗')).join(' | ');
+  const title='Presentations Practice Test '+(S.ti+1);
+  const entry={title:title,correct:correct,total:20,pct:pct,date:new Date().toLocaleDateString(),student:_studentName,timeTaken:fmt(total),qa:S.ans,topics:tb};
+  sessionScores.push(entry);saveHist(entry);
+  const payload={student:_studentName,quizTitle:title,correct:correct,total:20,pct:pct+'%',grade:grade(pct),date:new Date().toLocaleDateString(),timeTaken:fmt(total),topicBreakdown:topicStr+' || Total time '+fmt(total)+' || '+qStr,questionTimes:S.ans.map(a=>a.secs)};
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;color:#14532d;">
+      <span id="sheets-save-icon">⏳</span>
+      <span id="sheets-save-msg">Saving to Google Sheets...</span>
+     </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+      ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+     </div>`;
+  app().innerHTML='<div class="c"><h1>'+title+' results</h1>'+sheetsNote+'<div style="font-size:2rem;font-weight:700">'+correct+'/20 · '+pct+'% · '+grade(pct)+'</div><div class="mu">Total time '+fmt(total)+'</div></div>'+
+  '<div class="c"><b>Topic breakdown</b><table>'+Object.keys(tb).map(k=>'<tr><td>'+k+'</td><td>'+tb[k][0]+'/'+tb[k][1]+'</td></tr>').join('')+'</table></div>'+reviewHTML(S.ans)+
+  '<button class="p" onclick="showHome()">Back to tests</button>';
+  saveToSheets(payload);
+}
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+function reviewHTML(ans){
+  return ans.map(a=>'<div class="c '+(a.ok?'ok':'no')+'"><div class="mu">Q'+a.n+' · '+a.topic+' · '+a.secs+'s</div><b>'+esc(a.q)+'</b>'+diagram(a.d)+
+  '<div>Your answer: '+esc(a.chosen)+' '+(a.ok?'✅':'❌')+'</div>'+(a.ok?'':'<div>Correct answer: '+esc(a.correct)+'</div>')+'</div>').join('');
+}
+function showScores(){
+  clearInterval(tick);
+  app().innerHTML='<div id="sheets-status-banner"></div><div id="scores-content"></div>';renderScores();
+}
+function renderScores(){
+  const b=document.getElementById('sheets-status-banner'),c=document.getElementById('scores-content');if(!b||!c)return;
+  b.innerHTML=SHEETS_CONFIG.enabled?'<div class="c" style="color:var(--ok)">✅ Google Sheets connected</div>':'<div class="c" style="background:#fef9c3;color:#854d0e">⚠️ Google Sheets not configured.</div>';
+  const hist=loadHist().slice().reverse();
+  c.innerHTML='<div class="c bar"><span>Student: <b>'+esc(_studentName||'(not set)')+'</b></span><button onclick="changeName()">Change</button></div>'+
+  '<div class="c"><b>Session scores: '+sessionScores.length+'</b></div>'+
+  (hist.length?hist.map(e=>'<details class="c"><summary><b>'+esc(e.title)+'</b> · '+e.correct+'/'+e.total+' ('+e.pct+'%) · '+e.timeTaken+' · '+e.date+' · '+esc(e.student)+'</summary><table style="margin:8px 0">'+Object.keys(e.topics||{}).map(k=>'<tr><td>'+k+'</td><td>'+e.topics[k][0]+'/'+e.topics[k][1]+'</td></tr>').join('')+'</table>'+reviewHTML(e.qa||[])+'</details>').join(''):'<div class="c mu">No scores yet. Take a test!</div>');
+}
+function changeName(){
+  const n=prompt('Student name:',_studentName);
+  if(n&&n.trim()){_studentName=n.trim();try{localStorage.setItem('math7plus_studentName',_studentName);}catch(e){}renderScores();}
+}
+showHome();
+</script></body></html>
