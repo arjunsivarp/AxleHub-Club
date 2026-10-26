@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math 7 Plus – Unit 5 Practice Tests</title>
+<style>
+:root{--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0;--p:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--m:#94a3b8;--b:#334155;--p:#60a5fa}}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--c);border-bottom:1px solid var(--b);flex-wrap:wrap}
+header h1{font-size:1rem;margin:0 auto 0 0}
+button{font:inherit;cursor:pointer}
+.nb{padding:6px 12px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
+.bar{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.prog{height:6px;background:var(--b);border-radius:3px;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--p);border-radius:3px}
+.tag{font-size:.72rem;background:var(--b);padding:2px 8px;border-radius:99px;color:var(--m)}
+.q{font-size:1.02rem;line-height:1.5}
+.dgw{background:#fff;border-radius:8px;padding:6px;margin:10px 0;text-align:center}.dg{max-width:100%;max-height:300px;color:#0f172a}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:7px 0;border:2px solid var(--b);border-radius:8px;background:var(--c);color:var(--t)}
+.opt.sel{border-color:var(--p);background:rgba(37,99,235,.12)}
+.go,.pri{padding:10px 18px;border:0;border-radius:8px;background:var(--p);color:#fff;font-weight:700;margin-top:8px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ok{color:#16a34a;font-weight:700}.bad{color:#dc2626;font-weight:700}
+#name-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9}
+#name-modal div{background:var(--c);padding:22px;border-radius:12px;width:min(340px,90vw)}
+#name-input{width:100%;box-sizing:border-box;padding:9px;margin:10px 0;border:1px solid var(--b);border-radius:8px;font:inherit}
+details{margin:6px 0}.stu{background:rgba(245,158,11,.12);border-left:4px solid #f59e0b;border-radius:8px;padding:2px 12px;margin:10px 0}.stu ul{margin:4px 0 10px;padding-left:20px}label{display:block;margin-top:8px;cursor:pointer}summary{cursor:pointer}
+</style></head><body>
+<header><h1>📐 Math 7 Plus · Unit 5: Dilations, Similarity &amp; Slope</h1><button class="nb" onclick="nav('home')">Tests</button><button class="nb" onclick="nav('study')">Study</button><button class="nb" onclick="nav('scores')">Scores</button></header>
+<main id="app"></main>
+<script>
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+try { sessionScores = JSON.parse(localStorage.getItem('math7plus_u5_scores') || '[]'); } catch (e) { sessionScores = []; }
+
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+
+/* ---------- diagram helpers ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(Math.abs(n),d)||1;n/=g;d/=g;return d==1?''+n:n+'/'+d};
+const nf=v=>''+(+v.toFixed(2));
+const G=(W,H,f)=>{const X=x=>30+x*24,Y=y=>H*24+10-y*24;let o='';
+for(let i=0;i<=W;i++)o+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(H)}" stroke="#e2e8f0"/>`+(i%2?'':`<text x="${X(i)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${i}</text>`);
+for(let j=0;j<=H;j++)o+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(W)}" y2="${Y(j)}" stroke="#e2e8f0"/>`+(j%2?'':`<text x="${X(0)-5}" y="${Y(j)+3}" font-size="10" text-anchor="end">${j}</text>`);
+o+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(W)}" y2="${Y(0)}" stroke="#0f172a" stroke-width="2"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(H)}" stroke="#0f172a" stroke-width="2"/>`;
+return `<svg viewBox="0 0 ${W*24+50} ${H*24+30}" class="dg">${o}${f(X,Y)}</svg>`};
+const PG=(a,X,Y,c,n,dy=-6)=>`<polygon points="${a.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2.5"/>`+a.map((p,i)=>`<text x="${X(p[0])+5}" y="${Y(p[1])+dy}" font-size="13" font-weight="700" fill="${c}">${n[i]}</text>`).join('');
+const DOT=(X,Y,x,y,l,c='#dc2626')=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${c}"/>`+(l?`<text x="${X(x)+8}" y="${Y(y)-8}" font-size="12" font-weight="700">${l}</text>`:'');
+const LN=(X,Y,a,b,c='#2563eb',d=0)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c}" stroke-width="3" ${d?'stroke-dasharray="5 4"':''}/>`;
+const tri=(x,w,h,v,b)=>`<polygon points="${x},200 ${x+w},200 ${x},${200-h}" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="${x}" y="190" width="10" height="10" fill="none" stroke="#2563eb"/><text x="${x-6}" y="${200-h/2}" text-anchor="end" font-size="13" font-weight="700">${v}</text><text x="${x+w/2}" y="218" text-anchor="middle" font-size="13" font-weight="700">${b}</text>`;
+const TW=(r,a,b,c,d)=>{let w=70,h=w*r;if(h>80){h=80;w=80/r}return `<svg viewBox="0 0 400 230" class="dg">${tri(70,w,h,a,b)}${tri(70+w+90,2*w,2*h,c,d)}</svg>`};
+
+/* ---------- question generators (n = 0..7, unique params per test/half) ---------- */
+const TY=[
+n=>{const k=[2,3,1.5,4,2.5,2,3,1.5][n],red=n%2,F={2:'2',3:'3',1.5:'3/2',4:'4',2.5:'5/2'},I={2:'1/2',3:'1/3',1.5:'2/3',4:'1/4',2.5:'2/5'},o=[[1,1],[3,1],[1,2]],im=o.map(p=>[p[0]*k,p[1]*k]),A=red?im:o,B=red?o:im;
+return{c:'Dilations & scale factor',svg:G(13,9,(X,Y)=>PG(A,X,Y,'#2563eb',['A','B','C'])+PG(B,X,Y,'#dc2626',['A′','B′','C′'],16)),
+q:'A landscape architect draws garden bed ABC (blue) on a grid where each square is 1 yard. For the revised plan, a dilation centered at the origin maps ABC onto triangle A′B′C′ (red). What is the scale factor of this dilation?',
+a:red?I[k]:F[k],ds:[red?F[k]:I[k],'2','3','1/2','1/3','4','3/2'],w:`Scale factor = image length ÷ original length. ${red?'Here the red image is the smaller figure: A′B′ = 2 units and AB = '+2*k+' units, so 2 ÷ '+2*k+' = '+I[k]+'.':'AB = 2 units and A′B′ = '+2*k+' units, so '+2*k+' ÷ 2 = '+F[k]+'.'} A dilation from the origin multiplies every coordinate by the scale factor, so you can also check one vertex.`}},
+n=>{const p=[[2,3],[3,2],[4,1],[1,4],[2,1],[3,1],[1,3],[4,2]][n],k=[2,3,2,3,3,2,3,2][n],[a,b]=p;
+return{c:'Dilations on the coordinate plane',svg:G(13,13,(X,Y)=>LN(X,Y,[0,0],[a*3,b*3],'#94a3b8',1)+DOT(X,Y,0,0,'O(0, 0)','#0f172a')+DOT(X,Y,a,b,`P(${a}, ${b})`)),
+q:`A city planner uses the launch pad O(0, 0) as the center of a drone map (1 square = 10 m). A cell tower is at P(${a}, ${b}). For a wall poster, the map is enlarged by a dilation centered at O with scale factor ${k}. What are the poster coordinates of the tower, P′?`,
+a:`(${a*k}, ${b*k})`,ds:[`(${a*k}, ${b})`,`(${a}, ${b*k})`,`(${b*k}, ${a*k})`],w:`A dilation centered at the origin multiplies both coordinates by the scale factor: (x, y) → (${k}x, ${k}y). So (${a}, ${b}) → (${a}×${k}, ${b}×${k}) = (${a*k}, ${b*k}). Common errors: scaling only one coordinate, or adding ${k} instead of multiplying.`}},
+n=>{const L=[[3,4],[5,12],[8,15],[9,12],[6,8],[7,24],[12,16],[15,8]][n],k=[2,3,2,2,3,2,3,2][n],[a,b]=L;
+return{c:'Similar triangles & proportions',svg:TW(a/b,a+' ft',b+' ft',a*k+' ft','x'),
+q:`A sailmaker cuts a small right-triangle sail with a vertical edge of ${a} ft and a base of ${b} ft. A larger sail is similar to it (same shape) and has a vertical edge of ${a*k} ft. What is the base, x, of the larger sail?`,
+a:b*k,ds:[b+a*k-a,b*k+k,b*k-k,a*k],f:v=>v+' ft',w:`Similar triangles have matching sides in the same ratio. Scale factor = ${a*k} ÷ ${a} = ${k}. Multiply the matching base: ${b} × ${k} = ${b*k} ft. Adding the same amount to both sides (${b} + ${a*k-a} = ${b+a*k-a}) is the common mistake: similarity multiplies, it does not add.`}},
+n=>{const p=[4,5,6,5,4,6,7,4][n],s=[3,4,5,2,6,3,4,5][n],k=[7,6,5,9,4,8,6,5][n];
+return{c:'Indirect measurement',svg:TW(p/s,p+' ft',s+' ft','x',s*k+' ft'),
+q:`At the same time of day, a ${p}-ft flagpole casts a ${s}-ft shadow while a tree casts a ${s*k}-ft shadow. The sun’s rays make the same angle with the ground at both objects, so the two triangles are similar. How tall is the tree, x?`,
+a:p*k,ds:[p+s*k-s,p*k+3,p*k-2,s*k],f:v=>v+' ft',w:`Set up a proportion with matching parts: height/shadow = ${p}/${s} = x/${s*k}. The shadow grew by ${s*k} ÷ ${s} = ${k}, so the height grows by ${k} too: x = ${p} × ${k} = ${p*k} ft.`}},
+n=>{const [x1,y1,x2,y2]=[[1,2,5,10],[2,1,6,4],[1,3,4,12],[2,2,8,5],[1,1,5,6],[2,3,6,5],[0,1,6,10],[3,1,7,8]][n],dx=x2-x1,dy=y2-y1;
+return{c:'Slope from a graph',svg:G(10,12,(X,Y)=>LN(X,Y,[x1,y1],[x2,y2])+DOT(X,Y,x1,y1,`(${x1}, ${y1})`)+DOT(X,Y,x2,y2,`(${x2}, ${y2})`)),
+q:`A rideshare company’s fare graph is shown, with x = miles driven and y = total fare in dollars. Two points on the line are marked. Use them to find the slope of the line, which is the cost per mile.`,
+a:fr(dy,dx),ds:[fr(dx,dy),fr(dy+1,dx),fr(dy,dx+1),fr(dy-1,dx),fr(dy+2,dx+1)],f:v=>'m = '+v,w:`Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁) = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${dy}/${dx} = ${fr(dy,dx)}. Put rise (the y change) on top and subtract in the same order on top and bottom. In the story, the slope is the cost per mile.`}},
+n=>{const [x1,y1,x2,y2]=[[1,9,5,3],[2,10,8,4],[1,11,4,2],[2,9,6,6],[1,10,5,2],[0,8,6,2],[3,10,7,4],[2,8,8,2]][n],dx=x2-x1,dy=y2-y1;
+return{c:'Negative slope & rate of change',svg:G(10,12,(X,Y)=>LN(X,Y,[x1,y1],[x2,y1],'#94a3b8',1)+LN(X,Y,[x2,y1],[x2,y2],'#94a3b8',1)+LN(X,Y,[x1,y1],[x2,y2])+DOT(X,Y,x1,y1,`(${x1}, ${y1})`)+DOT(X,Y,x2,y2,`(${x2}, ${y2})`)),
+q:`A delivery drone descends at a steady rate. The graph shows x = time in minutes and y = altitude in tens of meters. Two points on the flight path are marked. What slope represents the drone’s rate of change in altitude?`,
+a:fr(dy,dx),ds:[fr(-dy,dx),fr(dx,-dy),fr(dx,dy),fr(dy,dx+1),fr(dy-1,dx)],f:v=>'m = '+v,w:`Slope = (y₂ − y₁) ÷ (x₂ − x₁) = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${dy}/${dx} = ${fr(dy,dx)}. The line goes down as you move right, so the slope is negative: the altitude drops ${fr(-dy,dx)} units each minute.`}},
+n=>{const [r,u,k]=[[2,3,3],[3,4,2],[2,5,4],[3,2,5],[4,3,3],[5,4,2],[3,5,3],[2,7,2]][n],bw=260,bh=Math.min(150,bw*r/u),s=bh/(bw*r/u),W=bw*s,B=40,R=k;const bx=B+W,by=200-bh,sx=B+W/R,sy=200-bh/R;
+return{c:'Slope triangles & similarity',svg:`<svg viewBox="0 0 400 245" class="dg"><polygon points="${B},200 ${bx},200 ${bx},${by}" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><polygon points="${B},200 ${sx},200 ${sx},${sy}" fill="#fecaca" stroke="#dc2626" stroke-width="2"/><text x="${(B+sx)/2}" y="216" text-anchor="middle" font-size="13" font-weight="700">${u} m</text><text x="${sx+5}" y="${(200+sy)/2}" font-size="13" font-weight="700">${r} m</text><text x="${(B+bx)/2+30}" y="236" text-anchor="middle" font-size="13" font-weight="700">${u*k} m</text><text x="${bx+5}" y="${(200+by)/2}" font-size="13" font-weight="700">x</text></svg>`,
+q:`Two slope triangles are drawn along the same straight wheelchair ramp. The small (red) triangle has a rise of ${r} m and a run of ${u} m. The large (blue) triangle has a run of ${u*k} m. Because the ramp is a straight line, the triangles are similar. What is the rise, x, of the large triangle?`,
+a:r*k,ds:[r+u*k-u,r*k+2,r*k-1,u*k],f:v=>v+' m',w:`Slope triangles on the same line are similar, so rise ÷ run is the same: ${r}/${u} = x/${u*k}. The run grew by a factor of ${k}, so the rise grows by ${k}: x = ${r} × ${k} = ${r*k} m.`}},
+n=>{const [l,w,k]=[[4,3,5],[5,2,10],[6,4,3],[3,2,8],[5,4,4],[7,3,2],[6,5,2],[8,3,5]][n];
+return{c:'Scale drawings & area',svg:`<svg viewBox="0 0 300 150" class="dg"><rect x="60" y="25" width="180" height="${180*w/l>90?90:180*w/l}" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="150" y="18" text-anchor="middle" font-size="13" font-weight="700">${l} in</text><text x="250" y="${25+(180*w/l>90?45:90*w/l)}" font-size="13" font-weight="700">${w} in</text><text x="150" y="145" text-anchor="middle" font-size="12">Model scale: 1 in = ${k} ft</text></svg>`,
+q:`An architect builds a rectangular model of a gym floor measuring ${l} in by ${w} in. The model scale is 1 inch = ${k} feet. Remember that area changes by the square of the scale factor. What is the actual area of the gym floor?`,
+a:l*w*k*k,ds:[l*w*k,(l+w)*k*k,l*w*k*k+k*k],f:v=>v.toLocaleString('en-US')+' sq ft',w:`Convert each length: ${l} × ${k} = ${l*k} ft and ${w} × ${k} = ${w*k} ft. Area = ${l*k} × ${w*k} = ${(l*w*k*k).toLocaleString('en-US')} sq ft. Shortcut: model area ${l*w} × ${k}² = ${l*w*k*k}. Lengths scale by k, but area scales by k².`}},
+n=>{const [x,y]=[[2,5],[4,6],[5,2],[3,9],[5,12],[2,7],[4,9],[5,8]][n],m=y/x,e=Math.min(10,12/m);
+return{c:'Proportional equations (y = mx)',svg:G(10,12,(X,Y)=>LN(X,Y,[0,0],[e,m*e])+DOT(X,Y,0,0,'','#0f172a')+DOT(X,Y,x,y,`(${x}, ${y})`)),
+q:`A coffee roaster sells beans by the pound. The graph shows cost y (in dollars) for x pounds, and it is a straight line through the origin passing through the marked point. Which equation represents this proportional relationship?`,
+a:m,ds:[x/y,y-x,y+x],f:v=>'y = '+nf(v)+'x',w:`A proportional relationship is y = mx, where m = y ÷ x is the unit rate (cost per pound). m = ${y} ÷ ${x} = ${nf(m)}, so y = ${nf(m)}x. Check: ${nf(m)} × ${x} = ${y}. Dividing x ÷ y gives the wrong rate (pounds per dollar).`}},
+n=>{const [x1,y1,x2,y2,x3]=[[1,2,3,6,6],[2,1,4,4,8],[1,1,5,4,9],[0,2,4,5,8],[1,3,3,4,9],[2,2,4,8,5],[0,1,3,3,9],[2,3,4,9,5]][n],y3=y1+(y2-y1)*(x3-x1)/(x2-x1);
+return{c:'Using slope to find unknown values',svg:G(12,13,(X,Y)=>LN(X,Y,[x1,y1],[x3,y3],'#2563eb')+LN(X,Y,[x3,0],[x3,y3],'#94a3b8',1)+DOT(X,Y,x1,y1,`(${x1}, ${y1})`)+DOT(X,Y,x2,y2,`(${x2}, ${y2})`)+`<circle cx="${X(x3)}" cy="${Y(y3)}" r="5" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="${X(x3)+8}" y="${Y(y3)-8}" font-size="12" font-weight="700" fill="#dc2626">(${x3}, ?)</text>`),
+q:`A water tank fills at a constant rate. The graph shows x = minutes and y = gallons in the tank. Two points on the line are marked. Using the slope between them, how many gallons are in the tank at x = ${x3} minutes?`,
+a:y3,ds:[y2+(x3-x2),y3+2,y3-1,Math.round(y2*x3/x2)],f:v=>v+' gal',w:`Slope = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${fr(y2-y1,x2-x1)}. From x = ${x1} to x = ${x3} is ${x3-x1} minutes, so y = ${y1} + ${fr(y2-y1,x2-x1)} × ${x3-x1} = ${y3} gallons. Slope stays the same everywhere on a line.`}}
+];
+
+const STUDY={
+'Dilations & scale factor':{key:'A dilation resizes a figure from a center point. Scale factor k = image length ÷ original length. If k > 1 the figure grows, if 0 < k < 1 it shrinks. Angles stay the same.',tip:'Always divide new ÷ old.',alt:['Is the dilation an enlargement or a reduction?','Find a side of the image when the scale factor is given.','Find the scale factor from one pair of matching sides.','A photo is resized: find the new width.']},
+'Dilations on the coordinate plane':{key:'For a dilation centered at the origin, (x, y) → (kx, ky). Multiply both coordinates by the scale factor.',tip:'Never scale just one coordinate or add k.',alt:['Find the scale factor given P and P′.','Find the original point from the image and k.','List all vertices of the dilated polygon.','What are the new coordinates for a scale factor of 1/2?']},
+'Similar triangles & proportions':{key:'Similar figures have equal angles and proportional sides. Every pair of matching sides has the same scale factor, so you can set up a proportion.',tip:'Match corresponding sides, then multiply (don’t add).',alt:['Find the scale factor between two triangles.','Find a missing side using a proportion.','Are two triangles similar? Check the side ratios.','Find the perimeter of the larger similar triangle.']},
+'Indirect measurement':{key:'An object and its shadow at the same time of day form a right triangle similar to any other object’s. So height₁ ÷ shadow₁ = height₂ ÷ shadow₂.',tip:'Heights on top, shadows on the bottom, same order on both sides.',alt:['Find the shadow of a building from its height.','Find a person’s height from a shadow and a pole.','Use a ladder against a wall in the same way.','Find the height of a flagpole or tree.']},
+'Slope from a graph':{key:'Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). In a real situation, slope is the unit rate (for example, dollars per mile).',tip:'Rise goes on top; subtract in the same order.',alt:['Find the slope from a table of values.','What does the slope mean in this story?','Find the cost for 1 unit.','Which of two lines is steeper?']},
+'Negative slope & rate of change':{key:'A line that goes down from left to right has a negative slope. The rate of change tells how much y decreases for each 1 unit of x.',tip:'Down as you move right means negative.',alt:['Is the slope positive, negative, zero, or undefined?','How fast is the value falling per hour?','Find the slope from a table of decreasing values.','Describe the rate as a decrease per unit.']},
+'Slope triangles & similarity':{key:'Any two slope triangles drawn on the same line are similar, so rise ÷ run is the same in both. That is why a line has only one slope.',tip:'If the run grows by k, the rise grows by k.',alt:['Show two triangles on a line have the same slope.','Find the run when the rise is given.','Do two ramps have the same slope?','Find the missing side of the larger slope triangle.']},
+'Scale drawings & area':{key:'Lengths scale by k, but area scales by k². Convert each length first and then multiply, or use model area × k².',tip:'Square the scale factor when you want area.',alt:['Find a real distance from a map distance.','Find the model size of a real object.','Find the area of the real room.','Find the scale from a model length and an actual length.']},
+'Proportional equations (y = mx)':{key:'A proportional relationship is y = mx, where m = y ÷ x is the unit rate. Its graph is a straight line through the origin.',tip:'m = y ÷ x, never x ÷ y.',alt:['Find the unit rate from a table.','Is the relationship proportional? (Is y ÷ x always the same?)','Find y for a given x.','Write the equation from a word problem.']},
+'Using slope to find unknown values':{key:'Slope is constant along a line. Use rise ÷ run from two known points, then move from one point to the new x to find the unknown y.',tip:'y₃ = y₁ + slope × (x₃ − x₁).',alt:['Find x when y is given.','Find the y-intercept.','Extend a table of values.','Predict the value later in the story.']}
+};
+const studyCard=c=>{const s=STUDY[c];return `<div class="stu"><b>📘 Quick study: ${c}</b><p>${s.key}</p><p>💡 <i>${s.tip}</i></p><p><b>Other ways this could be asked:</b></p><ul>${s.alt.map(a=>'<li>'+a+'</li>').join('')}</ul></div>`};
+function learnHTML(e){
+  const wr=e.qa.filter(a=>!a.ok);
+  if(!wr.length)return '<div class="card"><h3>🎉 Perfect score: no corrections needed!</h3></div>';
+  return `<div class="card" style="border-color:#f59e0b"><h3>📖 Learning module: review your ${wr.length} missed question${wr.length>1?'s':''}</h3><p>Read each explanation before your next test, then tick “I understand”. You can find these later under Study.</p><p><b id="lm-prog"></b></p></div>`+
+  wr.map(a=>{const sv=(S&&S.qs&&e===lastEntry)?`<div class="dgw">${S.qs[a.n-1].svg}</div>`:'';
+  return `<div class="card"><div class="bar"><b>Question ${a.n}</b><span class="tag">${a.concept}</span></div><p>${a.q}</p>${sv}<p>Your answer: <b class="bad">${a.chosen}</b><br>Correct answer: <b class="ok">${a.correct}</b></p><div class="stu"><b>✅ Why it is correct</b><p>${a.w}</p></div>${studyCard(a.concept)}<label><input type="checkbox" ${e.read&&e.read[a.n]?'checked':''} onchange="markRead(${a.n},this.checked)"> I read this and understand</label></div>`}).join('');
+}
+function updateProg(){const el=$('lm-prog');if(!el||!lastEntry)return;const wr=lastEntry.qa.filter(a=>!a.ok),r=wr.filter(a=>lastEntry.read[a.n]).length;el.textContent=r+' of '+wr.length+' reviewed'+(r==wr.length?' ✅':'')}
+function markRead(n,v){lastEntry.read[n]=v;try{localStorage.setItem('math7plus_u5_scores',JSON.stringify(sessionScores))}catch(e){}updateProg()}
+function leave(){if(lastEntry){const wr=lastEntry.qa.filter(a=>!a.ok&&!lastEntry.read[a.n]);if(wr.length&&!confirm('You still have '+wr.length+' missed question(s) to review. Leave anyway? You can find them later under Study.'))return}nav('home')}
+function studyPage(){const miss=[];sessionScores.slice().reverse().forEach(s=>s.qa.forEach(a=>{if(!a.ok&&a.w)miss.push(a)}));
+  $('app').innerHTML=`<div class="card"><h2>📚 Study library</h2><p>Quick notes for every Unit 5 concept, plus worked solutions for questions you missed.</p></div>`+(miss.length?`<h3>My missed questions</h3>`+miss.slice(0,20).map(a=>`<div class="card"><span class="tag">${a.concept}</span><p>${a.q}</p><p>Correct answer: <b class="ok">${a.correct}</b></p><div class="stu"><b>Why</b><p>${a.w}</p></div></div>`).join(''):'')+`<h3>Concept notes</h3>`+Object.keys(STUDY).map(c=>`<div class="card">${studyCard(c)}</div>`).join('');}
+
+function build(t){return Array.from({length:20},(_,i)=>{const n=t*2+(i>9?1:0),q=TY[i%10](n),pos=(i*3+t)%4,f=q.f||(x=>x);
+let l=[...new Set(q.ds.filter(x=>x!==q.a))];
+if(typeof q.a=='number'){let j=1;while(l.length<3){[q.a+j,q.a-j].forEach(v=>{if(l.length<3&&v>0&&!l.includes(v))l.push(v)});j++}}
+const o=l.slice(0,3).map(f);o.splice(pos,0,f(q.a));return{...q,o,k:pos}})}
+
+/* ---------- app ---------- */
+const $=id=>document.getElementById(id);
+let view='home',S=null,timer=null,lastEntry=null;
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function nav(v){view=v;if(v!=='quiz')clearInterval(timer);render()}
+function render(){if(view==='home')home();else if(view==='scores')scoresPage();else if(view==='study')studyPage()}
+function home(){
+  $('app').innerHTML=`<div class="card"><b>Welcome${_studentName?', '+_studentName:''}!</b><p>Four different practice tests, 20 word problems each, with no repeated questions. Read each problem carefully, study the diagram, and pick the best answer. Every question and the full test are timed.</p></div><div class="grid">`+[0,1,2,3].map(t=>{const best=sessionScores.filter(s=>s.title.endsWith('Test '+(t+1))).reduce((m,s)=>Math.max(m,s.pct),-1);return `<div class="card"><h3>Practice Test ${t+1}</h3><p>20 questions · 10 concepts<br><span class="tag">${best<0?'Not taken':'Best: '+best+'%'}</span></p><button class="pri" onclick="startTest(${t})">Start</button></div>`}).join('')+'</div>';
+}
+function showNameModal(pending){
+  const m=document.createElement('div');m.id='name-modal';m._pendingLaunch=pending;
+  m.innerHTML='<div><b>Student name</b><input id="name-input" placeholder="Enter your name" value="'+(_studentName||'')+'"><button class="pri" id="name-go">Continue</button></div>';
+  document.body.appendChild(m);
+  const go=()=>{const name=$('name-input').value.trim();if(!name)return;_studentName=name;localStorage.setItem('math7plus_studentName',name);const p=m._pendingLaunch;m.remove();if(p&&p.t!==undefined)_doLaunch(p.t);else render()};
+  $('name-go').onclick=go;$('name-input').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function startTest(t){if(!_studentName){showNameModal({t});return}_doLaunch(t)}
+function _doLaunch(t){S={t,qs:build(t),i:0,ans:[],times:[],sel:null,t0:Date.now()};view='quiz';showQ();clearInterval(timer);timer=setInterval(tick,500)}
+function tick(){if(!S||!$('tt'))return;$('tt').textContent=mmss(Math.round((Date.now()-S.t0)/1000));$('qt').textContent=mmss(Math.round((Date.now()-S.qs0)/1000))}
+function showQ(){const q=S.qs[S.i];S.qs0=Date.now();S.sel=null;
+  $('app').innerHTML=`<div class="card"><div class="bar"><b>Test ${S.t+1} · Question ${S.i+1} of 20</b><span>⏱ Question <b id="qt">0:00</b> · Total <b id="tt">${mmss(Math.round((Date.now()-S.t0)/1000))}</b></span></div><div class="prog"><i style="width:${S.i*5}%"></i></div><span class="tag">${q.c}</span><p class="q">${q.q}</p><div class="dgw">${q.svg}</div>${q.o.map((o,j)=>`<button class="opt" id="o${j}" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${o}</button>`).join('')}<button class="go" id="nx" disabled onclick="next()">${S.i==19?'Finish test':'Next question →'}</button></div>`;window.scrollTo(0,0)}
+function pick(j){S.sel=j;[0,1,2,3].forEach(x=>$('o'+x).classList.toggle('sel',x===j));$('nx').disabled=false}
+function next(){S.ans.push(S.sel);S.times.push(Math.round((Date.now()-S.qs0)/1000));if(S.i==19)finish();else{S.i++;showQ()}}
+function finish(){
+  clearInterval(timer);
+  const total=Math.round((Date.now()-S.t0)/1000),qs=S.qs,topics={};let correct=0;
+  const qa=qs.map((q,i)=>{const ok=S.ans[i]===q.k;if(ok)correct++;topics[q.c]=topics[q.c]||[0,0];topics[q.c][1]++;if(ok)topics[q.c][0]++;return{n:i+1,concept:q.c,q:q.q,chosen:q.o[S.ans[i]],correct:q.o[q.k],ok,time:S.times[i],w:q.w}});
+  const pct=Math.round(correct/20*100),grade=pct>=95?'A+':pct>=90?'A':pct>=80?'B':pct>=70?'C':'D';
+  const tb=Object.entries(topics).map(([k,v])=>k+': '+v[0]+'/'+v[1]).join(' | ');
+  const title='Math 7 Plus Unit 5 – Practice Test '+(S.t+1);
+  const entry={title,correct,total:20,pct,date:new Date().toLocaleDateString(),student:_studentName,timeTaken:mmss(total),topicBreakdown:tb,qa,read:{}};
+  lastEntry=entry;
+  sessionScores.push(entry);
+  try{localStorage.setItem('math7plus_u5_scores',JSON.stringify(sessionScores))}catch(e){}
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;color:#0f172a;">
+      <span id="sheets-save-icon">⏳</span>
+      <span id="sheets-save-msg">Saving to Google Sheets...</span>
+     </div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+      ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+     </div>`;
+  $('app').innerHTML=`<div class="card"><h2>${title}</h2>${sheetsNote}<h1>${correct}/20 · ${pct}% · Grade ${grade}</h1><p>Total time: <b>${mmss(total)}</b></p><p><b>By concept:</b><br>${Object.entries(topics).map(([k,v])=>k+': '+v[0]+'/'+v[1]).join('<br>')}</p><button class="pri" onclick="leave()">Back to tests</button></div>${learnHTML(entry)}<h3>Full question review</h3>`+
+  qs.map((q,i)=>`<div class="card"><div class="bar"><b>Q${i+1} <span class="${qa[i].ok?'ok':'bad'}">${qa[i].ok?'✓ Correct':'✗ Incorrect'}</span></b><span>⏱ ${mmss(qa[i].time)}</span></div><span class="tag">${q.c}</span><p>${q.q}</p><div class="dgw">${q.svg}</div><p>Your answer: <b>${qa[i].chosen}</b><br>Correct answer: <b>${qa[i].correct}</b></p></div>`).join('');
+  updateProg();
+  saveToSheets({student:_studentName,quizTitle:title,correct,total:20,pct:pct+'%',grade,date:new Date().toLocaleDateString(),timeTaken:mmss(total),topicBreakdown:tb+' || Question times: '+S.times.map((s,i)=>'Q'+(i+1)+' '+mmss(s)).join(', ')});
+  window.scrollTo(0,0);
+}
+function scoresPage(){
+  $('app').innerHTML='<div id="sheets-status-banner"></div><div id="scores-content"></div>';renderScores();
+}
+function renderScores(){
+  $('sheets-status-banner').innerHTML=SHEETS_CONFIG.enabled?'<div class="card" style="border-color:#86efac">✅ Google Sheets connected — scores are saved automatically.</div>':'<div class="card" style="border-color:#fde047">⚠️ Google Sheets not configured.</div>';
+  $('scores-content').innerHTML=`<div class="card"><b>Student:</b> ${_studentName||'(not set)'} <button class="nb" onclick="showNameModal({})">Change</button></div>`+
+  (sessionScores.length?sessionScores.slice().reverse().map(s=>`<div class="card"><b>${s.title}</b><br>${s.correct}/${s.total} (${s.pct}%) · ⏱ ${s.timeTaken} · ${s.date} · ${s.student}<details><summary>All questions &amp; answers</summary>${s.qa.map(a=>`<p><b>Q${a.n}</b> <span class="${a.ok?'ok':'bad'}">${a.ok?'✓':'✗'}</span> (${mmss(a.time)}) <i>${a.concept}</i><br>${a.q}<br>Chosen: ${a.chosen} · Correct: ${a.correct}</p>`).join('')}</details></div>`).join(''):'<div class="card">No tests taken yet.</div>');
+}
+home();
+</script></body></html>
