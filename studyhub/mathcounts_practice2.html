@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATHCOUNTS Practice – Wake County</title>
+<style>:root{--bg:#f8fafc;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0;--p:#2563eb;--g:#16a34a;--r:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--m:#94a3b8;--b:#334155;--p:#60a5fa;--g:#4ade80;--r:#f87171}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.w{max-width:760px;margin:auto;padding:16px}.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin:12px 0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);padding:10px 14px}
+.pri{background:var(--p);color:#fff;border:0}.opt{display:block;width:100%;text-align:left;margin:8px 0}.sel{border:2px solid var(--p)}
+.ok{color:var(--g)}.no{color:var(--r)}svg{max-width:100%;height:auto;background:#fff;border-radius:8px}.m{color:var(--m);font-size:.85rem}
+nav button{margin:0 6px 6px 0}#name-modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center}#name-modal div{background:var(--c);padding:20px;border-radius:12px;width:300px}input{width:100%;padding:10px;margin:10px 0;font:inherit}</style></head><body><div class="w"><h2>🧮 MATHCOUNTS Practice – Wake County, NC</h2><nav id="nav"></nav><div id="app"></div></div>
+<script>
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') { SHEETS_CONFIG.enabled = true; }
+let _studentName = '';
+try { _studentName = localStorage.getItem('math7plus_studentName') || ''; } catch (e) {}
+let sessionScores = [];
+try { sessionScores = JSON.parse(localStorage.getItem('mc_scores') || '[]'); } catch (e) {}
+
+const S = (w, h, b) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="sans-serif" font-size="14" stroke="#1e293b" fill="none">${b}</svg>`;
+const DG = {
+ ang: S(300,110,`<line x1="10" y1="90" x2="290" y2="90"/><line x1="90" y1="90" x2="60" y2="15" stroke="#2563eb"/><text x="105" y="80" fill="#000" stroke="none">x</text><text x="40" y="80" fill="#000" stroke="none">5x</text><text x="10" y="105" fill="#000" stroke="none">Straight line: x + 5x = 180°</text>`),
+ pool: S(300,170,`<rect x="20" y="15" width="260" height="140" fill="#bfdbfe"/><rect x="50" y="45" width="200" height="80" fill="#fff"/><text x="120" y="90" fill="#000" stroke="none">Pool 20 m × 12 m</text><text x="26" y="35" fill="#000" stroke="none">2 m path all around</text>`),
+ rt: S(260,190,`<polygon points="30,160 230,160 30,40"/><rect x="30" y="145" width="15" height="15"/><text x="115" y="180" fill="#000" stroke="none">12</text><text x="8" y="105" fill="#000" stroke="none">9</text><text x="140" y="90" fill="#000" stroke="none">?</text>`),
+ tri: S(280,160,`<polygon points="30,140 250,140 150,20"/><text x="42" y="132" fill="#000" stroke="none">48°</text><text x="205" y="132" fill="#000" stroke="none">67°</text><text x="140" y="55" fill="#000" stroke="none">x°</text>`),
+ circ: S(200,170,`<circle cx="100" cy="85" r="65" fill="#dbeafe"/><line x1="35" y1="85" x2="165" y2="85"/><text x="82" y="78" fill="#000" stroke="none">d = 10</text>`),
+ pond: S(300,190,`<rect x="10" y="10" width="280" height="160" fill="#dcfce7"/><circle cx="150" cy="90" r="40" fill="#93c5fd"/><line x1="150" y1="90" x2="190" y2="90"/><text x="160" y="84" fill="#000" stroke="none">r=3</text><text x="100" y="185" fill="#000" stroke="none">Garden 20 m × 15 m</text>`),
+ lad: S(240,200,`<line x1="30" y1="10" x2="30" y2="180"/><line x1="30" y1="180" x2="200" y2="180"/><line x1="200" y1="180" x2="30" y2="30" stroke="#2563eb"/><text x="80" y="95" fill="#000" stroke="none">13 ft</text><text x="105" y="196" fill="#000" stroke="none">5 ft</text><text x="2" y="110" fill="#000" stroke="none">h=?</text>`)
+};
+// [concept, question, options, correctIndex, diagram, explanation, study/other ways]
+const TESTS = [
+{n:'Test 1 – Warm-Up Mix',q:[
+['Greatest Common Factor','Rina has 18 red beads and 30 blue beads. She makes identical bundles using every bead, with no beads left over. What is the greatest number of bundles she can make?',['3 bundles','6 bundles','9 bundles','12 bundles'],1,'','GCF(18,30)=6. Each bundle gets 3 red and 5 blue.','Other forms: "largest square tiles for a floor", "greatest number of identical gift bags". List factors or use prime factorization; GCF = shared primes.'],
+['Mean','The arithmetic mean of the set {4, 9, 6, x, 11} is 8. What is the value of x?',['8','10','12','14'],1,'','Total must be 5×8=40. Known numbers sum to 30, so x=10.','Mean×count=sum. Other forms: "what score raises the average to…", "find the missing data value".'],
+['Probability','A bag has 5 red, 3 blue and 2 green marbles. One is drawn at random. What is the probability it is NOT blue, as a common fraction?',['3/10','1/2','7/10','4/5'],2,'','Not blue = 5+2 = 7 of 10 marbles, so 7/10.','Complement rule: P(not A)=1−P(A)=1−3/10. Other forms: "at least one", "more than 5 lb" counting questions.'],
+['Angles / Ratios','Two supplementary angles are in the ratio 1:5 (see figure). What is the degree measure of the larger angle?',['30 degrees','120 degrees','150 degrees','160 degrees'],2,'ang','Supplementary = 180°. 1+5=6 parts; 180÷6=30; larger = 5×30 = 150°.','Complementary = 90°. Other forms: ratio 2:3 supplementary, or angles in a triangle ratio 1:2:3.'],
+['Fractions','What is the value of 1/2 + 1/3 + 1/4 + 1/6? Express as a common fraction.',['5/4','7/6','4/3','3/2'],0,'','Common denominator 12: 6+4+3+2 = 15, so 15/12 = 5/4.','Find an LCD, add numerators, simplify. Other forms: subtract/multiply fractions, mixed numbers.'],
+['Sequences & Sums','What is the value of 3 + 6 + 9 + … + 30?',['150','165','180','330'],1,'','3(1+2+…+10)=3×55=165.','Sum 1..n = n(n+1)/2. Pair first and last terms. Other forms: 7+8+…+21.'],
+['Area (composite)','A rectangular pool is 20 m by 12 m. A 2 m wide path borders it on every side (see figure). What is the area of the path in square meters?',['128','144','160','176'],1,'pool','Outer rectangle (24×16)=384; pool=240; path=384−240=144 m².','Add the border to BOTH sides of each dimension (+4). Other forms: frame around a picture, uncovered lawn.'],
+['Rates','Jin walks 4 km in 30 minutes. At this rate, how many minutes will it take to walk 10 km?',['60 minutes','75 minutes','80 minutes','90 minutes'],1,'','4 km:30 min → 1 km:7.5 min → 10 km: 75 min.','Use unit rates or a ratio table. Other forms: gallons per minute, pages per hour.'],
+['Divisibility','What is the remainder when 1,234,567 is divided by 9?',['1','3','5','7'],0,'','Digit sum 28; 28 = 3×9+1, remainder 1.','A number has the same remainder mod 9 as its digit sum. Other forms: divisible by 3, 9, 11.'],
+['Pythagorean Theorem','A right triangle has legs of 9 and 12 (see figure). What is the length of the hypotenuse?',['13 units','15 units','17 units','21 units'],1,'rt','9²+12²=81+144=225; √225=15.','Memorize triples 3-4-5, 5-12-13, 8-15-17. Other forms: diagonal of a rectangle, ladder problems.']]},
+{n:'Test 2 – Warm-Up Mix',q:[
+['Least Common Multiple','Two buses leave the station together at 8:00 a.m. One returns every 6 minutes, the other every 8 minutes. After how many minutes do they next leave together?',['12 minutes','24 minutes','36 minutes','48 minutes'],1,'','LCM(6,8)=24.','Other forms: "blinking lights", "when will both events coincide again".'],
+['Mode / Statistics','How many distinct modes are there in the data set 1, 2, 2, 3, 3, 4, 5, 5, 6?',['2 modes','3 modes','4 modes','5 modes'],1,'','2, 3 and 5 each appear twice (the maximum), so 3 modes.','Mode = most frequent value(s). Median = middle; range = max−min.'],
+['Perimeter & Area','An equilateral triangle with side 12 cm has the same perimeter as a square. What is the area of the square?',['64 sq cm','81 sq cm','100 sq cm','144 sq cm'],1,'','Perimeter 36; square side 9; area 81.','Other forms: rectangle vs. square with equal perimeter.'],
+['Triangle Angles','Two angles of a triangle are 48° and 67° (see figure). What is the measure of the third angle x?',['55 degrees','65 degrees','75 degrees','85 degrees'],1,'tri','Angles sum to 180: 180−48−67=65.','Other forms: exterior angle theorem, isosceles triangles.'],
+['Exponents','What is the value of 2^4 + 3^3 + 4^2?',['49','59','69','79'],1,'','16+27+16=59.','Evaluate each power first. Other forms: 1^4+2^3+3^2+4^1.'],
+['Circles','A circle has a diameter of 10 (see figure). What is its area in terms of π?',['10π sq units','20π sq units','25π sq units','100π sq units'],2,'circ','Radius 5; area = π×5² = 25π.','Circumference = 2πr = πd. Common error: using diameter in area.'],
+['Percent','A $40 shirt is 20% off. A coupon then takes 10% off the sale price. What is the final price?',['$28.00','$28.80','$30.00','$29.60'],1,'','40×0.8=32; 32×0.9=28.80. (Not 30% off!)','Successive percents multiply. Other forms: markup then discount.'],
+['Equations','If 3x − 7 = 20, what is the value of x?',['x = 7','x = 8','x = 9','x = 10'],2,'','Add 7: 3x=27; divide by 3: x=9.','Undo operations in reverse order. Other forms: two-step inequalities.'],
+['Elapsed Time','Six classes start at 9:00 a.m. Each is 40 minutes with a 5-minute break between classes. At what time does the last class end?',['1:15 p.m.','1:20 p.m.','1:25 p.m.','1:30 p.m.'],2,'','6×40=240 plus 5 breaks×5=25 → 265 min = 4 h 25 min → 1:25 p.m.','Breaks = classes − 1. Other forms: bus schedules.'],
+['Scale / Proportion','On a map, 1 cm represents 25 km. Two cities are 3.6 cm apart on the map. What is the actual distance?',['72 km','90 km','95 km','108 km'],1,'','3.6×25=90 km.','Other forms: model cars, blueprints, recipes.']]},
+{n:'Test 3 – Advanced Word Problems',q:[
+['Linear Equations','Plan A costs $20 plus $0.05 per minute. Plan B costs a flat $35. After how many minutes of use do both plans cost the same?',['200 minutes','300 minutes','400 minutes','500 minutes'],1,'','20+0.05m=35 → m=300.','Set the expressions equal. Other forms: gym memberships, taxi fares.'],
+['Proportional Reasoning','8 eggs make 34 crepes. The team brings 5 cartons of 12 eggs. How many crepes can they make?',['240 crepes','255 crepes','272 crepes','280 crepes'],1,'','60 eggs ÷ 8 = 7.5 batches × 34 = 255.','Use a ratio table: 8:34 → 4:17 → 60:255.'],
+['Area (circle in rectangle)','A 20 m by 15 m garden contains a circular pond of radius 3 m (see figure). What area, in square meters, is left for planting?',['300 − 6π','300 − 9π','300 − 3π','300 − 18π'],1,'pond','300 − π(3²) = 300 − 9π.','Subtract inner area from outer area. Beware radius vs diameter.'],
+['Distance-Rate-Time','Maya bikes 12 km at 16 km/h, then walks 3 km at 6 km/h. What is her total travel time?',['60 minutes','75 minutes','90 minutes','105 minutes'],1,'','12/16 h=45 min; 3/6 h=30 min; total 75 min.','time = distance ÷ rate. Average speed ≠ average of speeds.'],
+['Successive Percents','A store marks a $50 item up 40%, then discounts the new price by 25%. What is the final selling price?',['$50.00','$52.50','$55.00','$57.50'],1,'','50×1.4=70; 70×0.75=52.50.','A +40% then −25% is not +15%.'],
+['Mixtures','12 liters of drink are 25% juice concentrate. How many liters of water must be added to make it 20% concentrate?',['2 liters','3 liters','4 liters','5 liters'],1,'','Concentrate = 3 L. 3/T=0.2 → T=15 L; add 15−12=3 L.','The amount of concentrate stays fixed.'],
+['Pythagorean Theorem','A 13 ft ladder leans against a wall with its base 5 ft from the wall (see figure). How high up the wall does it reach?',['10 feet','11 feet','12 feet','14 feet'],2,'lad','5²+h²=13² → h²=144 → h=12.','5-12-13 triple. Other forms: guy wires, diagonal braces.'],
+['Mean (missing value)','Five test scores average 84. What must the sixth score be to raise the average to 86?',['92','94','96','98'],2,'','Need 6×86=516; have 5×84=420; sixth=96.','Total = mean × count.'],
+['Permutations','A club of 6 candidates elects a president and a different vice president. How many ways can these two offices be filled?',['15 ways','30 ways','36 ways','12 ways'],1,'','6×5=30 (order matters).','Combinations (no order): 6×5/2=15. Ask: does order matter?'],
+['Clock Angles','At 2:30, what is the smaller angle between the hour and minute hands?',['95 degrees','105 degrees','115 degrees','120 degrees'],1,'','Hour hand: 2.5×30=75°. Minute hand: 180°. Difference 105°.','Hour hand moves 0.5°/min, minute hand 6°/min.']]}
+];
+let cur = null, tick = null;
+const $ = id => document.getElementById(id);
+const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+function nav(){ $('nav').innerHTML = TESTS.map((t,i)=>`<button onclick="launch(${i})">${t.n}</button>`).join('') + '<button onclick="showScores()">📊 Scores</button>'; }
+function launch(i){
+  if (!_studentName) {
+    const m = document.createElement('div'); m.id = 'name-modal';
+    m.innerHTML = '<div><b>Your name?</b><input id="name-input" placeholder="First name"><button class="pri" id="nm-ok">Start</button></div>';
+    m._pendingLaunch = {i}; document.body.appendChild(m);
+    $('nm-ok').onclick = () => { const n = $('name-input').value.trim(); if (!n) return;
+      _studentName = n; try { localStorage.setItem('math7plus_studentName', n); } catch (e) {}
+      const p = m._pendingLaunch; m.remove(); _doLaunch(p.i); };
+    return;
+  }
+  _doLaunch(i);
+}
+function _doLaunch(i){
+  cur = {i, k:0, ans:[], times:[], t0:Date.now(), q0:Date.now(), pick:null};
+  clearInterval(tick); tick = setInterval(()=>{ const e=$('tm'); if(e) e.textContent = fmt(Math.floor((Date.now()-cur.t0)/1000)); },500);
+  renderQ();
+}
+function renderQ(){
+  const t = TESTS[cur.i], q = t.q[cur.k];
+  $('app').innerHTML = `<div class="card"><div class="m">${t.n} · Question ${cur.k+1}/10 · ⏱ <span id="tm">0:00</span> · <i>${q[0]}</i></div>
+  <p>${q[1]}</p>${q[4]?DG[q[4]]:''}${q[2].map((o,j)=>`<button class="opt" id="o${j}" onclick="pick(${j})">${'ABCD'[j]}. ${o}</button>`).join('')}
+  <button class="pri" id="nx" onclick="next()">${cur.k==9?'Finish':'Next'}</button></div>`;
+  cur.pick = null; cur.q0 = Date.now();
+}
+function pick(j){ cur.pick = j; for(let x=0;x<4;x++) $('o'+x).className = 'opt' + (x==j?' sel':''); }
+function next(){
+  if (cur.pick === null) { alert('Choose an answer first.'); return; }
+  cur.ans.push(cur.pick); cur.times.push(Math.round((Date.now()-cur.q0)/1000));
+  if (cur.k < 9) { cur.k++; renderQ(); } else finish();
+}
+function finish(){
+  clearInterval(tick);
+  const t = TESTS[cur.i], total = Math.round((Date.now()-cur.t0)/1000);
+  const correct = t.q.filter((q,k)=>cur.ans[k]===q[3]).length, pct = Math.round(correct/10*100);
+  const grade = pct>=95?'A+':pct>=85?'A':pct>=75?'B':pct>=65?'C':'D';
+  const tb = {}; t.q.forEach((q,k)=>{ tb[q[0]] = tb[q[0]]||[0,0]; tb[q[0]][1]++; if(cur.ans[k]===q[3]) tb[q[0]][0]++; });
+  const topicBreakdown = Object.keys(tb).map(k=>k+': '+tb[k][0]+'/'+tb[k][1]).join(' | ');
+  const detail = t.q.map((q,k)=>({q:k+1,concept:q[0],chosen:q[2][cur.ans[k]],correctAnswer:q[2][q[3]],ok:cur.ans[k]===q[3],sec:cur.times[k]}));
+  const entry = {title:t.n, correct, total:10, pct, date:new Date().toLocaleDateString(), student:_studentName, timeTaken:fmt(total), detail};
+  sessionScores.push(entry);
+  try { localStorage.setItem('mc_scores', JSON.stringify(sessionScores)); sessionStorage.setItem('mc_scores', JSON.stringify(sessionScores)); } catch (e) {}
+  saveToSheets({student:_studentName, quizTitle:t.n, correct, total:10, pct:pct+'%', grade, date:entry.date, timeTaken:fmt(total),
+    topicBreakdown, questionTimes: detail.map(d=>'Q'+d.q+': '+d.sec+'s '+(d.ok?'✔':'✘')+' ['+d.chosen+']').join(' | ')});
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;color:#14532d;"><span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets...</span></div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.</div>`;
+  const wrong = t.q.map((q,k)=>({q,k})).filter(x=>cur.ans[x.k]!==x.q[3]);
+  $('app').innerHTML = sheetsNote + `<div class="card"><h3>${correct}/10 (${pct}%) · Grade ${grade}</h3><p>Total time ${fmt(total)}</p>
+  ${t.q.map((q,k)=>`<div>${cur.ans[k]===q[3]?'<span class="ok">✔</span>':'<span class="no">✘</span>'} Q${k+1} (${cur.times[k]}s) – you chose <b>${q[2][cur.ans[k]]}</b>${cur.ans[k]!==q[3]?' · correct: <b>'+q[2][q[3]]+'</b>':''}</div>`).join('')}</div>
+  <div class="card"><h3>📘 Learning module: review your ${wrong.length} missed question${wrong.length==1?'':'s'}</h3>${wrong.length?wrong.map(x=>`<div style="border-top:1px solid var(--b);padding:8px 0"><b>Q${x.k+1} · ${x.q[0]}</b><p>${x.q[1]}</p>${x.q[4]?DG[x.q[4]]:''}<p class="no">Your answer: ${x.q[2][cur.ans[x.k]]}</p><p class="ok">Correct: ${x.q[2][x.q[3]]}</p><p><b>Why:</b> ${x.q[5]}</p><p><b>Quick study / other ways it can be asked:</b> ${x.q[6]}</p></div>`).join(''):'<p>Perfect score! 🎉 Nothing to review.</p>'}</div>`;
+}
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+function showScores(){
+  clearInterval(tick);
+  $('app').innerHTML = '<div id="sheets-status-banner"></div><div id="scores-content"></div>'; renderScores();
+}
+function renderScores(){
+  $('sheets-status-banner').innerHTML = SHEETS_CONFIG.enabled ? '<div class="card ok">✅ Google Sheets connected</div>' : '<div class="card">⚠️ Google Sheets not configured</div>';
+  $('scores-content').innerHTML = `<div class="card">👤 <b>${_studentName||'No name yet'}</b> <button onclick="changeName()">Change</button></div>` +
+    (sessionScores.length ? sessionScores.slice().reverse().map(s=>`<div class="card"><b>${s.title}</b> · ${s.correct}/${s.total} (${s.pct}%) · ⏱ ${s.timeTaken} · ${s.date}<details><summary>All questions</summary>${s.detail.map(d=>`<div>${d.ok?'✔':'✘'} Q${d.q} ${d.concept} – chose <b>${d.chosen}</b>${d.ok?'':' (correct: '+d.correctAnswer+')'} · ${d.sec}s</div>`).join('')}</details></div>`).join('') : '<div class="card m">No scores yet.</div>');
+}
+function changeName(){ const n = prompt('Student name?', _studentName); if (n && n.trim()) { _studentName = n.trim(); try { localStorage.setItem('math7plus_studentName', _studentName); } catch (e) {} renderScores(); } }
+nav(); showScores();
+</script></body></html>
