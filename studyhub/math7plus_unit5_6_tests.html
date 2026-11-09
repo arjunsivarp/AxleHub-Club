@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 7+ Unit 5/6 Practice Tests</title>
+<style>
+:root{--bg:#fff;--fg:#0f172a;--card:#f8fafc;--bd:#cbd5e1;--ac:#2563eb;--ok:#16a34a;--no:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--bd:#475569;--ac:#60a5fa;--ok:#4ade80;--no:#f87171}}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+nav{display:flex;gap:8px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+main{max-width:780px;margin:0 auto;padding:16px}
+button{font:inherit;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg);color:var(--fg);border:1.5px solid var(--bd)}
+.opt.sel{border-color:var(--ac);background:var(--card);font-weight:600}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.gr{max-width:340px;width:100%;color:var(--fg);font-size:10px;fill:currentColor;display:block;margin:8px 0}
+.tb{border-collapse:collapse}.tb td,.tb th{border:1px solid var(--bd);padding:4px 14px;text-align:center}
+.bar{display:flex;justify-content:space-between;font-weight:600}
+#name-modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:9}
+#name-modal>div{background:var(--bg);padding:24px;border-radius:12px;width:300px}
+#name-modal input{width:100%;box-sizing:border-box;padding:9px;margin:10px 0;font:inherit}
+details{margin:6px 0}
+</style></head><body>
+<nav><button class="alt" onclick="home()">Tests</button><button class="alt" onclick="renderScores()">Scores</button></nav>
+<main id="app"></main>
+<script>
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+let T = null, tmr = null;
+
+/* ---------- helpers ---------- */
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return d==1?''+n:n+'/'+d};
+const co=(m,b)=>`y = ${m==1?'':m==-1?'-':m}x${b>0?' + '+b:b<0?' - '+(-b):''}`;
+const pt=(x,y)=>`(${x}, ${y})`;
+const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const tbl=(h1,h2,rows)=>`<table class=tb><tr><th>${h1}</th><th>${h2}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- diagrams (inline SVG) ---------- */
+let cid=0;
+function plot(o){
+  o=Object.assign({x0:-6,x1:6,y0:-6,y1:6,xs:1,ys:1,W:260,H:260,L:[],P:[],G:[]},o);
+  const p=24,{x0,x1,y0,y1,W,H}=o,sx=(W-2*p)/(x1-x0),sy=(H-2*p)/(y1-y0);
+  const X=x=>p+(x-x0)*sx,Y=y=>H-p-(y-y0)*sy,id='c'+(cid++);
+  const xa=Math.min(Math.max(0,x0),x1),ya=Math.min(Math.max(0,y0),y1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="gr"><clipPath id="${id}"><rect x="${p}" y="${p}" width="${W-2*p}" height="${H-2*p}"/></clipPath>`;
+  for(let x=x0,i=0;x<=x1;x+=o.xs,i++){s+=`<line x1="${X(x)}" y1="${p}" x2="${X(x)}" y2="${H-p}" stroke="#cbd5e1" stroke-width=".6"/>`;
+    if(i%2==0&&x!=0)s+=`<text x="${X(x)}" y="${Y(ya)+11}" text-anchor="middle">${x}</text>`}
+  for(let y=y0,i=0;y<=y1;y+=o.ys,i++){s+=`<line x1="${p}" y1="${Y(y)}" x2="${W-p}" y2="${Y(y)}" stroke="#cbd5e1" stroke-width=".6"/>`;
+    if(i%2==0&&y!=0)s+=`<text x="${X(xa)-4}" y="${Y(y)+3}" text-anchor="end">${y}</text>`}
+  s+=`<line x1="${p}" y1="${Y(ya)}" x2="${W-p}" y2="${Y(ya)}" stroke="currentColor" stroke-width="1.5"/><line x1="${X(xa)}" y1="${p}" x2="${X(xa)}" y2="${H-p}" stroke="currentColor" stroke-width="1.5"/>`;
+  s+=`<text x="${W-p+2}" y="${Y(ya)-4}">x</text><text x="${X(xa)+5}" y="${p-6}">y</text>`;
+  o.G.forEach(g=>{s+=`<polygon points="${g.p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${g.col}" fill-opacity=".25" stroke="${g.col}" stroke-width="2"/>`;
+    g.p.forEach((q,i)=>{s+=`<text x="${X(q[0])+4}" y="${Y(q[1])-4}" fill="${g.col}">${g.n?g.n[i]:''}</text>`})});
+  o.L.forEach(l=>{const c=l.col||'#2563eb';
+    s+=l.v!==undefined?`<line x1="${X(l.v)}" y1="${p}" x2="${X(l.v)}" y2="${H-p}" stroke="${c}" stroke-width="2.5"/>`
+    :`<line x1="${X(x0)}" y1="${Y(l.m*x0+l.b)}" x2="${X(x1)}" y2="${Y(l.m*x1+l.b)}" stroke="${c}" stroke-width="2.5" clip-path="url(#${id})"/>`});
+  o.P.forEach(q=>{if(q[0]>=x0&&q[0]<=x1&&q[1]>=y0&&q[1]<=y1)s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="#dc2626"/>`});
+  return s+'</svg>';
+}
+function tris(a,b,k){
+  const s=125/(k*Math.max(a,b)),A=a*s,B=b*s,K=k*s,y=150,x1=36,x2=x1+A+50;
+  const T3=(x,w,h,l1,l2)=>`<polygon points="${x},${y} ${x+w},${y} ${x},${y-h}" fill="#3b82f633" stroke="#2563eb" stroke-width="2"/><text x="${x+w/2}" y="${y+14}" text-anchor="middle">${l1}</text><text x="${x-6}" y="${y-h/2}" text-anchor="end">${l2}</text>`;
+  return `<svg viewBox="0 0 ${x2+K+20} 170" class="gr">${T3(x1,A,B,a,b)}${T3(x2,K,k*B,k*a,'x')}</svg>`;
+}
+
+/* ---------- question generators: [question, svg, correct, wrongs[], explanation] ---------- */
+const G=[
+r=>{let x=ri(r,-4,2),y=ri(r,-5,5),dx=ri(r,2,5),dy=pick(r,[-6,-4,-3,-2,2,3,4,6]),c=fr(dy,dx);
+ return [`What is the slope of the line through ${pt(x,y)} and ${pt(x+dx,y+dy)}?`,'',c,[fr(dx,dy),fr(-dy,dx),fr(dy,dx+1),fr(dy+1,dx)],`Slope = (y₂ − y₁)/(x₂ − x₁) = ${dy}/${dx} = ${c}.`]},
+r=>{let cx=pick(r,[['guest','banquet-room fee'],['month','sign-up fee'],['hour','service fee'],['ticket','booking fee']]),m=ri(r,6,18),b=ri(r,5,20)*10,x0=ri(r,2,5)*5,u=cx[0],f=cx[1];
+ return [`The table shows the total cost for different numbers of ${u}s. What is the slope, and what does it represent?<br>`+tbl('Number of '+u+'s','Total cost',[0,1,2,3].map(i=>[x0+5*i,money(m*(x0+5*i)+b)])),'',`$${m} per ${u}; the cost of each ${u}`,[`$${b} per ${u}; the cost of each ${u}`,`$${m} total; the one-time ${f}`,`$${b} total; the one-time ${f}`,`$${5*m} per ${u}; the cost of each ${u}`],`Every 5 ${u}s the cost rises $${5*m}, so slope = ${5*m}/5 = $${m} per ${u}. It is the unit rate (cost of each ${u}).`]},
+r=>{let m=pick(r,[-3,-2,2,3]),b=ri(r,-2,2);
+ return ['What is the slope of the line shown on the graph?',plot({L:[{m,b}],P:[[0,b],[1,b+m]]}),''+m,[''+-m,fr(1,m),fr(-1,m)],`From ${pt(0,b)} to ${pt(1,b+m)} the line goes ${m>0?'up':'down'} ${Math.abs(m)} for every 1 to the right: slope = ${m}.`]},
+r=>{let m=pick(r,[-3,-2,-1,1,2,3]),b=pick(r,[-4,-3,-2,-1,1,2,3,4]);if(m==b)b=-b;
+ return ['Which equation represents the line shown on the graph?',plot({L:[{m,b}],P:[[0,b],[1,b+m]]}),co(m,b),[co(b,m),co(-m,b),co(m,-b),co(m,b+1),co(m+1,b)],`The line crosses the y-axis at ${b} (b) and has rise/run = ${m} (m), so ${co(m,b)}.`]},
+r=>{let n=pick(r,[['Maya','Noah'],['Ava','Liam'],['Zoe','Ethan'],['Ella','Owen']]),b1=ri(r,30,40),b2=ri(r,10,14),m1=ri(r,1,2),m2=ri(r,3,4),d=b1-b2;
+ return [`The graph shows the heights (inches) of ${n[0]} (blue) and ${n[1]} (orange) over 12 months. How many inches taller was ${n[0]} when the measuring began (month 0)?`,plot({x0:0,x1:12,y0:0,y1:80,ys:10,L:[{m:m1,b:b1},{m:m2,b:b2,col:'#ea580c'}],P:[[0,b1],[0,b2]]}),d+' inches',[b1+' inches',b2+' inches',(b1+b2)+' inches'],`The y-intercepts are the starting heights: ${b1} and ${b2}. ${b1} − ${b2} = ${d} inches.`]},
+r=>{let n=pick(r,[['Sam','Tia'],['Jay','Lena'],['Max','Ivy'],['Kai','Rosa']]),b1=ri(r,30,40),b2=ri(r,10,14),m1=ri(r,1,2),m2=ri(r,3,4),d=m2-m1;
+ return [`The graph shows how many inches ${n[0]} (blue) and ${n[1]} (orange) have grown over 12 months. Who is growing faster, and by how much more per month?`,plot({x0:0,x1:12,y0:0,y1:80,ys:10,L:[{m:m1,b:b1},{m:m2,b:b2,col:'#ea580c'}]}),`${n[1]}, by ${d} inches per month`,[`${n[0]}, by ${d} inches per month`,`${n[1]}, by ${m2} inches per month`,`${n[1]}, by ${m1+m2} inches per month`],`The orange line is steeper: its slope is ${m2} in/month vs ${m1}. The difference is ${d}.`]},
+r=>{let c=pick(r,[['A mechanic charges','an hour for labor to repair a car'],['A tutor charges','an hour for math tutoring'],['A plumber charges','an hour for repair work'],['A DJ charges','an hour for playing at a party']]),b=ri(r,3,9)*10,m=ri(r,4,9)*10+5;
+ return [`${c[0]} $${b} plus $${m} ${c[1]}. Which equation gives the total cost, C, for x hours?`,'',`C = ${m}x + ${b}`,[`C = ${b}x + ${m}`,`C = ${m+b}x`,`C = ${m}x - ${b}`,`C = ${b}x - ${m}`],`The per-hour rate multiplies x (slope ${m}) and the flat fee ${b} is added: C = ${m}x + ${b}.`]},
+r=>{let v=pick(r,['A moving company','A party-bus company','A photographer','A landscaper']),m=ri(r,4,9)*10,b=ri(r,2,6)*10,h=pick(r,[1.5,2.5,3.5,4.5]),t=m*h+b;
+ return [`${v} charges $${b} plus $${m} per hour. What is the total cost of a ${h}-hour job?`,'',money(t),[money(m*h),money((m+b)*h),money(b*h+m),money(m*h-b)],`C = ${m}(${h}) + ${b} = ${m*h} + ${b} = $${t}.`]},
+(r,v)=>{let k=pick(r,[-5,-4,-3,-2,2,3,4,5]),h=v%2==0;
+ return ['Which equation represents the line shown on the graph?',plot({L:[h?{m:0,b:k}:{v:k}]}),h?`y = ${k}`:`x = ${k}`,h?[`x = ${k}`,`y = ${k}x`,`x = ${-k}`,`y = ${-k}`]:[`y = ${k}`,`x = ${k}y`,`y = ${-k}`,`x = ${-k}`],h?`Every point has y = ${k}, so the line is horizontal: y = ${k} (slope 0).`:`Every point has x = ${k}, so the line is vertical: x = ${k} (undefined slope).`]},
+(r,v)=>{const S=[
+ ['Which situation would model a slope of 0?','A plane staying at one altitude for 20 minutes',['A diver sinking 5 feet deeper every minute','A candle burning down 2 inches every hour','A jar gaining 3 dollars every single week'],'No change in the output as time passes means a rate of change (slope) of 0.'],
+ ['Which situation would model a negative slope?','A phone battery draining 4% every single hour',['A plant growing 2 inches every single week','A car parked in the same spot all day','A savings jar gaining 5 dollars each week'],'A quantity that decreases at a steady rate has a negative slope.'],
+ ['Which situation would model a positive slope?','A tree growing 3 inches taller every single month',['A cup of cocoa cooling down every minute','A bike parked outside for a whole week','A tank of gas emptying every single hour'],'A quantity that increases at a steady rate has a positive slope.'],
+ ['Which situation would model a slope of 0?','A flat $5 entry fee while minutes inside grow',['A tank losing 3 gallons every single minute','A hiker climbing 400 feet every single hour','A pool filling 10 gallons every single minute'],'The cost stays at $5 no matter how many minutes pass, so the rate of change is 0.']][v];
+ return [S[0],'',S[1],S[2],S[3]]},
+r=>{let m=pick(r,[-3,-2,2,3]),P=[m,-m,m+1,m-1].map(s=>{let x=ri(r,-4,2),y=ri(r,-4,4);return `${pt(x,y)} and ${pt(x+2,y+2*s)}`});
+ return [`Which pair of points has a slope of ${m}?`,'',P[0],P.slice(1),`The correct pair rises ${2*m} over a run of 2: ${2*m}/2 = ${m}. The other pairs have slopes ${-m}, ${m+1} and ${m-1}.`]},
+r=>{let x=ri(r,1,2),y=ri(r,1,2),w=ri(r,1,2),h=ri(r,1,2),k=ri(r,2,3),rev=r()<.5,S=[[x,y],[x+w,y],[x,y+h]],L=S.map(p=>[p[0]*k,p[1]*k]),n=['A','B','C'],c=rev?fr(1,k):''+k;
+ return [`Triangle ABC (blue) is dilated to A'B'C' (orange), centered at the origin. What is the scale factor from ABC to A'B'C'?`,plot({x0:0,x1:12,y0:0,y1:12,G:[{p:rev?L:S,col:'#2563eb',n},{p:rev?S:L,col:'#ea580c',n:n.map(q=>q+"'")}]}),c,rev?[''+k,fr(1,k+1),fr(2,k),''+(k+1)]:[fr(1,k),''+(k+1),''+(k*2),fr(k,2)],`Compare matching coordinates: image ÷ original = ${c}.${rev?' The image is smaller, so the factor is between 0 and 1.':''}`]},
+r=>{let a=ri(r,-6,6)||3,b=ri(r,-6,6)||-2,k=ri(r,2,4);if(a==b)b=-b;
+ return [`Point P ${pt(a,b)} is dilated by a scale factor of ${k}, centered at the origin. What are the coordinates of P'?`,'',pt(a*k,b*k),[pt(a*k,b),pt(a,b*k),pt(a+k,b+k),pt(a-k,b-k)],`Multiply both coordinates by ${k}: ${pt(a*k,b*k)}.`]},
+r=>{let a=ri(r,2,5),b=ri(r,3,6),k=ri(r,2,4),x=k*b;
+ return ['The two right triangles are similar. What is the value of x?',tris(a,b,k),x+' units',[k*a+' units',(b+k)+' units',(b+k*a-a)+' units',(x+a)+' units'],`The scale factor is ${k*a}/${a} = ${k}, so x = ${k} × ${b} = ${x}.`]},
+r=>{let m=pick(r,[-2,-1,1,2]),b=ri(r,-2,2),t=2,y=m*t+b;
+ return [`Use the graph to find the value of y when x = ${t}.`,plot({L:[{m,b}],P:[[0,b]]}),''+y,[''+m*t,''+(m*t-b),''+(t+b),''+(-y),''+b],`Go to x = ${t} on the horizontal axis, up/down to the line, and read y = ${y} (check: ${m}(${t}) + ${b}).`]},
+r=>{let k=ri(r,2,9),b=ri(r,2,9);if(b==k)b=k+1;
+ return ['Which equation represents a proportional relationship?','',`y = ${k}x`,[`y = ${k}x + ${b}`,`y = ${b}x - ${k}`,`y = ${k} + ${b}x`],`A proportional relationship has the form y = kx (passes through the origin). The others add or subtract a constant, so they do not.`]},
+r=>{let m=pick(r,[-3,-2,2,3,4]),x=ri(r,1,4),b=pick(r,[-6,-5,-4,-3,-2,2,3,4,5,6]),y=m*x+b;
+ return [`A line has a slope of ${m} and passes through ${pt(x,y)}. Which equation represents the line?`,'',co(m,b),[co(m,y),co(m,-b),co(-m,b),co(m,b+x)],`b = y − mx = ${y} − ${m}(${x}) = ${b}, so ${co(m,b)}.`]},
+r=>{let m1=ri(r,1,5),m2=ri(r,1,5);if(m1==m2)m2=m1%5+1;let b1=ri(r,1,9),b2=ri(r,1,9),A=m1>m2,hi=A?'Line A':'Line B',lo=A?'Line B':'Line A',mh=Math.max(m1,m2),ml=Math.min(m1,m2);
+ return [`Line A passes through ${pt(0,b1)} and ${pt(2,b1+2*m1)}. Line B is y = ${m2}x + ${b2}. Which line has the greater rate of change?`,'',`${hi}, because its slope is ${mh}`,[`${lo}, because its slope is ${ml}`,`${hi}, because its y-intercept is bigger`,`Both lines have the same slope of ${mh}`],`Line A: (${b1+2*m1} − ${b1})/2 = ${m1}. Line B: ${m2}. ${hi} has the larger slope.`]},
+(r,v)=>{let k=ri(r,2,5),a=v%2==0,L=ri(r,3,9),W=ri(r,2,8),f=n=>n+' times as large';
+ return [`A ${L} cm by ${W} cm rectangle is dilated by a scale factor of ${k}. By what factor does its ${a?'area':'perimeter'} increase?`,'',f(a?k*k:k),a?[f(k),f(2*k),f(k+2),f(k*k*k)]:[f(k*k),f(2*k),f(k+2),f(k*k*k)],a?`Lengths grow by ${k}, but area grows by ${k}² = ${k*k}.`:`Perimeter is a length, so it grows by the scale factor ${k}.`]},
+r=>{let m=pick(r,[-4,-3,-2,2,3,4,5]),b=ri(r,-5,8);
+ return ['Which equation matches the values in the table?<br>'+tbl('x','y',[1,2,3,4].map(x=>[x,m*x+b])),'',co(m,b),[co(b,m),co(m,-b),co(m+1,b),co(m,b+m)],`Slope = ${m} (y changes ${m} for each +1 in x). b = y − mx = ${m+b} − ${m}(1) = ${b}.`]}
+];
+const META=[['Slope from Two Points','Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). Subtract y-values on top and x-values on bottom, in the same order.','Find slope from a table, a graph, or two points hidden in a word problem.'],
+['Slope as a Rate of Change','In a table, slope = change in output ÷ change in input. In context it is the rate: cost PER guest, hour or month. The y-intercept is the starting/one-time fee.','Ask what the y-intercept means, or give a graph instead of a table.'],
+['Slope from a Graph','Pick two points on grid crossings. Count rise (up +, down −) over run (right). Lines going down have negative slope.','Draw a slope triangle, or ask which line is steeper.'],
+['Equation from a Graph','y = mx + b: b is where the line crosses the y-axis, m is rise over run.','Give a table or two points and ask for the equation.'],
+['Y-intercept in Context','The y-intercept is the value when x = 0: the starting height, fee or balance.','Ask who started higher, or what 0 months means.'],
+['Comparing Rates of Change','The steeper line has the greater slope and changes faster. Compare slopes, not starting values.','Ask who saves faster or which plan costs more per month.'],
+['Writing Linear Equations','The per-unit amount is m (multiplied by x). A flat or one-time fee is b (added alone).','Write the equation from a table or a graph.'],
+['Evaluating Linear Equations','Substitute the input for x, multiply first, then add the fee.','Give the total and ask for the hours (solve for x).'],
+['Horizontal & Vertical Lines','Horizontal: y = k, slope 0. Vertical: x = k, slope undefined.','Ask for the slope of the line, or match a plane at constant altitude to a slope.'],
+['Interpreting Slope in Situations','Slope 0 = no change. Positive = increasing. Negative = decreasing.','Create a scenario for y = 3.5 − 0.45x.'],
+['Slope of Point Pairs','Compute (y₂−y₁)/(x₂−x₁) for each pair and compare to the target slope.','Select ALL pairs with a given slope.'],
+['Dilations: Scale Factor','Scale factor = image length ÷ original length. Greater than 1 enlarges; between 0 and 1 shrinks.','Give coordinates instead of a graph.'],
+['Dilations: Coordinates','Centered at the origin: (x, y) → (kx, ky).','Find the scale factor from original and image points.'],
+['Similar Triangles','Similar triangles have proportional sides: find the scale factor from a matching pair, then multiply.','Use shadows or ramps to find an unknown height.'],
+['Reading Values from Graphs','Find x on the horizontal axis, go to the line, read y.','Find x when y is given.'],
+['Proportional Relationships','Proportional means y = kx: a straight line through the origin with no added constant.','Decide from a table or graph whether two quantities are proportional.'],
+['Equation from Slope and a Point','Use b = y − mx with the given point, then write y = mx + b.','Give two points: find the slope first.'],
+['Comparing Linear Functions','Find each slope (table, graph or equation) and compare them.','Compare y-intercepts (starting values) instead.'],
+['Scale Factor, Area & Perimeter','Lengths × k, perimeter × k, area × k².','Find the new area after a dilation.'],
+['Equation from a Table','Slope = change in y ÷ change in x. Then b = y − mx using any row.','Match a table to a graph.']];
+
+/* advanced real-world word problems */
+const WG=[
+r=>{let b=ri(r,3,6),m=pick(r,[2,3,4]),n=ri(r,8,15),T=b+m*n;return [`A taxi charges a $${b} starting fee plus $${m} for each mile. Sam has exactly $${T} and wants to spend all of it on one ride. How many miles can he travel?`,'',n+' miles',[Math.floor(T/m)+' miles',(n+b)+' miles',(n+m)+' miles',(n-1)+' miles'],`Solve ${m}x + ${b} = ${T}: ${m}x = ${T-b}, so x = ${n}.`]},
+r=>{let x=ri(r,4,8),d=ri(r,3,6),p=ri(r,10,20),a=d*x;return [`Plan A costs $${a} to join plus $${p} per month. Plan B has no joining fee and costs $${p+d} per month. After how many months are the total costs equal?`,'',x+' months',[(x+1)+' months',(x-1)+' months',(2*x)+' months',(x+d)+' months'],`${p}x + ${a} = ${p+d}x → ${a} = ${d}x → x = ${x}.`]},
+r=>{let V=ri(r,10,20)*10,q=ri(r,4,8),t=ri(r,6,12),W=V-q*t;return [`A water tank holds ${V} gallons and drains at ${q} gallons per minute. After how many minutes will exactly ${W} gallons remain?`,'',t+' minutes',[(t+q)+' minutes',(t-2)+' minutes',Math.round(V/q)+' minutes',Math.round((V+W)/q)+' minutes'],`${V} − ${q}t = ${W} → ${q}t = ${V-W} → t = ${t}.`]},
+r=>{let e=ri(r,4,9)*100,q=ri(r,2,5)*50,f=e+3*q;return [`A hiker was at ${e} feet at 2 PM and ${f} feet at 5 PM, climbing at a steady rate. Which equation gives her elevation E, t hours after 2 PM?`,'',`E = ${q}t + ${e}`,[`E = ${e}t + ${q}`,`E = ${q*3}t + ${e}`,`E = ${q}t + ${f}`,`E = ${e}t + ${f}`],`Rate = (${f} − ${e})/3 = ${q} ft/hr and the starting value is ${e}: E = ${q}t + ${e}.`]},
+r=>{let a=ri(r,2,4)*2,b=ri(r,2,5)*2,k=pick(r,[1.5,2.5]),A=a*k*b*k;return [`A ${a} in. by ${b} in. photo is enlarged by a scale factor of ${k}. What is the area of the enlarged photo?`,'',A+' square inches',[a*b*k+' square inches',(a+k)*(b+k)+' square inches',a*k*b+' square inches',a*b+' square inches'],`New sides: ${a*k} × ${b*k} = ${A}. (Area grows by ${k}² = ${k*k}).`]},
+r=>{let h=pick(r,[5,6]),s=4,S=s*ri(r,5,10),H=h*S/s;return [`A ${h}-foot-tall student casts a ${s}-foot shadow. At the same time a tree casts a ${S}-foot shadow. How tall is the tree?`,'',H+' feet',[(S+h-s)+' feet',(S-s)+' feet',(h*S)+' feet',Math.round(S/h*s)+' feet'],`Similar triangles: ${h}/${s} = x/${S}, so x = ${H}.`]},
+r=>{let a0=ri(r,3,6)*10,a=ri(r,10,15),b=a+ri(r,5,10),w=Math.floor(a0/(b-a))+1;return [`Ava has $${a0} and saves $${a} each week. Ben has $0 and saves $${b} each week. After how many whole weeks will Ben first have more money than Ava?`,'',w+' weeks',[(w-1)+' weeks',(w+1)+' weeks',(w+2)+' weeks',Math.round(a0/a)+' weeks'],`Ben > Ava when ${b}w > ${a0} + ${a}w, i.e. w > ${(a0/(b-a)).toFixed(2)}, so ${w} weeks.`]},
+r=>{let h=ri(r,3,9)*5;return [`A drone hovers at a constant height of ${h} feet for 3 minutes. Which equation models its height h after t minutes?`,'',`h = ${h}`,[`h = ${h}t`,`t = ${h}`,`h = t + ${h}`,`h = ${h} - t`],`The height never changes (slope 0), so h = ${h}.`]},
+r=>{let m=ri(r,12,25),b=ri(r,20,60);return [`The cost of a gym membership is C = ${m}n + ${b}, where n is the number of months. Which statement is correct?`,'',`The slope is ${m}, so cost rises $${m} each month`,[`The slope is ${b}, so cost rises $${b} each month`,`The y-intercept is ${m}, the one-time joining fee`,`The y-intercept is ${m+b}, the cost after one month`],`The slope ${m} is the monthly rate; the y-intercept ${b} is the joining fee.`]},
+r=>{let t=ri(r,6,12),q=ri(r,3,5),s=ri(r,5,8),w=ri(r,2,5)*10,V=w+t*(q+s);return [`Tank A holds ${V} gallons and drains ${q} gallons per minute. Tank B holds ${w} gallons and fills at ${s} gallons per minute. After how many minutes do both tanks hold the same amount?`,'',t+' minutes',[(t+1)+' minutes',(t-1)+' minutes',Math.round((V-w)/s)+' minutes',Math.round((V-w)/q)+' minutes'],`${V} − ${q}t = ${w} + ${s}t → ${V-w} = ${q+s}t → t = ${t}.`]}
+];
+const WM=[['Linear Models: Solving','Write the equation (rate × x + fee = total), then undo the fee and divide by the rate.','Ask for the total cost after n miles instead.'],
+['Comparing Linear Plans','Set the two cost equations equal and solve for x.','Ask which plan is cheaper after 12 months.'],
+['Rate of Change in Context','Unit rate is the amount lost per minute. Set start − rate·t equal to the target.','Ask how long until the tank is empty.'],
+['Equation from Data','Slope = change in value ÷ change in time; the starting value is b.','Ask for the elevation at 6 PM.'],
+['Dilations & Area','Area scales by k². Multiply both sides by k, then multiply them.','Ask for the new perimeter.'],
+['Similar Triangles in Context','Shadows form similar triangles: height/shadow is the same for both.','Ask for a flagpole or building height.'],
+['Comparing Rates','Write both equations, set an inequality, and find the first whole number that works.','Ask when the two have equal savings.'],
+['Slope of Zero','No change in height means slope 0, so the equation is y = constant.','Ask what happens to the graph.'],
+['Interpreting Slope & Intercept','Slope is the repeating rate; the y-intercept is the starting/one-time amount.','Ask for the cost after 1 year.'],
+['Rates in Two Quantities','Write one equation for each tank and set them equal.','Ask for the amount in each tank at that moment.']];
+
+/* ---------- build tests (no repeats across tests) ---------- */
+function mk(meta,g,r){let [q,svg,c,w,e]=g;w=[...new Set(w)].filter(x=>x!=c);let n=0;
+  while(w.length<3)w.push(c.replace(/\d+/,m=>+m+(++n)*2));w=w.slice(0,3);
+  let o=[c,...w];for(let i=3;i>0;i--){let j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  return {t:meta[0],q,svg,o,ci:o.indexOf(c),e,s:meta[1],a:meta[2]};}
+const used=new Set(), TESTS={};
+function bake(n,gens,metas,v){return gens.map((g,i)=>{for(let att=0;;att++){
+  const r=rnd(n*7919+i*131+att*17),it=mk(metas[i],g(r,v),r),key=it.q+it.svg+it.o[it.ci];
+  if(!used.has(key)||att>25){used.add(key);return it}}})}
+for(let n=1;n<=4;n++)TESTS[n]=bake(n,G,META,n-1);
+TESTS[5]=bake(5,WG,WM,0);
+const TITLES={1:'Test 1: Unit 5/6 Practice',2:'Test 2: Unit 5/6 Practice',3:'Test 3: Unit 5/6 Practice',4:'Test 4: Unit 5/6 Practice',5:'Test 5: Advanced Real-World Word Problems'};
+
+/* ---------- Google Sheets ---------- */
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;color:#14532d;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;color:#7f1d1d;';
+  }
+}
+
+/* ---------- name modal & launch ---------- */
+function launch(n){
+  if(!_studentName){showNameModal({n});return;}
+  _doLaunch(n);
+}
+function showNameModal(p){
+  const modal=document.createElement('div');modal.id='name-modal';
+  modal.innerHTML=`<div><h3>Student name</h3><input id="name-input" placeholder="Your name" value="${_studentName}"><button onclick="nameOk()">Continue</button></div>`;
+  modal._pendingLaunch=p;document.body.appendChild(modal);
+}
+function nameOk(){
+  const modal=document.getElementById('name-modal'),name=document.getElementById('name-input').value.trim();
+  if(!name)return;
+  localStorage.setItem('math7plus_studentName',name);_studentName=name;
+  const p=modal._pendingLaunch;modal.remove();
+  if(p)_doLaunch(p.n);else renderScores();
+}
+function _doLaunch(n){
+  clearInterval(tmr);
+  T={n,title:TITLES[n],qs:TESTS[n],i:0,ans:[],times:TESTS[n].map(()=>0),t0:Date.now(),q0:Date.now()};
+  renderQ();tmr=setInterval(tick,1000);
+}
+function tick(){
+  const a=document.getElementById('tt'),b=document.getElementById('qt');
+  if(a)a.textContent=fmt(Date.now()-T.t0);
+  if(b)b.textContent=fmt(T.times[T.i]+Date.now()-T.q0);
+}
+function leave(){T.times[T.i]+=Date.now()-T.q0;T.q0=Date.now();}
+
+/* ---------- screens ---------- */
+const app=()=>document.getElementById('app');
+function home(){
+  clearInterval(tmr);
+  app().innerHTML=`<h2>Math 7+ · Unit 5 &amp; 6</h2><p>Dilations, similarity, slope and linear relationships. ${_studentName?'Student: <b>'+_studentName+'</b>':''}</p>`+
+  [1,2,3,4,5].map(n=>`<div class="card"><b>${TITLES[n]}</b><br>${TESTS[n].length} questions · timed${n==5?' · read carefully!':''}<br><br><button onclick="launch(${n})">Start</button></div>`).join('');
+}
+function renderQ(){
+  const q=T.qs[T.i],L=T.qs.length;
+  app().innerHTML=`<div class="bar"><span>${T.title}</span><span>Q ${T.i+1}/${L}</span></div>
+  <div class="bar"><span>⏱ Total <span id="tt">${fmt(Date.now()-T.t0)}</span></span><span>This question <span id="qt">${fmt(T.times[T.i])}</span></span></div>
+  <div class="card"><p><b>${q.q}</b></p>${q.svg}${q.o.map((o,i)=>`<button class="opt ${T.ans[T.i]===i?'sel':''}" onclick="choose(${i})">${'ABCD'[i]}. ${o}</button>`).join('')}</div>
+  <button class="alt" onclick="go(-1)" ${T.i?'':'disabled'}>Back</button> ${T.i<L-1?'<button onclick="go(1)">Next</button>':'<button onclick="finish()">Finish test</button>'}`;
+}
+function choose(i){T.ans[T.i]=i;renderQ();}
+function go(d){leave();T.i+=d;renderQ();}
+function qBlock(x,i,learn){
+  return `<div class="card"><b>Q${i+1}. ${x.t}</b> · ${fmt(x.ms)} · <span class="${x.ok?'ok':'no'}">${x.ok?'Correct':'Incorrect'}</span><p>${x.q}</p>${x.svg||''}
+  ${x.o.map((o,j)=>`<div class="${j===x.ci?'ok':j===x.pick?'no':''}">${'ABCD'[j]}. ${o} ${j===x.ci?'✓ correct answer':j===x.pick?'✗ your choice':''}</div>`).join('')}
+  ${x.pick==null?'<div class="no">Not answered</div>':''}
+  ${learn?`<p><b>Why it's correct:</b> ${x.e}</p><p><b>Quick study:</b> ${x.s}</p><p><b>Other ways it can be asked:</b> ${x.a}</p>`:''}</div>`;
+}
+function finish(){
+  leave();clearInterval(tmr);
+  const tot=Date.now()-T.t0;let correct=0;const tp={};
+  const items=T.qs.map((q,i)=>{const ok=T.ans[i]===q.ci;if(ok)correct++;tp[q.t]=tp[q.t]||[0,0];tp[q.t][1]++;if(ok)tp[q.t][0]++;
+    return Object.assign({},q,{pick:T.ans[i],ok,ms:T.times[i]})});
+  const total=items.length,pct=Math.round(correct/total*100),grade=pct>=95?'A+':pct>=90?'A':pct>=80?'B':pct>=70?'C':'D';
+  const tb=Object.entries(tp).map(([k,v])=>`${k}: ${v[0]}/${v[1]}`).join(' | ')+' | Question times: '+items.map((x,i)=>`Q${i+1} ${fmt(x.ms)}`).join(', ');
+  const entry={title:T.title,correct,total,pct,date:new Date().toLocaleDateString(),student:_studentName};
+  sessionScores.push(entry);
+  try{const h=JSON.parse(localStorage.getItem('m7p_hist')||'[]');
+    h.push(Object.assign({},entry,{time:fmt(tot),topics:tp,items:items.map(x=>({t:x.t,q:x.q,o:x.o,ci:x.ci,pick:x.pick,ok:x.ok,ms:x.ms,e:x.e,s:x.s,a:x.a}))}));
+    localStorage.setItem('m7p_hist',JSON.stringify(h.slice(-30)));}catch(e){}
+  const sheetsNote = SHEETS_CONFIG.enabled
+  ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;color:#14532d;">
+      <span id="sheets-save-icon">⏳</span>
+      <span id="sheets-save-msg">Saving to Google Sheets...</span>
+     </div>`
+  : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">
+      ⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.
+     </div>`;
+  const wrong=items.map((x,i)=>[x,i]).filter(p=>!p[0].ok);
+  app().innerHTML=`<h2>${T.title} — Results</h2>${sheetsNote}
+  <div class="card"><h1>${correct}/${total} · ${pct}% · Grade ${grade}</h1>Total time: <b>${fmt(tot)}</b></div>
+  <div class="card"><b>Concept breakdown</b><br>${Object.entries(tp).map(([k,v])=>`${k}: <span class="${v[0]==v[1]?'ok':'no'}">${v[0]}/${v[1]}</span>`).join('<br>')}</div>
+  <h3>📚 Learning module: review your ${wrong.length} missed question${wrong.length==1?'':'s'}</h3>
+  ${wrong.length?'<p>Read each explanation and study note before your next test.</p>'+wrong.map(p=>qBlock(p[0],p[1],true)).join(''):'<p class="ok">Perfect score — nothing to review!</p>'}
+  <h3>Full question &amp; answer review</h3>${items.map((x,i)=>qBlock(x,i,false)).join('')}
+  <button onclick="home()">Back to tests</button>`;
+  saveToSheets({student:_studentName,quizTitle:T.title,correct,total,pct:pct+'%',grade,date:new Date().toLocaleDateString(),timeTaken:fmt(tot),topicBreakdown:tb});
+}
+function renderScores(){
+  clearInterval(tmr);
+  app().innerHTML=`<h2>Scores</h2><div id="sheets-status-banner"></div><div id="scores-content"></div>`;
+  document.getElementById('sheets-status-banner').innerHTML=SHEETS_CONFIG.enabled
+    ?'<div class="card" style="border-color:#86efac">✅ Google Sheets connected. Scores are saved when a test is finished.</div>'
+    :'<div class="card" style="border-color:#fde047">⚠️ Google Sheets not configured.</div>';
+  let h=[];try{h=JSON.parse(localStorage.getItem('m7p_hist')||'[]')}catch(e){}
+  document.getElementById('scores-content').innerHTML=`<div class="card">Student: <b>${_studentName||'(not set)'}</b> <button class="alt" onclick="showNameModal(null)">Change</button></div>
+  <p>This session: ${sessionScores.length} test(s) · All saved on this device: ${h.length}</p>`+
+  (h.length?h.slice().reverse().map(e=>`<details class="card"><summary><b>${e.title}</b> — ${e.correct}/${e.total} (${e.pct}%) · ${e.time||''} · ${e.date} · ${e.student}</summary>
+  ${(e.items||[]).map((x,i)=>qBlock(x,i,false)).join('')}</details>`).join(''):'<p>No tests taken yet.</p>');
+}
+home();
+</script></body></html>
