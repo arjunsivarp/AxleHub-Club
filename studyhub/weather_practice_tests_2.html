@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7th Grade Weather Practice Tests – Wake County, NC</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--pr:#2563eb;--ok:#16a34a;--bad:#dc2626;--bd:#cbd5e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--pr:#60a5fa;--bd:#475569}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#1e293b;color:#fff}
+header h1{font-size:1.05rem;margin:0;flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 16px;background:var(--pr);color:#fff}
+button.g{background:transparent;border:1.5px solid var(--bd);color:var(--tx)}
+button:disabled{opacity:.45;cursor:default}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;background:var(--card);color:var(--tx);border:2px solid var(--bd)}
+.opt.sel{border-color:var(--pr);background:rgba(37,99,235,.12)}
+.dgwrap{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:6px;margin:10px 0;text-align:center}
+.dg{width:100%;max-width:420px;height:auto}
+.bar{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem;margin-bottom:8px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mu{color:var(--mu);font-size:.85rem}
+.rv{border-left:5px solid var(--bd);padding-left:12px;margin:14px 0}.rv.ok{border-color:var(--ok)}.rv.bad{border-color:var(--bad)}
+#name-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9}
+#name-modal>div{background:var(--card);padding:22px;border-radius:12px;width:min(92%,380px)}
+#name-input{width:100%;padding:10px;font:inherit;margin:10px 0;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.big{font-size:2.2rem;font-weight:700}
+</style></head><body>
+<header><h1>🌦️ 7th Grade Weather Practice Tests</h1>
+<button class="g" style="color:#fff;border-color:#64748b" onclick="renderHome()">Home</button>
+<button class="g" style="color:#fff;border-color:#64748b" onclick="renderScores()">Scores</button></header>
+<main id="app"></main>
+<script>
+const SHEETS_CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbwYHZXWB-F-T5U6O-hbrj25FE27awn3KsO9v7ayOllVRBjyE56NFVuhVRir7jqiVQM54w/exec',
+  enabled: false
+};
+if (SHEETS_CONFIG.webAppUrl && SHEETS_CONFIG.webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+  SHEETS_CONFIG.enabled = true;
+}
+let _studentName = localStorage.getItem('math7plus_studentName') || '';
+let sessionScores = [];
+const HKEY = 'weather7_history';
+const $ = id => document.getElementById(id);
+const C = {AM:'Air Masses',FR:'Air Fronts',PR:'Air Pressure',LW:'Local Winds',GW:'Global Winds & Coriolis',MP:'Weather Map Reading'};
+
+/* ---------- QUESTIONS: [concept, diagram, question, correct, wrong1, wrong2, wrong3, explanation] ---------- */
+const Q = [
+// ===== TEST 1 (0-19) =====
+['AM','us:A','The air mass forming over point A (Gulf of Mexico) is labeled:','mT (maritime tropical)','cT (continental tropical)','mP (maritime polar)','cP (continental polar)','Warm water near the tropics gives maritime tropical air: warm and moist.'],
+['AM','us:B','Point B is over central Canada (land, near the pole). Which air mass forms there?','cP (continental polar)','mP (maritime polar)','cT (continental tropical)','mT (maritime tropical)','Continental = over land, Polar = near the poles: cold and dry.'],
+['AM','src:lt','The ★ marks LAND near the equator. Which air mass forms there?','cT (continental tropical)','mT (maritime tropical)','cP (continental polar)','mP (maritime polar)','Land + tropics = continental tropical: hot and dry.'],
+['AM','','Why is an air mass called "maritime"?','It formed over water','It formed over land','It formed near the poles','It formed near the equator','Maritime = forms over water; Continental = forms over land.'],
+['FR','front:cold','Which type of front is shown by the blue triangles?','Cold front','Warm front','Stationary front','Occluded front','Blue triangles = cold front.'],
+['FR','front:warm','Which type of front is shown by the red half-circles?','Warm front','Cold front','Stationary front','Occluded front','Red half-circles = warm front.'],
+['FR','front:occ','Which front has purple triangles and half-circles on the same side?','Occluded front','Warm front','Cold front','Stationary front','An occluded front forms when a cold front catches a warm front and lifts the warm air.'],
+['MP','map:h','The weather map shows an H over the dot (Idaho). What weather is the dot getting?','Clear, sunny skies','Cloudy and rainy','Thunderstorms','Snow','High pressure = sinking air = clear, sunny weather.'],
+['PR','press:L','What weather does the pressure system labeled L usually bring?','Cloudy, stormy, rainy weather','Clear, sunny skies','Hot, dry weather','No clouds at all','Low pressure: air rises, clouds form, rain and storms.'],
+['PR','press:H','Around a high-pressure system in the Northern Hemisphere, winds circulate:','Clockwise','Counterclockwise','In a straight line','Toward the center only','High pressure winds spin clockwise; low pressure winds spin counterclockwise.'],
+['PR','','Which statement is correct?','Air rises in a low-pressure system','Air rises in a high-pressure system','Air sinks in a low-pressure system','Pressure does not affect air motion','Low pressure = rising air; high pressure = sinking air.'],
+['LW','breeze:day','The arrows show daytime wind moving from the sea to the land. This is a:','Sea breeze','Land breeze','Jet stream','Trade wind','In the daytime land heats faster, so cooler sea air flows in: a sea breeze.'],
+['LW','breeze:night','At night the wind blows from the land to the sea. This is a:','Land breeze','Sea breeze','Westerly','Polar easterly','At night land cools faster, so air flows from land to sea: a land breeze.'],
+['LW','','During the day, which heats up faster?','Land','Water','They heat equally','Neither heats up','Land heats up (and cools) faster than water.'],
+['LW','conv','In the beaker, the fluid heated by the flame will:','Become less dense and rise','Become denser and sink','Stay in place','Disappear','Heated fluid is less dense and rises; cooler, denser fluid sinks: convection.'],
+['GW','wind:trade','The shaded band (?) between the equator and 30°N has which global wind?','Trade winds','Westerlies','Polar easterlies','Doldrums','Trade winds blow from the northeast between 0° and 30°.'],
+['GW','wind:west','The shaded band (?) between 30°N and 60°N has which global wind?','Westerlies','Trade winds','Polar easterlies','Doldrums','Prevailing westerlies blow from the west at 30°-60°.'],
+['GW','jet','The ★ marks where jet streams flow. Between which two layers is it?','Troposphere and stratosphere','Stratosphere and mesosphere','Mesosphere and thermosphere','Ground and troposphere','Jet streams are found in the upper troposphere / lower stratosphere.'],
+['GW','cor:N','The ball is launched straight north but its path curves. What causes this?','The Coriolis effect (Earth\'s rotation)','Convection currents','Air pressure only','The jet stream','The Coriolis effect deflects moving air because Earth rotates.'],
+['MP','map:r','On the map, the dot is Raleigh, NC, with an L nearby and green shading. What weather will Raleigh get?','Rain and cloudy skies','Clear and sunny','Snow','Hot and dry','Low pressure plus green (rain) shading means rain.'],
+// ===== TEST 2 (20-39) =====
+['AM','us:C','The air mass forming over point C (north Pacific Ocean) is labeled:','mP (maritime polar)','mT (maritime tropical)','cP (continental polar)','cT (continental tropical)','Water + cool northern latitudes = maritime polar: cool and moist.'],
+['AM','us:D','Point D is over the hot, dry land of Mexico. The air mass there is:','cT (continental tropical)','cP (continental polar)','mT (maritime tropical)','mP (maritime polar)','Land + tropics = continental tropical.'],
+['AM','src:lp','The ★ marks LAND near the pole. Which air mass forms there?','cP (continental polar)','mP (maritime polar)','cT (continental tropical)','mT (maritime tropical)','Land + near the poles = continental polar: cold and dry.'],
+['AM','','Which describes a maritime tropical (mT) air mass?','Warm and moist','Cold and dry','Hot and dry','Cool and moist','Maritime tropical forms over warm water: warm and humid.'],
+['FR','front:stat','This front has blue triangles and red half-circles on opposite sides. It is a:','Stationary front','Cold front','Warm front','Occluded front','Alternating blue/red on opposite sides = stationary front (it barely moves).'],
+['FR','front:cold','Blue triangles point in the direction a cold front moves (north is up). This front moves toward the:','East','West','North','South','The triangles point right, toward the east.'],
+['FR','','An occluded front forms when:','A cold front catches up to a warm front','Two high pressure systems collide','Land cools faster than water','Warm air stops moving','The faster cold front overtakes the warm front and pushes warm air up.'],
+['FR','','A cold front usually brings:','Brief heavy storms, then cooler clear weather','Light drizzle for days then warm weather','Calm, hot weather','A sea breeze','Cold fronts lift warm air quickly, causing short intense storms.'],
+['PR','press:flow','On this map, air flows from the:','High-pressure area to the low-pressure area','Low-pressure area to the high-pressure area','North pole to the equator only','Land to the sea only','Wind always moves from high pressure toward low pressure.'],
+['PR','press:L','Around a low-pressure system in the Northern Hemisphere, winds circulate:','Counterclockwise','Clockwise','Straight up only','Not at all','Low pressure winds spin counterclockwise in the Northern Hemisphere.'],
+['PR','','A barometer shows air pressure falling quickly. What weather is likely coming?','Stormy, rainy weather','Clear, sunny weather','A heat wave with no clouds','Nothing will change','Falling pressure signals an approaching low-pressure system.'],
+['LW','breeze:day','Why does air rise over the land in the daytime?','Warm air is less dense','Cold air is lighter','Water pushes it up','The moon pulls it','Land heats, warms the air above it, and warm air is less dense so it rises.'],
+['LW','','After sunset, which cools more quickly?','Land','Water','They cool equally','Neither cools','Land cools faster than water.'],
+['LW','','Convection is best described as:','Heat moving as warm fluid rises and cool fluid sinks','Heat moving through direct touch','Heat traveling as light','Wind blowing around the Earth','Convection is circulation of a fluid caused by temperature (density) differences.'],
+['GW','wind:polar','The shaded band (?) between 60°N and the North Pole has which global wind?','Polar easterlies','Westerlies','Trade winds','Doldrums','Polar easterlies blow cold air from the east near the poles.'],
+['GW','wind:doldrums','The shaded band (?) at the equator has light, calm winds. It is called the:','Doldrums','Trade winds','Westerlies','Jet stream','Rising warm air at the equator leaves very little surface wind: the doldrums.'],
+['GW','cor:S','In the Southern Hemisphere, looking in the direction of travel, moving air curves to the:','Left','Right','Neither; it goes straight','Up','Coriolis: right in the Northern Hemisphere, left in the Southern.'],
+['GW','','Why do planes travel faster eastward than westward?','They ride jet streams that blow west to east','The Earth stops spinning','Trade winds blow east','Gravity is lower in the east','Jet streams are fast bands of wind blowing generally from west to east.'],
+['MP','map:s','On the map, point N (New Mexico) has a stationary front and green shading. What weather is likely?','Rain and thunderstorms','Clear and sunny','Snow only','Hot and dry','Stationary fronts stall and bring prolonged clouds and rain; green = rain.'],
+['MP','map:m','The legend says green = rain and blue = snow. What weather is the dot M (Missouri) getting?','Snow','Rain','Clear skies','Thunderstorms','Blue shading over M means snow.']
+];
+const TESTS = [[...Array(20).keys()], [...Array(20).keys()].map(i => i + 20)];
+const TITLES = ['Weather Practice Test 1', 'Weather Practice Test 2'];
+
+/* ---------- DIAGRAMS (inline SVG) ---------- */
+const AR = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>';
+const svg = (w, h, b) => `<svg viewBox="0 0 ${w} ${h}" class="dg" role="img">${AR}${b}</svg>`;
+const ln = (a,b,c,d,s='#334155',w=2,x='') => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" marker-end="url(#ah)" ${x}/>`;
+const tx = (x,y,t,s=12,f='#1e293b',a='middle') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a}" font-family="Arial" font-weight="bold">${t}</text>`;
+function fl(t,x0,y0,x1,y1){
+  const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=uy,ny=-ux;
+  const col={cold:'#2563eb',warm:'#dc2626',occ:'#7c3aed',stat:'#64748b'}[t];
+  let s=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="2.5"/>`;
+  const n=Math.floor((L-20)/26);
+  for(let i=0;i<n;i++){
+    const d=14+i*26,cx=x0+ux*d,cy=y0+uy*d;
+    const tri=(sg,c)=>`<polygon points="${cx-ux*9},${cy-uy*9} ${cx+ux*9},${cy+uy*9} ${cx+sg*nx*15},${cy+sg*ny*15}" fill="${c}"/>`;
+    const semi=(sg,c)=>{let p='';for(let k=0;k<=10;k++){const a=Math.PI*k/10;p+=`${cx-ux*9*Math.cos(a)+sg*nx*9*Math.sin(a)},${cy-uy*9*Math.cos(a)+sg*ny*9*Math.sin(a)} `;}return `<polygon points="${p}" fill="${c}"/>`;};
+    if(t==='cold')s+=tri(1,col);
+    else if(t==='warm')s+=semi(1,col);
+    else if(t==='occ')s+=i%2?semi(1,col):tri(1,col);
+    else s+=i%2?semi(-1,'#dc2626'):tri(1,'#2563eb');
+  }
+  return s;
+}
+const D = {
+ front:t=>svg(300,170,`<rect width="300" height="170" fill="#f8fafc"/>`+fl(t==='cold'||t==='warm'||t==='occ'||t==='stat'?t:'cold',140,20,110,150)+tx(280,20,'N ↑',13)+tx(280,40,'E →',13)),
+ us:p=>{const pts={A:[205,152],B:[150,20],C:[14,75],D:[95,168]}[p];
+  return svg(320,190,`<rect width="320" height="190" fill="#bfdbfe"/><polygon points="20,0 305,0 305,32 270,28 230,38 150,36 30,40 20,40" fill="#d6d3a8"/>`+
+  `<polygon points="30,40 150,36 230,38 270,28 300,45 290,80 270,110 280,142 266,150 255,120 220,125 180,128 150,140 130,160 100,150 95,125 60,115 35,90 25,60" fill="#86efac" stroke="#166534"/>`+
+  `<polygon points="70,135 95,125 100,150 130,160 150,140 168,190 55,190" fill="#d6d3a8"/>`+
+  tx(160,85,'USA',14)+tx(60,15,'Canada',11)+tx(40,182,'Mexico',11)+tx(228,170,'Gulf of Mexico',10)+tx(30,100,'Pacific',10)+tx(300,92,'Atlantic',9,'#1e293b','end')+
+  `<circle cx="${pts[0]}" cy="${pts[1]}" r="11" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>`+tx(pts[0],pts[1]+5,p,14,'#dc2626')+
+  `<rect x="2" y="2" width="140" height="0" />`)},
+ src:p=>{const lp=p==='lp';const cx=150,cy=lp?55:130;
+  return svg(300,190,`<rect width="150" height="190" fill="#93c5fd"/><rect x="150" width="150" height="190" fill="#86efac"/><line x1="0" y1="95" x2="300" y2="95" stroke="#334155" stroke-dasharray="4"/>`+
+  tx(75,18,'OCEAN',12)+tx(225,18,'LAND',12)+tx(8,60,'Near',11,'#1e293b','start')+tx(8,74,'pole',11,'#1e293b','start')+tx(8,125,'Near',11,'#1e293b','start')+tx(8,139,'equator',11,'#1e293b','start')+
+  tx(225,cy+8,'★',34,'#dc2626'))},
+ press:t=>{
+  if(t==='flow')return svg(300,170,`<rect width="300" height="170" fill="#f8fafc"/>`+tx(60,95,'H',50,'#dc2626')+tx(240,95,'L',50,'#2563eb')+ln(105,60,195,60)+ln(105,85,195,85)+ln(105,110,195,110));
+  const H=t==='H',s=H?1:-1,k=H?.5:-.5;let a='';
+  for(let i=0;i<6;i++){const th=i*Math.PI/3,px=150+62*Math.cos(th),py=85+62*Math.sin(th);
+    const dx=s*-Math.sin(th)+k*Math.cos(th),dy=s*Math.cos(th)+k*Math.sin(th),m=Math.hypot(dx,dy);
+    a+=ln(px-dx/m*13,py-dy/m*13,px+dx/m*13,py+dy/m*13,'#334155',2.5);}
+  return svg(300,170,`<rect width="300" height="170" fill="#f8fafc"/><circle cx="150" cy="85" r="62" fill="none" stroke="#cbd5e1" stroke-dasharray="3"/>`+a+tx(150,102,t,46,H?'#dc2626':'#2563eb')+tx(30,20,'Northern Hemisphere',10,'#64748b','start'))},
+ breeze:t=>{const d=t==='day';
+  return svg(300,170,`<rect width="300" height="170" fill="#e0f2fe"/><rect y="125" width="150" height="45" fill="#38bdf8"/><rect x="150" y="125" width="150" height="45" fill="#d6b87a"/>`+
+  tx(75,152,'SEA',13)+tx(225,152,'LAND',13)+`<circle cx="270" cy="22" r="12" fill="${d?'#facc15':'#94a3b8'}"/>`+tx(235,26,d?'DAY':'NIGHT',11)+
+  (d?ln(225,110,225,55)+ln(225,40,75,40)+ln(75,55,75,110)+ln(75,118,225,118)
+    :ln(75,110,75,55)+ln(75,40,225,40)+ln(225,55,225,110)+ln(225,118,75,118)))},
+ conv:()=>svg(300,170,`<rect width="300" height="170" fill="#f8fafc"/><rect x="80" y="30" width="140" height="110" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>`+
+  `<path d="M115 160 q8 -22 15 0 q8 -18 14 0 z" fill="#f97316"/>`+tx(130,172,'flame',10)+ln(112,125,112,60)+ln(115,48,185,48)+ln(188,60,188,125)+ln(185,132,115,132)),
+ wind:p=>{const Y=l=>90-80*Math.sin(l*Math.PI/180);
+  const b={trade:[0,30,1],west:[30,60,1],polar:[60,90,1],doldrums:[-6,6,0]}[p];const y1=Y(b[1]),y2=Y(b[0]),m=(y1+y2)/2;
+  let a=b[2]?(p==='west'?ln(125,m+5,175,m-5):ln(175,m-4,125,m+4)):'';
+  return svg(300,180,`<defs><clipPath id="gc"><circle cx="150" cy="90" r="80"/></clipPath></defs><circle cx="150" cy="90" r="80" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>`+
+  `<rect x="70" y="${y1}" width="160" height="${y2-y1}" fill="#fde68a" clip-path="url(#gc)"/>`+
+  [0,30,60].map(l=>`<line x1="70" y1="${Y(l)}" x2="230" y2="${Y(l)}" stroke="#64748b" stroke-dasharray="3"/>`).join('')+a+
+  tx(238,Y(0)+4,'0°',10,'#1e293b','start')+tx(238,Y(30)+4,'30°N',10,'#1e293b','start')+tx(238,Y(60)+4,'60°N',10,'#1e293b','start')+
+  tx(60,m+6,'?',22,'#dc2626')+tx(150,10,'N pole',10)+tx(150,176,'S pole',10))},
+ jet:()=>svg(300,170,`<rect y="140" width="300" height="30" fill="#a16207"/><rect y="95" width="300" height="45" fill="#bae6fd"/><rect y="55" width="300" height="40" fill="#ddd6fe"/><rect y="25" width="300" height="30" fill="#e9d5ff"/><rect width="300" height="25" fill="#c7d2fe"/>`+
+  tx(8,120,'Troposphere',12,'#1e293b','start')+tx(8,78,'Stratosphere',12,'#1e293b','start')+tx(8,44,'Mesosphere',12,'#1e293b','start')+tx(8,16,'Thermosphere',12,'#1e293b','start')+tx(8,160,'Earth\'s surface',11,'#fff','start')+
+  tx(190,100,'★',30,'#dc2626')+ln(215,95,280,95,'#dc2626',3)),
+ cor:p=>{const N=p==='N';
+  return svg(300,170,`<circle cx="150" cy="85" r="75" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><line x1="75" y1="85" x2="225" y2="85" stroke="#64748b"/>`+tx(60,89,'Eq.',10,'#1e293b','end')+
+  tx(150,N?16:166,N?'North Hemisphere':'South Hemisphere',10)+
+  (N?ln(150,85,150,25,'#64748b',2,'stroke-dasharray="4"')+`<path d="M150 85 Q172 55 208 28" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#ah)"/>`
+    :ln(150,85,150,145,'#64748b',2,'stroke-dasharray="4"')+`<path d="M150 85 Q172 115 208 142" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#ah)"/>`)+
+  tx(262,70,'dotted =',10,'#64748b')+tx(262,83,'straight path',10,'#64748b')+tx(262,100,'red =',10,'#dc2626')+tx(262,113,'actual path',10,'#dc2626'))},
+ map:p=>{
+  const base=`<rect width="320" height="190" fill="#f8fafc" stroke="#94a3b8"/>`+
+  `<rect x="8" y="150" width="10" height="10" fill="rgba(34,197,94,.6)"/>`+tx(22,159,'rain',10,'#1e293b','start')+`<rect x="58" y="150" width="10" height="10" fill="rgba(59,130,246,.6)"/>`+tx(72,159,'snow',10,'#1e293b','start');
+  const dot=(x,y,l)=>`<circle cx="${x}" cy="${y}" r="5" fill="#111827"/>`+tx(x+9,y+4,l,12,'#111827','start');
+  const sh=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="48" ry="30" fill="${c}"/>`;
+  if(p==='h')return svg(320,190,base+tx(80,70,'H',46,'#dc2626')+dot(80,95,'ID'));
+  if(p==='r')return svg(320,190,base+sh(255,95,'rgba(34,197,94,.55)')+tx(190,70,'L',46,'#2563eb')+dot(255,95,'Raleigh'));
+  if(p==='s')return svg(320,190,base+sh(110,95,'rgba(34,197,94,.55)')+fl('stat',40,135,190,70)+dot(110,98,'N'));
+  return svg(320,190,base+sh(170,90,'rgba(59,130,246,.55)')+dot(170,90,'M'));}
+};
+const dg = k => { if(!k) return ''; const [f,p]=k.split(':'); return `<div class="dgwrap">${D[f](p)}</div>`; };
+
+/* ---------- helpers ---------- */
+const sh = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.round(s%60)).padStart(2,'0');
+const grade = p => p>=95?'A+':p>=85?'A':p>=75?'B':p>=65?'C':'D';
+const loadHist = () => { try { return JSON.parse(localStorage.getItem(HKEY)||'[]'); } catch(e) { return []; } };
+const saveHist = h => { try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch(e) {} };
+let S = null, tick = null;
+
+/* ---------- Home ---------- */
+function renderHome(){
+  clearInterval(tick); S=null;
+  $('app').innerHTML = `<div class="card"><h2 style="margin-top:0">Weather – Wake County, NC · 7th Grade Science</h2>
+  <p>Two different 20-question tests (no repeated questions) based on the Brandberg Weather Study Guide: air masses, fronts, air pressure, local winds, global winds &amp; Coriolis, and weather map reading. Each question is timed.</p>
+  <p class="mu">Student: <b>${_studentName||'(not set yet)'}</b></p>
+  <button onclick="startTest(0)">Start Test 1</button> <button onclick="startTest(1)">Start Test 2</button></div>`;
+}
+
+/* ---------- Name modal ---------- */
+function startTest(n){
+  if(!_studentName){ showNameModal({n}); return; }
+  _doLaunch(n);
+}
+function showNameModal(pending){
+  const modal=document.createElement('div'); modal.id='name-modal';
+  modal.innerHTML=`<div><h3 style="margin:0">Enter your name</h3><input id="name-input" placeholder="First and last name" value="${_studentName}"><button id="name-ok">Save</button></div>`;
+  modal._pendingLaunch = pending || null;
+  document.body.appendChild(modal);
+  const go=()=>{const name=$('name-input').value.trim(); if(!name) return;
+    _studentName=name; localStorage.setItem('math7plus_studentName', name);
+    const p=modal._pendingLaunch; modal.remove();
+    if(p) _doLaunch(p.n); else renderScores();};
+  $('name-ok').onclick=go; $('name-input').onkeydown=e=>{if(e.key==='Enter')go();}; $('name-input').focus();
+}
+
+/* ---------- Test ---------- */
+function _doLaunch(n){
+  const qs = sh(TESTS[n]).map(id=>{const q=Q[id]; const opts=sh([q[3],q[4],q[5],q[6]]); return {id,opts,ans:opts.indexOf(q[3]),pick:null,t:0};});
+  S={n,qs,i:0,start:Date.now(),qStart:Date.now()};
+  clearInterval(tick); tick=setInterval(updTimer,1000); renderQ();
+}
+function updTimer(){ if(!S) return; const a=$('tq'),b=$('tt'); if(a) a.textContent=fmt((Date.now()-S.qStart)/1000); if(b) b.textContent=fmt((Date.now()-S.start)/1000); }
+function renderQ(){
+  const o=S.qs[S.i], q=Q[o.id], last=S.i===S.qs.length-1;
+  $('app').innerHTML=`<div class="card"><div class="bar"><span>${TITLES[S.n]} · Question ${S.i+1} of ${S.qs.length}</span><span>⏱ Question <b id="tq">0:00</b> · Total <b id="tt">0:00</b></span></div>
+  <h3 style="margin:6px 0">${q[2]}</h3>${dg(q[1])}
+  ${o.opts.map((t,i)=>`<button class="opt ${o.pick===i?'sel':''}" onclick="pick(${i})">${'ABCD'[i]}. ${t}</button>`).join('')}
+  <div style="text-align:right;margin-top:10px"><button id="nx" ${o.pick===null?'disabled':''} onclick="nextQ()">${last?'Finish Test':'Next →'}</button></div></div>`;
+  S.qStart=Date.now();
+}
+function pick(i){ S.qs[S.i].pick=i; document.querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('sel',k===i)); $('nx').disabled=false; }
+function nextQ(){
+  const o=S.qs[S.i]; o.t=Math.round((Date.now()-S.qStart)/1000);
+  if(S.i<S.qs.length-1){S.i++;renderQ();} else finish();
+}
+
+/* ---------- Finish & results ---------- */
+function finish(){
+  clearInterval(tick);
+  const total=Math.round((Date.now()-S.start)/1000);
+  const byC={}; let correct=0;
+  const details=S.qs.map(o=>{const q=Q[o.id],ok=o.pick===o.ans; if(ok)correct++;
+    byC[q[0]]=byC[q[0]]||[0,0]; byC[q[0]][1]++; if(ok)byC[q[0]][0]++;
+    return {id:o.id,pick:o.opts[o.pick],ans:o.opts[o.ans],ok,t:o.t};});
+  const n=S.qs.length, pct=Math.round(correct/n*100);
+  const breakdown=Object.keys(byC).map(k=>`${C[k]}: ${byC[k][0]}/${byC[k][1]}`).join(' | ');
+  const qTimes=details.map((d,i)=>`Q${i+1}(${d.ok?'✓':'✗'}):${d.t}s`).join(', ');
+  const title=TITLES[S.n];
+  const entry={title,correct,total:n,pct,date:new Date().toLocaleDateString(),student:_studentName,timeTaken:fmt(total),breakdown,details};
+  sessionScores.push(entry);
+  const h=loadHist(); h.push(entry); saveHist(h);
+  const sheetsNote = SHEETS_CONFIG.enabled
+    ? `<div id="sheets-save-status" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;margin-bottom:16px;font-size:.82rem;color:#14532d;">
+      <span id="sheets-save-icon">⏳</span><span id="sheets-save-msg">Saving to Google Sheets...</span></div>`
+    : `<div style="padding:10px 14px;background:#fef9c3;border:1.5px solid #fde047;border-radius:8px;margin-bottom:16px;font-size:.78rem;color:#854d0e;">⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.</div>`;
+  $('app').innerHTML=`<div class="card"><h2 style="margin-top:0">${title} – Results</h2>${sheetsNote}
+  <div class="big">${correct}/${n} · ${pct}% · Grade ${grade(pct)}</div><p>Total time: <b>${fmt(total)}</b></p>
+  <h3>Concept breakdown</h3>${Object.keys(byC).map(k=>`<div>${C[k]}: <b class="${byC[k][0]===byC[k][1]?'ok':'bad'}">${byC[k][0]}/${byC[k][1]}</b></div>`).join('')}
+  <button style="margin-top:12px" onclick="renderHome()">Home</button> <button class="g" onclick="renderScores()">All scores</button></div>
+  <div class="card"><h3 style="margin-top:0">Question review</h3>${review(details)}</div>`;
+  saveToSheets({student:_studentName,quizTitle:title,correct,total:n,pct:pct+'%',grade:grade(pct),date:entry.date,timeTaken:fmt(total),
+    topicBreakdown:breakdown+' || Time per question: '+qTimes,totalSeconds:total});
+}
+function review(det){
+  return det.map((d,i)=>{const q=Q[d.id];
+    return `<div class="rv ${d.ok?'ok':'bad'}"><b>${i+1}. ${q[2]}</b>${dg(q[1])}
+    <div>Your answer: <b class="${d.ok?'ok':'bad'}">${d.pick||'(none)'} ${d.ok?'✓':'✗'}</b></div>
+    ${d.ok?'':`<div>Correct answer: <b class="ok">${d.ans}</b></div>`}
+    <div class="mu">Concept: ${C[q[0]]} · Time: ${d.t}s</div><div class="mu">💡 ${q[7]}</div></div>`;}).join('');
+}
+
+/* ---------- Sheets ---------- */
+function saveToSheets(payload) {
+  if (!SHEETS_CONFIG.enabled) return;
+  fetch(SHEETS_CONFIG.webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => updateSaveStatus('success'))
+  .catch(() => updateSaveStatus('error'));
+}
+function updateSaveStatus(status) {
+  const icon = document.getElementById('sheets-save-icon');
+  const msg  = document.getElementById('sheets-save-msg');
+  if (!icon || !msg) return;
+  if (status === 'success') {
+    icon.textContent = '✅'; msg.textContent = 'Score saved to Google Sheets!';
+    icon.closest('div').style.cssText += 'background:#f0fdf4;border-color:#86efac;';
+  } else {
+    icon.textContent = '❌'; msg.textContent = 'Could not save — check your Apps Script URL.';
+    icon.closest('div').style.cssText += 'background:#fef2f2;border-color:#fca5a5;';
+  }
+}
+
+/* ---------- Scores page ---------- */
+function renderScores(){
+  clearInterval(tick); S=null;
+  $('app').innerHTML='<div id="sheets-status-banner"></div><div id="scores-content"></div>';
+  $('sheets-status-banner').innerHTML = SHEETS_CONFIG.enabled
+    ? '<div class="card" style="border-color:#86efac">✅ Google Sheets connected – scores are sent automatically.</div>'
+    : '<div class="card" style="background:#fef9c3;color:#854d0e">⚠️ <strong>Google Sheets not configured.</strong> Add your Apps Script URL in the config.</div>';
+  const h=loadHist().slice().reverse();
+  $('scores-content').innerHTML=`<div class="card">Student: <b>${_studentName||'(not set)'}</b> <button class="g" onclick="showNameModal(null)">Change</button></div>
+  <div class="card"><h3 style="margin-top:0">This session (${sessionScores.length})</h3>${sessionScores.length?sessionScores.map(s=>`<div>${s.title}: <b>${s.correct}/${s.total} (${s.pct}%)</b> · ${s.timeTaken} · ${s.date}</div>`).join(''):'<span class="mu">No tests finished yet in this session.</span>'}</div>
+  <div class="card"><h3 style="margin-top:0">All saved results (this browser)</h3>${h.length?h.map(s=>`<details style="margin:8px 0"><summary><b>${s.title}</b> – ${s.student}: ${s.correct}/${s.total} (${s.pct}%) · ${s.timeTaken} · ${s.date}</summary><div class="mu" style="margin:6px 0">${s.breakdown}</div>${review(s.details)}</details>`).join(''):'<span class="mu">Nothing saved yet.</span>'}
+  ${h.length?'<button class="g" onclick="if(confirm(\'Clear all saved results?\')){saveHist([]);renderScores();}">Clear history</button>':''}</div>`;
+}
+renderHome();
+</script></body></html>
