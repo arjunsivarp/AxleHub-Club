@@ -1,0 +1,5 @@
+# Secrets
+studyhub/Anthropic_APIKey.txt
+*APIKey*.txt
+.env
+.env.*
